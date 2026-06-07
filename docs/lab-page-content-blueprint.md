@@ -4,11 +4,28 @@
 
 ### Hero
 
-- 主标语：强调 science, industry, policy 的交汇
-- 副标语：强调 clean transition、digital sustainability、AI knowledge systems
-- 主按钮：进入 Tracks
-- 次按钮：查看 Experiments
-- 辅助标识：`PEK → CDG → HAM → MUC → ZRH → ?`
+第一屏必须在 5 秒内回答三个问题：
+
+- 谁：3H Lab 是由 Hong Xu 发起的个人虚拟实验室，而不是泛泛的个人主页或公司官网
+- 做什么：把能源材料、工业转化、政策治理与 AI 知识系统连接成可执行的研究框架
+- 为什么值得看：它同时提供研究证据、跨机构路径、实验项目和可持续更新的知识基础设施
+
+推荐首屏信息层级：
+
+- 主标语：`3H Lab`
+- 副标题：`A virtual lab for clean energy systems, industrial translation, and AI-native sustainability knowledge.`
+- 中文表达：`一个连接清洁能源系统、产业转化与 AI 可持续知识基础设施的个人虚拟实验室。`
+- 主按钮：进入 Tracks，帮助访问者理解研究主线
+- 次按钮：查看 Experiments，帮助访问者看到可验证的项目与案例
+- 第三入口：Access 只作为轻量入口，不在第一屏过度强调后台属性
+- 辅助标识：`PEK → CDG → HAM → MUC → ZRH → Global Transition`
+
+首屏避免事项：
+
+- 不把 Hero 写成简历摘要
+- 不把第一屏做成纯图片轮播而缺少明确主张
+- 不过早强调登录、私密文件或 dashboard
+- 不堆叠太多研究关键词，最多保留 3 个方向标签
 
 ### Current Focus
 

@@ -1,10 +1,15 @@
 import { applyLocaleToDom, getSupportedLanguages, loadLocale, resolveInitialLanguage, setLanguage, translate } from "/assets/js/i18n.js";
-import { clearSession, createPreviewSession, getSession, hasSession } from "/assets/js/auth.js";
+import { createPreviewSession } from "/assets/js/auth.js";
+import { loadAllData, loadOrgLogos } from "/assets/js/core/data.js";
+import { AGENT_API_CATALOG } from "/assets/js/core/agent-api-catalog.js";
+import { renderSiteFrame } from "/assets/js/core/framework.js";
+import { renderDashboard } from "/assets/js/pages/dashboard.js";
+import { renderHomePage } from "/assets/js/pages/home.js";
 
-const DATA_CACHE = new Map();
 let collaborationLogoInterval = null;
 let collaborationLogoTimeouts = [];
 let collaborationSectionObserver = null;
+let teamOrgJurisdictionObserver = null;
 
 const DEFAULT_ORG_LOGOS = [
   { src: "/assets/img/org_logo/bjtu.png", alt: "BJTU", shape: "square" },
@@ -687,29 +692,6 @@ function getSdgSourceLabel(source, currentLang = "zh") {
   return labels[source] || source;
 }
 
-const DATA_SOURCES = {
-  mode: "json",
-  placeholders: {
-    json: {
-      tracks: "/data/public/tracks.json",
-      experiments: "/data/public/experiments.json",
-      notes: "/data/public/notes.json",
-      talks: "/data/public/talks.json",
-      news: "/data/public/news.json",
-      publications: "/data/public/publications.json",
-      resources: "/data/public/resources.json",
-      dashboard: "/data/public/dashboard-preview.json",
-      heritageLibrary: "/data/public/heritage-library.json",
-      logos: "/data/public/logos.json"
-    },
-    googleSheet: {
-      enabled: false,
-      endpoint: "",
-      mapping: "reserved-for-google-sheet-columns"
-    }
-  }
-};
-
 const TEAM_FALLBACK = {
   hero: {
     eyebrow: "Team",
@@ -1021,49 +1003,6 @@ const TEAM_FALLBACK = {
     }
   ]
 };
-
-async function getJson(url) {
-  if (DATA_CACHE.has(url)) return DATA_CACHE.get(url);
-  const response = await fetch(url);
-  const json = await response.json();
-  DATA_CACHE.set(url, json);
-  return json;
-}
-
-async function loadAllData() {
-  const { json } = DATA_SOURCES.placeholders;
-  const [tracks, experiments, notes, talks, news, publications, resources, dashboard, heritageLibrary] = await Promise.all([
-    getJson(json.tracks),
-    getJson(json.experiments),
-    getJson(json.notes),
-    getJson(json.talks),
-    getJson(json.news),
-    getJson(json.publications),
-    getJson(json.resources),
-    getJson(json.dashboard),
-    getJson(json.heritageLibrary)
-  ]);
-  return { tracks, experiments, notes, talks, news, publications, resources, dashboard, heritageLibrary };
-}
-
-async function loadOrgLogos() {
-  const { logos } = DATA_SOURCES.placeholders.json;
-  try {
-    const logoItems = await getJson(logos);
-    if (!Array.isArray(logoItems) || !logoItems.length) return DEFAULT_ORG_LOGOS;
-    const normalized = logoItems
-      .filter((item) => item?.src)
-      .map((item) => ({
-        src: item.src,
-        alt: item.alt ?? "",
-        shape: item.shape ?? "wide"
-      }));
-    return normalized.length ? normalized : DEFAULT_ORG_LOGOS;
-  } catch (error) {
-    console.warn("未能加载 logos.json，已回退到默认 logo 清单。", error);
-    return DEFAULT_ORG_LOGOS;
-  }
-}
 
 function textFor(item, lang, key) {
   return item?.[key]?.[lang] ?? item?.[key]?.en ?? "";
@@ -1649,94 +1588,112 @@ function renderFooter(locale) {
       ]
     }
   ];
+  const isZh = document.documentElement.lang === "zh";
+  const footerTitle = isZh ? "准备进入 3H Lab 的系统框架？" : translate(locale, "footer.cta.title", "Ready to enter the 3H Lab system frame?");
+  const footerSummary = isZh
+    ? "从认知、决策到前瞻，探索科学基础、价值管理与未来系统思维。"
+    : translate(locale, "footer.cta.summary", "Move from history and hedge to horizon: scientific foundations, value judgment, and future systems thinking.");
+  const currentYear = new Date().getFullYear();
+  const copyrightYears = currentYear > 2025 ? `2025 - ${currentYear}` : "2025";
   target.className = "site-footer";
   target.innerHTML = `
-    <div class="footer-main">
-      <div class="footer-intro">
-        <a class="brand" href="/index.html">${brandMarkup()}</a>
-        <p class="footer-intro__eyebrow">认知 · 决策 · 前瞻</p>
-        <h2 class="footer-intro__title">${translate(locale, "footer.cta.title")}</h2>
-        <p class="footer-intro__closing">${translate(locale, "footer.cta.summary")}</p>
-        <p class="footer-intro__summary">${translate(locale, "footer.meta.description")}</p>
-        <p class="footer-intro__route">${translate(locale, "footer.meta.location")}</p>
-      </div>
-      <div class="footer-axes">
-        ${axisGroups
-          .map(
-            (group) => `
-              <section class="footer-axis footer-axis--${group.key}">
-                <div class="footer-axis__head">
-                  <span class="footer-axis__title-zh">${group.titleZh}</span>
-                  <span class="footer-axis__title-en">${group.titleEn}</span>
-                </div>
-                <div class="footer-axis__links">
-                  ${group.links
-                    .map(
-                      (link) => `
-                        <a class="footer-link footer-axis__link" href="${link.href}">${link.label}</a>
-                      `
-                    )
-                    .join("")}
-                </div>
-              </section>
-            `
-          )
-          .join("")}
-        <div class="footer-aux-links">
-          <a class="footer-link" href="/about.html">${translate(locale, "nav.about")}</a>
-          <a class="footer-link" href="/search.html">${translate(locale, "nav.search")}</a>
-          <a class="footer-link" href="/access.html">${translate(locale, "nav.access")}</a>
-          <a class="footer-link" href="/news.html">${translate(locale, "nav.news")}</a>
+    <div class="footer-portal">
+      <div class="footer-portal__content">
+        <h2 class="footer-portal__title">${footerTitle}</h2>
+        <p class="footer-portal__summary">${footerSummary}</p>
+        <div class="footer-portal__actions">
+          <a class="button button--light" href="/access.html">${translate(locale, "common.actions.requestAccess")}</a>
+          <a class="button button--ghost-light" href="/access.html">${translate(locale, "nav.access")}</a>
+          <a class="button button--ghost-light" href="/publications.html">${translate(locale, "nav.publications")}</a>
         </div>
       </div>
-      <div class="footer-contact">
-        <div class="footer-contact__card footer-contact__card--static">
-          <div class="footer-contact__layout">
-            <div class="footer-contact__body">
-              <p class="eyebrow">${translate(locale, "footer.contact.title")}</p>
-              <div class="footer-contact__identity">
-                <h3 class="footer-contact__headline">徐泓</h3>
-                <p class="footer-contact__role">${translate(locale, "footer.contact.role")}</p>
-              </div>
-              <p class="footer-contact__summary">${translate(locale, "footer.contact.summary")}</p>
-              <div class="footer-contact__stack">
-                <span>${translate(locale, "footer.contact.email")}</span>
-                <span>${translate(locale, "footer.contact.access")}</span>
-              </div>
-              <div class="footer-socials">
-                <a class="footer-social" href="#" aria-label="LinkedIn">
-                  ${linkedinIconMarkup()}
-                </a>
-                <a class="footer-social" href="#" aria-label="Instagram">
-                  ${instagramIconMarkup()}
-                </a>
-                <a class="footer-social" href="#" aria-label="Google Scholar">
-                  ${scholarIconMarkup()}
-                </a>
-                <a class="footer-social" href="#" aria-label="微信">
-                  ${wechatIconMarkup()}
-                </a>
-              </div>
-            </div>
-            <div class="footer-contact__portrait" aria-hidden="true">
-              <img class="footer-contact__portrait-image" src="/assets/img/footer/profile-pic.png" alt="" loading="lazy" decoding="async">
-            </div>
-          </div>
-        </div>
+      <div class="footer-portal__visual" aria-hidden="true">
+        <svg class="footer-portal__scene" viewBox="0 0 560 320" preserveAspectRatio="xMidYMid meet" role="img" focusable="false">
+          <defs>
+            <linearGradient id="footerMountainMain" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#173eb5" />
+              <stop offset="52%" stop-color="#0b2b92" />
+              <stop offset="100%" stop-color="#06185f" />
+            </linearGradient>
+            <linearGradient id="footerMountainLight" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#2c66e7" />
+              <stop offset="100%" stop-color="#12389f" />
+            </linearGradient>
+            <linearGradient id="footerMountainIce" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#74a4ff" />
+              <stop offset="100%" stop-color="#1c4eca" />
+            </linearGradient>
+            <linearGradient id="footerMountainShade" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#0d2d93" />
+              <stop offset="100%" stop-color="#031052" />
+            </linearGradient>
+            <filter id="footerSceneSoftGlow" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="3" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+          <path d="M38 320 C85 276 125 238 166 207 C209 174 242 150 279 139 C235 209 211 263 193 320 Z" fill="#0a2d91" opacity="0.42" />
+          <path d="M96 320 C142 268 180 224 224 171 C266 120 312 70 353 30 C391 103 430 164 480 226 C507 260 534 292 560 320 Z" fill="url(#footerMountainMain)" />
+          <path d="M353 30 C323 104 288 165 244 222 L178 320 L96 320 C179 246 243 165 304 88 Z" fill="url(#footerMountainLight)" opacity="0.78" />
+          <path d="M353 30 C373 94 394 157 433 216 L492 320 L560 320 C509 284 469 229 431 167 C400 118 377 75 353 30 Z" fill="url(#footerMountainShade)" opacity="0.84" />
+          <path d="M304 88 C321 98 340 122 358 150 C334 138 309 134 284 143 C288 124 296 104 304 88 Z" fill="url(#footerMountainIce)" opacity="0.48" />
+          <path d="M322 118 C345 145 363 170 379 202 C349 183 321 179 293 188 C302 161 311 138 322 118 Z" fill="#2b61dc" opacity="0.44" />
+          <path d="M330 68 C345 86 360 105 374 132 C354 120 338 116 322 118 C323 101 326 83 330 68 Z" fill="#6f9dff" opacity="0.28" />
+          <path d="M279 139 C294 129 309 122 322 118 C304 154 292 188 287 221 C272 200 261 183 256 170 Z" fill="#1748b8" opacity="0.45" />
+          <path d="M244 222 C284 191 329 179 371 194 C339 220 318 263 300 320 L178 320 Z" fill="#0d3ca5" opacity="0.82" />
+          <path d="M371 194 C408 222 444 263 492 320 L300 320 C318 263 339 220 371 194 Z" fill="#061b73" opacity="0.86" />
+          <path d="M168 320 C194 264 219 217 256 170 C247 213 248 263 266 320 Z" fill="#164cc1" opacity="0.48" />
+          <path d="M256 170 C276 146 291 119 304 88 C294 142 299 180 320 217 C294 199 274 185 256 170 Z" fill="#3e73e6" opacity="0.36" />
+          <path d="M225 247 C258 225 289 214 320 217 C295 245 281 282 266 320 L202 320 Z" fill="#0b2b91" opacity="0.42" />
+          <path d="M320 217 C352 223 381 247 416 320 L300 320 C306 281 313 246 320 217 Z" fill="#08226f" opacity="0.46" />
+          <path d="M398 151 C431 190 456 240 492 320 L416 320 C408 260 402 203 398 151 Z" fill="#07145e" opacity="0.48" />
+          <path d="M433 216 C465 244 503 281 560 320 L492 320 C470 279 450 244 433 216 Z" fill="#09217e" opacity="0.58" />
+          <path d="M49 320 C96 281 145 239 190 199 C220 172 248 149 279 139 C242 202 211 263 185 320 Z" fill="#0b329c" opacity="0.6" />
+          <path d="M190 199 C212 187 235 178 256 170 C228 208 205 258 185 320 L135 320 C151 273 168 233 190 199 Z" fill="#1e55cc" opacity="0.34" />
+          <path d="M353 30 C344 55 335 79 326 102" fill="none" stroke="rgba(124, 164, 255, 0.34)" stroke-width="3" stroke-linecap="round" />
+          <path d="M256 170 C284 180 314 189 371 194" fill="none" stroke="rgba(113, 153, 255, 0.2)" stroke-width="2.4" stroke-linecap="round" />
+          <path d="M287 221 C306 210 331 203 371 194" fill="none" stroke="rgba(116, 156, 255, 0.18)" stroke-width="2.1" stroke-linecap="round" />
+          <path d="M178 320 C207 284 228 253 244 222" fill="none" stroke="rgba(112, 158, 255, 0.24)" stroke-width="2.2" stroke-linecap="round" />
+          <path d="M102 252 C122 229 141 226 160 204 C181 179 205 174 232 154 C256 141 268 127 289 110 C311 91 321 67 340 45 C346 39 350 34 353 30" class="footer-portal__scene-route-shadow" />
+          <path d="M102 252 C122 229 141 226 160 204 C181 179 205 174 232 154 C256 141 268 127 289 110 C311 91 321 67 340 45 C346 39 350 34 353 30" class="footer-portal__scene-route" />
+          <circle cx="160" cy="204" r="4.1" class="footer-portal__scene-waypoint" />
+          <circle cx="289" cy="110" r="4.1" class="footer-portal__scene-waypoint" />
+          <circle cx="102" cy="252" r="6.5" class="footer-portal__scene-dot" />
+          <circle cx="232" cy="154" r="6.5" class="footer-portal__scene-dot" />
+          <line x1="353" y1="30" x2="353" y2="4" class="footer-portal__scene-flagpole" />
+          <path d="M353 4 L391 13 L353 25 Z" class="footer-portal__scene-flag" />
+          <circle cx="353" cy="30" r="6.5" class="footer-portal__scene-dot" />
+          <g class="footer-portal__scene-label footer-portal__scene-label--history">
+            <text x="28" y="219">${isZh ? "过去的根基" : "Past foundation"}</text>
+            <text x="28" y="237" class="footer-portal__scene-label-en">HISTORY</text>
+          </g>
+          <g class="footer-portal__scene-label footer-portal__scene-label--hedge">
+            <text x="190" y="106">${isZh ? "当下的战略" : "Present hedge"}</text>
+            <text x="190" y="124" class="footer-portal__scene-label-en">HEDGE</text>
+          </g>
+          <g class="footer-portal__scene-label footer-portal__scene-label--horizon">
+            <text x="382" y="66">${isZh ? "未来的鸿图" : "Future horizon"}</text>
+            <text x="382" y="84" class="footer-portal__scene-label-en">HORIZON</text>
+          </g>
+        </svg>
       </div>
     </div>
-    <div class="footer-alpine" aria-hidden="true">
-      <div class="footer-alpine__aurora">
-        <span class="footer-alpine__aurora-band footer-alpine__aurora-band--one"></span>
-        <span class="footer-alpine__aurora-band footer-alpine__aurora-band--two"></span>
-        <span class="footer-alpine__aurora-band footer-alpine__aurora-band--three"></span>
-        <span class="footer-alpine__aurora-band footer-alpine__aurora-band--four"></span>
-        <span class="footer-alpine__aurora-band footer-alpine__aurora-band--five"></span>
-      </div>
-      <div class="footer-alpine__glow footer-alpine__glow--left"></div>
-      <div class="footer-alpine__glow footer-alpine__glow--right"></div>
-      <div class="footer-alpine__scene">
-        <img class="footer-alpine__image" src="/assets/img/footer/snow-mountain.svg" alt="" loading="lazy" decoding="async">
+    <div class="footer-dock">
+      <div class="footer-dock__inner">
+        <a class="footer-dock__brand" href="/index.html">${brandMarkup()}</a>
+        <nav class="footer-dock__nav" aria-label="Footer">
+          ${axisGroups
+            .map((group) => `<a href="${group.links[0].href}"><span>${group.titleZh}</span><small>${group.titleEn}</small></a>`)
+            .join("")}
+          <a href="/about.html"><span>${translate(locale, "nav.about")}</span><small>ABOUT</small></a>
+          <a href="/access.html"><span>${translate(locale, "nav.access")}</span><small>ACCESS</small></a>
+        </nav>
+        <div class="footer-dock__meta">
+          <span>© ${copyrightYears} 3H Lab.</span>
+        </div>
       </div>
     </div>
   `;
@@ -2902,6 +2859,12 @@ function renderSimpleCards(selector, items) {
 }
 
 function renderHeritage(locale, data, currentLang) {
+  const founderProfile = document.querySelector('[data-render="history-founder-profile"]');
+  if (founderProfile) {
+    const content = getTeamData(locale);
+    founderProfile.innerHTML = renderFounderProfileMarkup(content);
+  }
+
   const founderGantt = document.querySelector('[data-render="history-founder-gantt"]');
   if (founderGantt) {
     const gantt = translate(locale, "history.founder.gantt", {});
@@ -3332,6 +3295,61 @@ function getTeamData(locale) {
   };
 }
 
+function renderFounderProfileMarkup(content) {
+  const capabilityItems = (content.founder.specialty || "")
+    .split(/\s*·\s*/)
+    .map((item) => item.trim())
+    .filter(Boolean);
+  const roleCards = [
+    { icon: "users", title: "Human Root Node", text: "人类根节点" },
+    { icon: "link", title: "Research Direction", text: "研究方向定义" },
+    { icon: "shield", title: "Agent Governance", text: "代理治理与协作" },
+    { icon: "hammer", title: "Final Judgment", text: "最终判断与决策" }
+  ];
+
+  return `
+    <div class="team-intro team-intro--history">
+      <div class="section-heading">
+        <span class="section-heading__marker"></span>
+        <h2>${content.founderTitle || TEAM_FALLBACK.founderTitle}</h2>
+      </div>
+      <div class="team-founder team-founder--feature">
+        <div class="team-founder__portrait" aria-hidden="true">
+          <div class="team-founder__portrait-copy">
+            <p>${content.founder.role}</p>
+            <i></i>
+            <strong>${content.founder.name}</strong>
+            <span>Founder · Lab Head</span>
+          </div>
+          <span class="team-founder__watermark">3H</span>
+          <img src="/assets/img/footer/profile-pic.png" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="team-founder__body">
+          <div class="team-founder__capabilities">
+            ${capabilityItems
+              .map((item, index) => `<span>${teamOrgIcon(index === 0 ? "leaf" : index === 1 ? "group" : "shield")}${item}</span>`)
+              .join("")}
+          </div>
+          <p class="team-founder__summary">${content.founder.summary}</p>
+          <div class="team-founder__role-grid">
+            ${roleCards
+              .map(
+                (item) => `
+                  <article>
+                    ${teamOrgIcon(item.icon)}
+                    <strong>${item.title}</strong>
+                    <span>${item.text}</span>
+                  </article>
+                `
+              )
+              .join("")}
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
 function getTeamAvatarMarkup(member, index) {
   if (member.avatar === "image") {
     return `
@@ -3446,6 +3464,879 @@ function renderTeamSectionTabs({ target, groups, defaultKey, countLabel = "个�
   renderPanel();
 }
 
+function teamOrgIcon(name) {
+  const icons = {
+    palace: '<path d="M5 10h14M7 10V7l5-3 5 3v3M8 10v7M12 10v7M16 10v7M5 17h14" />',
+    column: '<path d="M6 6h12M8 6v2h8V6M9 8v9M15 8v9M6 17h12M5 20h14" />',
+    temple: '<path d="M4 9h16L12 4 4 9ZM6 10v8M10 10v8M14 10v8M18 10v8M4 18h16" />',
+    pyramid: '<path d="M4 18 12 5l8 13H4ZM8 18l4-6 4 6M12 5v13" />',
+    users: '<path d="M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM3.5 19c.6-3 2.3-5 4.5-5s3.9 2 4.5 5M11.5 19c.6-3 2.3-5 4.5-5s3.9 2 4.5 5" />',
+    token: '<path d="m12 3 7 4v10l-7 4-7-4V7l7-4ZM8 9v6l4 2.3 4-2.3V9l-4-2.3L8 9Z" />',
+    link: '<path d="M10 7 8.6 5.6a4 4 0 0 0-5.7 5.7L5 13.4a4 4 0 0 0 5.7 0M14 17l1.4 1.4a4 4 0 0 0 5.7-5.7L19 10.6a4 4 0 0 0-5.7 0M8 16l8-8" />',
+    bolt: '<path d="m13 2-8 12h6l-1 8 9-13h-6l1-7Z" />',
+    clock: '<path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 7v5l3 2" />',
+    person: '<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM5 21c.8-4 3.1-6 7-6s6.2 2 7 6" />',
+    home: '<path d="M4 11 12 4l8 7v9H6v-9ZM9 20v-6h6v6" />',
+    shield: '<path d="M12 3 5 6v5c0 4.4 2.8 8.2 7 10 4.2-1.8 7-5.6 7-10V6l-7-3Z" />',
+    group: '<path d="M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM3.5 19c.6-3 2.3-5 4.5-5s3.9 2 4.5 5M11.5 19c.6-3 2.3-5 4.5-5s3.9 2 4.5 5" />',
+    leaf: '<path d="M19 4c-7 0-12 4.5-12 10.5V20M19 4c0 7-4 12-10.5 12H7M19 4 7 16" />',
+    hammer: '<path d="m14 5 5 5M12 7l2-2 5 5-2 2M4 20l8-8M7 17l-3-3 7-7 3 3-7 7Z" />',
+    scale: '<path d="M12 3v18M5 7h14M6 7l-3 6h6L6 7ZM18 7l-3 6h6l-3-6ZM8 21h8" />'
+  };
+  return `<svg class="team-org-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${icons[name] || icons.person}</svg>`;
+}
+
+function escapeAttribute(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (character) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[character]);
+}
+
+function getSortedAgentGroups() {
+  return AGENT_API_CATALOG.map((group) => ({
+    ...group,
+    models: [...group.models].sort((a, b) => String(b.releasedAt).localeCompare(String(a.releasedAt)))
+  }));
+}
+
+function isAgentMatch(agent, model) {
+  const value = String(agent || "").trim();
+  const aliases = Array.isArray(model.aliases) ? model.aliases : [];
+  return [model.name, model.shortName, ...aliases].some((candidate) => String(candidate || "").trim() === value);
+}
+
+function renderAgentSelect(agent) {
+  const selectedModel = getSortedAgentGroups()
+    .flatMap((group) => group.models)
+    .find((model) => isAgentMatch(agent, model));
+  const selectedName = selectedModel?.name || agent;
+
+  return `
+    <label class="team-org-agent">
+      <select aria-label="默认 Agent">
+        ${getSortedAgentGroups()
+          .map(
+            (group) => `
+              <optgroup label="${escapeAttribute(group.provider)}">
+                ${group.models
+                  .map((model) => {
+                    const modelName = model.name;
+                    return `<option value="${escapeAttribute(modelName)}" data-api="${escapeAttribute(model.api)}" data-release="${escapeAttribute(model.releasedAt)}"${modelName === selectedName ? " selected" : ""}>${escapeAttribute(model.shortName || modelName)}</option>`;
+                  })
+                  .join("")}
+              </optgroup>
+            `
+          )
+          .join("")}
+      </select>
+    </label>
+  `;
+}
+
+function getDecisionPower(item) {
+  const name = item.role || item.title || "";
+  const powerMap = {
+    中书令: "16%",
+    中书侍郎: "8%",
+    侍中: "16%",
+    给事中: "10%",
+    尚书令: "18%",
+    左仆射: "10%",
+    右仆射: "10%",
+    吏部尚书: "2%",
+    户部尚书: "2%",
+    礼部尚书: "2%",
+    兵部尚书: "2%",
+    刑部尚书: "2%",
+    工部尚书: "2%",
+    "资深执政官-A角": "18%",
+    "同僚执政官-B角": "18%",
+    元老院首席议长: "16%",
+    元老院议员集群: "10%",
+    平民保民官: "28%",
+    "公民-量化黑客": "12%",
+    "公民-地缘鹰派": "12%",
+    "公民-美学极简师": "8%",
+    五百人议事会轮值主席: "28%",
+    "首席监政官/放逐执行官": "20%",
+    法老王: "34%",
+    阿蒙神庙大祭司: "18%",
+    "大维齐尔/宰相": "24%",
+    "副维齐尔/分管大臣": "10%",
+    皇家大书吏: "8%"
+  };
+  if (item.power) return item.power;
+  if (powerMap[name]) return powerMap[name];
+  return item.status === "休憩" || item.agent === "Unassigned" ? "0%" : "6%";
+}
+
+function renderDutyTags(duty) {
+  const tags = String(duty || "")
+    .split(/\s*\/\s*|，|。/)
+    .map((tag) => tag.trim())
+    .filter(Boolean);
+  return `
+    <div class="team-org-duty-tags" aria-label="职责标签">
+      ${(tags.length ? tags : ["待定义"])
+        .map((tag) => `<span>${tag}</span>`)
+        .join("")}
+    </div>
+  `;
+}
+
+function renderAgentFooter(item) {
+  const status = item.status || "听命";
+  const statusIcons = {
+    听命: "▶",
+    休憩: "⏹",
+    运行: "⏸"
+  };
+  return `
+    <div class="team-org-card-footer">
+      <span class="team-org-status team-org-status--${status === "听命" ? "active" : status === "运行" ? "running" : "idle"}">${statusIcons[status] || "•"} ${status}</span>
+      <span class="team-org-power"><b>${getDecisionPower(item)}</b> 决策权</span>
+    </div>
+  `;
+}
+
+function renderTeamOrgBoard() {
+  const metricItems = {
+    china: [
+      { label: "Agent 激活数量", value: "10", icon: "users", tone: "indigo" },
+      { label: "Token 效率", value: "86.4%", icon: "token", tone: "green" },
+      { label: "决策链长度", value: "4.8 steps", icon: "link", tone: "blue" },
+      { label: "反馈效率", value: "92.1%", icon: "bolt", tone: "violet" },
+      { label: "需要时间", value: "2m 46s", icon: "clock", tone: "orange" }
+    ],
+    rome: [
+      { label: "Agent 激活数量", value: "5", icon: "users", tone: "indigo" },
+      { label: "Token 效率", value: "78.2%", icon: "token", tone: "green" },
+      { label: "决策链长度", value: "6.8 steps", icon: "link", tone: "blue" },
+      { label: "反馈效率", value: "96.4%", icon: "bolt", tone: "violet" },
+      { label: "需要时间", value: "4m 18s", icon: "clock", tone: "orange" }
+    ],
+    greece: [
+      { label: "Agent 激活数量", value: "5", icon: "users", tone: "indigo" },
+      { label: "Token 效率", value: "74.8%", icon: "token", tone: "green" },
+      { label: "决策链长度", value: "7.6 steps", icon: "link", tone: "blue" },
+      { label: "反馈效率", value: "88.7%", icon: "bolt", tone: "violet" },
+      { label: "需要时间", value: "3m 34s", icon: "clock", tone: "orange" }
+    ],
+    egypt: [
+      { label: "Agent 激活数量", value: "5", icon: "users", tone: "indigo" },
+      { label: "Token 效率", value: "91.6%", icon: "token", tone: "green" },
+      { label: "决策链长度", value: "3.2 steps", icon: "link", tone: "blue" },
+      { label: "反馈效率", value: "83.5%", icon: "bolt", tone: "violet" },
+      { label: "需要时间", value: "1m 52s", icon: "clock", tone: "orange" }
+    ]
+  };
+
+  const architectures = [
+    {
+      key: "china",
+      label: "古中国",
+      subtitle: "三省六部制",
+      logo: "/assets/img/civilization/china.png",
+      accent: "#3145f4",
+      icon: "palace",
+      summaryTitle: "三省六部制",
+      summaryEra: "唐代开元盛世（公元713—741年）",
+      summaryDoctrine: "事无不总，礼法兼治",
+      summaryBody: "奉行儒家理性官僚主义。它通过单向线性流水线与高度垂直分工，实现政令的标准化高效执行，最适合流程极度规范的大型工程化流水线任务。",
+      type: "china",
+      provinces: [
+        {
+          index: "1",
+          title: "中书省",
+          subtitle: "草拟&决策",
+          tone: "blue",
+          posts: [
+            { role: "中书令", functionLabel: "决策", agent: "Claude 3.5 Sonnet", duty: "全网检索 / 草拟大纲 / PPT主线" },
+            { role: "中书侍郎", functionLabel: "草拟", agent: "GPT-4o-mini", duty: "长文本检索 / 背景清洗 / 摘要精简" }
+          ]
+        },
+        {
+          index: "2",
+          title: "门下省",
+          subtitle: "审核&封驳",
+          tone: "green",
+          posts: [
+            { role: "侍中", functionLabel: "审议", agent: "o1-pro", duty: "质量审查 / 幻觉校验 / 封驳把关" },
+            { role: "给事中", functionLabel: "封驳", agent: "o3-mini · High Reasoning", duty: "语义审阅 / 合规检查 / 静态Review" }
+          ]
+        },
+        {
+          index: "3",
+          title: "尚书省",
+          subtitle: "诏令&执行",
+          tone: "purple",
+          posts: [
+            { role: "尚书令", functionLabel: "统筹", agent: "GPT-4o", duty: "任务拆解 / 路由分发 / 执行统筹 / 权限汇总 / 节点调度 / 结果验收", wide: true },
+            { role: "左仆射", functionLabel: "辖吏户礼", agent: "Llama-3.3-70B", duty: "量化分析 / 内控复核 / 格式规范", governs: "left" },
+            { role: "右仆射", functionLabel: "辖兵刑工", agent: "Qwen-2.5-72B", duty: "业务研判 / 安全审查 / 技术生产", governs: "right" }
+          ]
+        }
+      ],
+      ministryGroups: [
+        {
+          label: "左仆射辖",
+          summary: "吏部 · 户部 · 礼部",
+          key: "left",
+          items: [
+            { title: "吏部尚书", tone: "slate", icon: "group", agent: "Gemini", duty: "性能监控 / 节点考核 / 调度观察", status: "听命" },
+            { title: "户部尚书", tone: "teal", icon: "home", agent: "GPT-4o", duty: "财报分析 / 估值建模 / Python", status: "听命" },
+            { title: "礼部尚书", tone: "violet", icon: "leaf", agent: "Kimi", duty: "多语言翻译 / 旁系维护 / 对外接口", status: "听命" }
+          ]
+        },
+        {
+          label: "右仆射辖",
+          summary: "兵部 · 刑部 · 工部",
+          key: "right",
+          items: [
+            { title: "兵部尚书", tone: "red", icon: "shield", agent: "Claude 3.5 Sonnet", duty: "防御业务 / 产能研判 / 战线量化", status: "听命" },
+            { title: "刑部尚书", tone: "brown", icon: "scale", agent: "Unassigned", duty: "Prompt防护 / 风险拦截 / 安全护栏", status: "听命" },
+            { title: "工部尚书", tone: "amber", icon: "hammer", agent: "Qwen-2.5-Coder-32B", duty: "PPT课题 / Swiss Style / 最后一公里", status: "听命" }
+          ]
+        }
+      ]
+    },
+    {
+      key: "rome",
+      label: "古罗马",
+      subtitle: "共和混合政体",
+      type: "rome",
+      logo: "/assets/img/civilization/rome.png",
+      accent: "#8a61e8",
+      icon: "column",
+      summaryTitle: "共和混合政体",
+      summaryEra: "古罗马共和末期（公元前2—前1世纪）",
+      summaryDoctrine: "权力互克，阶层共治",
+      summaryBody: "奉行古典共和主义。它通过双活执行官竞争与保民官一票否决机制极致对抗系统幻觉，最适合不容许任何差错的风控投资决策。",
+      stages: [
+        {
+          index: "1",
+          title: "执政官",
+          subtitle: "双活并行执行",
+          tone: "blue",
+          posts: [
+            { role: "资源执政官 A角", agent: "Claude 3.5 Sonnet", duty: "独立报告 / 投资评级 / 防务分析", status: "听命" },
+            { role: "同僚执政官 B角", agent: "GPT-4o", duty: "隔离推理 / 二次报告 / 结论校验", status: "听命" }
+          ]
+        },
+        {
+          index: "2",
+          title: "元老院",
+          subtitle: "长文本评议与风控",
+          tone: "green",
+          posts: [
+            { role: "元老院首席议长", agent: "Gemini 1.5 Pro", duty: "长上下文 / 历史周期 / 宏观评议", status: "听命" },
+            { role: "元老院议员集群", agent: "Mixtral-8x22B", duty: "案例对照 / 多元观点 / 反思意见", status: "听命" }
+          ]
+        },
+        {
+          index: "3",
+          title: "高级长官",
+          subtitle: "VETO 与官职储备",
+          tone: "purple",
+          posts: [
+            { role: "平民保民官", agent: "o3-mini - High Reasoning", duty: "用户安全 / 风险边界 / 一票否决", status: "听命", wide: true },
+            { role: "大法官 Praetors", agent: "Unassigned", duty: "合同合规 / 司法审查", status: "休憩" },
+            { role: "财务官 Quaestors", agent: "Unassigned", duty: "系统成本 / Token 熔断", status: "休憩" },
+            { role: "营造官 Aediles", agent: "Unassigned", duty: "RAG 缓存 / 爬虫带宽", status: "休憩" }
+          ]
+        }
+      ]
+    },
+    {
+      key: "greece",
+      label: "古希腊",
+      subtitle: "民主轮值制",
+      type: "greece",
+      logo: "/assets/img/civilization/greece.png",
+      accent: "#159c82",
+      icon: "temple",
+      summaryTitle: "民主轮值制",
+      summaryEra: "古希腊伯里克利时代（公元前461—429年）",
+      summaryDoctrine: "主权在民，真理越辩越明",
+      summaryBody: "奉行激进民主主义。它依托异构智能体的无秩序辩论与陶片放逐容灾算法激荡群智，最适合需要挖掘颠覆性洞察的脑暴任务。",
+      stages: [
+        {
+          index: "1",
+          title: "公民大会",
+          subtitle: "异构 MoE 辩论集群",
+          tone: "green",
+          posts: [
+            { role: "量化黑客", agent: "Qwen-2.5-72B", duty: "财务建模 / Python / 估值分析", status: "听命", power: "10%" },
+            { role: "地缘鹰派", agent: "Llama-3.3-70B", duty: "地缘政治 / 国防预算 / 宏观行业", status: "听命", power: "10%" },
+            { role: "美学极简师", agent: "Claude 3.5 Haiku", duty: "可视化 / 排版设计 / 图表提炼", status: "听命", power: "8%" },
+            { role: "产业工程派", agent: "Gemini 1.5 Pro", duty: "产业链分析 / 制造能力 / 军工产能", status: "听命", power: "8%" }
+          ]
+        },
+        {
+          index: "2",
+          title: "议事与行政层",
+          subtitle: "提案收敛与日常总控",
+          tone: "green",
+          posts: [
+            { role: "五百人议事会轮值主席", agent: "GPT-4o", duty: "观点聚合 / 噪声过滤 / 核心提案", status: "听命", power: "24%" }
+          ]
+        },
+        {
+          index: "3",
+          title: "民主维护与监察",
+          subtitle: "动态容灾与多数表决",
+          tone: "purple",
+          posts: [
+            { role: "首席监政官 / 放逐执行官", agent: "o3-mini", duty: "故障转移 / 放逐异常 / 容灾监测", status: "听命", power: "16%" },
+            { role: "陪审法庭法官集群", agent: "Phi-4", duty: "多数表决 / 一致性校验 / 低成本评审", status: "听命", power: "12%" },
+            { role: "十将军委员会", agent: "Unassigned", duty: "高压测试 / 红蓝对抗 / 紧急接管", status: "休憩", power: "0%" }
+          ]
+        }
+      ]
+    },
+    {
+      key: "egypt",
+      label: "古埃及",
+      subtitle: "神权集中官僚制",
+      type: "egypt",
+      logo: "/assets/img/civilization/egypt.png",
+      accent: "#df8a22",
+      icon: "pyramid",
+      summaryTitle: "神权集中制",
+      summaryEra: "古埃及新王国时期（公元前1550—1069年）",
+      summaryDoctrine: "法老即神，宇宙秩序永恒",
+      summaryBody: "奉行神权绝对主义。它围绕全局唯一真实源建立星型拓扑，彻底剥离节点的横向沟通，最适合规则不可违背的闭门合规审查。",
+      stages: [
+        {
+          index: "1",
+          title: "第一层",
+          subtitle: "神权终审",
+          tone: "amber",
+          posts: [
+            { role: "法老王", agent: "o1-pro", duty: "Prompt 定义 / 金科玉律 / 绝对重写权", status: "听命", power: "30%" }
+          ]
+        },
+        {
+          index: "2",
+          title: "第二层",
+          subtitle: "中央编排",
+          tone: "amber",
+          posts: [
+            { role: "大维齐尔 / 宰相", agent: "Claude 3.5 Sonnet", duty: "中央编排 / Hard-coded 流程 / 强制调度", status: "听命", power: "20%" },
+            { role: "阿蒙神庙大祭司", agent: "Gemini 1.5 Pro", duty: "规则教义 / 特权知识库 / 合规支撑", status: "听命", power: "18%" }
+          ]
+        },
+        {
+          index: "3",
+          title: "第三层",
+          subtitle: "毛细血管 / 垂直执行",
+          tone: "amber",
+          posts: [
+            { role: "皇家大书吏", agent: "Llama-3.1-8B", duty: "信息清洗 / 标准 JSON / Token 审计", status: "听命", power: "8%" },
+            { role: "副维齐尔 / 分管大臣", agent: "GPT-4o-mini", duty: "联网监控 / 数据抓取 / 数据中转", status: "听命", power: "8%" },
+            { role: "地方州长 Nomarchs", agent: "Claude 3.5 Haiku", duty: "区域节点 / 边缘计算 / 地方执行", status: "听命", power: "6%" }
+          ]
+        },
+        {
+          index: "4",
+          title: "第四层",
+          subtitle: "基础支撑 / 保障节点",
+          tone: "amber",
+          posts: [
+            { role: "税务书吏", agent: "Gemini", duty: "API 计费 / 数据抓取 / 统计", status: "听命", power: "4%" },
+            { role: "神庙书记员", agent: "GPT-4o-mini", duty: "Cron 触发 / 定时任务 / 时序记录", status: "听命", power: "4%" },
+            { role: "军营长官", agent: "Llama 3", duty: "Prompt 防火墙 / 安全防护 / 恶意拦截", status: "听命", power: "4%" },
+            { role: "皇家工匠长", agent: "Qwen-2.5-Coder-32B", duty: "前端 UI / 数据可视化 / 工程设计", status: "听命", power: "4%" }
+          ]
+        }
+      ]
+    }
+  ];
+
+  const postMarkup = (post) => `
+    <article class="team-org-post${post.wide ? " team-org-post--wide" : ""}${post.governs ? ` team-org-post--governs team-org-post--governs-${post.governs}` : ""}"${post.governs ? ` data-governs="${post.governs}"` : ""}>
+      <div class="team-org-post__header">
+        <div class="team-org-post__title">
+          <span class="team-org-post__avatar">${teamOrgIcon("person")}</span>
+          <strong>${post.role}</strong>
+        </div>
+        ${renderAgentSelect(post.agent)}
+      </div>
+      ${renderDutyTags(post.duty)}
+      ${renderAgentFooter(post)}
+      ${post.governs ? '<span class="team-org-post__jurisdiction-node" aria-hidden="true"></span>' : ""}
+    </article>
+  `;
+
+  const metricMarkup = (metrics) => `
+    <div class="team-org-metrics" aria-label="组织运行指标">
+      ${metrics
+        .map(
+          (item) => `
+            <article class="team-org-metric team-org-tone--${item.tone}">
+              <div class="team-org-metric__icon">${teamOrgIcon(item.icon)}</div>
+              <div>
+                <p>${item.label}</p>
+                <strong>${item.value}</strong>
+              </div>
+            </article>
+          `
+        )
+        .join("")}
+    </div>
+  `;
+
+  const summaryMarkup = (architecture) => `
+    <div class="team-org-architecture-summary" style="--summary-accent: ${architecture.accent}">
+      <div class="team-org-architecture-summary__visual" aria-hidden="true">
+        <img src="${architecture.logo}" alt="" loading="lazy" />
+      </div>
+      <div class="team-org-architecture-summary__meta">
+        <strong>${architecture.summaryTitle}</strong>
+        <small>${architecture.summaryEra}</small>
+        <span>“${architecture.summaryDoctrine}”</span>
+      </div>
+      <div class="team-org-architecture-summary__body">
+        <p>${architecture.summaryBody}</p>
+      </div>
+    </div>
+  `;
+
+  const renderChinaPanel = (architecture, isActive) => `
+    <section id="team-org-panel-${architecture.key}" class="team-org-panel${isActive ? " is-active" : ""}" data-team-org-panel="${architecture.key}"${isActive ? "" : " hidden"}>
+      ${summaryMarkup(architecture)}
+      ${metricMarkup(metricItems[architecture.key])}
+      <div class="team-org-provinces">
+        ${architecture.provinces
+          .map(
+            (province, index) => `
+              <section class="team-org-province team-org-tone--${province.tone}">
+                <header class="team-org-province__header">
+                  <span>${province.index}</span>
+                  <h3>${province.title}<small>${province.subtitle}</small></h3>
+                </header>
+                <div class="team-org-province__posts">
+                  ${province.posts.map(postMarkup).join("")}
+                </div>
+              </section>
+              ${index < architecture.provinces.length - 1 ? '<div class="team-org-flow-arrow" aria-hidden="true">→</div>' : ""}
+            `
+          )
+          .join("")}
+      </div>
+
+      <div class="team-org-jurisdiction" aria-label="尚书省管辖六部">
+        <svg class="team-org-jurisdiction__lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <defs>
+            <marker id="team-org-arrow" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto" markerUnits="strokeWidth">
+              <path d="M1 1 L7 4 L1 7 Z" fill="rgba(100, 70, 240, 0.78)" />
+            </marker>
+          </defs>
+          <path class="team-org-jurisdiction__route" data-route="left" d="M73 0 V18 H25 V34" />
+          <path class="team-org-jurisdiction__route" data-route="right" d="M88 0 V18 H75 V34" />
+          <path class="team-org-jurisdiction__bus" data-bus="left" d="M8 50 H42" />
+          <path class="team-org-jurisdiction__bus" data-bus="right" d="M58 50 H92" />
+          <path class="team-org-jurisdiction__drop" data-drop="left" marker-end="url(#team-org-arrow)" d="M8 50 V88" />
+          <path class="team-org-jurisdiction__drop" data-drop="left" marker-end="url(#team-org-arrow)" d="M25 50 V88" />
+          <path class="team-org-jurisdiction__drop" data-drop="left" marker-end="url(#team-org-arrow)" d="M42 50 V88" />
+          <path class="team-org-jurisdiction__drop" data-drop="right" marker-end="url(#team-org-arrow)" d="M58 50 V88" />
+          <path class="team-org-jurisdiction__drop" data-drop="right" marker-end="url(#team-org-arrow)" d="M75 50 V88" />
+          <path class="team-org-jurisdiction__drop" data-drop="right" marker-end="url(#team-org-arrow)" d="M92 50 V88" />
+        </svg>
+        <div class="team-org-jurisdiction__label team-org-jurisdiction__label--left">左仆射辖</div>
+        <div class="team-org-jurisdiction__label team-org-jurisdiction__label--right">右仆射辖</div>
+      </div>
+
+      <div class="team-org-ministry-groups">
+        ${architecture.ministryGroups
+          .map(
+            (group) => `
+              <section class="team-org-ministry-group team-org-ministry-group--${group.key}" data-ministry-group="${group.key}" aria-label="${group.label}：${group.summary}">
+                <div class="team-org-ministries">
+                  ${group.items
+                    .map(
+                      (ministry, ministryIndex) => `
+                        <article class="team-org-ministry team-org-tone--${ministry.tone}" data-ministry-index="${ministryIndex}">
+                          <header class="team-org-ministry__header">
+                            <div class="team-org-post__title">
+                              <span class="team-org-ministry__icon">${teamOrgIcon(ministry.icon)}</span>
+                              <strong>${ministry.title}</strong>
+                            </div>
+                            ${renderAgentSelect(ministry.agent)}
+                          </header>
+                          ${renderDutyTags(ministry.duty)}
+                          ${renderAgentFooter(ministry)}
+                        </article>
+                      `
+                    )
+                    .join("")}
+                </div>
+              </section>
+            `
+          )
+          .join("")}
+      </div>
+    </section>
+  `;
+
+  const renderArchitecturePanel = (architecture, isActive) => `
+    <section id="team-org-panel-${architecture.key}" class="team-org-panel${isActive ? " is-active" : ""}" data-team-org-panel="${architecture.key}"${isActive ? "" : " hidden"}>
+      ${summaryMarkup(architecture)}
+      ${metricMarkup(metricItems[architecture.key])}
+      <div class="team-org-architecture">
+        ${architecture.stages
+          .map(
+            (stage) => `
+              <section class="team-org-arch-stage team-org-tone--${stage.tone}">
+                <header class="team-org-province__header">
+                  <span>${stage.index}</span>
+                  <h3>${stage.title}<small>（${stage.subtitle}）</small></h3>
+                </header>
+                <div class="team-org-arch-stage__posts">
+                  ${stage.posts.map(postMarkup).join("")}
+                </div>
+              </section>
+            `
+          )
+          .join("")}
+      </div>
+    </section>
+  `;
+
+  const renderRomePanel = (architecture, isActive) => {
+    const consuls = architecture.stages[0];
+    const senate = architecture.stages[1];
+    const magistrates = architecture.stages[2];
+    const [tribune, ...reservePosts] = magistrates.posts;
+
+    return `
+      <section id="team-org-panel-${architecture.key}" class="team-org-panel${isActive ? " is-active" : ""}" data-team-org-panel="${architecture.key}"${isActive ? "" : " hidden"}>
+        ${summaryMarkup(architecture)}
+        ${metricMarkup(metricItems[architecture.key])}
+        <div class="team-org-rome">
+          <div class="team-org-rome-primary">
+            <section class="team-org-rome-block team-org-tone--blue">
+              <header class="team-org-province__header">
+                <span>${consuls.index}</span>
+                <h3>${consuls.title}<small>${consuls.subtitle}</small></h3>
+              </header>
+              <div class="team-org-rome-consuls">
+                ${consuls.posts.map(postMarkup).join("")}
+              </div>
+            </section>
+
+            <div class="team-org-rome-flow" aria-hidden="true">→</div>
+
+            <section class="team-org-rome-block team-org-tone--amber">
+              <header class="team-org-province__header">
+                <span>${senate.index}</span>
+                <h3>${senate.title}<small>${senate.subtitle}</small></h3>
+              </header>
+              <div class="team-org-rome-senate">
+                ${senate.posts.map(postMarkup).join("")}
+              </div>
+            </section>
+
+            <div class="team-org-rome-flow team-org-rome-flow--senate" aria-hidden="true">→</div>
+
+            <section class="team-org-rome-block team-org-tone--red team-org-rome-veto">
+              <header class="team-org-province__header">
+                <span>${magistrates.index}</span>
+                <h3>平民保民官<small>最高 VETO</small></h3>
+              </header>
+              ${postMarkup(tribune)}
+              <div class="team-org-rome-veto-alert">
+                <span>${teamOrgIcon("shield")}</span>
+                <div>
+                  <strong>安全阀门 · 一票否决（VETO）</strong>
+                  <small>可终止或要求重审任何提案</small>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <div class="team-org-rome-divider">
+            <span></span>
+            <strong>高级官职（闲置但可配置）</strong>
+            <span></span>
+          </div>
+
+          <section class="team-org-rome-reserve" aria-label="高级官职储备">
+            <div class="team-org-rome-reserve__grid">
+              ${reservePosts.map(postMarkup).join("")}
+            </div>
+          </section>
+        </div>
+      </section>
+    `;
+  };
+
+  const renderGreecePanel = (architecture, isActive) => {
+    const citizens = architecture.stages[0];
+    const council = architecture.stages[1];
+    const oversight = architecture.stages[2];
+    const [councilChair] = council.posts;
+    const [monitor, jury, strategoi] = oversight.posts;
+    const processCards = [
+      { icon: "leaf", title: "议程筛选", body: "去重相似议题 / 合并关联议题 / 提炼关键词" },
+      { icon: "users", title: "提案池", body: "候选提案收集 / 归类与标签化 / 优先级排序" },
+      { icon: "shield", title: "投票快照", body: "多轮投票汇总 / 共识度计算 / 分歧点标记" },
+      { icon: "link", title: "收敛结果", body: "形成核心提案 / 三大核心论点 / 建议执行路径" }
+    ];
+    const deliberationStats = [
+      { icon: "link", label: "候选提案数", value: "12" },
+      { icon: "clock", label: "共识度", value: "72%" },
+      { icon: "bolt", label: "冲突点", value: "3" },
+      { icon: "shield", label: "已收敛观点", value: "5" },
+      { icon: "users", label: "当前议事轮次", value: "2 / 5" }
+    ];
+
+    return `
+      <section id="team-org-panel-${architecture.key}" class="team-org-panel${isActive ? " is-active" : ""}" data-team-org-panel="${architecture.key}"${isActive ? "" : " hidden"}>
+        ${summaryMarkup(architecture)}
+        ${metricMarkup(metricItems[architecture.key])}
+        <div class="team-org-greece">
+          <section class="team-org-greece-layer team-org-greece-layer--citizens team-org-tone--green">
+            <header class="team-org-greece-layer__header">
+              <span>${citizens.index}</span>
+              <h3>${citizens.title}<small>（Blackboard）</small></h3>
+            </header>
+            <div class="team-org-greece-citizens">
+              ${citizens.posts.map(postMarkup).join("")}
+            </div>
+            <div class="team-org-greece-board">
+              ${teamOrgIcon("link")}
+              <strong>共享黑板：</strong>
+              <span>观点发布 / 引用 / 反驳 / 补充</span>
+            </div>
+          </section>
+
+          <div class="team-org-greece-flow" aria-hidden="true"></div>
+
+          <section class="team-org-greece-layer team-org-greece-layer--deliberation team-org-tone--green">
+            <header class="team-org-greece-layer__header">
+              <span>${council.index}</span>
+              <h3>${council.title}</h3>
+            </header>
+            <div class="team-org-greece-deliberation">
+              ${processCards
+                .slice(0, 1)
+                .map((card) => `
+                  <article class="team-org-greece-process">
+                    <span>${teamOrgIcon(card.icon)}</span>
+                    <strong>${card.title}</strong>
+                    <p>${card.body}</p>
+                  </article>
+                `)
+                .join("")}
+              <div class="team-org-greece-chair">
+                ${postMarkup(councilChair)}
+              </div>
+              ${processCards
+                .slice(1)
+                .map((card) => `
+                  <article class="team-org-greece-process">
+                    <span>${teamOrgIcon(card.icon)}</span>
+                    <strong>${card.title}</strong>
+                    <p>${card.body}</p>
+                  </article>
+                `)
+                .join("")}
+            </div>
+            <div class="team-org-greece-stats">
+              ${deliberationStats
+                .map((item) => `
+                  <div class="team-org-greece-stat">
+                    <span>${teamOrgIcon(item.icon)}</span>
+                    <small>${item.label}</small>
+                    <strong>${item.value}</strong>
+                  </div>
+                `)
+                .join("")}
+            </div>
+          </section>
+
+          <div class="team-org-greece-flow team-org-greece-flow--lower" aria-hidden="true"></div>
+
+          <section class="team-org-greece-bottom">
+            <div class="team-org-greece-supervision team-org-tone--blue">
+              <header class="team-org-greece-layer__header">
+                <span>${oversight.index}</span>
+                <h3>${oversight.title}</h3>
+              </header>
+              <div class="team-org-greece-supervision__posts">
+                ${[monitor, jury].map(postMarkup).join("")}
+              </div>
+            </div>
+            <div class="team-org-greece-sidecar team-org-tone--slate">
+              <span class="team-org-greece-sidecar__badge">可选 / 闲置</span>
+              ${postMarkup(strategoi)}
+            </div>
+          </section>
+        </div>
+      </section>
+    `;
+  };
+
+  const renderEgyptPanel = (architecture, isActive) => `
+    <section id="team-org-panel-${architecture.key}" class="team-org-panel${isActive ? " is-active" : ""}" data-team-org-panel="${architecture.key}"${isActive ? "" : " hidden"}>
+      ${summaryMarkup(architecture)}
+      ${metricMarkup(metricItems[architecture.key])}
+      <div class="team-org-egypt">
+        <div class="team-org-egypt__pyramid" aria-hidden="true"></div>
+        ${architecture.stages
+          .map(
+            (stage, stageIndex) => `
+              <section class="team-org-egypt-row team-org-egypt-row--${stage.index} team-org-tone--amber">
+                <header class="team-org-egypt-row__label">
+                  <span>${teamOrgIcon(stageIndex === 0 ? "pyramid" : stageIndex === 1 ? "temple" : stageIndex === 2 ? "link" : "shield")}</span>
+                  <strong>${stage.title}：</strong>
+                  <small>${stage.subtitle}</small>
+                </header>
+                <div class="team-org-egypt-posts" data-count="${stage.posts.length}">
+                  ${stage.posts.map(postMarkup).join("")}
+                </div>
+              </section>
+            `
+          )
+          .join("")}
+      </div>
+    </section>
+  `;
+
+  return `
+    <div class="team-org-board">
+      <div class="team-org-civilizations" role="tablist" aria-label="文明结构模板">
+        ${architectures
+          .map(
+            (item, index) => `
+              <button class="team-org-civilization${index === 0 ? " is-active" : ""}" type="button" data-team-org-tab="${item.key}" aria-controls="team-org-panel-${item.key}" aria-selected="${index === 0 ? "true" : "false"}" style="--civilization-accent: ${item.accent}">
+                <span class="team-org-civilization__logo">
+                  <img src="${item.logo}" alt="" loading="lazy" />
+                </span>
+                <span class="team-org-civilization__copy">
+                  <strong>${item.label}</strong>
+                  <small>${item.subtitle}</small>
+                </span>
+                <span class="team-org-civilization__check" aria-hidden="true">✓</span>
+              </button>
+            `
+          )
+          .join("")}
+      </div>
+      ${architectures
+        .map((architecture, index) => {
+          if (architecture.type === "china") return renderChinaPanel(architecture, index === 0);
+          if (architecture.type === "rome") return renderRomePanel(architecture, index === 0);
+          if (architecture.type === "greece") return renderGreecePanel(architecture, index === 0);
+          if (architecture.type === "egypt") return renderEgyptPanel(architecture, index === 0);
+          return renderArchitecturePanel(architecture, index === 0);
+        })
+        .join("")}
+    </div>
+  `;
+}
+
+function updateTeamOrgJurisdictionLines(board) {
+  const connector = board?.querySelector(".team-org-jurisdiction");
+  const svg = connector?.querySelector(".team-org-jurisdiction__lines");
+  if (!connector || !svg || getComputedStyle(connector).display === "none") return;
+
+  const connectorRect = connector.getBoundingClientRect();
+  const width = Math.max(1, connectorRect.width);
+  const height = Math.max(1, connectorRect.height);
+  const routeYBase = Math.round(height * 0.28);
+  const busY = Math.round(height * 0.56);
+
+  svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+
+  ["left", "right"].forEach((side) => {
+    const source = board.querySelector(`.team-org-post--governs-${side}`);
+    const sourceNode = source?.querySelector(".team-org-post__jurisdiction-node");
+    const targets = Array.from(board.querySelectorAll(`[data-ministry-group="${side}"] .team-org-ministry`));
+    const route = svg.querySelector(`[data-route="${side}"]`);
+    const bus = svg.querySelector(`[data-bus="${side}"]`);
+    const drops = Array.from(svg.querySelectorAll(`[data-drop="${side}"]`));
+    const label = connector.querySelector(`.team-org-jurisdiction__label--${side}`);
+    if (!source || !sourceNode || targets.length !== 3 || !route || !bus || drops.length !== 3) return;
+
+    const sourceNodeRect = sourceNode.getBoundingClientRect();
+    const sourceX = sourceNodeRect.left + sourceNodeRect.width / 2 - connectorRect.left;
+    const startY = sourceNodeRect.top + sourceNodeRect.height / 2 - connectorRect.top;
+    const routeY = Math.max(routeYBase, Math.round(startY + 12));
+    const targetRects = targets.map((target) => target.getBoundingClientRect());
+    const targetXs = targetRects.map((targetRect) => {
+      return targetRect.left + targetRect.width / 2 - connectorRect.left;
+    });
+    const targetTopYs = targetRects.map((targetRect) => {
+      return targetRect.top - connectorRect.top;
+    });
+    const groupX = targetXs.reduce((sum, value) => sum + value, 0) / targetXs.length;
+    const minX = Math.min(...targetXs);
+    const maxX = Math.max(...targetXs);
+
+    route.setAttribute("d", `M${sourceX.toFixed(1)} ${startY} V${routeY} H${groupX.toFixed(1)} V${busY}`);
+    bus.setAttribute("d", `M${minX.toFixed(1)} ${busY} H${maxX.toFixed(1)}`);
+    targetXs.forEach((targetX, index) => {
+      const dropEndY = Math.max(busY + 8, targetTopYs[index]);
+      drops[index].setAttribute("d", `M${targetX.toFixed(1)} ${busY} V${dropEndY}`);
+    });
+    if (label) {
+      label.style.left = `${groupX}px`;
+      label.style.top = `${Math.max(routeY + 2, busY - 18)}px`;
+    }
+  });
+}
+
+function initTeamOrgJurisdiction() {
+  const board = document.querySelector(".team-org-board");
+  if (teamOrgJurisdictionObserver) {
+    teamOrgJurisdictionObserver.disconnect();
+    teamOrgJurisdictionObserver = null;
+  }
+  if (!board) return;
+
+  const update = () => updateTeamOrgJurisdictionLines(board);
+  requestAnimationFrame(update);
+
+  if (window.ResizeObserver) {
+    teamOrgJurisdictionObserver = new ResizeObserver(update);
+    teamOrgJurisdictionObserver.observe(board);
+  } else {
+    window.addEventListener("resize", update, { passive: true });
+  }
+}
+
+function initTeamOrgTabs() {
+  const board = document.querySelector(".team-org-board");
+  if (!board) return;
+
+  const tabs = Array.from(board.querySelectorAll("[data-team-org-tab]"));
+  const panels = Array.from(board.querySelectorAll("[data-team-org-panel]"));
+  if (!tabs.length || !panels.length) return;
+
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const key = tab.dataset.teamOrgTab;
+      tabs.forEach((item) => {
+        const isActive = item.dataset.teamOrgTab === key;
+        item.classList.toggle("is-active", isActive);
+        item.setAttribute("aria-selected", isActive ? "true" : "false");
+      });
+      panels.forEach((panel) => {
+        const isActive = panel.dataset.teamOrgPanel === key;
+        panel.classList.toggle("is-active", isActive);
+        panel.hidden = !isActive;
+      });
+      initTeamOrgJurisdiction();
+    });
+  });
+}
+
 function renderTeam(locale) {
   const target = document.querySelector('[data-render="team-page"]');
   if (!target) return;
@@ -3457,63 +4348,19 @@ function renderTeam(locale) {
 
   target.innerHTML = `
     <div class="team-shell">
-      <section class="team-intro">
-        <div class="section-heading">
-          <span class="section-heading__marker"></span>
-          <h2>${content.founderTitle || TEAM_FALLBACK.founderTitle}</h2>
-        </div>
-        <div class="team-founder">
-          <div class="team-founder__portrait" aria-hidden="true">
-            <img src="/assets/img/footer/profile-pic.png" alt="" loading="lazy" decoding="async">
-          </div>
-          <div class="team-founder__body">
-            <p class="team-card__role">${content.founder.role}</p>
-            <h2 class="team-founder__name">${content.founder.name}</h2>
-            <p class="team-founder__title">${content.founder.title}</p>
-            <p class="team-founder__specialty">${content.founder.specialty}</p>
-            <p class="team-founder__summary">${content.founder.summary}</p>
-            <ul class="plain-list team-founder__list">
-              ${(content.founder.highlights || [])
-                .map((item) => `<li>${item}</li>`)
-                .join("")}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section class="team-stage">
+      <section class="team-org-section">
         <div class="section-heading">
           <span class="section-heading__marker section-heading__marker--alt"></span>
-          <h2>${content.provincesTitle || TEAM_FALLBACK.provincesTitle}</h2>
+          <h2>团队协作 · 古为今用</h2>
         </div>
-        <p class="team-section-summary">${content.provincesSummary || TEAM_FALLBACK.provincesSummary}</p>
-        <div data-team-provinces></div>
-      </section>
-
-      <section class="team-stage">
-        <div class="section-heading">
-          <span class="section-heading__marker"></span>
-          <h2>${content.ministriesTitle || TEAM_FALLBACK.ministriesTitle}</h2>
-        </div>
-        <p class="team-section-summary">${content.ministriesSummary || TEAM_FALLBACK.ministriesSummary}</p>
-        <div data-team-ministries></div>
+        <p class="team-section-summary">古代治理智慧 x 多智能体协作</p>
+        ${renderTeamOrgBoard()}
       </section>
     </div>
   `;
 
-  renderTeamSectionTabs({
-    target: target.querySelector("[data-team-provinces]"),
-    groups: provinces,
-    defaultKey: provinces[0].key,
-    countLabel: "位 Agent"
-  });
-
-  renderTeamSectionTabs({
-    target: target.querySelector("[data-team-ministries]"),
-    groups: ministries,
-    defaultKey: ministries[0].key,
-    countLabel: "位尚書/干员"
-  });
+  initTeamOrgTabs();
+  initTeamOrgJurisdiction();
 }
 
 function renderTracksPage(data, locale, currentLang) {
@@ -4065,92 +4912,6 @@ function renderAccess(locale) {
   }
 }
 
-function renderDashboard(data, locale, currentLang) {
-  const dashboardRoot = document.querySelector('[data-render="dashboard-kpis"]');
-  if (!dashboardRoot) return;
-
-  const roleNode = document.querySelector("[data-dashboard-role]");
-  const session = getSession();
-
-  if (!hasSession()) {
-    window.location.href = "/access.html";
-    return;
-  }
-
-  if (roleNode) roleNode.textContent = session?.role || translate(locale, "dashboard.previewRole");
-
-  const kpiTarget = document.querySelector('[data-render="dashboard-kpis"]');
-  if (kpiTarget) {
-    kpiTarget.innerHTML = data.dashboard.kpis[currentLang || "en"]
-      .map(
-        (item) => `
-          <article class="dashboard-kpi">
-            <div class="dashboard-kpi__label">${item.label}</div>
-            <div class="dashboard-kpi__value">${item.value}</div>
-            <p>${item.text}</p>
-          </article>
-        `
-      )
-      .join("");
-  }
-
-  renderEditorialList('[data-render="dashboard-updates"]', data.notes, currentLang, 2);
-
-  const filesTarget = document.querySelector('[data-render="dashboard-files"]');
-  if (filesTarget) {
-    filesTarget.innerHTML = data.dashboard.files[currentLang || "en"]
-      .map(
-        (item) => `
-          <article class="resource-row">
-            <div class="resource-row__meta">
-              <h3>${item.title}</h3>
-              <p>${item.description}</p>
-            </div>
-            <span class="chip">${item.scope}</span>
-            <button class="button button--ghost" type="button">${item.action}</button>
-          </article>
-        `
-      )
-      .join("");
-  }
-
-  const profileTarget = document.querySelector('[data-render="dashboard-profile"]');
-  if (profileTarget) {
-    profileTarget.innerHTML = data.dashboard.profile[currentLang || "en"]
-      .map(
-        (item) => `
-          <div class="profile-item">
-            <small>${item.label}</small>
-            <strong>${item.value === "__USERNAME__" ? session?.username || "guest" : item.value}</strong>
-          </div>
-        `
-      )
-      .join("");
-  }
-
-  const activityTarget = document.querySelector('[data-render="dashboard-activity"]');
-  if (activityTarget) {
-    activityTarget.innerHTML = data.dashboard.activity[currentLang || "en"]
-      .map(
-        (item) => `
-          <article class="activity-item">
-            <h3>${item.title}</h3>
-            <p>${item.text}</p>
-          </article>
-        `
-      )
-      .join("");
-  }
-
-  const signoutButton = document.querySelector("[data-signout]");
-  if (signoutButton) {
-    signoutButton.addEventListener("click", () => {
-      clearSession();
-      window.location.href = "/access.html";
-    });
-  }
-}
-
 function initReveal() {
   const nodes = Array.from(document.querySelectorAll(".reveal"));
   if (!nodes.length) return;
@@ -4188,21 +4949,36 @@ async function main() {
   const urlLang = new URLSearchParams(window.location.search).get("lang");
   const currentLang = setLanguage(urlLang || resolveInitialLanguage());
   const locale = await loadLocale(currentLang);
-  const [data, orgLogos] = await Promise.all([loadAllData(), loadOrgLogos()]);
+  const [data, orgLogos] = await Promise.all([loadAllData(), loadOrgLogos(DEFAULT_ORG_LOGOS)]);
 
-  runRenderStep("header", () => renderHeader(locale, currentLang, data));
-  runRenderStep("footer", () => renderFooter(locale));
-  runRenderStep("footer-scene", () => initFooterScene());
-  runRenderStep("apply-locale", () => applyLocaleToDom(locale));
+  runRenderStep("site-frame", () =>
+    renderSiteFrame({
+      locale,
+      currentLang,
+      data,
+      renderHeader,
+      renderFooter,
+      initFooterScene,
+      applyLocaleToDom
+    })
+  );
 
-  runRenderStep("hero-carousel", () => renderHeroCarousel(locale, currentLang));
-  runRenderStep("sdg-post", () => renderSdgPost(locale, currentLang));
-  runRenderStep("focus", () => renderFocus(locale));
-  runRenderStep("home-spotlight", () => renderHomeSpotlight(locale));
-  runRenderStep("pathway", () => renderPathway(locale));
-  runRenderStep("collaboration", () => renderCollaboration(locale));
-  runRenderStep("collaboration-deferred", () => initDeferredHomeCollaboration(orgLogos));
-  runRenderStep("home-news", () => renderHomeNews('[data-render="latest-home-news"]', data.news, currentLang, 3));
+  runRenderStep("home-page", () =>
+    renderHomePage({
+      locale,
+      currentLang,
+      data,
+      orgLogos,
+      renderHeroCarousel,
+      renderSdgPost,
+      renderFocus,
+      renderHomeSpotlight,
+      renderPathway,
+      renderCollaboration,
+      initDeferredHomeCollaboration,
+      renderHomeNews
+    })
+  );
   runRenderStep("about", () => renderAbout(locale));
   runRenderStep("team", () => renderTeam(locale));
   runRenderStep("tracks-page", () => renderTracksPage(data, locale, currentLang));
@@ -4214,7 +4990,7 @@ async function main() {
   runRenderStep("search-page", () => renderSearchPage(data, locale, currentLang));
   runRenderStep("talks-page", () => renderEventList('[data-render="talks-page"]', data.talks, currentLang, data.talks.length));
   runRenderStep("access", () => renderAccess(locale));
-  runRenderStep("dashboard", () => renderDashboard(data, locale, currentLang));
+  runRenderStep("dashboard", () => renderDashboard(data, locale, currentLang, renderEditorialList));
   runRenderStep("history", () => renderHeritage(locale, data, currentLang));
   runRenderStep("hedge", () => renderHedge(locale));
   runRenderStep("horizon", () => renderHorizon(locale));
