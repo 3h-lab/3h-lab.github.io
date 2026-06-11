@@ -1589,7 +1589,7 @@ function renderFooter(locale) {
     }
   ];
   const isZh = document.documentElement.lang === "zh";
-  const footerTitle = isZh ? "准备进入 3H Lab 的系统框架？" : translate(locale, "footer.cta.title", "Ready to enter the 3H Lab system frame?");
+  const footerTitle = isZh ? "从根基出发，走向前瞻。" : translate(locale, "footer.cta.title", "From foundations to foresight.");
   const footerSummary = isZh
     ? "从认知、决策到前瞻，探索科学基础、价值管理与未来系统思维。"
     : translate(locale, "footer.cta.summary", "Move from history and hedge to horizon: scientific foundations, value judgment, and future systems thinking.");
