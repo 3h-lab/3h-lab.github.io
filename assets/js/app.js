@@ -1,6 +1,6 @@
 import { applyLocaleToDom, getSupportedLanguages, loadLocale, resolveInitialLanguage, setLanguage, translate } from "/assets/js/i18n.js";
 import { createPreviewSession } from "/assets/js/auth.js";
-import { loadAllData, loadOrgLogos } from "/assets/js/core/data.js";
+import { loadAllData, loadDataKeys, loadOrgLogos } from "/assets/js/core/data.js";
 import { AGENT_API_CATALOG } from "/assets/js/core/agent-api-catalog.js";
 import { renderSiteFrame } from "/assets/js/core/framework.js";
 import { renderDashboard } from "/assets/js/pages/dashboard.js";
@@ -1866,6 +1866,7 @@ function renderHeroCarousel(locale, currentLang = "en") {
   };
 
   const renderSlide = (slide, slideIndex) => {
+    const isInitialVisibleSlide = slideIndex === 1;
     const flag = buildRegionFlag(slide.imageSource);
     const secondaryStyle = buildEdgeStyle(slideIndex * 11 + 3, { tMin: 0.68, tMax: 0.86, offsetX: 18, offsetY: 10, scaleMin: 0.92, scaleMax: 1.12, duration: 5.2 });
     const tertiaryStyle = buildEdgeStyle(slideIndex * 13 + 7, { tMin: 0.74, tMax: 0.9, offsetX: 14, offsetY: 8, scaleMin: 0.84, scaleMax: 1.18, delay: 0.4, duration: 4.4 });
@@ -1882,7 +1883,8 @@ function renderHeroCarousel(locale, currentLang = "en") {
           class="hero-slide__image"
           src="${slide.imageSrc}"
           alt="${slide.imageAlt}"
-          loading="${slideIndex <= 1 ? "eager" : "lazy"}"
+          loading="${isInitialVisibleSlide ? "eager" : "lazy"}"
+          fetchpriority="${isInitialVisibleSlide ? "high" : "low"}"
           decoding="async"
         />
         <div class="hero-slide__image-overlay" aria-hidden="true"></div>
@@ -5096,11 +5098,38 @@ function runRenderStep(label, task) {
   }
 }
 
+const PAGE_DATA_DEPENDENCIES = {
+  home: ["news"],
+  history: ["heritageLibrary"],
+  tracks: ["tracks"],
+  experiments: ["experiments"],
+  notes: ["notes"],
+  library: ["resources"],
+  publications: ["publications"],
+  news: ["news"],
+  talks: ["talks"],
+  dashboard: ["dashboard", "notes"],
+  search: ["tracks", "experiments", "notes", "resources", "talks", "news", "publications"]
+};
+
+function getCurrentPageKey() {
+  return document.body.dataset.page || "";
+}
+
+function resolveDataDependencies(pageKey) {
+  if (pageKey === "all") return null;
+  return PAGE_DATA_DEPENDENCIES[pageKey] || [];
+}
+
 async function main() {
   const urlLang = new URLSearchParams(window.location.search).get("lang");
   const currentLang = setLanguage(urlLang || resolveInitialLanguage());
   const locale = await loadLocale(currentLang);
-  const [data, orgLogos] = await Promise.all([loadAllData(), loadOrgLogos(DEFAULT_ORG_LOGOS)]);
+  const pageKey = getCurrentPageKey();
+  const dataDependencies = resolveDataDependencies(pageKey);
+  const dataPromise = dataDependencies === null ? loadAllData() : loadDataKeys(dataDependencies);
+  const orgLogosPromise = pageKey === "home" ? loadOrgLogos(DEFAULT_ORG_LOGOS) : Promise.resolve(DEFAULT_ORG_LOGOS);
+  const [data, orgLogos] = await Promise.all([dataPromise, orgLogosPromise]);
 
   runRenderStep("site-frame", () =>
     renderSiteFrame({

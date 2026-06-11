@@ -33,18 +33,14 @@ export async function getJson(url) {
 
 export async function loadAllData() {
   const { json } = DATA_SOURCES.placeholders;
-  const [tracks, experiments, notes, talks, news, publications, resources, dashboard, heritageLibrary] = await Promise.all([
-    getJson(json.tracks),
-    getJson(json.experiments),
-    getJson(json.notes),
-    getJson(json.talks),
-    getJson(json.news),
-    getJson(json.publications),
-    getJson(json.resources),
-    getJson(json.dashboard),
-    getJson(json.heritageLibrary)
-  ]);
-  return { tracks, experiments, notes, talks, news, publications, resources, dashboard, heritageLibrary };
+  return loadDataKeys(Object.keys(json).filter((key) => key !== "logos"));
+}
+
+export async function loadDataKeys(keys = []) {
+  const { json } = DATA_SOURCES.placeholders;
+  const uniqueKeys = [...new Set(keys)].filter((key) => key in json && key !== "logos");
+  const entries = await Promise.all(uniqueKeys.map(async (key) => [key, await getJson(json[key])]));
+  return Object.fromEntries(entries);
 }
 
 export async function loadOrgLogos(fallbackLogos = []) {
