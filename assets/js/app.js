@@ -3103,18 +3103,159 @@ function renderHeritage(locale, data, currentLang) {
 
   const honors = document.querySelector('[data-render="history-honors"]');
   if (honors) {
-    const items = translate(locale, "history.honors.items", []);
-    honors.innerHTML = items
-      .map(
-        (item) => `
-          <article class="chapter-card">
-            <div class="metric-number">${item.code}</div>
-            <h3>${item.title}</h3>
-            <p>${item.text}</p>
-          </article>
-        `
-      )
-      .join("");
+    const isZh = document.documentElement.lang === "zh";
+    const stats = isZh
+      ? [
+          { value: "10+", label: "国际项目参与", en: "International Projects", icon: "trophy" },
+          { value: "6+", label: "学术与科研奖项", en: "Academic Awards", icon: "medal" },
+          { value: "20+", label: "技术培训与知识转移", en: "Training & Knowledge Transfer", icon: "people" },
+          { value: "8+", label: "专业认证与荣誉", en: "Professional Honors", icon: "certificate" }
+        ]
+      : [
+          { value: "10+", label: "International Projects", en: "International Projects", icon: "trophy" },
+          { value: "6+", label: "Academic Awards", en: "Academic Awards", icon: "medal" },
+          { value: "20+", label: "Training & Knowledge Transfer", en: "Training & Knowledge Transfer", icon: "people" },
+          { value: "8+", label: "Professional Honors", en: "Professional Honors", icon: "certificate" }
+        ];
+    const cards = isZh
+      ? [
+          {
+            year: "2015 – 2016",
+            title: "中法海河流域水资源综合管理项目",
+            text: "中法政府间环境与可持续发展合作重点项目",
+            tags: ["国际项目", "中法合作"],
+            type: "project"
+          },
+          {
+            year: "2017",
+            title: "PSI 优秀研究奖",
+            text: "表彰在 X-ray 成像研究中的突出贡献",
+            tags: ["学术奖项", "研究成就"],
+            type: "award"
+          },
+          {
+            year: "2018 – 2019",
+            title: "Toyota 技术转移贡献奖",
+            text: "表彰在 Beamline 建设与技术转移中的重要贡献",
+            tags: ["项目荣誉", "校企合作"],
+            type: "appreciation"
+          },
+          {
+            year: "2019 – 2023",
+            title: "多次技术培训证书",
+            text: "为国内外科研机构与企业提供技术培训",
+            tags: ["知识转移", "技术培训"],
+            type: "training"
+          },
+          {
+            year: "2021 – 2024",
+            title: "专业资格认证",
+            text: "在多个专业领域获得资格认证",
+            tags: ["专业认证", "能力认可"],
+            type: "professional"
+          }
+        ]
+      : [
+          {
+            year: "2015 – 2016",
+            title: "Sino-French Water Resources Management",
+            text: "Government-level cooperation on environment and sustainable development.",
+            tags: ["International", "China–France"],
+            type: "project"
+          },
+          {
+            year: "2017",
+            title: "PSI Research Excellence Award",
+            text: "Recognition for contributions to X-ray imaging research.",
+            tags: ["Award", "Research"],
+            type: "award"
+          },
+          {
+            year: "2018 – 2019",
+            title: "Toyota Technology Transfer Recognition",
+            text: "Recognition for Beamline setup and applied knowledge transfer.",
+            tags: ["Transfer", "Industry"],
+            type: "appreciation"
+          },
+          {
+            year: "2019 – 2023",
+            title: "Technical Training Certificates",
+            text: "Training delivered for research institutions and industrial teams.",
+            tags: ["Training", "Knowledge"],
+            type: "training"
+          },
+          {
+            year: "2021 – 2024",
+            title: "Professional Certifications",
+            text: "Professional recognition across applied and technical domains.",
+            tags: ["Certification", "Capability"],
+            type: "professional"
+          }
+        ];
+    const years = ["2015", "2016", "2017", "2018", "2019", "2020", "2021", "2023", "2024"];
+    honors.innerHTML = `
+      <div class="honors-wall">
+        <div class="honors-wall__stats" aria-label="${isZh ? "荣誉指标" : "Honor metrics"}">
+          ${stats
+            .map(
+              (stat) => `
+                <article class="honors-stat">
+                  <span class="honors-icon honors-icon--${stat.icon}" aria-hidden="true"></span>
+                  <strong>${stat.value}</strong>
+                  <span>${stat.label}</span>
+                  <small>${stat.en}</small>
+                </article>
+              `
+            )
+            .join("")}
+        </div>
+
+        <div class="honors-wall__head">
+          <div>
+            <h3>${isZh ? "主要荣誉与认可" : "Key Achievements"} <span>KEY ACHIEVEMENTS</span></h3>
+          </div>
+          <nav class="honors-wall__filters" aria-label="${isZh ? "荣誉分类" : "Honor categories"}">
+            <button class="is-active" type="button">${isZh ? "全部" : "All"}</button>
+            <button type="button">${isZh ? "学术奖项" : "Academic"}</button>
+            <button type="button">${isZh ? "项目荣誉" : "Projects"}</button>
+            <button type="button">${isZh ? "专业认证" : "Professional"}</button>
+          </nav>
+        </div>
+
+        <div class="honors-timeline" aria-hidden="true">
+          ${years.map((year) => `<span>${year}</span>`).join("")}
+          <i></i>
+        </div>
+
+        <div class="honors-cards">
+          ${cards
+            .map(
+              (card, index) => `
+                <article class="honor-card">
+                  <div class="honor-card__certificate honor-card__certificate--${card.type}">
+                    <span class="honor-card__seal"></span>
+                    <strong>${card.type === "professional" ? "CERTIFIED" : card.type === "training" ? "CERTIFICATE" : card.type === "award" ? "RESEARCH EXCELLENCE" : "CERTIFICATE"}</strong>
+                    <small>${card.type === "project" ? "FRANCO-CHINESE COOPERATION" : card.type === "appreciation" ? "Certificate of Appreciation" : "Official Recognition"}</small>
+                  </div>
+                  <div class="honor-card__body">
+                    <time>${card.year}</time>
+                    <h4>${card.title}</h4>
+                    <p>${card.text}</p>
+                    <div class="honor-card__tags">
+                      ${card.tags.map((tag) => `<span>${tag}</span>`).join("")}
+                    </div>
+                  </div>
+                </article>
+              `
+            )
+            .join("")}
+        </div>
+
+        <div class="honors-wall__actions">
+          <a class="button button--ghost" href="/history.html#history-library">${isZh ? "查看全部荣誉" : "View all honors"} <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    `;
   }
 }
 
