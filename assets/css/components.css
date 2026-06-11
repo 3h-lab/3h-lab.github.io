@@ -2137,6 +2137,10 @@
     width: var(--site-max);
   }
 
+  .site-header__inner {
+    gap: 0.75rem;
+  }
+
   .header-actions {
     gap: 0.55rem;
   }
@@ -2151,6 +2155,31 @@
     width: 72px;
     padding-left: 0.55rem;
     padding-right: 0.55rem;
+  }
+
+  .access-icon {
+    display: none;
+  }
+
+  .brand__mark {
+    width: 3.25rem;
+    height: 3.25rem;
+  }
+
+  .brand__glyph-text {
+    font-size: 3.2rem;
+  }
+
+  .brand__text {
+    min-width: 0;
+  }
+
+  .brand__name {
+    font-size: 1.32rem;
+  }
+
+  .brand__sub {
+    font-size: 1.05rem;
   }
 
   .cta-band {

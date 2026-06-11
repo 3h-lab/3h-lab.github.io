@@ -1933,10 +1933,19 @@ function renderHeroCarousel(locale, currentLang = "en") {
 
   const slidesWithClone = [slides[slides.length - 1], ...slides, slides[0]];
   track.innerHTML = slidesWithClone.map((slide, slideIndex) => renderSlide(slide, slideIndex)).join("");
+  const slideNodes = Array.from(track.querySelectorAll(".hero-slide"));
 
   dots.innerHTML = slides
     .map((slide, slideIndex) => `<button class="hero-carousel__dot${slideIndex === 0 ? " is-active" : ""}" type="button" data-hero-dot="${slideIndex}" aria-label="Go to ${slide.goalCode}"></button>`)
     .join("");
+
+  const syncSlides = (activeCloneIndex) => {
+    slideNodes.forEach((slide, slideIndex) => {
+      const isCurrent = slideIndex === activeCloneIndex;
+      slide.classList.toggle("is-current", isCurrent);
+      slide.setAttribute("aria-hidden", isCurrent ? "false" : "true");
+    });
+  };
 
   const syncDots = (activeIndex) => {
     dots.querySelectorAll(".hero-carousel__dot").forEach((dot, dotIndex) => {
@@ -1948,6 +1957,7 @@ function renderHeroCarousel(locale, currentLang = "en") {
     index = nextIndex;
     track.style.transition = animate ? "transform 760ms ease" : "none";
     track.style.transform = `translateX(-${index * 100}%)`;
+    syncSlides(index);
   };
 
   const update = (nextIndex) => {
