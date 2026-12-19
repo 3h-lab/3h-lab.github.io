@@ -240,8 +240,8 @@
       ]
     },
     "pathway": {
-      "title": "Foundational route",
-      "summary": "This is less a resume line than a flight map of formation. Each airport code marks a shift in language, method, and intellectual environment.",
+      "title": "Research journey",
+      "summary": "Trace how the research questions evolved from materials science to energy systems.",
       "nodes": [
         { "code": "PEK", "city": "", "country": "中国", "greeting": "NǐHǎo<br>Beijing", "note": "The starting point, where discipline, stamina, and an early engineering instinct first took shape." },
         { "code": "CDG", "city": "", "country": "法国", "greeting": "Bonjour<br>Paris", "note": "The first real entry into a European setting, where the horizon turned from local to cross-cultural." },
@@ -256,19 +256,30 @@
       ]
     },
     "collaboration": {
-      "title": "Research collaboration",
-      "eyebrow": "Scientific and institutional network",
-      "subtitle": "A matrix of outputs, assets, and partner visibility",
-      "summary": "This area brings together quantitative credibility, institutional associations, and the global operating footprint of 3H Lab.",
+      "title": "Research and exchange",
+      "eyebrow": "Selected records",
+      "subtitle": "From laboratory to conference",
+      "summary": "Counts refer to selected records on this site. Logos and locations indicate education, research or attendance, not institutional endorsement.",
       "stats": [
-        { "value": "15+", "label": "Publications", "text": "Research outputs with a strong citation base." },
-        { "value": "500+", "label": "Citations", "text": "A visible scientific footprint across domains." },
-        { "value": "5", "label": "Patents", "text": "Technical transfer reflected in authored IP." },
-        { "value": "SNSF", "label": "Funding", "text": "Swiss scientific support and research credibility." },
-        { "value": "EU", "label": "Scholarships", "text": "European academic distinction and mobility." },
-        { "value": "Global", "label": "Influence", "text": "Research, industry, and diplomacy connected." }
-      ],
-      "logos": ["ETH", "PSI", "TUM", "LMU", "SNSF", "UNECE"]
+        {
+          "href": "/publications.html?collection=fuel-cell-water",
+          "value": "5",
+          "label": "Papers",
+          "text": "Fuel cells"
+        },
+        {
+          "href": "/history.html#history-library",
+          "value": "3",
+          "label": "Patents",
+          "text": "Documents"
+        },
+        {
+          "href": "/talks.html",
+          "value": "3",
+          "label": "Talks",
+          "text": "Events"
+        }
+      ]
     },
     "news": {
       "title": "Latest news"
@@ -508,6 +519,8 @@
     }
   },
   "hedge": {
+    "diagram": "Electrolysis, hydrogen storage and fuel cell power generation, with imaging and modelling methods.",
+    "diagramLabel": "System diagram (Chinese)",
     "nav": {
       "hydrogen": "Hydrogen costs",
       "market": "Market research",

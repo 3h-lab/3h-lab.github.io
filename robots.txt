@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://3hlab.h-xu.com/sitemap.xml

@@ -198,8 +198,8 @@
       ]
     },
     "pathway": {
-      "title": "Trajectoire mondiale",
-      "summary": "Plus qu'une simple chronologie, cette ligne raconte une cartographie personnelle faite d'aeroports, de langues et de deplacements intellectuels.",
+      "title": "Parcours scientifique",
+      "summary": "Des matériaux aux systèmes énergétiques, suivez l’évolution des questions de recherche.",
       "nodes": [
         { "code": "PEK", "city": "", "country": "中国", "greeting": "NǐHǎo<br>Pekin", "note": "Point de depart, ou se forment d'abord la discipline, l'endurance et un instinct d'ingenierie." },
         { "code": "CDG", "city": "", "country": "法国", "greeting": "Bonjour<br>Paris", "note": "Premiere entree reelle dans un espace europeen, ou le regard passe du local au multiculturel." },
@@ -214,19 +214,30 @@
       ]
     },
     "collaboration": {
-      "title": "Collaboration scientifique",
-      "eyebrow": "Reseau et cooperation",
-      "subtitle": "Une matrice d'institutions, de projets et de liens internationaux",
-      "summary": "Ce module pourra devenir une couche de collaboration vivante, avec des chiffres a gauche et un globe lent a droite.",
+      "title": "Recherche et échanges",
+      "eyebrow": "Sélection",
+      "subtitle": "Du laboratoire aux conférences",
+      "summary": "Les chiffres concernent les documents sélectionnés. Les logos indiquent des lieux de formation, de recherche ou de rencontre sans impliquer de soutien officiel.",
       "stats": [
-        { "value": "15", "label": "Articles", "text": "Productions scientifiques et highlights." },
-        { "value": "5", "label": "Brevets", "text": "Travaux relies au transfert industriel." },
-        { "value": "48h", "label": "Campagnes", "text": "Operations de recherche intensives." },
-        { "value": "20+", "label": "Dialogues", "text": "Sessions et interventions internationales." },
-        { "value": "EU-Asia", "label": "Portee", "text": "Cooperations entre Europe et Asie." },
-        { "value": "Next-Gen", "label": "Education", "text": "Tutorat et formation des nouvelles generations." }
-      ],
-      "logos": ["ETH", "PSI", "TUM", "LMU", "XFEL", "UNECE"]
+        {
+          "href": "/publications.html?collection=fuel-cell-water",
+          "value": "5",
+          "label": "Articles",
+          "text": "Piles"
+        },
+        {
+          "href": "/history.html#history-library",
+          "value": "3",
+          "label": "Brevets",
+          "text": "Documents"
+        },
+        {
+          "href": "/talks.html",
+          "value": "3",
+          "label": "Exposés",
+          "text": "Rencontres"
+        }
+      ]
     },
     "news": { "title": "Actualites recentes" },
     "cta": {
@@ -541,6 +552,8 @@
     }
   },
   "hedge": {
+    "diagram": "Électrolyse, stockage et piles à combustible : imagerie et modélisation.",
+    "diagramLabel": "Schéma en chinois",
     "nav": {
       "hydrogen": "Coût de l’hydrogène",
       "market": "Marchés",

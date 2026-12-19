@@ -198,8 +198,8 @@
       ]
     },
     "pathway": {
-      "title": "Globale Route",
-      "summary": "Mehr als eine Chronologie: Diese Linie liest sich wie eine persönliche Flugkarte aus Flughafencodes, Sprachwechseln und intellektuellen Übergängen.",
+      "title": "Forschungsweg",
+      "summary": "Von der Materialforschung zu Energiesystemen: Wie haben sich die Fragen verändert?",
       "nodes": [
         { "code": "PEK", "city": "", "country": "中国", "greeting": "NǐHǎo<br>Peking", "note": "Ausgangspunkt, an dem sich zuerst Disziplin, Ausdauer und ein früher Ingenieursinstinkt formten." },
         { "code": "CDG", "city": "", "country": "法国", "greeting": "Bonjour<br>Paris", "note": "Der erste wirkliche Eintritt in einen europäischen Raum, in dem sich der Horizont vom Lokalen ins Interkulturelle verschob." },
@@ -214,19 +214,30 @@
       ]
     },
     "collaboration": {
-      "title": "Forschungskooperation",
-      "eyebrow": "Netzwerk und Kooperation",
-      "subtitle": "Eine Matrix aus Institutionen, Projekten und internationalen Verbindungen",
-      "summary": "Dieses Modul kann später zu einer lebendigen Kooperationsebene werden, mit Kennzahlen links und einem langsam rotierenden Globus rechts.",
+      "title": "Forschung und Austausch",
+      "eyebrow": "Auswahl",
+      "subtitle": "Vom Labor zur Konferenz",
+      "summary": "Die Zahlen beziehen sich auf ausgewählte Einträge. Logos stehen für Ausbildung, Forschung oder Teilnahme, nicht für eine offizielle Unterstützung.",
       "stats": [
-        { "value": "15", "label": "Papers", "text": "Publikationen und Highlights." },
-        { "value": "5", "label": "Patente", "text": "Arbeiten zum industriellen Transfer." },
-        { "value": "48h", "label": "Kampagnen", "text": "Intensive Forschungsoperationen." },
-        { "value": "20+", "label": "Dialoge", "text": "Internationale Sessions und Talks." },
-        { "value": "EU-Asia", "label": "Reichweite", "text": "Kooperation zwischen Europa und Asien." },
-        { "value": "Next-Gen", "label": "Bildung", "text": "Mentoring und Ausbildung neuer Generationen." }
-      ],
-      "logos": ["ETH", "PSI", "TUM", "LMU", "XFEL", "UNECE"]
+        {
+          "href": "/publications.html?collection=fuel-cell-water",
+          "value": "5",
+          "label": "Artikel",
+          "text": "Brennstoffzellen"
+        },
+        {
+          "href": "/history.html#history-library",
+          "value": "3",
+          "label": "Patente",
+          "text": "Dokumente"
+        },
+        {
+          "href": "/talks.html",
+          "value": "3",
+          "label": "Vorträge",
+          "text": "Termine"
+        }
+      ]
     },
     "news": { "title": "Aktuelle Meldungen" },
     "cta": {
@@ -541,6 +552,8 @@
     }
   },
   "hedge": {
+    "diagram": "Elektrolyse, Wasserstoffspeicherung und Brennstoffzellen mit Bildgebung und Modellierung.",
+    "diagramLabel": "Systemskizze auf Chinesisch",
     "nav": {
       "hydrogen": "Wasserstoffkosten",
       "market": "Marktanalyse",

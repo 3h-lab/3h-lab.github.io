@@ -4851,6 +4851,21 @@ body:is([data-page="hedge"], [data-page="horizon"]) .page-subnav a {
   text-transform: uppercase;
 }
 
+.energy-diagram {
+  grid-column: 1 / -1;
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: center;
+  font-size: var(--small);
+}
+.energy-diagram img { width: 100%; height: auto; background: white; }
+.energy-diagram .research-link { display: block; }
+@media (max-width: 760px) {
+  .energy-diagram { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
+}
+
 .research-brief {
   display: grid;
   grid-template-columns: 1fr 1.4fr 1fr;

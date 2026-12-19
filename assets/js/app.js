@@ -65,8 +65,7 @@ const HOME_BANNER_IMAGES = HOME_BANNER_FILENAMES
     const source = (match[2] || "UN").toUpperCase();
     return {
       order,
-      src: `/assets/img/banner/${filename}`,
-      alt: `3H Lab banner ${String(order).padStart(2, "0")}`,
+      src: `/assets/img/banner/${filename.split(".")[0]}`,
       source
     };
   })
@@ -1087,7 +1086,7 @@ function renderHomeSpotlight(locale) {
           const media = getSpotlightMediaConfig(item.key || "");
           return `
             <article class="spotlight-card spotlight-card--${item.key || `theme-${index + 1}`}${index === 0 ? " is-active" : ""}" data-spotlight-key="${item.key || `theme-${index + 1}`}" tabindex="0" role="button" aria-pressed="${index === 0 ? "true" : "false"}">
-              <div class="spotlight-card__media" aria-hidden="true" style="--spotlight-image:url('${media.src}'); --spotlight-position:${media.position};"></div>
+              <div class="spotlight-card__media" aria-hidden="true" data-image="${media.src}" style="--spotlight-position:${media.position};"></div>
               <div class="spotlight-card__overlay"></div>
               <div class="spotlight-card__content">
                 <h3>${item.title}</h3>
@@ -1106,6 +1105,14 @@ function renderHomeSpotlight(locale) {
   `;
 
   const detailRoot = target.querySelector("[data-spotlight-detail]");
+  const images = new IntersectionObserver(entries => {
+    for (const { target: node, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      node.style.setProperty("--spotlight-image", `url("${node.dataset.image}")`);
+      images.unobserve(node);
+    }
+  }, { rootMargin: "240px" });
+  target.querySelectorAll("[data-image]").forEach(node => images.observe(node));
   const cards = Array.from(target.querySelectorAll("[data-spotlight-key]"));
   const activateCard = (key) => {
     const activeItem = items.find((item) => (item.key || "") === key) ?? items[0];
@@ -1141,7 +1148,6 @@ function renderHeroCarousel(locale, currentLang = "en") {
     const localizedSdg = sdg[localeKey] || sdg.en;
     return {
       imageSrc: image.src,
-      imageAlt: image.alt,
       imageSource: image.source || "UN",
       sdgLogoSrc: `/assets/img/sdg_logo/sdg${Number(sdg.id)}.png`,
       imageLabel: heroCopy.imageLabel,
@@ -1162,7 +1168,7 @@ function renderHeroCarousel(locale, currentLang = "en") {
   const prev = root.querySelector("[data-hero-prev]");
   const next = root.querySelector("[data-hero-next]");
   let index = 1;
-  let timerId = null;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let isAnimating = false;
 
   const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
@@ -1207,8 +1213,10 @@ function renderHeroCarousel(locale, currentLang = "en") {
       <div class="hero-slide__media">
         <img
           class="hero-slide__image"
-          src="${slide.imageSrc}"
-          alt="${slide.imageAlt}"
+          src="${slide.imageSrc}-640.webp"
+          srcset="${slide.imageSrc}-640.webp 640w, ${slide.imageSrc}-1280.webp 1280w"
+          sizes="(max-width: 1024px) 100vw, 700px"
+          alt=""
           loading="${isInitialVisibleSlide ? "eager" : "lazy"}"
           fetchpriority="${isInitialVisibleSlide ? "high" : "low"}"
           decoding="async"
@@ -1271,6 +1279,7 @@ function renderHeroCarousel(locale, currentLang = "en") {
     slideNodes.forEach((slide, slideIndex) => {
       const isCurrent = slideIndex === activeCloneIndex;
       slide.classList.toggle("is-current", isCurrent);
+      slide.inert = !isCurrent;
       slide.setAttribute("aria-hidden", isCurrent ? "false" : "true");
     });
   };
@@ -1290,6 +1299,12 @@ function renderHeroCarousel(locale, currentLang = "en") {
 
   const update = (nextIndex) => {
     if (isAnimating) return;
+    if (reducedMotion.matches) {
+      const position = (nextIndex - 1 + slides.length) % slides.length;
+      moveTo(position + 1, false);
+      syncDots(position);
+      return;
+    }
     isAnimating = true;
     moveTo(nextIndex, true);
     if (nextIndex === 0) {
@@ -1301,29 +1316,22 @@ function renderHeroCarousel(locale, currentLang = "en") {
     }
   };
 
-  const restart = () => {
-    if (timerId) window.clearInterval(timerId);
-    timerId = window.setInterval(() => update(index + 1), 6200);
-  };
-
   dots.querySelectorAll("[data-hero-dot]").forEach((dot) => {
     dot.addEventListener("click", () => {
       update(Number(dot.dataset.heroDot) + 1);
-      restart();
     });
   });
 
   prev?.addEventListener("click", () => {
     update(index - 1);
-    restart();
   });
 
   next?.addEventListener("click", () => {
     update(index + 1);
-    restart();
   });
 
-  track.addEventListener("transitionend", () => {
+  track.addEventListener("transitionend", event => {
+    if (event.target !== track || event.propertyName !== "transform") return;
     if (index === 0) {
       moveTo(slides.length, false);
       syncDots(slides.length - 1);
@@ -1336,7 +1344,6 @@ function renderHeroCarousel(locale, currentLang = "en") {
 
   moveTo(1, false);
   syncDots(0);
-  restart();
 }
 
 function renderSdgPost(locale, currentLang = "en") {
@@ -1533,12 +1540,12 @@ function renderSpotlightIconSvg(key) {
 
 function getSpotlightMediaConfig(key) {
   const config = {
-    renewable: { src: "/assets/img/key_area/renewable.png", position: "center 54%" },
-    critical: { src: "/assets/img/key_area/minerals.png", position: "center 46%" },
-    circular: { src: "/assets/img/key_area/circular.png", position: "center 48%" },
-    embodied: { src: "/assets/img/key_area/embodied.png", position: "center 40%" },
-    genai: { src: "/assets/img/key_area/genai.png", position: "center 42%" },
-    lowalt: { src: "/assets/img/key_area/evtol.png", position: "center 36%" }
+    renewable: { src: "/assets/img/key_area/renewable-640.webp", position: "center 54%" },
+    critical: { src: "/assets/img/key_area/minerals-640.webp", position: "center 46%" },
+    circular: { src: "/assets/img/key_area/circular-640.webp", position: "center 48%" },
+    embodied: { src: "/assets/img/key_area/embodied-640.webp", position: "center 40%" },
+    genai: { src: "/assets/img/key_area/genai-640.webp", position: "center 42%" },
+    lowalt: { src: "/assets/img/key_area/evtol-640.webp", position: "center 36%" }
   };
   return config[key] ?? config.genai;
 }
@@ -1737,11 +1744,11 @@ function renderCollaboration(locale) {
       .map((cell) =>
         cell.type === "stat"
           ? `
-          <article class="collaboration-cell${cell.offset ? " collaboration-cell--offset" : ""}">
+          <a class="collaboration-cell${cell.offset ? " collaboration-cell--offset" : ""}" href="${cell.item.href}">
             <div class="metric-number">${cell.item.value}</div>
             <h3>${cell.item.label}</h3>
             <p>${cell.item.text}</p>
-          </article>
+          </a>
         `
           : `
           <article class="collaboration-cell collaboration-cell--logo">
@@ -2153,6 +2160,13 @@ function renderResearchBriefs(page, locale) {
         <p>${item.detail}</p>
         <a class="research-link" href="${researchPaths[item.anchor]}">${item.next}</a>
       </aside>
+      ${item.anchor === "hedge-hydrogen" ? `
+        <figure class="energy-diagram">
+          <a href="/assets/img/research-overview.png">
+            <img src="/assets/img/research-overview.png" width="1137" height="783" alt="${locale.hedge.diagramLabel}" loading="lazy" decoding="async">
+          </a>
+          <figcaption>${locale.hedge.diagram} <a class="research-link" href="/assets/img/research-overview.png">${locale.hedge.diagramLabel}</a></figcaption>
+        </figure>` : ""}
     </article>
   `).join("");
 }

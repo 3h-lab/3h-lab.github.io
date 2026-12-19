@@ -241,8 +241,8 @@
       ]
     },
     "pathway": {
-      "title": "根基路径",
-      "summary": "这是一条开往春天的人生地铁。每一站停靠，都是一次视野与身份的重组",
+      "title": "研究路径",
+      "summary": "从材料科学到能源系统，沿时间线查看研究主题如何变化。",
       "nodes": [
         { "code": "PEK", "city": "", "country": "中国", "greeting": "NǐHǎo<br>北京", "note": "起点，方法感" },
         { "code": "CDG", "city": "", "country": "法国", "greeting": "Bonjour<br>巴黎", "note": "欧洲语境，视野开始从本土走向跨文化" },
@@ -257,19 +257,30 @@
       ]
     },
     "collaboration": {
-      "title": "科研合作",
-      "eyebrow": "科学与机构网络",
-      "subtitle": "一个由成果、资产与合作可见性构成的矩阵",
-      "summary": "这里把论文、专利、资助、国际组织参与和合作机构网络整合在一起，展示 3H Lab 从研究设施走向产业与政策平台的工作边界。",
+      "title": "研究与交流",
+      "eyebrow": "资料索引",
+      "subtitle": "从实验室到国际会议",
+      "summary": "下列数字仅统计本站精选资料。标志与地点用于说明个人学习、研究和参会背景，不代表机构背书。",
       "stats": [
-        { "value": "15+", "label": "学术论文", "text": "6篇一作" },
-        { "value": "500+", "label": "引用", "text": "H-index 12" },
-        { "value": "5", "label": "专利", "text": "中国 x3 / 欧盟 x2" },
-        { "value": "SNSF", "label": "资助", "text": "瑞士科研支持与可信度。" },
-        { "value": "EU", "label": "奖学金", "text": "欧洲学术流动与认可。" },
-        { "value": "Global", "label": "影响力", "text": "连接科研、产业与外交。" }
-      ],
-      "logos": ["ETH", "PSI", "TUM", "LMU", "SNSF", "UNECE"]
+        {
+          "href": "/publications.html?collection=fuel-cell-water",
+          "value": "5",
+          "label": "论文",
+          "text": "燃料电池"
+        },
+        {
+          "href": "/history.html#history-library",
+          "value": "3",
+          "label": "专利文献",
+          "text": "公开记录"
+        },
+        {
+          "href": "/talks.html",
+          "value": "3",
+          "label": "演讲",
+          "text": "会议记录"
+        }
+      ]
     },
     "news": {
       "title": "新闻动态"
@@ -620,6 +631,8 @@
     }
   },
   "hedge": {
+    "diagram": "电解制氢、储氢与燃料电池发电的关系，以及成像和建模在各环节的作用。",
+    "diagramLabel": "路线示意图（中文）",
     "nav": {
       "hydrogen": "氢能成本",
       "market": "市场研究",
