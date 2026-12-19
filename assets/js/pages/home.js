@@ -1,7 +1,7 @@
 const cases = [
   { image: "tomcat-2019.webp", href: "/history.html#history-tech" },
   { image: "pefc-water.jpg", href: "/publications.html?collection=fuel-cell-water" },
-  { image: "yuqiao-model.jpg", href: "/history.html#history-transfer" }
+  { image: "yuqiao-model.jpg", href: "/history.html#transfer-water" }
 ];
 
 function renderCases(copy) {
@@ -20,6 +20,9 @@ function renderCases(copy) {
     picture.src = "/assets/img/" + cases[index].image;
     if (index !== 0) picture.removeAttribute("srcset");
     picture.alt = item.alt;
+    const linkImage = picture.closest("[data-figure]");
+    linkImage.href = picture.src;
+    linkImage.dataset.figure = ["setup", "imaging", "water"][index];
     caption.querySelector("span").textContent = item.source;
     caption.querySelector("h2").textContent = item.title;
     caption.querySelector("p").textContent = item.question;

@@ -77,7 +77,7 @@ function historyContent(html) {
   html = fill(html, "history-founder-profile", renderFounderProfileMarkup(history.profile));
   html = fill(html, "research-timeline", timelineMarkup(history.founder));
   html = fill(html, "history-library", rows(libraryRows));
-  html = fill(html, "transfer-cases", transferMarkup(history.cases));
+  html = fill(html, "transfer-cases", transferMarkup(locale));
   return fill(html, "history-honors", '<div class="record-list">' + rows(honorRows) + "</div>");
 }
 

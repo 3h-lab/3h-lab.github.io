@@ -1,4 +1,7 @@
 # 信息架构
+## 研究图渐进增强
+静态页面以 a[data-figure] 链接原图。app.js 在有入口的页面按需加载 pages/figure-viewer.js，共用原生对话框。四语内容取自 figures；首页换图同步替换目标，技术转移图注由静态生成和运行时共用同一语言数据。
+
 更新语言、研究记录或模板后，按顺序执行 node scripts/first-screen.mjs --write、node scripts/static-pages.mjs --write 和 node --test tests/*.test.mjs。脚本仅在维护时运行，发布仍为 GitHub Pages 静态文件。static-pages.mjs 读取 CNAME，生成站点地图、公开页分享信息和结构化数据；access、dashboard、404、search 明确排除。新增工具页先确定是否需要排除。保留 data-render 和对应结束标记，生成区不得手改。
 14 个内页的标题和目录由 scripts/first-screen.mjs 读取四语资源生成。修改相关文案后执行 node scripts/first-screen.mjs --write，然后运行 node --test tests/*.test.mjs。正文仍由原有页面模块负责。
 首页静态英文首屏兼作无脚本回退。index.html 中仅预置另外三种语言的标题、方法、栏目和第一张案例，语言参数优先于本地偏好。更改 locales 的 home.focus 或 home.hero 时同步首屏，运行 tests/home.test.mjs。正文不以脚本观察滚动位置作为显示条件。

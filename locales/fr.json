@@ -133,6 +133,19 @@
       "featuredTitle": "Experiences choisies"
     }
   },
+  "figures": {
+    "open": "Agrandir l’image",
+    "zoomIn": "Zoom avant",
+    "zoomOut": "Zoom arrière",
+    "fit": "Ajuster à la fenêtre",
+    "close": "Fermer",
+    "original": "Voir l’original",
+    "setupTitle": "Imagerie de pile à combustible à la Source de Lumière Suisse",
+    "setup": "Des tuyaux rejoignent le porte-échantillon au centre. Le dispositif d’imagerie se trouve à gauche. La photo montre le montage, pas la vitesse d’acquisition.",
+    "imaging": "À gauche, l’eau liquide en bleu forme des chemins continus dans les pores. À droite, les pointillés indiquent le transport par évaporation et condensation. Les fibres sont en noir et le liant en gris.",
+    "water": "En bas à gauche figure le bassin versant de Yuqiao. Les paramètres et les séries hydrologiques et météorologiques alimentent les modules GLM, FABM et AED. En bas à droite figurent les séries par profondeur et les propriétés du lac.",
+    "energy": "La courbe verte montre les fluctuations de la production éolienne et solaire. Le courant rejoint le réseau ou sert à produire par électrolyse de l’hydrogène stocké pour alimenter une pile à combustible. En bas, les images de l’eau et de la chaleur alimentent les modèles de matériaux et de systèmes, puis les essais de validation."
+  },
   "common": {
     "actions": {
       "exploreTracks": "Explorer les axes",

@@ -1,5 +1,5 @@
 import { bindNavigation } from "./core/navigation.js";
-import { aboutMarkup, briefMarkup, transferCases, transferMarkup } from "./pages/briefs.js";
+import { aboutMarkup, briefMarkup, transferCases, transferMarkup } from "./pages/briefs.js?v=figures-23";
 import { readingMarkup, textFor, trackIndex } from "./pages/reading.js";
 import { applyLocaleToDom, getSupportedLanguages, loadLocale, resolveInitialLanguage, setLanguage, translate } from "/assets/js/i18n.js";
 import { readPreview } from "/assets/js/auth.js?v=preview-13";
@@ -811,13 +811,13 @@ function renderHeritage(locale, data, currentLang, profile) {
 
   renderResearchPath(locale.history.founder);
 
-  renderTransferCases(locale.history.cases);
+  renderTransferCases(locale);
   renderHistoryRecords(data, locale.history, currentLang);
 }
 
-function renderTransferCases(copy) {
+function renderTransferCases(locale) {
   const root = document.querySelector('[data-render="transfer-cases"]');
-  if (root) root.innerHTML = transferMarkup(copy);
+  if (root) root.innerHTML = transferMarkup(locale);
 }
 
 function renderHedge(locale) {
@@ -1050,7 +1050,7 @@ async function main() {
   const [locale, data, team, teamPage, preview, home, publications, catalog, sdg, context, search, profile] = await Promise.all([
     loadLocale(currentLang), dataPromise, teamData, showTeam ? import("./pages/team.js") : null,
     ["access", "dashboard", "all"].includes(pageKey) ? import("./pages/dashboard.js?v=preview-13") : null,
-    ["home", "all"].includes(pageKey) ? import("./pages/home.js?v=research-15") : null,
+    ["home", "all"].includes(pageKey) ? import("./pages/home.js?v=figures-23") : null,
     ["publications", "all"].includes(pageKey) ? import("./pages/publications.js?v=static-22") : null,
     showGoal || ["home", "search"].includes(pageKey) ? import("./pages/goals.js") : null,
     showGoal ? import("./pages/sdg.js?v=static-22") : null,
@@ -1108,6 +1108,10 @@ async function main() {
     runRenderStep(pageKey, renderers[pageKey]);
   }
 
+  if (document.querySelector("a[data-figure]")) {
+    import("./pages/figure-viewer.js").then(module => module.bindFigures(locale))
+      .catch(error => console.warn("看图窗口不可用，保留原图链接。", error));
+  }
   const anchor = document.getElementById(location.hash.slice(1));
   if (anchor) {
     anchor.scrollIntoView({ behavior: "instant" });

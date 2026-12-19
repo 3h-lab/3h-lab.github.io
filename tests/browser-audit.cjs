@@ -37,12 +37,54 @@ async function checkFocus(page) {
   return count;
 }
 
+async function checkFigures(page) {
+  let count = 0;
+  for (const [file, figures] of Object.entries({
+    index: ["setup", "imaging", "water"], history: ["setup", "water", "imaging"],
+    hedge: ["energy"], access: ["setup"]
+  })) {
+    for (const [lang, width, height] of [["zh", 390, 844], ["en", 1440, 900], ["fr", 820, 390], ["de", 320, 568]]) {
+      await page.setViewportSize({ width, height });
+      await page.goto(base + "/" + file + ".html?lang=" + lang);
+      await page.waitForSelector("a[data-figure][aria-haspopup]");
+      for (const key of figures) {
+        if (file === "index" && key !== "setup") await page.locator("[data-hero-next]").click();
+        const link = page.locator("a[data-figure=" + key + "]");
+        await link.focus();
+        await page.keyboard.press("Enter");
+        const dialog = page.locator("dialog[open]");
+        await dialog.waitFor();
+        await dialog.locator("img").evaluateAll(images => Promise.all(images.map(image => image.decode())));
+        assert.equal(await dialog.locator("a").getAttribute("href"), await link.evaluate(a => a.href));
+        assert.ok(await dialog.locator("#figure-description").innerText());
+        const view = dialog.locator(".figure-window");
+        const fits = () => view.evaluate(e => e.scrollWidth <= e.clientWidth + 1 && e.scrollHeight <= e.clientHeight + 1);
+        assert.ok(await fits());
+        for (let i = 0; i < 4; i++) await page.keyboard.press("+");
+        assert.equal(await dialog.locator("output").innerText(), "300%");
+        assert.ok(await view.evaluate(e => e.scrollLeft > 0 || e.scrollTop > 0));
+        await page.keyboard.press("0");
+        assert.ok(await fits());
+        await page.keyboard.press("Escape");
+        assert.ok(await link.evaluate(a => a === document.activeElement));
+        count++;
+      }
+    }
+  }
+  console.log("读图与键盘复位检查", count);
+}
+
 async function audit(browser) {
   const page = await browser.newPage({ reducedMotion: "reduce" });
   page.setDefaultTimeout(10000);
   await page.route("https://**", route => route.abort());
   const issues = [];
   page.on("pageerror", error => issues.push(error.message));
+  if (process.argv.includes("--figures")) {
+    await checkFigures(page);
+    assert.deepEqual(issues, []);
+    return;
+  }
   await page.goto(base + "/access.html?lang=zh");
   await page.locator("[data-access-form] button").click();
   await page.waitForURL("**/dashboard.html");

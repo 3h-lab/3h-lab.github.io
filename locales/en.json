@@ -127,6 +127,19 @@
     "modelsSummary": "These historical analogies compare how teams assign tasks, review dissent and exercise veto power.",
     "simulation": "Simulation: roles, decision weights and metrics are illustrative. Selecting a model does not call an AI service."
   },
+  "figures": {
+    "open": "Enlarge image",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "fit": "Fit to window",
+    "close": "Close",
+    "original": "Open original",
+    "setupTitle": "Fuel cell imaging at the Swiss Light Source",
+    "setup": "Tubing connects to the sample stage in the centre. The imaging equipment is on the left. The photograph shows the layout, not the scan rate.",
+    "imaging": "On the left, blue liquid water forms connected paths through pores. On the right, dashed lines show transport by evaporation and condensation. Black marks fibres and grey marks binder.",
+    "water": "The lower left shows the Yuqiao catchment. Parameters and time series for water flows and weather feed the GLM, FABM and AED modules. Outputs at the lower right include time series by depth and lake properties.",
+    "energy": "The green curve shows fluctuations in wind and solar power. Electricity can go straight to the grid or produce hydrogen by electrolysis for storage and later use in a fuel cell. The bottom row links water and heat imaging to material models, system models and experimental validation."
+  },
   "common": {
     "actions": {
       "exploreTracks": "Explore tracks",

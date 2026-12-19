@@ -29,8 +29,8 @@ export function briefMarkup(page, locale) {
       </aside>
       ${item.anchor === "hedge-hydrogen" ? `
         <figure class="energy-diagram">
-          <a href="/assets/img/research-overview.png">
-            <img src="/assets/img/research-overview.png" width="1137" height="783" alt="${locale.hedge.diagramLabel}" loading="lazy" decoding="async">
+          <a data-figure="energy" href="/assets/img/research-overview.png">
+            <img src="/assets/img/research-overview.png" width="1137" height="783" alt="${locale.hedge.diagram}" loading="lazy" decoding="async">
           </a>
           <figcaption>${locale.hedge.diagram} <a class="research-link" href="/assets/img/research-overview.png">${locale.hedge.diagramLabel}</a></figcaption>
         </figure>` : ""}
@@ -55,7 +55,8 @@ export const transferCases = [
   { key: "imaging", years: "2017–2019", image: "pefc-water.jpg", width: 544, height: 327 }
 ];
 
-export function transferMarkup(copy) {
+export function transferMarkup(locale) {
+  const copy = locale.history.cases;
   return transferCases.map(({ key, years, image, width, height }) => {
     const item = copy[key];
     return `
@@ -70,7 +71,7 @@ export function transferMarkup(copy) {
           </div>
         </div>
         <figure>
-          <a href="/assets/img/${image}"><img src="/assets/img/${image}" alt="${item.caption}" width="${width}" height="${height}" loading="lazy"></a>
+          <a data-figure="${key}" href="/assets/img/${image}"><img src="/assets/img/${image}" alt="${locale.home.hero.slides[key === "water" ? 2 : 1].alt}" width="${width}" height="${height}" loading="lazy"></a>
           <figcaption>${item.caption}</figcaption>
         </figure>
         <ol>${item.steps.map(step => `<li>${step}</li>`).join("")}</ol>

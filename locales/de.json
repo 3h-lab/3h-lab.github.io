@@ -133,6 +133,19 @@
       "featuredTitle": "Ausgewählte Experimente"
     }
   },
+  "figures": {
+    "open": "Bild vergrößern",
+    "zoomIn": "Vergrößern",
+    "zoomOut": "Verkleinern",
+    "fit": "An Fenster anpassen",
+    "close": "Schließen",
+    "original": "Original öffnen",
+    "setupTitle": "Brennstoffzellenbildgebung an der Synchrotron Lichtquelle Schweiz",
+    "setup": "Leitungen führen zum Probentisch in der Mitte. Links steht das Bildgebungssystem. Das Foto zeigt den Aufbau, nicht die Aufnahmegeschwindigkeit.",
+    "imaging": "Links bildet blau dargestelltes flüssiges Wasser zusammenhängende Wege durch die Poren. Rechts zeigen gestrichelte Linien den Transport durch Verdampfung und Kondensation. Fasern sind schwarz, Bindemittel grau.",
+    "water": "Unten links liegt das Einzugsgebiet des Yuqiao-Stausees. Parameter und Zeitreihen zu Wasserflüssen und Wetter gehen in die Module GLM, FABM und AED ein. Unten rechts stehen die Ergebnisse: Zeitreihen nach Tiefe und Eigenschaften des Sees.",
+    "energy": "Die grüne Kurve zeigt Schwankungen der Wind- und Solarstromerzeugung. Strom fließt direkt ins Netz oder erzeugt durch Elektrolyse Wasserstoff, der gespeichert und später in einer Brennstoffzelle genutzt wird. Unten führt der Weg von Wasser- und Wärmebildern über Material- und Systemmodelle zur experimentellen Prüfung."
+  },
   "common": {
     "actions": {
       "exploreTracks": "Tracks ansehen",

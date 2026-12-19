@@ -61,6 +61,113 @@
   background: var(--color-accent);
 }
 
+/* 研究图保留完整比例，窄屏可在独立视窗中平移。 */
+a[data-figure] {
+  position: relative;
+  display: block;
+  min-width: 0;
+  cursor: zoom-in;
+}
+a[data-figure]::after {
+  content: "";
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  width: 36px;
+  height: 36px;
+  background: white url("/assets/icons/lucide/expand.svg") no-repeat center / 18px;
+  border-radius: 50%;
+  border: 1px solid var(--color-line);
+  box-shadow: 0 2px 6px #101a341c;
+}
+a[data-figure]:is(:focus-visible, :hover)::after { border-color: var(--color-accent); }
+/* 示意图边缘也有图例，给放大标记留出独立位置。 */
+:is(.energy-diagram, .transfer-case) a[data-figure] { padding-top: 40px; }
+:is(.energy-diagram, .transfer-case) a[data-figure]::after { top: 0; right: 0; }
+.research-feature a[data-figure]:not([data-figure="setup"]) img {
+  padding-block: 42px 0;
+}
+html:has(.figure-viewer[open]) { overflow: hidden; }
+.figure-viewer {
+  width: min(1120px, 94vw);
+  height: min(960px, 92dvh);
+  max-width: 100%;
+  max-height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  color: var(--color-text);
+  background: white;
+}
+.figure-viewer[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+.figure-viewer::backdrop { background: rgb(9 17 38 / 78%); }
+.figure-toolbar, .figure-toolbar > div, .figure-notes {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.figure-toolbar { padding: 8px var(--space-3); border-bottom: 1px solid var(--color-line); }
+.figure-toolbar h2 { font-size: 1.15rem; line-height: 1.35; letter-spacing: 0; overflow-wrap: anywhere; }
+.figure-toolbar > div { gap: 2px; }
+.figure-toolbar button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+}
+.figure-toolbar button:disabled { opacity: 0.35; cursor: default; }
+.figure-toolbar button:enabled:hover { background: var(--color-accent-soft); }
+.figure-toolbar output { min-width: 5ch; text-align: center; font-variant-numeric: tabular-nums; }
+.figure-window {
+  container-type: size;
+  display: flex;
+  overflow: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+  min-width: 0;
+}
+.figure-window:focus-visible { outline: 3px solid var(--color-accent); outline-offset: -3px; }
+.figure-window img {
+  transition-property: none;
+  margin: auto;
+  flex: none;
+  width: calc(100% * var(--zoom, 1));
+  width: calc(min(100cqw, 100cqh * var(--ratio, 1)) * var(--zoom, 1));
+  height: auto;
+  max-width: none;
+  user-select: none;
+}
+.figure-viewer:has([data-action="zoomOut"]:enabled) .figure-window img { cursor: grab; }
+.figure-notes {
+  padding: var(--space-3);
+  border-top: 1px solid var(--color-line);
+  background: var(--color-bg);
+  font-size: var(--small);
+  max-height: 30dvh;
+  overflow: auto;
+}
+.figure-notes a { margin: 0; white-space: nowrap; color: var(--color-accent); }
+@media (max-width: 720px) {
+  .figure-viewer { width: 100%; height: min(100dvh, 86vw + 19rem); }
+  .figure-notes { max-height: 39dvh; }
+  .figure-toolbar, .figure-notes { flex-direction: column; align-items: stretch; gap: 4px; }
+  .figure-toolbar h2 { font-size: 1rem; }
+  .figure-toolbar [data-action="close"] { margin-left: auto; }
+}
+@media (max-height: 480px) {
+  .figure-viewer { height: 100dvh; }
+  .figure-toolbar { padding-block: 4px; }
+  .figure-toolbar h2 { position: absolute; clip-path: inset(50%); }
+  .figure-notes { display: block; padding-block: 8px; }
+}
+
 .research-feature figure {
   margin: 0;
   display: grid;
