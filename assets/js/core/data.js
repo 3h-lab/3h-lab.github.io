@@ -8,8 +8,8 @@ export const DATA_SOURCES = {
       talks: "/data/public/talks.json?v=events-17",
       news: "/data/public/news.json?v=events-17",
       publications: "/data/public/publications.json?v=catalog-16",
-      resources: "/data/public/resources.json",
-      heritageLibrary: "/data/public/heritage-library.json",
+      resources: "/data/public/resources.json?v=goals-18",
+      heritageLibrary: "/data/public/heritage-library.json?v=goals-18",
       logos: "/data/public/logos.json"
     },
     googleSheet: {

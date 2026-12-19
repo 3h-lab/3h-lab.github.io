@@ -12,7 +12,7 @@ History 的研究经历由 pages/research-path.js 提供统一顺序、年份、
 - search、404 提供找回路径；access → dashboard 为公开阅读工作台，非身份验证。资料直接链接站内来源，标签页会话存储只存收藏标识，退出清除。检索词保留在页面历史状态，不加入网址。
 
 ## 专题
-四份 locales 中的 sdg.questions 按目标编号维护研究设计；HOME_SDG_ITEMS 定义目标标题、主题和站内去向，供首页、专题与搜索共用。17 个目标独立于 16 张首页照片，照片不代表项目经历。专题的机构链接用于说明目标背景，并非本平台建议指标的数据出处。
+四份 locales 中的 sdg.questions 维护研究设计；pages/goals.js 定义 17 项标题、编号、对照文件和路径，首页、专题与搜索按需加载。只有专题读取 pages/sdg.js 和 locales/sdg/{语言}.json 的范围与指标简述，补充数据不可用时仍显示基础设计、目标链接和目录。搜索支持完整指标编号。
 
 ## 当前实现
-HTML 的 data-page 交给 assets/js/app.js；公共框架在 core/framework.js，首页、论文与工作台按需加载 pages 模块。首页案例由 home.hero 与 pages/home.js 配对，第一项同步维护 index.html 的英文静态内容。HOME_SDG_ITEMS 仅提供首页问题索引、专题和搜索的目标名与路径，研究设计来自 sdg.questions。首页时间线与 History 共用 researchPath。搜索依赖七类集合，未包含全部页面。History 的专利文献取自 heritage-library；水传输精选复用 publications 中 collection 为 fuel-cell-water 的条目。搜索直达 publications.html#pub-XXX，保持编号稳定。
+HTML 的 data-page 交给 assets/js/app.js；公共框架在 core/framework.js，首页、论文与工作台按需加载 pages 模块。首页案例由 home.hero 与 pages/home.js 配对，第一项同步维护 index.html 的英文静态内容。首页时间线与 History 共用 researchPath。搜索依赖八类集合，未包含全部页面。History 的专利文献取自 heritage-library；水传输精选复用 publications 中 collection 为 fuel-cell-water 的条目。搜索直达 publications.html#pub-XXX，保持编号稳定。专利记录通过 ?records=patent#公开号 定位，荣誉使用独立的 honors 参数。

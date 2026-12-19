@@ -1,5 +1,33 @@
 [
   {
+    "id": "resource-6",
+    "href": "/publications.html",
+    "type": {
+      "zh": "目录",
+      "en": "Catalogue",
+      "fr": "Catalogue",
+      "de": "Verzeichnis"
+    },
+    "title": {
+      "zh": "期刊论文与会议论文",
+      "en": "Journal and conference papers",
+      "fr": "Articles de revues et de conférences",
+      "de": "Zeitschriften- und Konferenzbeiträge"
+    },
+    "description": {
+      "zh": "按研究主题和年份筛选，核对作者顺序、卷页和 DOI，复制英文引用。",
+      "en": "Filter by topic and year, check authors, volume, pages and DOI, or copy a citation.",
+      "fr": "Filtrer par sujet et année, vérifier auteurs, volume, pages et DOI ou copier une référence.",
+      "de": "Nach Thema und Jahr filtern, Autoren, Band, Seiten und DOI prüfen oder Literaturangaben kopieren."
+    },
+    "action": {
+      "zh": "查看全部论文",
+      "en": "Open the catalogue",
+      "fr": "Ouvrir le catalogue",
+      "de": "Zum Verzeichnis"
+    }
+  },
+  {
     "id": "resource-1",
     "href": "/publications.html?collection=fuel-cell-water",
     "type": {
@@ -19,11 +47,17 @@
       "en": "Browse five studies by author, year and journal.",
       "fr": "Cinq études avec auteurs, année et revue.",
       "de": "Fünf Studien mit Autoren, Jahr und Fachzeitschrift."
+    },
+    "action": {
+      "zh": "查看专题论文",
+      "en": "Browse the collection",
+      "fr": "Voir la sélection",
+      "de": "Zur Artikelauswahl"
     }
   },
   {
     "id": "resource-2",
-    "href": "/history.html#history-library",
+    "href": "/history.html?records=patent#history-library",
     "type": {
       "zh": "文献",
       "en": "Records",
@@ -41,11 +75,17 @@
       "en": "Find patent documents for magnetic separators and produce washers.",
       "fr": "Consulter les brevets sur le tri magnétique et le lavage des fruits et légumes.",
       "de": "Patentschriften zu Magnetabscheidern und Reinigungsgeräten für Obst und Gemüse."
+    },
+    "action": {
+      "zh": "查看专利文献",
+      "en": "Find patent records",
+      "fr": "Voir les brevets",
+      "de": "Zu den Patentschriften"
     }
   },
   {
     "id": "resource-3",
-    "href": "/history.html#history-founder",
+    "href": "/history.html#history-path",
     "type": {
       "zh": "简介",
       "en": "Profile",
@@ -63,6 +103,12 @@
       "en": "A timeline from materials research to industrial applications.",
       "fr": "Des matériaux aux applications industrielles.",
       "de": "Von der Materialforschung zur industriellen Anwendung."
+    },
+    "action": {
+      "zh": "查看研究路径",
+      "en": "Follow the timeline",
+      "fr": "Voir le parcours",
+      "de": "Zum Werdegang"
     }
   },
   {
@@ -85,6 +131,12 @@
       "en": "Find topics and related material by event and year.",
       "fr": "Sujets et ressources par événement et année.",
       "de": "Themen und Materialien nach Veranstaltung und Jahr."
+    },
+    "action": {
+      "zh": "查看演讲记录",
+      "en": "Explore talks",
+      "fr": "Voir les interventions",
+      "de": "Zu den Vorträgen"
     }
   },
   {
@@ -107,6 +159,47 @@
       "en": "Distinguish published work, transfer cases and proposed tests.",
       "fr": "Distinguer travaux publiés, transferts et essais proposés.",
       "de": "Publizierte Studien, Transferfälle und geplante Tests unterscheiden."
+    },
+    "action": {
+      "zh": "查看研究设计",
+      "en": "Explore study designs",
+      "fr": "Voir les protocoles",
+      "de": "Zu den Studiendesigns"
+    }
+  },
+  {
+    "id": "resource-7",
+    "href": "/index.html#home-sdg",
+    "type": {
+      "zh": "指标",
+      "en": "Indicators",
+      "fr": "Indicateurs",
+      "de": "Indikatoren"
+    },
+    "title": {
+      "zh": "可持续发展目标与研究设计",
+      "en": "Sustainable Development Goals and study designs",
+      "fr": "Objectifs de développement durable et protocoles",
+      "de": "Nachhaltigkeitsziele und Studiendesigns"
+    },
+    "description": {
+      "zh": "17 个问题分别列出建议指标、研究范围与局限。联合国统计司的指标定义供对照，不是这些研究的实测数据。",
+      "en": "Explore proposed measures, scope and limits for 17 questions. The UN definitions are references, not observations from these studies.",
+      "fr": "Pour 17 questions, comparer les mesures proposées, leur périmètre et leurs limites. Les définitions de l’ONU ne constituent pas des résultats.",
+      "de": "Für 17 Fragen werden Messgrößen, Geltungsbereich und Grenzen vorgeschlagen. Die UN-Definitionen dienen zum Vergleich und sind keine Messdaten."
+    },
+    "reference": "https://unstats.un.org/sdgs/metadata/",
+    "referenceLabel": {
+      "zh": "联合国指标元数据",
+      "en": "UN metadata repository",
+      "fr": "Métadonnées de l’ONU",
+      "de": "UN-Metadaten"
+    },
+    "action": {
+      "zh": "浏览 17 个问题",
+      "en": "Browse 17 questions",
+      "fr": "Voir les 17 questions",
+      "de": "Zu den 17 Fragen"
     }
   }
 ]

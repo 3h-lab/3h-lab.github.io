@@ -1,9 +1,9 @@
 import { bindNavigation } from "./core/navigation.js";
 import { applyLocaleToDom, getSupportedLanguages, loadLocale, resolveInitialLanguage, setLanguage, translate } from "/assets/js/i18n.js";
 import { readPreview } from "/assets/js/auth.js?v=preview-13";
-import { loadAllData, loadDataKeys } from "/assets/js/core/data.js?v=events-17";
+import { getJson, loadAllData, loadDataKeys } from "/assets/js/core/data.js?v=goals-18";
 import { renderSiteFrame } from "/assets/js/core/framework.js";
-import { renderHistoryRecords } from "/assets/js/pages/history-records.js";
+import { renderHistoryRecords } from "/assets/js/pages/history-records.js?v=goals-18";
 import { renderResearchPath, researchPath } from "/assets/js/pages/research-path.js";
 
 const DEFAULT_ORG_LOGOS = [
@@ -18,26 +18,6 @@ const DEFAULT_ORG_LOGOS = [
   { src: "/assets/img/org_logo/unece.jpg", alt: "UNECE", shape: "square" },
   { src: "/assets/img/org_logo/unfccc.png", alt: "UNFCCC", shape: "square" },
   { src: "/assets/img/org_logo/ur1.png", alt: "University of Rennes 1", shape: "wide" },
-];
-
-const HOME_SDG_ITEMS = [
-  {"id":"01","href":"/sdg/1.html","pillarHref":"/history.html","zh":"无贫穷","en":"No Poverty","fr":"Pas de pauvreté","de":"Keine Armut"},
-  {"id":"02","href":"/sdg/2.html","pillarHref":"/history.html","zh":"零饥饿","en":"Zero Hunger","fr":"Faim zéro","de":"Kein Hunger"},
-  {"id":"03","href":"/sdg/3.html","pillarHref":"/history.html","zh":"良好健康与福祉","en":"Good Health and Well-being","fr":"Bonne santé et bien-être","de":"Gesundheit und Wohlergehen"},
-  {"id":"04","href":"/sdg/4.html","pillarHref":"/history.html","zh":"优质教育","en":"Quality Education","fr":"Éducation de qualité","de":"Hochwertige Bildung"},
-  {"id":"05","href":"/sdg/5.html","pillarHref":"/horizon.html","zh":"性别平等","en":"Gender Equality","fr":"Égalité entre les sexes","de":"Geschlechtergleichheit"},
-  {"id":"06","href":"/sdg/6.html","pillarHref":"/history.html","zh":"清洁饮水和卫生设施","en":"Clean Water and Sanitation","fr":"Eau propre et assainissement","de":"Sauberes Wasser und Sanitärversorgung"},
-  {"id":"07","href":"/sdg/7.html","pillarHref":"/hedge.html","zh":"经济适用的清洁能源","en":"Affordable and Clean Energy","fr":"Énergie propre et d’un coût abordable","de":"Bezahlbare und saubere Energie"},
-  {"id":"08","href":"/sdg/8.html","pillarHref":"/hedge.html","zh":"体面工作和经济增长","en":"Decent Work and Economic Growth","fr":"Travail décent et croissance économique","de":"Menschenwürdige Arbeit und Wirtschaftswachstum"},
-  {"id":"09","href":"/sdg/9.html","pillarHref":"/hedge.html","zh":"产业、创新和基础设施","en":"Industry, Innovation and Infrastructure","fr":"Industrie, innovation et infrastructure","de":"Industrie, Innovation und Infrastruktur"},
-  {"id":"10","href":"/sdg/10.html","pillarHref":"/horizon.html","zh":"减少不平等","en":"Reduced Inequalities","fr":"Inégalités réduites","de":"Weniger Ungleichheiten"},
-  {"id":"11","href":"/sdg/11.html","pillarHref":"/hedge.html","zh":"可持续城市和社区","en":"Sustainable Cities and Communities","fr":"Villes et communautés durables","de":"Nachhaltige Städte und Gemeinden"},
-  {"id":"12","href":"/sdg/12.html","pillarHref":"/hedge.html","zh":"负责任消费和生产","en":"Responsible Consumption and Production","fr":"Consommation et production responsables","de":"Nachhaltige Konsum- und Produktionsmuster"},
-  {"id":"13","href":"/sdg/13.html","pillarHref":"/horizon.html","zh":"气候行动","en":"Climate Action","fr":"Mesures relatives à la lutte contre les changements climatiques","de":"Maßnahmen zum Klimaschutz"},
-  {"id":"14","href":"/sdg/14.html","pillarHref":"/horizon.html","zh":"水下生物","en":"Life Below Water","fr":"Vie aquatique","de":"Leben unter Wasser"},
-  {"id":"15","href":"/sdg/15.html","pillarHref":"/horizon.html","zh":"陆地生物","en":"Life on Land","fr":"Vie terrestre","de":"Leben an Land"},
-  {"id":"16","href":"/sdg/16.html","pillarHref":"/horizon.html","zh":"和平、正义与强大机构","en":"Peace, Justice and Strong Institutions","fr":"Paix, justice et institutions efficaces","de":"Frieden, Gerechtigkeit und starke Institutionen"},
-  {"id":"17","href":"/sdg/17.html","pillarHref":"/horizon.html","zh":"促进目标实现的伙伴关系","en":"Partnerships for the Goals","fr":"Partenariats pour la réalisation des objectifs","de":"Partnerschaften zur Erreichung der Ziele"}
 ];
 
 function buildRegionFlag(source) {
@@ -571,63 +551,6 @@ function renderHomeSpotlight(locale) {
       }
     });
   });
-}
-
-function renderSdgPost(locale, currentLang = "en") {
-  const target = document.querySelector('[data-render="sdg-post"]');
-  if (!target) return;
-
-  const localeKey = ["zh", "en", "fr", "de"].includes(currentLang) ? currentLang : "zh";
-  const ui = locale.sdg;
-  const number = Number(document.body.dataset.sdgId);
-  const item = HOME_SDG_ITEMS[number - 1];
-  const title = item[localeKey];
-  const { question, metric, method } = ui.questions[number];
-  const links = HOME_SDG_ITEMS.map(goal => `
-    <a href="${goal.href}" aria-label="${goal.id} · ${goal[localeKey]}"
-       ${goal === item ? 'aria-current="page"' : ""}>${goal.id}</a>`).join("");
-
-  document.title = `${title} | 3H Lab`;
-
-  target.innerHTML = `
-    <section class="sdg-post__hero">
-      <div class="container">
-        <div class="sdg-post__hero-grid">
-        <div class="sdg-post__hero-copy">
-          <div class="sdg-post__goal">
-            <span class="sdg-post__goal-code">SDG ${item.id}</span>
-            <img class="sdg-post__goal-logo" src="/assets/img/sdg_logo/sdg${number}.png" alt="" width="80" height="80" />
-          </div>
-          <h1 class="sdg-post__title">${title}</h1>
-          <p class="sdg-post__subtitle">${question}</p>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section class="section section--compact container sdg-research">
-      <div class="sdg-post__body">
-        <article class="sdg-post__story">
-          <h2>${ui.topic}</h2>
-          <p class="sdg-post__lead">${ui.note}</p>
-          <div class="sdg-post__sections">
-            ${[[ui.measure, metric], [ui.limits, method]].map(([label, text], index) => `
-              <div class="sdg-post__section-row">
-                <span class="sdg-post__section-index">0${index + 1}</span>
-                <div><h3>${label}</h3><p>${text}</p></div>
-              </div>`).join("")}
-          </div>
-        </article>
-        <aside class="sdg-post__aside">
-          <a class="research-link" href="https://sdgs.un.org/goals/goal${number}">${ui.source} · SDG ${number}</a>
-          <a class="research-link" href="${item.pillarHref}">${ui.related} · ${item.pillarHref.slice(1,-5).toUpperCase()}</a>
-          <nav aria-label="${ui.all}">
-            <h2>${ui.all}</h2>
-            <div class="sdg-index">${links}</div>
-          </nav>
-        </aside>
-      </div>
-    </section>
-  `;
 }
 
 function renderFocus(locale) {
@@ -1444,7 +1367,7 @@ function renderNewsPage(data, locale, currentLang) {
   window.addEventListener("hashchange", revealEntry);
 }
 
-function buildSearchIndex(data, locale, currentLang, team) {
+function buildSearchIndex(data, locale, currentLang, team, goals) {
   const items = [];
   const pushEntry = (type, title, summary, href, keywords = "") => {
     if (!title) return;
@@ -1478,9 +1401,9 @@ function buildSearchIndex(data, locale, currentLang, team) {
   pushEntry("news", translate(locale, "news.hero.title"), translate(locale, "news.hero.summary"), "/news.html");
   pushEntry("publication", translate(locale, "publications.hero.title"), translate(locale, "publications.hero.summary"), "/publications.html");
 
-  for (const goal of HOME_SDG_ITEMS) {
+  for (const goal of goals) {
     const { question, metric } = locale.sdg.questions[Number(goal.id)];
-    pushEntry("sdg", `SDG ${goal.id} · ${goal[currentLang]}`, `${question} ${metric}`, goal.href);
+    pushEntry("sdg", `SDG ${goal.id} · ${goal[currentLang]}`, `${question} ${metric}`, goal.href, `${goal.indicator} ${locale.sdg.questions[Number(goal.id)].method}`);
   }
   for (const page of ["hedge", "horizon"]) {
     for (const brief of locale[page].sections) {
@@ -1507,6 +1430,10 @@ function buildSearchIndex(data, locale, currentLang, team) {
   (data.resources || []).forEach((item) => {
     pushEntry("library", textFor(item, currentLang, "title"), textFor(item, currentLang, "description"), `/library.html#${item.id}`);
   });
+  for (const patent of data.heritageLibrary || []) {
+    pushEntry("history", patent.title[currentLang], `${locale.history.library.filters.patent} · ${patent.id}`,
+      `/history.html?records=patent#${patent.id}`, `${patent.title.zh} ${patent.title.en}`);
+  }
   (data.talks || []).forEach((item) => {
     pushEntry("talk", textFor(item, currentLang, "title"), textFor(item, currentLang, "location"), `/talks.html#${item.id}`, `${item.date} ${textFor(item, currentLang, "category")} ${item.title.en}`);
   });
@@ -1522,13 +1449,13 @@ function buildSearchIndex(data, locale, currentLang, team) {
   return items;
 }
 
-function renderSearchPage(data, locale, currentLang, team) {
+function renderSearchPage(data, locale, currentLang, team, goals) {
   const target = document.querySelector('[data-render="search-page"]');
   if (!target) return;
 
   const labels = translate(locale, "search", {});
   const typeLabels = { ...labels.types, sdg: "SDG" };
-  const index = buildSearchIndex(data, locale, currentLang, team);
+  const index = buildSearchIndex(data, locale, currentLang, team, goals);
   const types = [...new Set(index.map((item) => item.type))];
   const params = new URLSearchParams(window.location.search);
   const initialQuery = params.get("q") || "";
@@ -1580,6 +1507,7 @@ function renderSearchPage(data, locale, currentLang, team) {
   const renderList = () => {
     const query = String(input?.value || "").trim();
     const keyword = query.toLowerCase().replace(/^sdg\s*0?([1-9]|1[0-7])$/, (_, n) => "sdg " + n.padStart(2, "0"));
+    const indicator = goals.find(goal => goal.indicator === keyword);
     updateQueryString(query);
     reset.hidden = !query && activeType === "all";
     tabs.forEach(tab => {
@@ -1590,6 +1518,7 @@ function renderSearchPage(data, locale, currentLang, team) {
     let filtered = index.filter((item) => {
       const haystack = `${item.title} ${item.summary} ${item.keywords || ""} ${typeLabels[item.type] || item.type}`.toLowerCase();
       if (activeType !== "all" && item.type !== activeType) return false;
+      if (indicator) return item.type === "sdg" && item.href === indicator.href;
       if (keyword && !haystack.includes(keyword)) return false;
       return true;
     });
@@ -1676,7 +1605,7 @@ const PAGE_DATA_DEPENDENCIES = {
   news: ["news"],
   talks: ["talks"],
   dashboard: ["resources", "notes", "talks", "news"],
-  search: ["tracks", "experiments", "notes", "resources", "talks", "news", "publications"]
+  search: ["tracks", "experiments", "notes", "resources", "talks", "news", "publications", "heritageLibrary"]
 };
 
 function getCurrentPageKey() {
@@ -1702,11 +1631,15 @@ async function main() {
   const teamData = showTeam || pageKey === "search"
     ? import("./pages/team-models.js").then(module => module.loadTeamModels(currentLang))
     : null;
-  const [locale, data, team, teamPage, preview, home, publications] = await Promise.all([
+  const showGoal = pageKey === "sdg" || pageKey === "all";
+  const [locale, data, team, teamPage, preview, home, publications, catalog, sdg, context] = await Promise.all([
     loadLocale(currentLang), dataPromise, teamData, showTeam ? import("./pages/team.js") : null,
     ["access", "dashboard", "all"].includes(pageKey) ? import("./pages/dashboard.js?v=preview-13") : null,
     ["home", "all"].includes(pageKey) ? import("./pages/home.js?v=research-15") : null,
-    ["publications", "all"].includes(pageKey) ? import("./pages/publications.js") : null
+    ["publications", "all"].includes(pageKey) ? import("./pages/publications.js") : null,
+    showGoal || ["home", "search"].includes(pageKey) ? import("./pages/goals.js") : null,
+    showGoal ? import("./pages/sdg.js") : null,
+    showGoal ? getJson(`/locales/sdg/${currentLang}.json?v=goals-18`).catch(() => null) : null
   ]);
 
   runRenderStep("site-frame", () =>
@@ -1726,7 +1659,7 @@ async function main() {
       locale,
       currentLang,
       data,
-      goals: HOME_SDG_ITEMS,
+      goals: catalog.goals,
       renderFocus,
       renderHomeSpotlight,
       renderPathway,
@@ -1734,7 +1667,7 @@ async function main() {
       initDeferredHomeCollaboration,
       renderHomeNews
     }),
-    sdg: () => renderSdgPost(locale, currentLang),
+    sdg: () => sdg.renderSdgPost(locale, currentLang, catalog.goals, context),
     about: () => renderAbout(locale),
     team: () => teamPage.renderTeam(locale.team, team, teamOrgIcon),
     tracks: () => renderTracksPage(data, locale, currentLang),
@@ -1743,7 +1676,7 @@ async function main() {
     library: () => renderEditorialList('[data-render="library-page"]', data.resources, currentLang),
     news: () => renderNewsPage(data, locale, currentLang),
     publications: () => publications.renderPublicationsPage(data.publications, locale.publications, currentLang, searchIconMarkup()),
-    search: () => renderSearchPage(data, locale, currentLang, team),
+    search: () => renderSearchPage(data, locale, currentLang, team, catalog.goals),
     talks: () => renderEditorialList('[data-render="talks-page"]', data.talks, currentLang),
     access: () => preview.renderAccess(locale),
     dashboard: () => preview.renderDashboard(data, locale, currentLang),

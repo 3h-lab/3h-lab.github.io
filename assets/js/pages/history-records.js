@@ -26,11 +26,22 @@ function filterRecords(container, labels, records, markup) {
     }
     list.innerHTML = records.filter(record => key === "all" || record.kind === key).map(markup).join("");
   };
+  const parameter = container.id === "history-library" ? "records" : "honors";
+  const url = new URL(location.href);
+  const target = records.find(item => item.id && "#" + item.id === url.hash);
+  const initial = url.searchParams.get(parameter);
+  select(target?.kind || (Object.hasOwn(labels, initial) ? initial : "all"));
   toolbar.onclick = event => {
     const button = event.target.closest("button");
-    if (button) select(button.dataset.libFilter);
+    if (!button) return;
+    const key = button.dataset.libFilter;
+    const next = new URL(location.href);
+    if (key === "all") next.searchParams.delete(parameter);
+    else next.searchParams.set(parameter, key);
+    if (records.some(item => item.id && "#" + item.id === next.hash)) next.hash = container.id;
+    history.replaceState(history.state, "", next);
+    select(key);
   };
-  select("all");
 }
 
 export function renderHistoryRecords(data, copy, lang) {
@@ -42,9 +53,9 @@ export function renderHistoryRecords(data, copy, lang) {
     .map(item => ({ ...item, kind: "publication", meta: item.date + " · " + item.venue.en }));
   const patents = data.heritageLibrary.map(item => ({ ...item, kind: "patent", meta: item.id }));
   filterRecords(library, filters, [...papers, ...patents], item => `
-    <article class="record-row">
+    <article class="record-row" id="${item.id}">
       <span>${filters[item.kind]}</span>
-      <h3><a href="${item.link}">${item.title[lang] || item.title.en}</a></h3>
+      <h3><a href="${item.kind === "patent" && lang === "zh" ? item.link.replace(/\/en$/, "/zh") : item.link}">${item.title[lang] || item.title.en}</a></h3>
       <small>${item.meta}</small>
     </article>`);
 

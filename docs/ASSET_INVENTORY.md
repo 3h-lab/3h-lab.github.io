@@ -1,5 +1,27 @@
 # 素材台账
 
+## 第十八轮：资料与指标
+三份公开文献按 [CN102441489B](https://patents.google.com/patent/CN102441489B/zh)、[CN102441490A](https://patents.google.com/patent/CN102441490A/zh)、[CN202311136U](https://patents.google.com/patent/CN202311136U/zh) 核对中文题名和徐泓的发明人署名。其他语种用简译，不判断权属或法律状态。
+
+[联合国统计司目录](https://unstats.un.org/sdgs/metadata/) 用于核准编号和对照概念。以下为简述，完整定义、分组和版本以对应文件为准；不是研究设计所需的原始观测数据，也不代表联合国认可。研究范围和方法由本站提出。
+- [1.2.1](https://unstats.un.org/sdgs/metadata/files/Metadata-01-02-01.pdf)：国家贫困线以下人口比例
+- [2.4.1](https://unstats.un.org/sdgs/metadata/files/Metadata-02-04-01.pdf)：采用可持续生产方式的农业用地比例
+- [3.9.1](https://unstats.un.org/sdgs/metadata/files/Metadata-03-09-01.pdf)：室内外空气污染所致死亡率
+- [4.3.1](https://unstats.un.org/sdgs/metadata/files/Metadata-04-03-01.pdf)：过去一年参加教育或培训的比例
+- [5.5.2](https://unstats.un.org/sdgs/metadata/files/Metadata-05-05-02.pdf)：管理岗位中的女性比例
+- [6.4.2](https://unstats.un.org/sdgs/metadata/files/Metadata-06-04-02.pdf)：淡水取水量相对于可用淡水资源的比例
+- [7.1.1](https://unstats.un.org/sdgs/metadata/files/Metadata-07-01-01.pdf)：可获得电力的人口比例
+- [8.5.2](https://unstats.un.org/sdgs/metadata/files/Metadata-08-05-02.pdf)：失业率
+- [9.5.1](https://unstats.un.org/sdgs/metadata/files/Metadata-09-05-01.pdf)：研发支出占国内生产总值的比例
+- [10.2.1](https://unstats.un.org/sdgs/metadata/files/Metadata-10-02-01.pdf)：收入不足中位数一半的人口比例
+- [11.2.1](https://unstats.un.org/sdgs/metadata/files/Metadata-11-02-01.pdf)：可方便使用公共交通的人口比例
+- [12.5.1](https://unstats.un.org/sdgs/metadata/files/Metadata-12-05-01.pdf)：全国回收率与回收吨数
+- [13.2.2](https://unstats.un.org/sdgs/metadata/files/Metadata-13-02-02.pdf)：年度温室气体排放总量
+- [14.1.1](https://unstats.un.org/sdgs/metadata/files/Metadata-14-01-01.pdf)：沿海富营养化指数与塑料碎片密度
+- [15.3.1](https://unstats.un.org/sdgs/metadata/files/Metadata-15-03-01.pdf)：退化土地占土地总面积的比例
+- [16.10.2](https://unstats.un.org/sdgs/metadata/files/Metadata-16-10-02.pdf)：制定并落实信息公开保障的国家数量
+- [17.7.1](https://unstats.un.org/sdgs/metadata/files/Metadata-17-07-01.pdf)：促进环境友好技术开发和转移等活动的资金总额
+
 ## 第十七轮：活动和演讲
 记录日期、个人身份沿用第六轮个人站来源。活动时间可能跨日，例如能源周为 9 月 29 日至 10 月 2 日，10 月 1 日是个人记录日期。国际能源署第 31 期课程正文明确为线上，覆盖旧地址提示，不再显示法国国旗。活动问题为编辑提炼，不作为主办方或当事人原话。演讲角色依据 DrHeliosXu.github.io/cn-research.html:846、895、937 及 DrHongXu.github.io/en-1p.html:1165–1167。2023 年为分会场主持，非大会主持。2024 年仅列会议名；主办方页面证明场合而非个人发言，不推断报告标题或录音。2019 年报告英文名按 Crossref 会议摘要还原。
 
