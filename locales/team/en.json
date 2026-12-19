@@ -1,0 +1,393 @@
+{
+  "tabs": "Governance models",
+  "metrics": "Simulated metrics",
+  "active": "Active roles",
+  "tokens": "Token efficiency",
+  "steps": "Decision steps",
+  "feedback": "Feedback efficiency",
+  "time": "Duration",
+  "model": "Model",
+  "empty": "Unassigned",
+  "ready": "Ready",
+  "idle": "Idle",
+  "weight": "Weight",
+  "duties": "Duties",
+  "china": "China",
+  "chinaTitle": "Three departments, six ministries",
+  "chinaEra": "Tang dynasty · Kaiyuan era",
+  "chinaMotto": "Review before execution",
+  "chinaBody": "One department drafts, a second can return the draft, and a third assigns approved work to six ministries. This suits repeatable tasks, but repeated reviews can delay delivery.",
+  "rome": "Rome",
+  "romeTitle": "Mixed republic",
+  "romeEra": "Late Roman Republic",
+  "romeMotto": "Independent checks",
+  "romeBody": "Two consuls draft independently. The Senate compares evidence and the tribune can veto a proposal. This helps review high-risk decisions, but shared sources can lead both reports astray.",
+  "greece": "Greece",
+  "greeceTitle": "Rotating council",
+  "greeceEra": "Athens · Age of Pericles",
+  "greeceMotto": "Open debate",
+  "greeceBody": "Four specialists challenge ideas on a shared board. A rotating chair synthesises proposals and a monitor isolates faulty nodes. This helps uncover alternatives, but agreement is not evidence.",
+  "egypt": "Egypt",
+  "egyptTitle": "Central authority",
+  "egyptEra": "New Kingdom",
+  "egyptMotto": "One rule set",
+  "egyptBody": "The pharaoh sets the rules. The vizier delegates tasks and each level reports back. This suits checks against a fixed policy, but one error in the central rules can affect every role.",
+  "draft": "Secretariat",
+  "draftSub": "Drafting",
+  "review": "Chancellery",
+  "reviewSub": "Review and return",
+  "execute": "State affairs",
+  "executeSub": "Execution",
+  "left": "Left deputy",
+  "right": "Right deputy",
+  "consuls": "Consuls",
+  "consulsSub": "Parallel drafts",
+  "senate": "Senate",
+  "senateSub": "Risk review",
+  "tribune": "Tribune",
+  "tribuneSub": "Veto",
+  "veto": "Veto power",
+  "vetoText": "Stop a proposal or request another review",
+  "reserve": "Reserve offices",
+  "citizens": "Assembly",
+  "board": "Shared board",
+  "boardText": "Post / Cite / Challenge / Extend",
+  "council": "Deliberation",
+  "oversight": "Oversight",
+  "optional": "Optional",
+  "agenda": "Agenda",
+  "agendaBody": "Merge duplicates and identify key terms",
+  "pool": "Proposals",
+  "poolBody": "Collect, classify and rank",
+  "vote": "Votes",
+  "voteBody": "Measure agreement and flag disputes",
+  "result": "Outcome",
+  "resultBody": "Summarise three arguments and next steps",
+  "proposals": "Proposals",
+  "agreement": "Agreement",
+  "conflicts": "Disputes",
+  "accepted": "Agreed points",
+  "round": "Round",
+  "tier1": "Tier 1",
+  "tier1Sub": "Final review",
+  "tier2": "Tier 2",
+  "tier2Sub": "Coordination",
+  "tier3": "Tier 3",
+  "tier3Sub": "Execution",
+  "tier4": "Tier 4",
+  "tier4Sub": "Support",
+  "roles": {
+    "chancellor": {
+      "role": "Chancellor",
+      "duties": [
+        "Web search",
+        "Outline",
+        "Slide narrative"
+      ]
+    },
+    "drafter": {
+      "role": "Deputy chancellor",
+      "duties": [
+        "Document search",
+        "Context",
+        "Summaries"
+      ]
+    },
+    "reviewer": {
+      "role": "Chief reviewer",
+      "duties": [
+        "Quality",
+        "Fact checks",
+        "Return drafts"
+      ]
+    },
+    "examiner": {
+      "role": "Examiner",
+      "duties": [
+        "Meaning",
+        "Compliance",
+        "Static review"
+      ]
+    },
+    "director": {
+      "role": "Chief minister",
+      "duties": [
+        "Breakdown",
+        "Routing",
+        "Execution",
+        "Permissions",
+        "Scheduling",
+        "Acceptance"
+      ]
+    },
+    "left": {
+      "role": "Left deputy",
+      "duties": [
+        "Quantification",
+        "Controls",
+        "Formatting"
+      ]
+    },
+    "right": {
+      "role": "Right deputy",
+      "duties": [
+        "Operations",
+        "Safety",
+        "Production"
+      ]
+    },
+    "personnel": {
+      "role": "Personnel",
+      "duties": [
+        "Performance",
+        "Evaluation",
+        "Scheduling"
+      ]
+    },
+    "finance": {
+      "role": "Revenue",
+      "duties": [
+        "Accounts",
+        "Valuation",
+        "Python"
+      ]
+    },
+    "rites": {
+      "role": "Rites",
+      "duties": [
+        "Translation",
+        "Support",
+        "Outreach"
+      ]
+    },
+    "defense": {
+      "role": "Defence",
+      "duties": [
+        "Defence policy",
+        "Capacity",
+        "Estimates"
+      ]
+    },
+    "justice": {
+      "role": "Justice",
+      "duties": [
+        "Prompt safety",
+        "Risk checks",
+        "Safeguards"
+      ]
+    },
+    "works": {
+      "role": "Public works",
+      "duties": [
+        "Slides",
+        "Layout",
+        "Delivery"
+      ]
+    },
+    "consul-a": {
+      "role": "Senior consul A",
+      "duties": [
+        "Independent report",
+        "Investment rating",
+        "Defence"
+      ]
+    },
+    "consul-b": {
+      "role": "Co-consul B",
+      "duties": [
+        "Separate reasoning",
+        "Second report",
+        "Verification"
+      ]
+    },
+    "speaker": {
+      "role": "Senate chair",
+      "duties": [
+        "Long documents",
+        "Historical cycles",
+        "Macro review"
+      ]
+    },
+    "senate": {
+      "role": "Senators",
+      "duties": [
+        "Case comparison",
+        "Perspectives",
+        "Counterpoints"
+      ]
+    },
+    "tribune": {
+      "role": "Tribune of the plebs",
+      "duties": [
+        "User safety",
+        "Risk limits",
+        "Veto"
+      ]
+    },
+    "praetors": {
+      "role": "Praetors",
+      "duties": [
+        "Contracts",
+        "Legal review"
+      ]
+    },
+    "quaestors": {
+      "role": "Quaestors",
+      "duties": [
+        "Costs",
+        "Token limits"
+      ]
+    },
+    "aediles": {
+      "role": "Aediles",
+      "duties": [
+        "RAG cache",
+        "Bandwidth"
+      ]
+    },
+    "quant": {
+      "role": "Quant analyst",
+      "duties": [
+        "Finance",
+        "Python",
+        "Valuation"
+      ]
+    },
+    "geopolitics": {
+      "role": "Geopolitical analyst",
+      "duties": [
+        "Geopolitics",
+        "Defence budget",
+        "Sectors"
+      ]
+    },
+    "design": {
+      "role": "Visual designer",
+      "duties": [
+        "Graphics",
+        "Layout",
+        "Charts"
+      ]
+    },
+    "industry": {
+      "role": "Industrial engineer",
+      "duties": [
+        "Supply chains",
+        "Manufacturing",
+        "Defence capacity"
+      ]
+    },
+    "chair": {
+      "role": "Council chair",
+      "duties": [
+        "Synthesis",
+        "Noise filtering",
+        "Proposal"
+      ]
+    },
+    "archon": {
+      "role": "Archon",
+      "duties": [
+        "Failover",
+        "Isolation",
+        "Monitoring"
+      ]
+    },
+    "jury": {
+      "role": "Jury",
+      "duties": [
+        "Majority vote",
+        "Consistency",
+        "Low-cost review"
+      ]
+    },
+    "generals": {
+      "role": "Ten generals",
+      "duties": [
+        "Stress tests",
+        "Adversarial review",
+        "Emergency control"
+      ]
+    },
+    "pharaoh": {
+      "role": "Pharaoh",
+      "duties": [
+        "Instructions",
+        "Core rules",
+        "Override"
+      ]
+    },
+    "vizier": {
+      "role": "Grand vizier",
+      "duties": [
+        "Coordination",
+        "Fixed workflow",
+        "Dispatch"
+      ]
+    },
+    "priest": {
+      "role": "High priest of Amun",
+      "duties": [
+        "Doctrine",
+        "Restricted sources",
+        "Compliance"
+      ]
+    },
+    "scribe": {
+      "role": "Royal scribe",
+      "duties": [
+        "Data cleaning",
+        "JSON",
+        "Token audit"
+      ]
+    },
+    "deputy": {
+      "role": "Deputy vizier",
+      "duties": [
+        "Web monitoring",
+        "Collection",
+        "Data relay"
+      ]
+    },
+    "governors": {
+      "role": "Nomarchs",
+      "duties": [
+        "Regions",
+        "Edge computing",
+        "Local tasks"
+      ]
+    },
+    "tax": {
+      "role": "Tax scribe",
+      "duties": [
+        "API costs",
+        "Collection",
+        "Statistics"
+      ]
+    },
+    "temple": {
+      "role": "Temple scribe",
+      "duties": [
+        "Cron",
+        "Schedules",
+        "Event log"
+      ]
+    },
+    "guard": {
+      "role": "Commander",
+      "duties": [
+        "Prompts",
+        "Security",
+        "Filtering"
+      ]
+    },
+    "artisan": {
+      "role": "Royal artisan",
+      "duties": [
+        "Interface",
+        "Graphics",
+        "Engineering"
+      ]
+    }
+  }
+}

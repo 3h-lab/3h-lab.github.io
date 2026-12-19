@@ -1,0 +1,393 @@
+{
+  "tabs": "Modèles de gouvernance",
+  "metrics": "Indicateurs simulés",
+  "active": "Postes actifs",
+  "tokens": "Efficacité des jetons",
+  "steps": "Étapes de décision",
+  "feedback": "Efficacité du retour",
+  "time": "Durée",
+  "model": "Modèle",
+  "empty": "Non attribué",
+  "ready": "Prêt",
+  "idle": "Repos",
+  "weight": "Poids",
+  "duties": "Missions",
+  "china": "Chine",
+  "chinaTitle": "Trois départements et six ministères",
+  "chinaEra": "Dynastie Tang · Ère Kaiyuan",
+  "chinaMotto": "Examiner avant d’agir",
+  "chinaBody": "Un département rédige, le deuxième peut renvoyer le texte et le troisième répartit le travail entre six ministères. Les étapes sont prévisibles, mais les retours peuvent retarder la livraison.",
+  "rome": "Rome",
+  "romeTitle": "République mixte",
+  "romeEra": "Fin de la République romaine",
+  "romeMotto": "Contrôles croisés",
+  "romeBody": "Deux consuls rédigent séparément. Le Sénat confronte les preuves et le tribun peut opposer son veto. Ce contrôle est utile pour les décisions sensibles, mais une source commune peut induire les deux consuls en erreur.",
+  "greece": "Grèce",
+  "greeceTitle": "Conseil tournant",
+  "greeceEra": "Athènes · Siècle de Périclès",
+  "greeceMotto": "Débat ouvert",
+  "greeceBody": "Quatre spécialistes débattent sur un tableau commun. La présidence tournante résume les propositions et un contrôleur isole les nœuds défaillants. Le débat ouvre des pistes, mais le consensus ne constitue pas une preuve.",
+  "egypt": "Égypte",
+  "egyptTitle": "Pouvoir central",
+  "egyptEra": "Nouvel Empire",
+  "egyptMotto": "Un cadre unique",
+  "egyptBody": "Le pharaon fixe les règles. Le vizir répartit les tâches et chaque niveau rend compte au supérieur. Ce modèle facilite les contrôles de conformité, mais une règle erronée affecte tous les postes.",
+  "draft": "Secrétariat",
+  "draftSub": "Rédaction",
+  "review": "Chancellerie",
+  "reviewSub": "Examen et renvoi",
+  "execute": "Affaires d’État",
+  "executeSub": "Exécution",
+  "left": "Adjoint gauche",
+  "right": "Adjoint droit",
+  "consuls": "Consuls",
+  "consulsSub": "Rapports parallèles",
+  "senate": "Sénat",
+  "senateSub": "Examen des risques",
+  "tribune": "Tribun",
+  "tribuneSub": "Veto",
+  "veto": "Droit de veto",
+  "vetoText": "Bloquer ou demander un nouvel examen",
+  "reserve": "Postes de réserve",
+  "citizens": "Assemblée",
+  "board": "Tableau commun",
+  "boardText": "Publier / Citer / Réfuter / Compléter",
+  "council": "Délibération",
+  "oversight": "Surveillance",
+  "optional": "Facultatif",
+  "agenda": "Ordre du jour",
+  "agendaBody": "Regrouper les sujets et dégager les mots clés",
+  "pool": "Propositions",
+  "poolBody": "Recueillir, classer et trier",
+  "vote": "Votes",
+  "voteBody": "Mesurer l’accord et signaler les désaccords",
+  "result": "Résultat",
+  "resultBody": "Résumer trois arguments et les suites",
+  "proposals": "Propositions",
+  "agreement": "Accord",
+  "conflicts": "Désaccords",
+  "accepted": "Points retenus",
+  "round": "Tour",
+  "tier1": "Niveau 1",
+  "tier1Sub": "Décision",
+  "tier2": "Niveau 2",
+  "tier2Sub": "Coordination",
+  "tier3": "Niveau 3",
+  "tier3Sub": "Exécution",
+  "tier4": "Niveau 4",
+  "tier4Sub": "Appui",
+  "roles": {
+    "chancellor": {
+      "role": "Chancelier",
+      "duties": [
+        "Recherche web",
+        "Plan",
+        "Fil directeur"
+      ]
+    },
+    "drafter": {
+      "role": "Vice-chancelier",
+      "duties": [
+        "Recherche",
+        "Contexte",
+        "Synthèse"
+      ]
+    },
+    "reviewer": {
+      "role": "Contrôleur général",
+      "duties": [
+        "Qualité",
+        "Vérification",
+        "Renvoi"
+      ]
+    },
+    "examiner": {
+      "role": "Examinateur",
+      "duties": [
+        "Sens",
+        "Conformité",
+        "Relecture"
+      ]
+    },
+    "director": {
+      "role": "Premier ministre",
+      "duties": [
+        "Découpage",
+        "Routage",
+        "Exécution",
+        "Accès",
+        "Planning",
+        "Validation"
+      ]
+    },
+    "left": {
+      "role": "Adjoint gauche",
+      "duties": [
+        "Chiffrage",
+        "Contrôles",
+        "Format"
+      ]
+    },
+    "right": {
+      "role": "Adjoint droit",
+      "duties": [
+        "Opérations",
+        "Sécurité",
+        "Production"
+      ]
+    },
+    "personnel": {
+      "role": "Personnel",
+      "duties": [
+        "Suivi",
+        "Évaluation",
+        "Planning"
+      ]
+    },
+    "finance": {
+      "role": "Finances",
+      "duties": [
+        "Comptes",
+        "Valorisation",
+        "Python"
+      ]
+    },
+    "rites": {
+      "role": "Rites",
+      "duties": [
+        "Traduction",
+        "Appui",
+        "Relations"
+      ]
+    },
+    "defense": {
+      "role": "Défense",
+      "duties": [
+        "Politique",
+        "Capacité",
+        "Estimation"
+      ]
+    },
+    "justice": {
+      "role": "Justice",
+      "duties": [
+        "Consignes",
+        "Risques",
+        "Protection"
+      ]
+    },
+    "works": {
+      "role": "Travaux publics",
+      "duties": [
+        "Diaporama",
+        "Maquette",
+        "Livraison"
+      ]
+    },
+    "consul-a": {
+      "role": "Consul A",
+      "duties": [
+        "Rapport indépendant",
+        "Notation",
+        "Défense"
+      ]
+    },
+    "consul-b": {
+      "role": "Consul B",
+      "duties": [
+        "Analyse distincte",
+        "Second rapport",
+        "Vérification"
+      ]
+    },
+    "speaker": {
+      "role": "Président du Sénat",
+      "duties": [
+        "Textes longs",
+        "Cycles historiques",
+        "Macroéconomie"
+      ]
+    },
+    "senate": {
+      "role": "Sénateurs",
+      "duties": [
+        "Comparaison",
+        "Points de vue",
+        "Objections"
+      ]
+    },
+    "tribune": {
+      "role": "Tribun de la plèbe",
+      "duties": [
+        "Protection",
+        "Seuils de risque",
+        "Veto"
+      ]
+    },
+    "praetors": {
+      "role": "Préteurs",
+      "duties": [
+        "Contrats",
+        "Contrôle juridique"
+      ]
+    },
+    "quaestors": {
+      "role": "Questeurs",
+      "duties": [
+        "Coûts",
+        "Quota de jetons"
+      ]
+    },
+    "aediles": {
+      "role": "Édiles",
+      "duties": [
+        "Cache RAG",
+        "Bande passante"
+      ]
+    },
+    "quant": {
+      "role": "Analyste quantitatif",
+      "duties": [
+        "Finance",
+        "Python",
+        "Valorisation"
+      ]
+    },
+    "geopolitics": {
+      "role": "Géopolitologue",
+      "duties": [
+        "Géopolitique",
+        "Budget militaire",
+        "Secteurs"
+      ]
+    },
+    "design": {
+      "role": "Graphiste",
+      "duties": [
+        "Visuels",
+        "Mise en page",
+        "Graphiques"
+      ]
+    },
+    "industry": {
+      "role": "Ingénieur industriel",
+      "duties": [
+        "Filières",
+        "Production",
+        "Défense"
+      ]
+    },
+    "chair": {
+      "role": "Président du Conseil",
+      "duties": [
+        "Synthèse",
+        "Filtrage",
+        "Proposition"
+      ]
+    },
+    "archon": {
+      "role": "Archonte",
+      "duties": [
+        "Relève",
+        "Exclusion",
+        "Surveillance"
+      ]
+    },
+    "jury": {
+      "role": "Jury",
+      "duties": [
+        "Majorité",
+        "Cohérence",
+        "Examen rapide"
+      ]
+    },
+    "generals": {
+      "role": "Dix stratèges",
+      "duties": [
+        "Stress",
+        "Contradiction",
+        "Urgence"
+      ]
+    },
+    "pharaoh": {
+      "role": "Pharaon",
+      "duties": [
+        "Consignes",
+        "Règles",
+        "Révision"
+      ]
+    },
+    "vizier": {
+      "role": "Grand vizir",
+      "duties": [
+        "Coordination",
+        "Procédure",
+        "Affectation"
+      ]
+    },
+    "priest": {
+      "role": "Grand prêtre d’Amon",
+      "duties": [
+        "Doctrine",
+        "Accès limité",
+        "Conformité"
+      ]
+    },
+    "scribe": {
+      "role": "Scribe royal",
+      "duties": [
+        "Nettoyage",
+        "JSON",
+        "Audit des jetons"
+      ]
+    },
+    "deputy": {
+      "role": "Vizir adjoint",
+      "duties": [
+        "Veille",
+        "Collecte",
+        "Transfert"
+      ]
+    },
+    "governors": {
+      "role": "Nomarques",
+      "duties": [
+        "Régions",
+        "Calcul local",
+        "Exécution"
+      ]
+    },
+    "tax": {
+      "role": "Scribe fiscal",
+      "duties": [
+        "Coût API",
+        "Collecte",
+        "Statistiques"
+      ]
+    },
+    "temple": {
+      "role": "Scribe du temple",
+      "duties": [
+        "Cron",
+        "Calendrier",
+        "Journal"
+      ]
+    },
+    "guard": {
+      "role": "Commandant",
+      "duties": [
+        "Consignes",
+        "Sécurité",
+        "Filtrage"
+      ]
+    },
+    "artisan": {
+      "role": "Artisan royal",
+      "duties": [
+        "Interface",
+        "Graphiques",
+        "Conception"
+      ]
+    }
+  }
+}

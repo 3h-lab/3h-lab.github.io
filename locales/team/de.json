@@ -1,0 +1,393 @@
+{
+  "tabs": "Organisationsmodelle",
+  "metrics": "Simulierte Kennzahlen",
+  "active": "Aktive Rollen",
+  "tokens": "Token-Effizienz",
+  "steps": "Entscheidungsschritte",
+  "feedback": "Feedback-Effizienz",
+  "time": "Dauer",
+  "model": "Modell",
+  "empty": "Nicht zugeteilt",
+  "ready": "Bereit",
+  "idle": "Inaktiv",
+  "weight": "Gewicht",
+  "duties": "Aufgaben",
+  "china": "China",
+  "chinaTitle": "Drei Ämter, sechs Ministerien",
+  "chinaEra": "Tang-Dynastie · Kaiyuan-Zeit",
+  "chinaMotto": "Vor der Ausführung prüfen",
+  "chinaBody": "Ein Amt entwirft, das zweite kann den Entwurf zurückgeben, das dritte verteilt die Arbeit auf sechs Ministerien. Das hilft bei Routineaufgaben, kann aber durch Rückfragen Zeit kosten.",
+  "rome": "Rom",
+  "romeTitle": "Gemischte Republik",
+  "romeEra": "Späte römische Republik",
+  "romeMotto": "Gegenseitige Kontrolle",
+  "romeBody": "Zwei Konsuln entwerfen unabhängig voneinander. Der Senat prüft die Belege, der Tribun kann ein Veto einlegen. Bei riskanten Entscheidungen hilft das nur bedingt, wenn beide dieselbe fehlerhafte Quelle nutzen.",
+  "greece": "Hellas",
+  "greeceTitle": "Rat mit Wechselvorsitz",
+  "greeceEra": "Athen · Zeit des Perikles",
+  "greeceMotto": "Offene Debatte",
+  "greeceBody": "Vier Fachleute diskutieren auf einer gemeinsamen Tafel. Der wechselnde Vorsitz bündelt Vorschläge, die Aufsicht isoliert fehlerhafte Knoten. So entstehen Alternativen, doch Konsens ersetzt keine Belege.",
+  "egypt": "Ägypten",
+  "egyptTitle": "Zentralgewalt",
+  "egyptEra": "Neues Reich",
+  "egyptMotto": "Ein Regelwerk",
+  "egyptBody": "Der Pharao legt die Regeln fest. Der Wesir verteilt Aufgaben, jede Ebene berichtet nach oben. Das erleichtert feste Prüfabläufe, doch eine falsche Vorgabe betrifft alle Rollen.",
+  "draft": "Kanzlei",
+  "draftSub": "Entwurf",
+  "review": "Prüfamt",
+  "reviewSub": "Prüfung und Rückgabe",
+  "execute": "Staatsamt",
+  "executeSub": "Ausführung",
+  "left": "Linker Stellvertreter",
+  "right": "Rechter Stellvertreter",
+  "consuls": "Konsuln",
+  "consulsSub": "Parallele Entwürfe",
+  "senate": "Senat",
+  "senateSub": "Risikoprüfung",
+  "tribune": "Volkstribun",
+  "tribuneSub": "Veto",
+  "veto": "Vetorecht",
+  "vetoText": "Antrag stoppen oder erneut prüfen lassen",
+  "reserve": "Reserveämter",
+  "citizens": "Versammlung",
+  "board": "Gemeinsame Tafel",
+  "boardText": "Beitrag / Zitat / Einwand / Ergänzung",
+  "council": "Beratung",
+  "oversight": "Aufsicht",
+  "optional": "Optional",
+  "agenda": "Tagesordnung",
+  "agendaBody": "Themen bündeln und Begriffe erfassen",
+  "pool": "Anträge",
+  "poolBody": "Sammeln, ordnen und gewichten",
+  "vote": "Abstimmung",
+  "voteBody": "Konsens messen und Konflikte markieren",
+  "result": "Ergebnis",
+  "resultBody": "Drei Argumente und nächste Schritte",
+  "proposals": "Vorschläge",
+  "agreement": "Konsens",
+  "conflicts": "Konflikte",
+  "accepted": "Einigung",
+  "round": "Runde",
+  "tier1": "Ebene 1",
+  "tier1Sub": "Endprüfung",
+  "tier2": "Ebene 2",
+  "tier2Sub": "Steuerung",
+  "tier3": "Ebene 3",
+  "tier3Sub": "Ausführung",
+  "tier4": "Ebene 4",
+  "tier4Sub": "Unterstützung",
+  "roles": {
+    "chancellor": {
+      "role": "Kanzler",
+      "duties": [
+        "Websuche",
+        "Gliederung",
+        "Präsentation"
+      ]
+    },
+    "drafter": {
+      "role": "Vizekanzler",
+      "duties": [
+        "Textsuche",
+        "Kontext",
+        "Kurzfassung"
+      ]
+    },
+    "reviewer": {
+      "role": "Prüfleiter",
+      "duties": [
+        "Qualität",
+        "Faktencheck",
+        "Rückgabe"
+      ]
+    },
+    "examiner": {
+      "role": "Prüfer",
+      "duties": [
+        "Semantik",
+        "Konformität",
+        "Textprüfung"
+      ]
+    },
+    "director": {
+      "role": "Erster Minister",
+      "duties": [
+        "Aufteilung",
+        "Zuweisung",
+        "Ausführung",
+        "Rechte",
+        "Planung",
+        "Abnahme"
+      ]
+    },
+    "left": {
+      "role": "Linker Stellvertreter",
+      "duties": [
+        "Analyse",
+        "Kontrolle",
+        "Format"
+      ]
+    },
+    "right": {
+      "role": "Rechter Stellvertreter",
+      "duties": [
+        "Betrieb",
+        "Sicherheit",
+        "Umsetzung"
+      ]
+    },
+    "personnel": {
+      "role": "Personal",
+      "duties": [
+        "Leistung",
+        "Bewertung",
+        "Einsatzplan"
+      ]
+    },
+    "finance": {
+      "role": "Finanzen",
+      "duties": [
+        "Bilanz",
+        "Bewertung",
+        "Python"
+      ]
+    },
+    "rites": {
+      "role": "Riten",
+      "duties": [
+        "Übersetzung",
+        "Betreuung",
+        "Kontakt"
+      ]
+    },
+    "defense": {
+      "role": "Verteidigung",
+      "duties": [
+        "Politik",
+        "Kapazität",
+        "Schätzung"
+      ]
+    },
+    "justice": {
+      "role": "Justiz",
+      "duties": [
+        "Prompts",
+        "Risiken",
+        "Schutz"
+      ]
+    },
+    "works": {
+      "role": "Bauwesen",
+      "duties": [
+        "Folien",
+        "Gestaltung",
+        "Übergabe"
+      ]
+    },
+    "consul-a": {
+      "role": "Konsul A",
+      "duties": [
+        "Eigener Bericht",
+        "Anlagerating",
+        "Verteidigung"
+      ]
+    },
+    "consul-b": {
+      "role": "Konsul B",
+      "duties": [
+        "Eigene Analyse",
+        "Zweitbericht",
+        "Prüfung"
+      ]
+    },
+    "speaker": {
+      "role": "Senatsvorsitz",
+      "duties": [
+        "Langtexte",
+        "Zyklen",
+        "Makroanalyse"
+      ]
+    },
+    "senate": {
+      "role": "Senatoren",
+      "duties": [
+        "Fallvergleich",
+        "Perspektiven",
+        "Einwände"
+      ]
+    },
+    "tribune": {
+      "role": "Volkstribun",
+      "duties": [
+        "Nutzerschutz",
+        "Risikogrenzen",
+        "Veto"
+      ]
+    },
+    "praetors": {
+      "role": "Prätoren",
+      "duties": [
+        "Verträge",
+        "Rechtsprüfung"
+      ]
+    },
+    "quaestors": {
+      "role": "Quästoren",
+      "duties": [
+        "Kosten",
+        "Tokenlimit"
+      ]
+    },
+    "aediles": {
+      "role": "Ädilen",
+      "duties": [
+        "RAG-Cache",
+        "Bandbreite"
+      ]
+    },
+    "quant": {
+      "role": "Finanzanalyse",
+      "duties": [
+        "Modelle",
+        "Python",
+        "Bewertung"
+      ]
+    },
+    "geopolitics": {
+      "role": "Geopolitik",
+      "duties": [
+        "Regionen",
+        "Wehretat",
+        "Branchen"
+      ]
+    },
+    "design": {
+      "role": "Gestaltung",
+      "duties": [
+        "Grafik",
+        "Layout",
+        "Diagramme"
+      ]
+    },
+    "industry": {
+      "role": "Industrie",
+      "duties": [
+        "Lieferketten",
+        "Fertigung",
+        "Rüstung"
+      ]
+    },
+    "chair": {
+      "role": "Ratsvorsitz",
+      "duties": [
+        "Synthese",
+        "Filter",
+        "Antrag"
+      ]
+    },
+    "archon": {
+      "role": "Archon",
+      "duties": [
+        "Ausfallschutz",
+        "Ausschluss",
+        "Überwachung"
+      ]
+    },
+    "jury": {
+      "role": "Geschworene",
+      "duties": [
+        "Mehrheit",
+        "Konsistenz",
+        "Kurzprüfung"
+      ]
+    },
+    "generals": {
+      "role": "Zehn Strategen",
+      "duties": [
+        "Lasttest",
+        "Gegenprüfung",
+        "Notbetrieb"
+      ]
+    },
+    "pharaoh": {
+      "role": "Pharao",
+      "duties": [
+        "Vorgaben",
+        "Grundregeln",
+        "Korrektur"
+      ]
+    },
+    "vizier": {
+      "role": "Großwesir",
+      "duties": [
+        "Koordination",
+        "Ablauf",
+        "Zuweisung"
+      ]
+    },
+    "priest": {
+      "role": "Hohepriester des Amun",
+      "duties": [
+        "Lehre",
+        "Quellen",
+        "Konformität"
+      ]
+    },
+    "scribe": {
+      "role": "Hofschreiber",
+      "duties": [
+        "Bereinigung",
+        "JSON",
+        "Tokenprüfung"
+      ]
+    },
+    "deputy": {
+      "role": "Vizewesir",
+      "duties": [
+        "Netzaufsicht",
+        "Erhebung",
+        "Weitergabe"
+      ]
+    },
+    "governors": {
+      "role": "Gaufürsten",
+      "duties": [
+        "Regionen",
+        "Edge-Computing",
+        "Ausführung"
+      ]
+    },
+    "tax": {
+      "role": "Steuerschreiber",
+      "duties": [
+        "API-Kosten",
+        "Erhebung",
+        "Statistik"
+      ]
+    },
+    "temple": {
+      "role": "Tempelschreiber",
+      "duties": [
+        "Cron",
+        "Zeitplan",
+        "Protokoll"
+      ]
+    },
+    "guard": {
+      "role": "Kommandant",
+      "duties": [
+        "Prompts",
+        "Schutz",
+        "Filter"
+      ]
+    },
+    "artisan": {
+      "role": "Hofhandwerker",
+      "duties": [
+        "Oberfläche",
+        "Grafik",
+        "Entwurf"
+      ]
+    }
+  }
+}

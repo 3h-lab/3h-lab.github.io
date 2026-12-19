@@ -1,4 +1,5 @@
 # 信息架构
+Team 和搜索按需加载 assets/js/pages/team-models.js 及 locales/team/{语言}.json。team.js 只在 Team 页面负责布局、模型选择、键盘与定位。#team-tab-文明标识、#team-org-panel-文明标识和 #role-岗位标识可直接访问。岗位标识不得随翻译改变。
 History 的研究经历由 pages/research-path.js 提供统一顺序、年份、链接及标志，语言文件提供文字。搜索结果指向 #path-节点名，#history-path 与 #history-tech 为原有章节入口。
 现有 17 个根页面与 17 个 SDG 文件。路径保持不变，以下为目标阅读关系，不代表链接已全部上线。
 

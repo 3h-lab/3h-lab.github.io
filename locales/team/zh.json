@@ -1,0 +1,393 @@
+{
+  "tabs": "文明结构模板",
+  "metrics": "组织运行指标",
+  "active": "启用岗位",
+  "tokens": "Token 效率",
+  "steps": "决策步数",
+  "feedback": "反馈效率",
+  "time": "需要时间",
+  "model": "模型",
+  "empty": "未分配",
+  "ready": "听命",
+  "idle": "休憩",
+  "weight": "决策权",
+  "duties": "职责",
+  "china": "古中国",
+  "chinaTitle": "三省六部制",
+  "chinaEra": "唐代 · 开元时期",
+  "chinaMotto": "事无不总，礼法兼治",
+  "chinaBody": "中书省拟稿，门下省可以退回，尚书省将通过的方案分派给六部。适合按统一标准交付的任务，代价是多轮退回会拖慢进度。",
+  "rome": "古罗马",
+  "romeTitle": "共和混合政体",
+  "romeEra": "罗马共和国晚期",
+  "romeMotto": "权力互克，阶层共治",
+  "romeBody": "两位执政官独立起草，元老院比对证据，保民官可以否决提案。适合复核高风险判断，但两份报告若沿用相同来源，仍可能同时出错。",
+  "greece": "古希腊",
+  "greeceTitle": "民主轮值制",
+  "greeceEra": "雅典 · 伯里克利时期",
+  "greeceMotto": "主权在民，真理越辩越明",
+  "greeceBody": "四个专业视角在共享黑板上提出异议，轮值主席归纳提案，监察岗位隔离异常节点。适合探索不同解释，但共识不能代替证据。",
+  "egypt": "古埃及",
+  "egyptTitle": "神权集中制",
+  "egyptEra": "古埃及 · 新王国时期",
+  "egyptMotto": "法老即神，宇宙秩序永恒",
+  "egyptBody": "法老确定规则，维齐尔分派任务，各层按同一套标准执行并逐级上报。适合固定规则审查，但中央规则一旦出错，偏差会传到所有岗位。",
+  "draft": "中书省",
+  "draftSub": "草拟与决策",
+  "review": "门下省",
+  "reviewSub": "审核与封驳",
+  "execute": "尚书省",
+  "executeSub": "诏令与执行",
+  "left": "左仆射辖",
+  "right": "右仆射辖",
+  "consuls": "执政官",
+  "consulsSub": "双活并行执行",
+  "senate": "元老院",
+  "senateSub": "长文本评议与风控",
+  "tribune": "平民保民官",
+  "tribuneSub": "否决权",
+  "veto": "一票否决",
+  "vetoText": "可终止或要求重审任何提案",
+  "reserve": "高级官职储备",
+  "citizens": "公民大会",
+  "board": "共享黑板",
+  "boardText": "发布观点 / 引用 / 反驳 / 补充",
+  "council": "议事与行政",
+  "oversight": "民主维护与监察",
+  "optional": "可选",
+  "agenda": "议程筛选",
+  "agendaBody": "去重、合并议题并提炼关键词",
+  "pool": "提案池",
+  "poolBody": "收集、归类并排序",
+  "vote": "投票快照",
+  "voteBody": "统计共识并标记分歧",
+  "result": "收敛结果",
+  "resultBody": "提炼三条论点和行动建议",
+  "proposals": "候选提案数",
+  "agreement": "共识度",
+  "conflicts": "冲突点",
+  "accepted": "已收敛观点",
+  "round": "当前轮次",
+  "tier1": "第一层",
+  "tier1Sub": "神权终审",
+  "tier2": "第二层",
+  "tier2Sub": "中央编排",
+  "tier3": "第三层",
+  "tier3Sub": "垂直执行",
+  "tier4": "第四层",
+  "tier4Sub": "基础支撑",
+  "roles": {
+    "chancellor": {
+      "role": "中书令",
+      "duties": [
+        "全网检索",
+        "草拟大纲",
+        "PPT主线"
+      ]
+    },
+    "drafter": {
+      "role": "中书侍郎",
+      "duties": [
+        "长文本检索",
+        "背景清洗",
+        "摘要精简"
+      ]
+    },
+    "reviewer": {
+      "role": "侍中",
+      "duties": [
+        "质量审查",
+        "幻觉校验",
+        "封驳把关"
+      ]
+    },
+    "examiner": {
+      "role": "给事中",
+      "duties": [
+        "语义审阅",
+        "合规检查",
+        "静态Review"
+      ]
+    },
+    "director": {
+      "role": "尚书令",
+      "duties": [
+        "任务拆解",
+        "路由分发",
+        "执行统筹",
+        "权限汇总",
+        "节点调度",
+        "结果验收"
+      ]
+    },
+    "left": {
+      "role": "左仆射",
+      "duties": [
+        "量化分析",
+        "内控复核",
+        "格式规范"
+      ]
+    },
+    "right": {
+      "role": "右仆射",
+      "duties": [
+        "业务研判",
+        "安全审查",
+        "技术生产"
+      ]
+    },
+    "personnel": {
+      "role": "吏部尚书",
+      "duties": [
+        "性能监控",
+        "节点考核",
+        "调度观察"
+      ]
+    },
+    "finance": {
+      "role": "户部尚书",
+      "duties": [
+        "财报分析",
+        "估值建模",
+        "Python"
+      ]
+    },
+    "rites": {
+      "role": "礼部尚书",
+      "duties": [
+        "多语言翻译",
+        "旁系维护",
+        "对外接口"
+      ]
+    },
+    "defense": {
+      "role": "兵部尚书",
+      "duties": [
+        "防御业务",
+        "产能研判",
+        "战线量化"
+      ]
+    },
+    "justice": {
+      "role": "刑部尚书",
+      "duties": [
+        "Prompt防护",
+        "风险拦截",
+        "安全护栏"
+      ]
+    },
+    "works": {
+      "role": "工部尚书",
+      "duties": [
+        "PPT课题",
+        "Swiss Style",
+        "最后一公里"
+      ]
+    },
+    "consul-a": {
+      "role": "资深执政官 A角",
+      "duties": [
+        "独立报告",
+        "投资评级",
+        "防务分析"
+      ]
+    },
+    "consul-b": {
+      "role": "同僚执政官 B角",
+      "duties": [
+        "隔离推理",
+        "二次报告",
+        "结论校验"
+      ]
+    },
+    "speaker": {
+      "role": "元老院首席议长",
+      "duties": [
+        "长上下文",
+        "历史周期",
+        "宏观评议"
+      ]
+    },
+    "senate": {
+      "role": "元老院议员集群",
+      "duties": [
+        "案例对照",
+        "多元观点",
+        "反思意见"
+      ]
+    },
+    "tribune": {
+      "role": "平民保民官",
+      "duties": [
+        "用户安全",
+        "风险边界",
+        "一票否决"
+      ]
+    },
+    "praetors": {
+      "role": "大法官 Praetors",
+      "duties": [
+        "合同合规",
+        "司法审查"
+      ]
+    },
+    "quaestors": {
+      "role": "财务官 Quaestors",
+      "duties": [
+        "系统成本",
+        "Token 熔断"
+      ]
+    },
+    "aediles": {
+      "role": "营造官 Aediles",
+      "duties": [
+        "RAG 缓存",
+        "爬虫带宽"
+      ]
+    },
+    "quant": {
+      "role": "量化黑客",
+      "duties": [
+        "财务建模",
+        "Python",
+        "估值分析"
+      ]
+    },
+    "geopolitics": {
+      "role": "地缘鹰派",
+      "duties": [
+        "地缘政治",
+        "国防预算",
+        "宏观行业"
+      ]
+    },
+    "design": {
+      "role": "美学极简师",
+      "duties": [
+        "可视化",
+        "排版设计",
+        "图表提炼"
+      ]
+    },
+    "industry": {
+      "role": "产业工程派",
+      "duties": [
+        "产业链分析",
+        "制造能力",
+        "军工产能"
+      ]
+    },
+    "chair": {
+      "role": "五百人议事会轮值主席",
+      "duties": [
+        "观点聚合",
+        "噪声过滤",
+        "核心提案"
+      ]
+    },
+    "archon": {
+      "role": "首席监政官 / 放逐执行官",
+      "duties": [
+        "故障转移",
+        "放逐异常",
+        "容灾监测"
+      ]
+    },
+    "jury": {
+      "role": "陪审法庭法官集群",
+      "duties": [
+        "多数表决",
+        "一致性校验",
+        "低成本评审"
+      ]
+    },
+    "generals": {
+      "role": "十将军委员会",
+      "duties": [
+        "高压测试",
+        "红蓝对抗",
+        "紧急接管"
+      ]
+    },
+    "pharaoh": {
+      "role": "法老王",
+      "duties": [
+        "Prompt 定义",
+        "金科玉律",
+        "绝对重写权"
+      ]
+    },
+    "vizier": {
+      "role": "大维齐尔 / 宰相",
+      "duties": [
+        "中央编排",
+        "Hard-coded 流程",
+        "强制调度"
+      ]
+    },
+    "priest": {
+      "role": "阿蒙神庙大祭司",
+      "duties": [
+        "规则教义",
+        "特权知识库",
+        "合规支撑"
+      ]
+    },
+    "scribe": {
+      "role": "皇家大书吏",
+      "duties": [
+        "信息清洗",
+        "标准 JSON",
+        "Token 审计"
+      ]
+    },
+    "deputy": {
+      "role": "副维齐尔 / 分管大臣",
+      "duties": [
+        "联网监控",
+        "数据抓取",
+        "数据中转"
+      ]
+    },
+    "governors": {
+      "role": "地方州长 Nomarchs",
+      "duties": [
+        "区域节点",
+        "边缘计算",
+        "地方执行"
+      ]
+    },
+    "tax": {
+      "role": "税务书吏",
+      "duties": [
+        "API 计费",
+        "数据抓取",
+        "统计"
+      ]
+    },
+    "temple": {
+      "role": "神庙书记员",
+      "duties": [
+        "Cron 触发",
+        "定时任务",
+        "时序记录"
+      ]
+    },
+    "guard": {
+      "role": "军营长官",
+      "duties": [
+        "Prompt 防火墙",
+        "安全防护",
+        "恶意拦截"
+      ]
+    },
+    "artisan": {
+      "role": "皇家工匠长",
+      "duties": [
+        "前端 UI",
+        "数据可视化",
+        "工程设计"
+      ]
+    }
+  }
+}
