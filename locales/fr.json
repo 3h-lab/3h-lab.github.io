@@ -109,6 +109,8 @@
     "access": "Aperçu du tableau de bord",
     "home": "Accueil",
     "menu": "Menu",
+    "skip": "Aller au contenu",
+    "language": "Langue",
     "tracks": "Axes de recherche",
     "notes": "Carnet de recherche",
     "experiments": "Expériences",
@@ -385,8 +387,8 @@
       "founder": "Fondateur et parcours",
       "tech": "Technologie clé",
       "library": "Publications et brevets",
-      "honors": "Distinctions",
-      "transfer": "Transfert de technologie"
+      "transfer": "Transfert de technologie",
+      "honors": "Distinctions"
     },
     "hero": {
       "eyebrow": "HISTORY",

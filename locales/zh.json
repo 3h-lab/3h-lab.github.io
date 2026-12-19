@@ -109,6 +109,8 @@
     "access": "工作台预览",
     "home": "首页",
     "menu": "菜单",
+    "skip": "跳至正文",
+    "language": "切换语言",
     "tracks": "研究方向",
     "notes": "研究笔记",
     "experiments": "实验与方法",
@@ -353,8 +355,8 @@
       "founder": "创始人与路径",
       "tech": "关键技术",
       "library": "论文与专利",
-      "honors": "荣誉墙",
-      "transfer": "技术转移"
+      "transfer": "技术转移",
+      "honors": "荣誉墙"
     },
     "hero": {
       "eyebrow": "HISTORY | 历史",

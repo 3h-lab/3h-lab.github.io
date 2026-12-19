@@ -1,3 +1,4 @@
+import { bindNavigation } from "./core/navigation.js";
 import { applyLocaleToDom, getSupportedLanguages, loadLocale, resolveInitialLanguage, setLanguage, translate } from "/assets/js/i18n.js";
 import { readPreview } from "/assets/js/auth.js?v=preview-13";
 import { loadAllData, loadDataKeys, loadOrgLogos } from "/assets/js/core/data.js";
@@ -321,7 +322,8 @@ function languageFlagMarkup(lang) {
   return flagMap[lang] || flagMap.en;
 }
 
-function buildLanguageSwitcher(currentLang) {
+function buildLanguageSwitcher(currentLang, label) {
+  const names = { zh: "中文", en: "English", fr: "Français", de: "Deutsch" };
   const languageLabelMap = {
     zh: "中文",
     en: "EN",
@@ -331,15 +333,15 @@ function buildLanguageSwitcher(currentLang) {
   const wrap = document.createElement("div");
   wrap.className = "language-switcher";
   wrap.innerHTML = `
-    <button class="language-switcher__trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Language">
+    <button class="language-switcher__trigger" type="button" aria-controls="language-options" aria-expanded="false" aria-label="${label}: ${names[currentLang]}">
       <span class="language-switcher__flag">${languageFlagMarkup(currentLang)}</span>
       <span class="language-switcher__label">${languageLabelMap[currentLang] || String(currentLang).toUpperCase()}</span>
     </button>
-    <div class="language-switcher__menu" role="listbox" aria-label="Language">
+    <div class="language-switcher__menu" id="language-options" inert>
       ${getSupportedLanguages()
         .map(
           (lang) => `
-            <button class="language-switcher__option${lang === currentLang ? " is-active" : ""}" type="button" role="option" data-lang-option="${lang}" aria-label="${lang.toUpperCase()}" aria-selected="${lang === currentLang ? "true" : "false"}">
+            <button class="language-switcher__option${lang === currentLang ? " is-active" : ""}" type="button" lang="${lang}" data-lang-option="${lang}" aria-label="${names[lang]}" aria-current="${lang === currentLang}">
               <span class="language-switcher__flag">${languageFlagMarkup(lang)}</span>
               <span class="language-switcher__label">${languageLabelMap[lang] || String(lang).toUpperCase()}</span>
             </button>
@@ -458,16 +460,19 @@ function buildHeaderMenuLinkMarkup(locale, menu, currentPage) {
   return `
     <li class="site-nav__item site-nav__item--has-menu${current || pages.includes(currentPage) ? " is-current" : ""}">
       <a class="site-nav__link" href="/${key}.html" ${current ? 'aria-current="page"' : ""}>
-        ${locale.nav[key]} <span class="site-nav__caret" aria-hidden="true">▾</span>
+        ${locale.nav[key]}
       </a>
-      <div class="site-nav__dropdown">
+      <button class="site-nav__expand" type="button" aria-controls="nav-${key}" aria-expanded="false" aria-label="${locale.nav[key]} · ${locale.nav.menu}">
+        <span>${locale.nav[key]}</span><span class="site-nav__caret" aria-hidden="true">▾</span>
+      </button>
+      <div class="site-nav__dropdown" id="nav-${key}" inert>
         <div class="site-nav__dropdown-inner">
           <a class="site-nav__dropdown-overview" href="/${key}.html">
             <span class="site-nav__dropdown-kicker">${locale[key].hero.title}</span>
           </a>
           <div class="site-nav__dropdown-list">
             ${items.map(item => `
-              <a class="site-nav__dropdown-link" href="${item.href}">
+              <a class="site-nav__dropdown-link" href="${item.href}" ${item.href === `/${currentPage}.html` ? 'aria-current="page"' : ""}>
                 <span class="site-nav__dropdown-link-text">${item.label}</span>
                 <span class="site-nav__dropdown-link-arrow" aria-hidden="true">→</span>
               </a>`).join("")}
@@ -483,14 +488,21 @@ function renderHeader(locale, currentLang, data) {
 
   const currentPage = document.body.dataset.page;
   const navMenus = buildHeaderMenus(locale);
-  target.innerHTML = "";
+  const main = document.querySelector("main");
+  main.id ||= "main-content";
+  main.tabIndex = -1;
   target.className = "site-header";
   target.innerHTML = `
+    <a class="skip-main" href="#${main.id}">${locale.nav.skip}</a>
     <div class="site-header__inner">
       <a class="brand" href="/index.html" aria-label="3H Lab">
         ${brandMarkup()}
       </a>
       <nav class="site-nav" id="primary-nav" aria-label="${locale.nav.menu}">
+        <div class="site-nav__tools">
+          <a href="/search.html">${searchIconMarkup()}${locale.nav.search}</a>
+          <a data-preview-link href="${previewHref()}">${accessIconMarkup()}${locale.nav.access}</a>
+        </div>
         <ul class="site-nav__list">
           ${navMenus.map(menu => buildHeaderMenuLinkMarkup(locale, menu, currentPage)).join("")}
         </ul>
@@ -508,89 +520,13 @@ function renderHeader(locale, currentLang, data) {
     </div>
   `;
 
-  target.querySelector("[data-language-switcher]").replaceWith(buildLanguageSwitcher(currentLang));
+  target.querySelector("[data-language-switcher]").replaceWith(buildLanguageSwitcher(currentLang, locale.nav.language));
 
-  const mobileToggle = target.querySelector(".mobile-toggle");
-
-  const mobile = window.matchMedia("(max-width: 1100px)");
-  const links = target.querySelectorAll(".site-nav__item > .site-nav__link");
-  const collapseMenus = () => {
-    links.forEach(link => {
-      link.parentElement.classList.remove("is-open");
-      if (mobile.matches) link.setAttribute("aria-expanded", "false");
-      else link.removeAttribute("aria-expanded");
-    });
-  };
-  const setMenu = open => {
-    target.classList.toggle("is-mobile-open", open);
-    mobileToggle.setAttribute("aria-expanded", String(open));
-    collapseMenus();
-  };
-  collapseMenus();
-  mobile.addEventListener("change", () => setMenu(false));
-  mobileToggle.addEventListener("click", () => {
-    const open = !target.classList.contains("is-mobile-open");
-    setMenu(open);
-    if (open) links[0].focus({ preventScroll: true });
+  bindNavigation(target, lang => {
+    const url = new URL(location.href);
+    url.searchParams.set("lang", setLanguage(lang));
+    location.assign(url);
   });
-  links.forEach(link => link.addEventListener("click", event => {
-    if (!mobile.matches) return;
-    event.preventDefault();
-    const open = !link.parentElement.classList.contains("is-open");
-    collapseMenus();
-    link.parentElement.classList.toggle("is-open", open);
-    link.setAttribute("aria-expanded", String(open));
-  }));
-  document.addEventListener("click", event => {
-    if (!target.contains(event.target) || event.target.closest(".site-nav__dropdown a")) setMenu(false);
-  });
-  document.addEventListener("keydown", event => {
-    if (event.key === "Escape" && target.classList.contains("is-mobile-open")) {
-      setMenu(false);
-      mobileToggle.focus();
-    }
-  });
-
-  const languageSwitcher = target.querySelector(".language-switcher");
-  const languageTrigger = target.querySelector(".language-switcher__trigger");
-  const closeLanguageSwitcher = () => {
-    if (!languageSwitcher || !languageTrigger) return;
-    languageSwitcher.classList.remove("is-open");
-    languageTrigger.setAttribute("aria-expanded", "false");
-  };
-  const openLanguageSwitcher = () => {
-    if (!languageSwitcher || !languageTrigger) return;
-    languageSwitcher.classList.add("is-open");
-    languageTrigger.setAttribute("aria-expanded", "true");
-  };
-
-  if (languageTrigger && languageSwitcher) {
-    languageTrigger.addEventListener("click", () => {
-      const isOpen = languageSwitcher.classList.contains("is-open");
-      if (isOpen) {
-        closeLanguageSwitcher();
-      } else {
-        openLanguageSwitcher();
-      }
-    });
-
-    languageSwitcher.querySelectorAll("[data-lang-option]").forEach((option) => {
-      option.addEventListener("click", () => {
-        const nextLang = setLanguage(option.dataset.langOption);
-        const url = new URL(location.href);
-        url.searchParams.set("lang", nextLang);
-        window.location.assign(url);
-      });
-    });
-
-    document.addEventListener("click", (event) => {
-      if (!languageSwitcher.contains(event.target)) closeLanguageSwitcher();
-    });
-
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") closeLanguageSwitcher();
-    });
-  }
 
   const heroAnchor = document.querySelector(".hero, .page-hero--about, .page-hero--hedge, .page-hero--horizon");
 

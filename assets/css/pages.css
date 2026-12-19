@@ -1291,7 +1291,9 @@ body:is([data-page="hedge"], [data-page="horizon"]) .page-subnav a {
 .research-timeline .research-link { margin: 0; font-size: inherit; }
 .research-timeline p { margin: var(--space-1) 0 0; line-height: 1.7; }
 .history-founder > .research-link { justify-self: start; margin: 0; }
-#history-path, #history-tech, #history-transfer { scroll-margin-top: var(--space-6); }
+#history-founder, #history-path, #history-tech, #history-library, #history-transfer, #history-honors {
+  scroll-margin-top: var(--space-5);
+}
 .imaging-study {
   display: grid;
   grid-template-columns: repeat(2, minmax(0,1fr));
@@ -1474,10 +1476,6 @@ body:is([data-page="hedge"], [data-page="horizon"]) .page-subnav a {
 
 .team-founder__list {
   margin-top: 0.55rem;
-}
-
-#history-founder {
-  scroll-margin-top: var(--space-4);
 }
 
 .team-intro--history {

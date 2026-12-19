@@ -109,6 +109,8 @@
     "access": "Vorschau",
     "home": "Startseite",
     "menu": "Menü",
+    "skip": "Zum Inhalt",
+    "language": "Sprache",
     "tracks": "Forschungsfelder",
     "notes": "Forschungsnotizen",
     "experiments": "Experimente",
@@ -385,8 +387,8 @@
       "founder": "Gründer und Werdegang",
       "tech": "Schlüsseltechnologie",
       "library": "Publikationen und Patente",
-      "honors": "Auszeichnungen",
-      "transfer": "Technologietransfer"
+      "transfer": "Technologietransfer",
+      "honors": "Auszeichnungen"
     },
     "hero": {
       "eyebrow": "HISTORY",

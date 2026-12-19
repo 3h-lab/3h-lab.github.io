@@ -109,6 +109,8 @@
     "access": "Dashboard preview",
     "home": "Home",
     "menu": "Menu",
+    "skip": "Skip to content",
+    "language": "Language",
     "tracks": "Research tracks",
     "notes": "Research notes",
     "experiments": "Experiments",
@@ -352,8 +354,8 @@
       "founder": "Bio / Founder",
       "tech": "Key Tech",
       "library": "Library",
-      "honors": "Honors",
-      "transfer": "Technology transfer"
+      "transfer": "Technology transfer",
+      "honors": "Honors"
     },
     "hero": {
       "eyebrow": "HISTORY",
