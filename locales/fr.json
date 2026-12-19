@@ -722,27 +722,31 @@
       "summary": "Rechercher une question, un auteur, un titre ou un numéro d’ODD."
     },
     "searchLabel": "Recherche du site",
-    "searchPlaceholder": "Saisir des mots-cles comme Hydrogen, PSI, policy ou AI",
+    "searchPlaceholder": "Auteur, mot-clé ou identifiant",
     "allTab": "Tout",
-    "resultsLabel": "resultats",
-    "empty": "Aucun resultat correspondant pour le moment.",
+    "resultsLabel": "Résultats",
+    "empty": "Aucun résultat. Essayez un autre terme ou une autre catégorie.",
     "types": {
-      "about": "A propos",
-      "team": "Equipe",
+      "about": "À propos",
+      "team": "Équipe",
       "history": "History",
       "hedge": "Hedge",
       "horizon": "Horizon",
       "track": "Axe",
-      "experiment": "Experience",
+      "experiment": "Expérience",
       "note": "Note",
-      "library": "Bibliotheque",
+      "library": "Bibliothèque",
       "talk": "Intervention",
-      "news": "Actualite",
+      "news": "Actualité",
       "publication": "Publication"
     },
-    "clear": "Effacer les filtres"
+    "clear": "Effacer les filtres",
+    "category": "Catégorie",
+    "showAll": "Voir toutes les catégories"
   },
   "footer": {
+    "label": "Navigation de pied de page",
+    "contact": "Contact",
     "cta": {
       "title": "Ressources de recherche",
       "summary": "Parcourez les méthodes, les publications et les exemples de transfert par sujet.",
@@ -751,18 +755,6 @@
         "Pratique",
         "Scénarios"
       ]
-    },
-    "meta": {
-      "description": "Un laboratoire virtuel personnel pour les systemes energetiques propres et la durabilite numerique.",
-      "location": "Europe / Asie / contextes globaux de transition"
-    },
-    "contact": {
-      "title": "Contact",
-      "summary": "Zone reservee pour contact direct, liens sociaux choisis et demandes d'acces.",
-      "email": "Email provisoire",
-      "linkedin": "LinkedIn provisoire",
-      "access": "Demande d'acces"
-    },
-    "bottom": "Premiere structure de lab.h-xu.com. Contenu provisoire JSON, pret pour une future correspondance Google Sheet."
+    }
   }
 }

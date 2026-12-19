@@ -722,17 +722,17 @@
       "summary": "Nach Forschungsfrage, Autor, Titel oder SDG-Nummer suchen."
     },
     "searchLabel": "Seitensuche",
-    "searchPlaceholder": "Suchbegriffe wie Hydrogen, PSI, policy oder AI eingeben",
+    "searchPlaceholder": "Name, Suchwort oder Kennung",
     "allTab": "Alle",
     "resultsLabel": "Treffer",
-    "empty": "Noch keine passenden Ergebnisse.",
+    "empty": "Keine Treffer. Ändern Sie den Suchbegriff oder die Kategorie.",
     "types": {
-      "about": "About",
+      "about": "Über uns",
       "team": "Team",
       "history": "History",
       "hedge": "Hedge",
       "horizon": "Horizon",
-      "track": "Track",
+      "track": "Forschungsfeld",
       "experiment": "Experiment",
       "note": "Notiz",
       "library": "Bibliothek",
@@ -740,29 +740,21 @@
       "news": "Aktuelles",
       "publication": "Publikation"
     },
-    "clear": "Filter löschen"
+    "clear": "Filter löschen",
+    "category": "Kategorie",
+    "showAll": "Alle Kategorien anzeigen"
   },
   "footer": {
+    "label": "Fußnavigation",
+    "contact": "Kontakt",
     "cta": {
-      "title": "Forschungsmaterialien",
+      "title": "Materialien zur Forschung",
       "summary": "Finden Sie Methoden, Publikationen und Transferbeispiele nach Forschungsgebiet.",
       "axes": [
         "Belege",
         "Praxis",
         "Szenarien"
       ]
-    },
-    "meta": {
-      "description": "Ein persönliches virtuelles Lab für saubere Energiesysteme und digitale Nachhaltigkeit.",
-      "location": "Europa / Asien / globale Transformationskontexte"
-    },
-    "contact": {
-      "title": "Kontakt",
-      "summary": "Später für direkte Kontakte, ausgewählte Social Links und Zugangsfragen nutzbar.",
-      "email": "E-Mail Platzhalter",
-      "linkedin": "LinkedIn Platzhalter",
-      "access": "Zugangsanfrage"
-    },
-    "bottom": "Erstes Framework für lab.h-xu.com. Öffentlicher Inhalt als Platzhalter-JSON, vorbereitet für spätere Google-Sheet-Zuordnung."
+    }
   }
 }

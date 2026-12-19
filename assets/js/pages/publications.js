@@ -1,10 +1,8 @@
+import { normalize } from "../core/search-text.js";
+
 // 引文使用出版方的原题名，不把站内译题误作正式题名。
 export function citation(item) {
   return `${item.authors.en} (${item.date}). ${item.title.en}. ${item.venue.en}, ${item.volume}, ${item.pages}. ${item.link}`;
-}
-
-function normalize(value) {
-  return value.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replaceAll("₂", "2");
 }
 
 export function filterPublications(items, labels, filters) {

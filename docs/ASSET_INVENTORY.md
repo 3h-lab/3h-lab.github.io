@@ -1,4 +1,5 @@
 # 素材台账
+第十九轮：assets/img/footer/mountain.svg 提取自 4f0a48c 的 assets/js/app.js 内联山形图及 components.css 对应图形样式，保留原路径和三条英文栏目名。装饰性背景不承担导航功能，栏目含义以四语文本链接为准。
 
 ## 第十八轮：资料与指标
 三份公开文献按 [CN102441489B](https://patents.google.com/patent/CN102441489B/zh)、[CN102441490A](https://patents.google.com/patent/CN102441490A/zh)、[CN202311136U](https://patents.google.com/patent/CN202311136U/zh) 核对中文题名和徐泓的发明人署名。其他语种用简译，不判断权属或法律状态。

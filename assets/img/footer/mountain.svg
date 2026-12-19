@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 320">
+  <defs>
+    <style>
+      .route {
+        fill: none;
+        stroke: rgba(255, 255, 255, 0.86);
+        stroke-width: 2.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-dasharray: 4 8 8 7 3 9;
+      }
+
+      .route-shadow {
+        fill: none;
+        stroke: rgba(4, 12, 76, 0.34);
+        stroke-width: 5.6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-dasharray: 4 8 8 7 3 9;
+      }
+
+      .dot {
+        fill: #ffffff;
+        stroke: rgba(130, 179, 255, 0.86);
+        stroke-width: 5;
+        filter: url(#footerSceneSoftGlow);
+      }
+
+      .waypoint {
+        fill: rgba(255, 255, 255, 0.86);
+        stroke: rgba(130, 179, 255, 0.5);
+        stroke-width: 2.5;
+        filter: url(#footerSceneSoftGlow);
+      }
+
+      .flagpole,
+      .flag {
+        stroke: none;
+        fill: rgba(255, 255, 255, 0.95);
+      }
+
+      .flagpole {
+        stroke: rgba(255, 255, 255, 0.95);
+        stroke-width: 4;
+        stroke-linecap: round;
+      }
+    </style>
+    <linearGradient id="footerMountainMain" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#173eb5" />
+      <stop offset="52%" stop-color="#0b2b92" />
+      <stop offset="100%" stop-color="#06185f" />
+    </linearGradient>
+    <linearGradient id="footerMountainLight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2c66e7" />
+      <stop offset="100%" stop-color="#12389f" />
+    </linearGradient>
+    <linearGradient id="footerMountainIce" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#74a4ff" />
+      <stop offset="100%" stop-color="#1c4eca" />
+    </linearGradient>
+    <linearGradient id="footerMountainShade" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d2d93" />
+      <stop offset="100%" stop-color="#031052" />
+    </linearGradient>
+    <filter id="footerSceneSoftGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+  <path d="M38 320 C85 276 125 238 166 207 C209 174 242 150 279 139 C235 209 211 263 193 320 Z" fill="#0a2d91" opacity="0.42" />
+  <path d="M96 320 C142 268 180 224 224 171 C266 120 312 70 353 30 C391 103 430 164 480 226 C507 260 534 292 560 320 Z" fill="url(#footerMountainMain)" />
+  <path d="M353 30 C323 104 288 165 244 222 L178 320 L96 320 C179 246 243 165 304 88 Z" fill="url(#footerMountainLight)" opacity="0.78" />
+  <path d="M353 30 C373 94 394 157 433 216 L492 320 L560 320 C509 284 469 229 431 167 C400 118 377 75 353 30 Z" fill="url(#footerMountainShade)" opacity="0.84" />
+  <path d="M304 88 C321 98 340 122 358 150 C334 138 309 134 284 143 C288 124 296 104 304 88 Z" fill="url(#footerMountainIce)" opacity="0.48" />
+  <path d="M322 118 C345 145 363 170 379 202 C349 183 321 179 293 188 C302 161 311 138 322 118 Z" fill="#2b61dc" opacity="0.44" />
+  <path d="M330 68 C345 86 360 105 374 132 C354 120 338 116 322 118 C323 101 326 83 330 68 Z" fill="#6f9dff" opacity="0.28" />
+  <path d="M279 139 C294 129 309 122 322 118 C304 154 292 188 287 221 C272 200 261 183 256 170 Z" fill="#1748b8" opacity="0.45" />
+  <path d="M244 222 C284 191 329 179 371 194 C339 220 318 263 300 320 L178 320 Z" fill="#0d3ca5" opacity="0.82" />
+  <path d="M371 194 C408 222 444 263 492 320 L300 320 C318 263 339 220 371 194 Z" fill="#061b73" opacity="0.86" />
+  <path d="M168 320 C194 264 219 217 256 170 C247 213 248 263 266 320 Z" fill="#164cc1" opacity="0.48" />
+  <path d="M256 170 C276 146 291 119 304 88 C294 142 299 180 320 217 C294 199 274 185 256 170 Z" fill="#3e73e6" opacity="0.36" />
+  <path d="M225 247 C258 225 289 214 320 217 C295 245 281 282 266 320 L202 320 Z" fill="#0b2b91" opacity="0.42" />
+  <path d="M320 217 C352 223 381 247 416 320 L300 320 C306 281 313 246 320 217 Z" fill="#08226f" opacity="0.46" />
+  <path d="M398 151 C431 190 456 240 492 320 L416 320 C408 260 402 203 398 151 Z" fill="#07145e" opacity="0.48" />
+  <path d="M433 216 C465 244 503 281 560 320 L492 320 C470 279 450 244 433 216 Z" fill="#09217e" opacity="0.58" />
+  <path d="M49 320 C96 281 145 239 190 199 C220 172 248 149 279 139 C242 202 211 263 185 320 Z" fill="#0b329c" opacity="0.6" />
+  <path d="M190 199 C212 187 235 178 256 170 C228 208 205 258 185 320 L135 320 C151 273 168 233 190 199 Z" fill="#1e55cc" opacity="0.34" />
+  <path d="M353 30 C344 55 335 79 326 102" fill="none" stroke="rgba(124, 164, 255, 0.34)" stroke-width="3" stroke-linecap="round" />
+  <path d="M256 170 C284 180 314 189 371 194" fill="none" stroke="rgba(113, 153, 255, 0.2)" stroke-width="2.4" stroke-linecap="round" />
+  <path d="M287 221 C306 210 331 203 371 194" fill="none" stroke="rgba(116, 156, 255, 0.18)" stroke-width="2.1" stroke-linecap="round" />
+  <path d="M178 320 C207 284 228 253 244 222" fill="none" stroke="rgba(112, 158, 255, 0.24)" stroke-width="2.2" stroke-linecap="round" />
+  <path d="M102 252 C122 229 141 226 160 204 C181 179 205 174 232 154 C256 141 268 127 289 110 C311 91 321 67 340 45 C346 39 350 34 353 30" class="route-shadow" />
+  <path d="M102 252 C122 229 141 226 160 204 C181 179 205 174 232 154 C256 141 268 127 289 110 C311 91 321 67 340 45 C346 39 350 34 353 30" class="route" />
+  <circle cx="160" cy="204" r="4.1" class="waypoint" />
+  <circle cx="289" cy="110" r="4.1" class="waypoint" />
+  <circle cx="102" cy="252" r="6.5" class="dot" />
+  <circle cx="232" cy="154" r="6.5" class="dot" />
+  <line x1="353" y1="30" x2="353" y2="4" class="flagpole" />
+  <path d="M353 4 L391 13 L353 25 Z" class="flag" />
+  <circle cx="353" cy="30" r="6.5" class="dot" />
+  <g fill="#fff" font-family="Arial, sans-serif" font-size="17" font-weight="700">
+    <text x="20" y="228">HISTORY</text>
+    <text x="175" y="120">HEDGE</text>
+    <text x="380" y="68">HORIZON</text>
+  </g>
+</svg>

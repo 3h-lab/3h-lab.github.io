@@ -2,7 +2,7 @@ import { bindNavigation } from "./core/navigation.js";
 import { applyLocaleToDom, getSupportedLanguages, loadLocale, resolveInitialLanguage, setLanguage, translate } from "/assets/js/i18n.js";
 import { readPreview } from "/assets/js/auth.js?v=preview-13";
 import { getJson, loadAllData, loadDataKeys } from "/assets/js/core/data.js?v=goals-18";
-import { renderSiteFrame } from "/assets/js/core/framework.js";
+import { renderSiteFrame } from "/assets/js/core/framework.js?v=footer-19";
 import { renderHistoryRecords } from "/assets/js/pages/history-records.js?v=goals-18";
 import { renderResearchPath, researchPath } from "/assets/js/pages/research-path.js";
 
@@ -51,10 +51,6 @@ function buildRegionFlag(source) {
 
 function textFor(item, lang, key) {
   return item?.[key]?.[lang] ?? item?.[key]?.en ?? "";
-}
-
-function listFor(item, lang, key) {
-  return item?.[key]?.[lang] ?? item?.[key]?.en ?? [];
 }
 
 function languageFlagMarkup(lang) {
@@ -167,50 +163,6 @@ function searchIconMarkup() {
   `;
 }
 
-function linkedinIconMarkup() {
-  return `
-    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M6.4 8.8V18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M11.2 12.6V18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M11.2 14.2C11.2 11.7 12.8 10.7 14.4 10.7C16.5 10.7 17.6 12 17.6 14.6V18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-      <circle cx="6.35" cy="5.8" r="1.05" fill="currentColor"/>
-    </svg>
-  `;
-}
-
-function instagramIconMarkup() {
-  return `
-    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <rect x="4.7" y="4.7" width="14.6" height="14.6" rx="4" stroke="currentColor" stroke-width="1.6"/>
-      <circle cx="12" cy="12" r="3.4" stroke="currentColor" stroke-width="1.6"/>
-      <circle cx="16.8" cy="7.2" r="0.95" fill="currentColor"/>
-    </svg>
-  `;
-}
-
-function scholarIconMarkup() {
-  return `
-    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M3.5 9.2L12 4L20.5 9.2L12 14.4L3.5 9.2Z" fill="currentColor"/>
-      <path d="M7.1 11.2V15.4C7.1 16.7 9.3 18.2 12 18.2C14.7 18.2 16.9 16.7 16.9 15.4V11.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M20.5 9.2V15.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-    </svg>
-  `;
-}
-
-function wechatIconMarkup() {
-  return `
-    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M9.3 6.2C5.9 6.2 3.2 8.5 3.2 11.4C3.2 13.1 4.1 14.6 5.7 15.6L5 18.1L7.8 16.7C8.3 16.8 8.8 16.9 9.3 16.9C12.7 16.9 15.4 14.6 15.4 11.7C15.4 8.8 12.7 6.2 9.3 6.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-      <path d="M14.9 10.5C17.8 10.5 20.2 12.4 20.2 14.9C20.2 16.4 19.4 17.7 18.1 18.5L18.6 20.6L16.2 19.4C15.8 19.5 15.3 19.6 14.9 19.6C12 19.6 9.6 17.7 9.6 15.2C9.6 12.7 12 10.5 14.9 10.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-      <circle cx="7.2" cy="10.9" r="0.9" fill="currentColor"/>
-      <circle cx="11.2" cy="10.9" r="0.9" fill="currentColor"/>
-      <circle cx="13.4" cy="14.7" r="0.85" fill="currentColor"/>
-      <circle cx="16.8" cy="14.7" r="0.85" fill="currentColor"/>
-    </svg>
-  `;
-}
-
 function buildHeaderMenus(locale) {
   const groups = {
     history: ["publications", "library", "about"],
@@ -318,155 +270,6 @@ function renderHeader(locale, currentLang, data) {
   updateHeaderState();
   window.addEventListener("scroll", updateHeaderState, { passive: true });
   window.addEventListener("resize", updateHeaderState);
-}
-
-function renderFooter(locale) {
-  const target = document.querySelector("[data-site-footer]");
-  if (!target) return;
-  const { title: footerTitle, summary: footerSummary, axes } = locale.footer.cta;
-  const axisGroups = buildHeaderMenus(locale);
-  const currentYear = new Date().getFullYear();
-  const copyrightYears = currentYear > 2025 ? `2025 - ${currentYear}` : "2025";
-  target.className = "site-footer";
-  target.innerHTML = `
-    <div class="footer-portal">
-      <div class="footer-portal__content">
-        <h2 class="footer-portal__title">${footerTitle}</h2>
-        <p class="footer-portal__summary">${footerSummary}</p>
-        <div class="footer-portal__actions">
-          <a class="button button--light" href="/tracks.html">${locale.nav.tracks}</a>
-          <a class="button button--ghost-light" href="/library.html">${locale.nav.library}</a>
-          <a class="button button--ghost-light" href="/publications.html">${translate(locale, "nav.publications")}</a>
-        </div>
-      </div>
-      <div class="footer-portal__visual" aria-hidden="true">
-        <svg class="footer-portal__scene" viewBox="0 0 560 320" preserveAspectRatio="xMidYMid meet" role="img" focusable="false">
-          <defs>
-            <linearGradient id="footerMountainMain" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#173eb5" />
-              <stop offset="52%" stop-color="#0b2b92" />
-              <stop offset="100%" stop-color="#06185f" />
-            </linearGradient>
-            <linearGradient id="footerMountainLight" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#2c66e7" />
-              <stop offset="100%" stop-color="#12389f" />
-            </linearGradient>
-            <linearGradient id="footerMountainIce" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#74a4ff" />
-              <stop offset="100%" stop-color="#1c4eca" />
-            </linearGradient>
-            <linearGradient id="footerMountainShade" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#0d2d93" />
-              <stop offset="100%" stop-color="#031052" />
-            </linearGradient>
-            <filter id="footerSceneSoftGlow" x="-40%" y="-40%" width="180%" height="180%">
-              <feGaussianBlur stdDeviation="3" result="blur" />
-              <feMerge>
-                <feMergeNode in="blur" />
-                <feMergeNode in="SourceGraphic" />
-              </feMerge>
-            </filter>
-          </defs>
-          <path d="M38 320 C85 276 125 238 166 207 C209 174 242 150 279 139 C235 209 211 263 193 320 Z" fill="#0a2d91" opacity="0.42" />
-          <path d="M96 320 C142 268 180 224 224 171 C266 120 312 70 353 30 C391 103 430 164 480 226 C507 260 534 292 560 320 Z" fill="url(#footerMountainMain)" />
-          <path d="M353 30 C323 104 288 165 244 222 L178 320 L96 320 C179 246 243 165 304 88 Z" fill="url(#footerMountainLight)" opacity="0.78" />
-          <path d="M353 30 C373 94 394 157 433 216 L492 320 L560 320 C509 284 469 229 431 167 C400 118 377 75 353 30 Z" fill="url(#footerMountainShade)" opacity="0.84" />
-          <path d="M304 88 C321 98 340 122 358 150 C334 138 309 134 284 143 C288 124 296 104 304 88 Z" fill="url(#footerMountainIce)" opacity="0.48" />
-          <path d="M322 118 C345 145 363 170 379 202 C349 183 321 179 293 188 C302 161 311 138 322 118 Z" fill="#2b61dc" opacity="0.44" />
-          <path d="M330 68 C345 86 360 105 374 132 C354 120 338 116 322 118 C323 101 326 83 330 68 Z" fill="#6f9dff" opacity="0.28" />
-          <path d="M279 139 C294 129 309 122 322 118 C304 154 292 188 287 221 C272 200 261 183 256 170 Z" fill="#1748b8" opacity="0.45" />
-          <path d="M244 222 C284 191 329 179 371 194 C339 220 318 263 300 320 L178 320 Z" fill="#0d3ca5" opacity="0.82" />
-          <path d="M371 194 C408 222 444 263 492 320 L300 320 C318 263 339 220 371 194 Z" fill="#061b73" opacity="0.86" />
-          <path d="M168 320 C194 264 219 217 256 170 C247 213 248 263 266 320 Z" fill="#164cc1" opacity="0.48" />
-          <path d="M256 170 C276 146 291 119 304 88 C294 142 299 180 320 217 C294 199 274 185 256 170 Z" fill="#3e73e6" opacity="0.36" />
-          <path d="M225 247 C258 225 289 214 320 217 C295 245 281 282 266 320 L202 320 Z" fill="#0b2b91" opacity="0.42" />
-          <path d="M320 217 C352 223 381 247 416 320 L300 320 C306 281 313 246 320 217 Z" fill="#08226f" opacity="0.46" />
-          <path d="M398 151 C431 190 456 240 492 320 L416 320 C408 260 402 203 398 151 Z" fill="#07145e" opacity="0.48" />
-          <path d="M433 216 C465 244 503 281 560 320 L492 320 C470 279 450 244 433 216 Z" fill="#09217e" opacity="0.58" />
-          <path d="M49 320 C96 281 145 239 190 199 C220 172 248 149 279 139 C242 202 211 263 185 320 Z" fill="#0b329c" opacity="0.6" />
-          <path d="M190 199 C212 187 235 178 256 170 C228 208 205 258 185 320 L135 320 C151 273 168 233 190 199 Z" fill="#1e55cc" opacity="0.34" />
-          <path d="M353 30 C344 55 335 79 326 102" fill="none" stroke="rgba(124, 164, 255, 0.34)" stroke-width="3" stroke-linecap="round" />
-          <path d="M256 170 C284 180 314 189 371 194" fill="none" stroke="rgba(113, 153, 255, 0.2)" stroke-width="2.4" stroke-linecap="round" />
-          <path d="M287 221 C306 210 331 203 371 194" fill="none" stroke="rgba(116, 156, 255, 0.18)" stroke-width="2.1" stroke-linecap="round" />
-          <path d="M178 320 C207 284 228 253 244 222" fill="none" stroke="rgba(112, 158, 255, 0.24)" stroke-width="2.2" stroke-linecap="round" />
-          <path d="M102 252 C122 229 141 226 160 204 C181 179 205 174 232 154 C256 141 268 127 289 110 C311 91 321 67 340 45 C346 39 350 34 353 30" class="footer-portal__scene-route-shadow" />
-          <path d="M102 252 C122 229 141 226 160 204 C181 179 205 174 232 154 C256 141 268 127 289 110 C311 91 321 67 340 45 C346 39 350 34 353 30" class="footer-portal__scene-route" />
-          <circle cx="160" cy="204" r="4.1" class="footer-portal__scene-waypoint" />
-          <circle cx="289" cy="110" r="4.1" class="footer-portal__scene-waypoint" />
-          <circle cx="102" cy="252" r="6.5" class="footer-portal__scene-dot" />
-          <circle cx="232" cy="154" r="6.5" class="footer-portal__scene-dot" />
-          <line x1="353" y1="30" x2="353" y2="4" class="footer-portal__scene-flagpole" />
-          <path d="M353 4 L391 13 L353 25 Z" class="footer-portal__scene-flag" />
-          <circle cx="353" cy="30" r="6.5" class="footer-portal__scene-dot" />
-          <g class="footer-portal__scene-label footer-portal__scene-label--history">
-            <text x="28" y="219">${axes[0]}</text>
-            <text x="28" y="237" class="footer-portal__scene-label-en">HISTORY</text>
-          </g>
-          <g class="footer-portal__scene-label footer-portal__scene-label--hedge">
-            <text x="190" y="106">${axes[1]}</text>
-            <text x="190" y="124" class="footer-portal__scene-label-en">HEDGE</text>
-          </g>
-          <g class="footer-portal__scene-label footer-portal__scene-label--horizon">
-            <text x="382" y="66">${axes[2]}</text>
-            <text x="382" y="84" class="footer-portal__scene-label-en">HORIZON</text>
-          </g>
-        </svg>
-      </div>
-    </div>
-    <div class="footer-dock">
-      <div class="footer-dock__inner">
-        <a class="footer-dock__brand" href="/index.html">${brandMarkup()}</a>
-        <nav class="footer-dock__nav" aria-label="Footer">
-          ${axisGroups
-            .map((group, i) => `<a href="/${group.key}.html"><span>${axes[i]}</span><small>${group.key.toUpperCase()}</small></a>`)
-            .join("")}
-          <a href="/about.html"><span>${translate(locale, "nav.about")}</span><small>ABOUT</small></a>
-          <a data-preview-link href="${previewHref()}"><span>${locale.nav.access}</span><small>PREVIEW</small></a>
-        </nav>
-        <div class="footer-dock__meta">
-          <span>© ${copyrightYears} 3H Lab.</span>
-        </div>
-      </div>
-    </div>
-  `;
-}
-
-function initFooterScene() {
-  const footer = document.querySelector(".site-footer");
-  if (!footer) return;
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          footer.classList.add("is-awake");
-        } else {
-          footer.classList.remove("is-awake");
-        }
-      });
-    },
-    { threshold: 0.22 }
-  );
-  observer.observe(footer);
-}
-
-function renderFramework(locale) {
-  const target = document.querySelector('[data-render="home-tracks"]');
-  if (!target) return;
-  const items = translate(locale, "home.framework.items", []);
-  target.innerHTML = items
-    .map(
-      (item, idx) => `
-        <article class="track-strip">
-          <div class="track-strip__index">${String(idx + 1).padStart(2, "0")}</div>
-          <div>
-            <h3>${item.title}</h3>
-            <p>${item.text}</p>
-          </div>
-          <a class="button button--ghost" href="${item.href}">→</a>
-        </article>
-      `
-    )
-    .join("");
 }
 
 function renderHomeSpotlight(locale) {
@@ -698,29 +501,6 @@ function getSpotlightMediaConfig(key) {
     lowalt: { src: "/assets/img/key_area/evtol-640.webp", position: "center 36%" }
   };
   return config[key] ?? config.genai;
-}
-
-function renderHomeTracks(data, currentLang) {
-  const target = document.querySelector('[data-render="home-tracks"]');
-  if (!target) return;
-  target.innerHTML = data.tracks
-    .slice(0, 6)
-    .map(
-      (track) => `
-        <article class="track-strip">
-          <div class="track-strip__index">${String(track.order).padStart(2, "0")}</div>
-          <div>
-            <h3>${textFor(track, currentLang, "title")}</h3>
-            <p>${textFor(track, currentLang, "summary")}</p>
-            <div class="track-strip__meta">
-              ${listFor(track, currentLang, "keywords").map((word) => `<span class="chip">${word}</span>`).join("")}
-            </div>
-          </div>
-          <a class="button button--ghost" href="/tracks.html">→</a>
-        </article>
-      `
-    )
-    .join("");
 }
 
 function renderPathway(locale) {
@@ -1367,200 +1147,6 @@ function renderNewsPage(data, locale, currentLang) {
   window.addEventListener("hashchange", revealEntry);
 }
 
-function buildSearchIndex(data, locale, currentLang, team, goals) {
-  const items = [];
-  const pushEntry = (type, title, summary, href, keywords = "") => {
-    if (!title) return;
-    items.push({ type, title, summary: summary || "", href: href || "#", keywords });
-  };
-
-  pushEntry("about", translate(locale, "about.hero.title"), translate(locale, "about.hero.summary"), "/about.html");
-  pushEntry("about", locale.about.sections[3].title, locale.about.sections[3].text, "/about.html#contact");
-  pushEntry("history", locale.history.nav.transfer, locale.history.cases.intro, "/history.html#history-transfer");
-  const profile = locale.history.profile;
-  const { founder, tech } = locale.history;
-  pushEntry("history", founder.title, founder.summary, "/history.html#history-path");
-  for (const stage of researchPath(founder)) {
-    pushEntry("history", stage.title, `${stage.years} · ${stage.text}`, `/history.html#path-${stage.key}`);
-  }
-  pushEntry("history", tech.headline, `${tech.method} ${tech.duration} · ${tech.limit}`, "/history.html#history-tech");
-  pushEntry("history", `${profile.name} · ${profile.role}`, profile.summary, "/history.html#history-founder");
-  for (const { key, years } of transferCases) {
-    const item = locale.history.cases[key];
-    pushEntry("history", item.title, `${years} · ${item.text}`, `/history.html#transfer-${key}`);
-  }
-  pushEntry("team", locale.team.hero.title, locale.team.hero.summary, "/team.html");
-  pushEntry("history", translate(locale, "history.hero.title"), translate(locale, "history.hero.summary"), "/history.html");
-  pushEntry("hedge", translate(locale, "hedge.hero.title"), translate(locale, "hedge.hero.summary"), "/hedge.html");
-  pushEntry("horizon", translate(locale, "horizon.hero.title"), translate(locale, "horizon.hero.summary"), "/horizon.html");
-  pushEntry("track", translate(locale, "tracks.hero.title"), translate(locale, "tracks.hero.summary"), "/tracks.html");
-  pushEntry("experiment", translate(locale, "experiments.hero.title"), translate(locale, "experiments.hero.summary"), "/experiments.html");
-  pushEntry("note", translate(locale, "notes.hero.title"), translate(locale, "notes.hero.summary"), "/notes.html");
-  pushEntry("library", translate(locale, "library.hero.title"), translate(locale, "library.hero.summary"), "/library.html");
-  pushEntry("talk", translate(locale, "talks.hero.title"), translate(locale, "talks.hero.summary"), "/talks.html");
-  pushEntry("news", translate(locale, "news.hero.title"), translate(locale, "news.hero.summary"), "/news.html");
-  pushEntry("publication", translate(locale, "publications.hero.title"), translate(locale, "publications.hero.summary"), "/publications.html");
-
-  for (const goal of goals) {
-    const { question, metric } = locale.sdg.questions[Number(goal.id)];
-    pushEntry("sdg", `SDG ${goal.id} · ${goal[currentLang]}`, `${question} ${metric}`, goal.href, `${goal.indicator} ${locale.sdg.questions[Number(goal.id)].method}`);
-  }
-  for (const page of ["hedge", "horizon"]) {
-    for (const brief of locale[page].sections) {
-      pushEntry(page, brief.title, brief.text, `/${page}.html#${brief.anchor}`);
-    }
-  }
-
-  for (const model of team.models) {
-    pushEntry("team", `${model.label} · ${model.subtitle}`, model.summaryBody, `/team.html#team-tab-${model.key}`);
-    for (const post of model.posts) {
-      pushEntry("team", `${model.label} · ${post.role}`, post.duties.join(" · "), `/team.html#${post.id}`);
-    }
-  }
-
-  (data.tracks || []).forEach((item) => {
-    pushEntry("track", textFor(item, currentLang, "title"), textFor(item, currentLang, "summary"), `/tracks.html#${item.id}`);
-  });
-  (data.experiments || []).forEach((item) => {
-    pushEntry("experiment", textFor(item, currentLang, "title"), textFor(item, currentLang, "excerpt"), `/experiments.html#${item.id}`);
-  });
-  (data.notes || []).forEach((item) => {
-    pushEntry("note", textFor(item, currentLang, "title"), textFor(item, currentLang, "excerpt"), `/notes.html#${item.id}`);
-  });
-  (data.resources || []).forEach((item) => {
-    pushEntry("library", textFor(item, currentLang, "title"), textFor(item, currentLang, "description"), `/library.html#${item.id}`);
-  });
-  for (const patent of data.heritageLibrary || []) {
-    pushEntry("history", patent.title[currentLang], `${locale.history.library.filters.patent} · ${patent.id}`,
-      `/history.html?records=patent#${patent.id}`, `${patent.title.zh} ${patent.title.en}`);
-  }
-  (data.talks || []).forEach((item) => {
-    pushEntry("talk", textFor(item, currentLang, "title"), textFor(item, currentLang, "location"), `/talks.html#${item.id}`, `${item.date} ${textFor(item, currentLang, "category")} ${item.title.en}`);
-  });
-  (data.news || []).forEach((item) => {
-    pushEntry("news", textFor(item, currentLang, "title"), textFor(item, currentLang, "summary"), `/news.html#${item.id}`, `${item.date} ${textFor(item, currentLang, "body")} ${item.title.en}`);
-  });
-  (data.publications || []).forEach((item) => {
-    const title = textFor(item, currentLang, "title");
-    const citation = [item.date, item.authors.en, item.venue.en, item.doi];
-    const keywords = [item.title.en, item.title.zh, item.link, ...item.topics.map(key => locale.publications.topics[key])];
-    pushEntry("publication", title, citation.join(" · "), `/publications.html#${item.id}`, keywords.join(" "));
-  });
-  return items;
-}
-
-function renderSearchPage(data, locale, currentLang, team, goals) {
-  const target = document.querySelector('[data-render="search-page"]');
-  if (!target) return;
-
-  const labels = translate(locale, "search", {});
-  const typeLabels = { ...labels.types, sdg: "SDG" };
-  const index = buildSearchIndex(data, locale, currentLang, team, goals);
-  const types = [...new Set(index.map((item) => item.type))];
-  const params = new URLSearchParams(window.location.search);
-  const initialQuery = params.get("q") || "";
-
-  target.innerHTML = `
-    <div class="search-shell">
-      <div class="search-head">
-        <label class="publications-search search-shell__input">
-          <span class="sr-only">${labels.searchLabel ?? "Search"}</span>
-          <span class="publications-search__icon" aria-hidden="true">${searchIconMarkup()}</span>
-          <input type="search" placeholder="${labels.searchPlaceholder ?? "Search"}" data-site-search />
-        </label>
-        <div class="news-tabs" data-search-tabs>
-          <button class="news-tab is-active" type="button" data-search-type="all">${labels.allTab ?? "All"}</button>
-          ${types
-            .map(
-              (type) => `
-                <button class="news-tab" type="button" data-search-type="${type}">${typeLabels[type] ?? type}</button>
-              `
-            )
-            .join("")}
-        </div>
-        <div class="search-status">
-          <p class="news-count" aria-live="polite" data-search-count></p>
-          <button type="button" data-clear-search>${labels.clear}</button>
-        </div>
-      </div>
-      <div class="search-list" data-search-list></div>
-    </div>
-  `;
-
-  const input = target.querySelector("[data-site-search]");
-  const count = target.querySelector("[data-search-count]");
-  const list = target.querySelector("[data-search-list]");
-  const tabs = Array.from(target.querySelectorAll("[data-search-type]"));
-  input.value = initialQuery;
-  const reset = target.querySelector("[data-clear-search]");
-  let activeType = types.includes(params.get("type")) ? params.get("type") : "all";
-
-  const updateQueryString = (value) => {
-    const url = new URL(window.location.href);
-    if (value) url.searchParams.set("q", value);
-    else url.searchParams.delete("q");
-    if (activeType === "all") url.searchParams.delete("type");
-    else url.searchParams.set("type", activeType);
-    window.history.replaceState({}, "", url);
-  };
-
-  const renderList = () => {
-    const query = String(input?.value || "").trim();
-    const keyword = query.toLowerCase().replace(/^sdg\s*0?([1-9]|1[0-7])$/, (_, n) => "sdg " + n.padStart(2, "0"));
-    const indicator = goals.find(goal => goal.indicator === keyword);
-    updateQueryString(query);
-    reset.hidden = !query && activeType === "all";
-    tabs.forEach(tab => {
-      const selected = tab.dataset.searchType === activeType;
-      tab.classList.toggle("is-active", selected);
-      tab.setAttribute("aria-pressed", String(selected));
-    });
-    let filtered = index.filter((item) => {
-      const haystack = `${item.title} ${item.summary} ${item.keywords || ""} ${typeLabels[item.type] || item.type}`.toLowerCase();
-      if (activeType !== "all" && item.type !== activeType) return false;
-      if (indicator) return item.type === "sdg" && item.href === indicator.href;
-      if (keyword && !haystack.includes(keyword)) return false;
-      return true;
-    });
-
-    if (count) count.textContent = `${filtered.length} ${labels.resultsLabel ?? "results"}`;
-    if (!list) return;
-    if (!filtered.length) {
-      list.innerHTML = `<p class="news-empty">${labels.empty ?? "No matching results yet."}</p>`;
-      return;
-    }
-    list.innerHTML = filtered
-      .map(
-        (item) => `
-          <article class="search-row">
-            <div class="search-row__meta">
-              <span class="chip">${typeLabels[item.type] ?? item.type}</span>
-            </div>
-            <h3><a href="${item.href}">${item.title}</a></h3>
-            <p>${item.summary}</p>
-          </article>
-        `
-      )
-      .join("");
-  };
-
-  input?.addEventListener("input", renderList);
-  reset.addEventListener("click", () => {
-    input.value = "";
-    activeType = "all";
-    renderList();
-    input.focus();
-  });
-  tabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      activeType = tab.dataset.searchType || "all";
-      renderList();
-    });
-  });
-
-  renderList();
-}
-
 function initReveal() {
   const nodes = Array.from(document.querySelectorAll(".reveal"));
   if (!nodes.length) return;
@@ -1632,14 +1218,15 @@ async function main() {
     ? import("./pages/team-models.js").then(module => module.loadTeamModels(currentLang))
     : null;
   const showGoal = pageKey === "sdg" || pageKey === "all";
-  const [locale, data, team, teamPage, preview, home, publications, catalog, sdg, context] = await Promise.all([
+  const [locale, data, team, teamPage, preview, home, publications, catalog, sdg, context, search] = await Promise.all([
     loadLocale(currentLang), dataPromise, teamData, showTeam ? import("./pages/team.js") : null,
     ["access", "dashboard", "all"].includes(pageKey) ? import("./pages/dashboard.js?v=preview-13") : null,
     ["home", "all"].includes(pageKey) ? import("./pages/home.js?v=research-15") : null,
-    ["publications", "all"].includes(pageKey) ? import("./pages/publications.js") : null,
+    ["publications", "all"].includes(pageKey) ? import("./pages/publications.js?v=footer-19") : null,
     showGoal || ["home", "search"].includes(pageKey) ? import("./pages/goals.js") : null,
     showGoal ? import("./pages/sdg.js") : null,
-    showGoal ? getJson(`/locales/sdg/${currentLang}.json?v=goals-18`).catch(() => null) : null
+    showGoal ? getJson(`/locales/sdg/${currentLang}.json?v=goals-18`).catch(() => null) : null,
+    ["search", "all"].includes(pageKey) ? import("./pages/search.js") : null
   ]);
 
   runRenderStep("site-frame", () =>
@@ -1648,8 +1235,8 @@ async function main() {
       currentLang,
       data,
       renderHeader,
-      renderFooter,
-      initFooterScene,
+      brand: brandMarkup(),
+      preview: previewHref(),
       applyLocaleToDom
     })
   );
@@ -1676,7 +1263,7 @@ async function main() {
     library: () => renderEditorialList('[data-render="library-page"]', data.resources, currentLang),
     news: () => renderNewsPage(data, locale, currentLang),
     publications: () => publications.renderPublicationsPage(data.publications, locale.publications, currentLang, searchIconMarkup()),
-    search: () => renderSearchPage(data, locale, currentLang, team, catalog.goals),
+    search: () => search.renderSearchPage(data, locale, currentLang, team, catalog.goals, transferCases, textFor, searchIconMarkup()),
     talks: () => renderEditorialList('[data-render="talks-page"]', data.talks, currentLang),
     access: () => preview.renderAccess(locale),
     dashboard: () => preview.renderDashboard(data, locale, currentLang),

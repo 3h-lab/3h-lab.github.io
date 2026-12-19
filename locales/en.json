@@ -745,10 +745,10 @@
       "summary": "Find a research question, author, publication title or SDG number."
     },
     "searchLabel": "Site search",
-    "searchPlaceholder": "Type keywords such as Hydrogen, PSI, policy, or AI",
+    "searchPlaceholder": "Author, keyword or identifier",
     "allTab": "All",
-    "resultsLabel": "results",
-    "empty": "No matching results yet.",
+    "resultsLabel": "Results",
+    "empty": "No matches. Try another keyword or category.",
     "types": {
       "about": "About",
       "team": "Team",
@@ -763,9 +763,13 @@
       "news": "News",
       "publication": "Publication"
     },
-    "clear": "Clear filters"
+    "clear": "Clear filters",
+    "category": "Category",
+    "showAll": "Show all categories"
   },
   "footer": {
+    "label": "Footer navigation",
+    "contact": "Contact",
     "cta": {
       "title": "Find research materials",
       "summary": "Explore experimental methods, publications and technology transfer cases by research topic.",
@@ -774,18 +778,6 @@
         "Practice",
         "Scenarios"
       ]
-    },
-    "meta": {
-      "description": "3H Lab connects scientific foundation, strategic value management, and global future systems thinking.",
-      "location": "PEK → ZRH → Global"
-    },
-    "contact": {
-      "title": "Get in touch",
-      "summary": "Use this area later for direct contact, selected social links, and access requests.",
-      "email": "Email placeholder",
-      "linkedin": "LinkedIn placeholder",
-      "access": "Private access request"
-    },
-    "bottom": "3H Lab first framework version. Public content is placeholder JSON and ready for future Google Sheet mapping."
+    }
   }
 }

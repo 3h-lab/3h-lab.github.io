@@ -746,10 +746,10 @@
       "summary": "按研究问题、作者、论文题名或 SDG 编号查找资料。"
     },
     "searchLabel": "全站搜索",
-    "searchPlaceholder": "输入关键词，例如 Hydrogen、PSI、政策、AI",
+    "searchPlaceholder": "搜索作者、关键词或编号",
     "allTab": "全部",
-    "resultsLabel": "条结果",
-    "empty": "暂时没有匹配结果。",
+    "resultsLabel": "结果",
+    "empty": "没有匹配结果。请更换关键词或调整分类。",
     "types": {
       "about": "关于",
       "team": "团队",
@@ -764,9 +764,13 @@
       "news": "新闻",
       "publication": "出版物"
     },
-    "clear": "清除筛选"
+    "clear": "清除筛选",
+    "category": "资料类别",
+    "showAll": "查看全部分类"
   },
   "footer": {
+    "label": "页脚导航",
+    "contact": "联系",
     "cta": {
       "title": "从问题找到研究资料",
       "summary": "沿研究方向查找实验方法、公开论文和技术转移案例。",
@@ -775,23 +779,6 @@
         "应用",
         "情景"
       ]
-    },
-    "meta": {
-      "description": "3H Lab 连接科学基础、价值管理和全球未来系统思维。",
-      "location": "PEK → ZRH → Global"
-    },
-    "contact": {
-      "title": "联系我",
-      "summary": "围绕能源转型、材料、产业与政策的合作入口",
-      "role": "Founder · 3H Lab",
-      "email": "h.xu at tum.de",
-      "linkedin": "LinkedIn",
-      "access": "私密访问申请",
-      "backTitle": "联系与协作",
-      "backText": "如果你关注能源转型、关键矿物、AI 与产业战略，欢迎通过邮件或社交平台联系我，用于研究对接、演讲邀请或合作讨论。",
-      "flipHint": "点击翻面",
-      "flipBack": "再次点击返回"
-    },
-    "bottom": ""
+    }
   }
 }

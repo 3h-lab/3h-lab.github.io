@@ -1,4 +1,5 @@
 # 信息架构
+共用页脚在 core/framework.js，每个入口只保留一个 data-site-footer。山形背景仅在 961px 以上使用。pages/search.js 按需构建检索索引，和出版目录共用 core/search-text.js。全站搜索使用 q 和 type 公开查询参数；工作台独立保留私有检索词，不同步到地址栏。
 活动和演讲复用 renderEditorialList，reference 指向主办方资料或正式摘要，href 指向站内阅读。活动类别用稳定的 group 参数，支持 data、industry、policy；直达条目优先于分类。首页、工作台、研究路径和搜索共用原始标识。
 页头结构由 app.js 生成，core/navigation.js 统一处理主导航与语言菜单的开合、键盘和焦点。栏目菜单顺序由各语种 nav 的键顺序决定，需与正文一致。History 的路径归入创始人入口。更新公共资源引用后运行 node --test tests/*.test.mjs。
 Team 和搜索按需加载 assets/js/pages/team-models.js 及 locales/team/{语言}.json。team.js 只在 Team 页面负责布局、模型选择、键盘与定位。#team-tab-文明标识、#team-org-panel-文明标识和 #role-岗位标识可直接访问。岗位标识不得随翻译改变。
