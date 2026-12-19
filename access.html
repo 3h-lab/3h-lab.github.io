@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Public preview | 3H Lab</title>
-    <meta name="description" content="Explore research updates, resources and activity using sample data." />
+    <meta name="description" content="Browse 3H Lab’s public resources, notes, talks and events. Save selected entries for this session." />
     <meta name="robots" content="noindex" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,45 +16,33 @@
     <link rel="stylesheet" href="/assets/css/base.css?v=perf-20260611-01" />
     <link rel="stylesheet" href="/assets/css/layout.css?v=perf-20260611-01" />
     <link rel="stylesheet" href="/assets/css/components.css?v=perf-20260611-01" />
-    <link rel="stylesheet" href="/assets/css/pages.css?v=perf-20260611-01" />
+    <link rel="stylesheet" href="/assets/css/pages.css?v=preview-13" />
   </head>
   <body data-page="access">
     <div class="site-shell">
       <header data-site-header></header>
-      <main>
-        <section class="page-hero container reveal">
+      <main class="preview-entry container">
+        <section>
           <p class="eyebrow" data-i18n="access.hero.eyebrow"></p>
-          <div class="page-hero__split">
-            <h1 data-i18n="access.hero.title"></h1>
-            <p class="page-hero__lede" data-i18n="access.hero.summary"></p>
+          <h1 data-i18n="access.hero.title"></h1>
+          <p class="page-hero__lede" data-i18n="access.hero.summary"></p>
+          <form data-access-form>
+            <button type="submit" class="button button--primary" data-i18n="access.submit"></button>
+            <a class="research-link" href="/library.html" data-i18n="access.library"></a>
+          </form>
+          <p role="status" data-access-status></p>
+          <div class="preview-privacy">
+            <strong data-i18n="access.hint"></strong>
+            <p data-i18n="access.privacy"></p>
           </div>
         </section>
-
-        <section class="section container reveal">
-          <div class="access-layout">
-            <article class="access-copy">
-              <div class="section-heading">
-                <span class="section-heading__marker"></span>
-                <h2 data-i18n="access.info.title"></h2>
-              </div>
-              <p data-i18n="access.info.summary"></p>
-              <div class="access-note">
-                <p class="eyebrow" data-i18n="access.note.eyebrow"></p>
-                <p data-i18n="access.note.text"></p>
-              </div>
-            </article>
-            <div class="access-panel">
-              <form class="signin-form" data-access-form>
-                <button type="submit" class="button button--light" data-i18n="access.form.submit"></button>
-                <p class="form-hint" data-i18n="access.form.hint"></p>
-                <p class="form-status" role="status" data-access-status></p>
-              </form>
-            </div>
-          </div>
-        </section>
+        <figure>
+          <img src="/assets/img/tomcat-2019.png" width="638" height="426" alt="" fetchpriority="high">
+          <figcaption data-i18n="history.tech.caption"></figcaption>
+        </figure>
       </main>
       <footer data-site-footer></footer>
     </div>
-    <script type="module" src="/assets/js/app.js?v=perf-20260611-01"></script>
+    <script type="module" src="/assets/js/app.js?v=preview-13"></script>
   </body>
 </html>

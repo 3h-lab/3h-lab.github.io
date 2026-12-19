@@ -51,9 +51,7 @@
 .focus-grid,
 .pathway-layout,
 .portrait-layout,
-.dashboard-grid,
-.track-map,
-.access-layout {
+.track-map {
   display: grid;
   gap: var(--space-6);
 }
@@ -65,20 +63,8 @@
 .focus-grid,
 .pathway-layout,
 .portrait-layout,
-.track-map,
-.access-layout {
+.track-map {
   grid-template-columns: 0.9fr 1.1fr;
-}
-
-.dashboard-grid {
-  grid-template-columns: minmax(0, 1.4fr) minmax(300px, 0.7fr);
-  align-items: start;
-}
-
-.dashboard-main,
-.dashboard-side {
-  display: grid;
-  gap: var(--space-5);
 }
 
 .page-hero--reading + .section {
@@ -104,9 +90,7 @@
   .focus-grid,
   .pathway-layout,
   .portrait-layout,
-  .dashboard-grid,
-  .track-map,
-  .access-layout {
+  .track-map {
     grid-template-columns: 1fr;
   }
 }

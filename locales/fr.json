@@ -609,40 +609,33 @@
   "access": {
     "hero": {
       "eyebrow": "Aperçu public",
-      "title": "Tableau de bord",
-      "summary": "Découvrez les travaux, ressources et activités à partir de données fictives."
+      "title": "Tableau de recherche",
+      "summary": "Retrouvez les ressources publiques, les notes de recherche, les interventions et les événements de 3H Lab."
     },
-    "info": {
-      "title": "Données fictives",
-      "summary": "Les chiffres et fichiers ne décrivent pas les activités réelles du laboratoire.",
-      "items": []
-    },
-    "note": {
-      "eyebrow": "Aperçu public",
-      "text": "La session reste dans cet onglet."
-    },
-    "form": {
-      "submit": "Ouvrir le tableau",
-      "hint": "Aucun compte ni mot de passe requis",
-      "success": "Ouverture…"
-    }
+    "submit": "Ouvrir le tableau",
+    "hint": "Aucun compte ni mot de passe requis. Toutes les ressources sont publiques.",
+    "privacy": "Cet onglet conserve un indicateur de session et les identifiants des éléments sélectionnés. Quitter l’aperçu les efface sans modifier votre langue.",
+    "error": "Le navigateur ne peut pas conserver la session. La bibliothèque publique reste accessible.",
+    "library": "Consulter la bibliothèque publique"
   },
   "dashboard": {
-    "hero": {
-      "eyebrow": "Aperçu public",
-      "title": "Tableau de bord",
-      "summary": "Découvrez les travaux, ressources et activités à partir de données fictives."
-    },
-    "previewRole": "Données fictives",
-    "actions": {
-      "signOut": "Quitter"
-    },
-    "sections": {
-      "updates": "Dernieres mises a jour",
-      "files": "Fichiers et ressources",
-      "profile": "Resume du profil",
-      "activity": "Activite et notes d'implementation"
-    }
+    "saved": "Sélection de la session",
+    "exit": "Quitter l’aperçu",
+    "method": "Les totaux comptent les entrées publiques par catégorie. Une étude peut figurer dans plusieurs catégories. Seules les entrées datées déterminent la période, sans suivi en temps réel.",
+    "all": "Tout",
+    "resources": "Ressources",
+    "notes": "Notes",
+    "talks": "Interventions",
+    "news": "Événements",
+    "search": "Titre, thème ou année",
+    "clear": "Effacer la recherche",
+    "save": "Ajouter",
+    "remove": "Retirer de la sélection",
+    "empty": "Aucun résultat dans cette catégorie.",
+    "noSaved": "Votre sélection est vide.",
+    "reset": "Tout afficher",
+    "period": "Période couverte",
+    "count": "entrées"
   },
   "publications": {
     "water": "Transport de l’eau dans les piles à combustible",

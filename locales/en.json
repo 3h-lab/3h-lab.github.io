@@ -654,39 +654,32 @@
     "hero": {
       "eyebrow": "Public preview",
       "title": "Research dashboard",
-      "summary": "Explore research updates, resources and activity using sample data."
+      "summary": "Browse public resources, research notes, talks and events from 3H Lab in one place."
     },
-    "info": {
-      "title": "Sample data",
-      "summary": "Figures and files are examples, not live lab records.",
-      "items": []
-    },
-    "note": {
-      "eyebrow": "Public preview",
-      "text": "Preview state stays in this tab."
-    },
-    "form": {
-      "submit": "Open dashboard",
-      "hint": "No account or password required",
-      "success": "Opening preview…"
-    }
+    "submit": "Open dashboard",
+    "hint": "No account or password is required. All materials are publicly available.",
+    "privacy": "This tab’s session storage holds a preview flag and the IDs of saved entries. Leaving the preview clears both, but keeps your language preference.",
+    "error": "Your browser cannot save the preview session. The public library is still available.",
+    "library": "Browse the public library"
   },
   "dashboard": {
-    "hero": {
-      "eyebrow": "Public preview",
-      "title": "Research dashboard",
-      "summary": "Explore research updates, resources and activity using sample data."
-    },
-    "previewRole": "Sample data",
-    "actions": {
-      "signOut": "Exit preview"
-    },
-    "sections": {
-      "updates": "Latest updates",
-      "files": "Files and resources",
-      "profile": "Profile summary",
-      "activity": "Activity and implementation notes"
-    }
+    "saved": "Saved this session",
+    "exit": "Exit preview",
+    "method": "Counts reflect public entries per category. One study may appear in several categories. Dates cover dated entries only, not live research progress.",
+    "all": "All",
+    "resources": "Resources",
+    "notes": "Notes",
+    "talks": "Talks",
+    "news": "Events",
+    "search": "Search titles, topics or years",
+    "clear": "Clear search",
+    "save": "Save",
+    "remove": "Remove from saved",
+    "empty": "No matching entries in this category.",
+    "noSaved": "Nothing saved this session.",
+    "reset": "Show all",
+    "period": "Dates covered",
+    "count": "entries"
   },
   "publications": {
     "water": "Water transport in fuel cells",

@@ -1,8 +1,7 @@
 import { applyLocaleToDom, getSupportedLanguages, loadLocale, resolveInitialLanguage, setLanguage, translate } from "/assets/js/i18n.js";
-import { createPreviewSession } from "/assets/js/auth.js";
+import { readPreview } from "/assets/js/auth.js?v=preview-13";
 import { loadAllData, loadDataKeys, loadOrgLogos } from "/assets/js/core/data.js";
 import { renderSiteFrame } from "/assets/js/core/framework.js";
-import { renderDashboard } from "/assets/js/pages/dashboard.js";
 import { renderHomePage } from "/assets/js/pages/home.js";
 import { renderHistoryRecords } from "/assets/js/pages/history-records.js";
 import { renderResearchPath, researchPath } from "/assets/js/pages/research-path.js";
@@ -364,6 +363,16 @@ function brandMarkup() {
   `;
 }
 
+function previewHref() {
+  return readPreview() ? "/dashboard.html" : "/access.html";
+}
+
+window.addEventListener("pageshow", event => {
+  if (!event.persisted) return;
+  const href = previewHref();
+  document.querySelectorAll("[data-preview-link]").forEach(link => { link.href = href; });
+});
+
 function accessIconMarkup() {
   return `
     <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -491,7 +500,7 @@ function renderHeader(locale, currentLang, data) {
         <a class="access-icon access-icon--search" href="/search.html" aria-label="${translate(locale, "nav.search")}">
           ${searchIconMarkup()}
         </a>
-        <a class="access-icon" href="/access.html" aria-label="${translate(locale, "nav.access")}">
+        <a class="access-icon" data-preview-link href="${previewHref()}" title="${locale.nav.access}" aria-label="${locale.nav.access}">
           ${accessIconMarkup()}
         </a>
         <button class="mobile-toggle" type="button" aria-label="${locale.nav.menu}" aria-controls="primary-nav" aria-expanded="false"><span></span></button>
@@ -702,7 +711,7 @@ function renderFooter(locale) {
             .map((group, i) => `<a href="/${group.key}.html"><span>${axes[i]}</span><small>${group.key.toUpperCase()}</small></a>`)
             .join("")}
           <a href="/about.html"><span>${translate(locale, "nav.about")}</span><small>ABOUT</small></a>
-          <a href="/access.html"><span>${translate(locale, "nav.access")}</span><small>ACCESS</small></a>
+          <a data-preview-link href="${previewHref()}"><span>${locale.nav.access}</span><small>PREVIEW</small></a>
         </nav>
         <div class="footer-dock__meta">
           <span>© ${copyrightYears} 3H Lab.</span>
@@ -1912,11 +1921,9 @@ function renderHorizon(locale) {
 function renderEditorialList(selector, items, currentLang, count = items.length) {
   const target = document.querySelector(selector);
   if (!target) return;
-  const compact = selector === '[data-render="dashboard-updates"]';
   target.className = "reading-list";
   target.innerHTML = items.slice(0, count).map(item => {
     const field = key => textFor(item, currentLang, key);
-    const heading = compact ? "h3" : "h2";
     return `
       <article class="reading-entry" id="${item.id}">
         <header>
@@ -1924,10 +1931,10 @@ function renderEditorialList(selector, items, currentLang, count = items.length)
           ${item.date ? `<time datetime="${item.date}">${item.date}</time>` : ""}
         </header>
         <div>
-          <${heading}>${field("title")}</${heading}>
+          <h2>${field("title")}</h2>
           <p>${field("excerpt") || field("location") || field("description")}</p>
-          ${!compact && item.body ? `<p>${field("body")}</p>` : ""}
-          <a class="research-link" href="${compact ? "/notes.html#" + item.id : item.href}">${compact ? field("title") : field("action") || field("type")}</a>
+          ${item.body ? `<p>${field("body")}</p>` : ""}
+          <a class="research-link" href="${item.href}">${field("action") || field("type")}</a>
         </div>
       </article>`;
   }).join("");
@@ -2611,21 +2618,6 @@ function renderSearchPage(data, locale, currentLang, team) {
   renderList();
 }
 
-function renderAccess(locale) {
-  const form = document.querySelector("[data-access-form]");
-  const status = document.querySelector("[data-access-status]");
-  if (form) {
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      createPreviewSession("lab-guest");
-      if (status) status.textContent = translate(locale, "access.form.success");
-      window.setTimeout(() => {
-        window.location.href = "/dashboard.html";
-      }, 450);
-    });
-  }
-}
-
 function initReveal() {
   const nodes = Array.from(document.querySelectorAll(".reveal"));
   if (!nodes.length) return;
@@ -2669,7 +2661,7 @@ const PAGE_DATA_DEPENDENCIES = {
   publications: ["publications"],
   news: ["news"],
   talks: ["talks"],
-  dashboard: ["dashboard", "notes"],
+  dashboard: ["resources", "notes", "talks", "news"],
   search: ["tracks", "experiments", "notes", "resources", "talks", "news", "publications"]
 };
 
@@ -2687,6 +2679,10 @@ async function main() {
   const currentLang = setLanguage(urlLang || resolveInitialLanguage());
   const locale = await loadLocale(currentLang);
   const pageKey = getCurrentPageKey();
+  if (pageKey === "dashboard" && !readPreview()) {
+    location.replace("/access.html");
+    return;
+  }
   const dataDependencies = resolveDataDependencies(pageKey);
   const dataPromise = dataDependencies === null ? loadAllData() : loadDataKeys(dataDependencies);
   const orgLogosPromise = pageKey === "home" ? loadOrgLogos(DEFAULT_ORG_LOGOS) : Promise.resolve(DEFAULT_ORG_LOGOS);
@@ -2694,8 +2690,9 @@ async function main() {
   const teamData = showTeam || pageKey === "search"
     ? import("./pages/team-models.js").then(module => module.loadTeamModels(currentLang))
     : null;
-  const [data, orgLogos, team, teamPage] = await Promise.all([
-    dataPromise, orgLogosPromise, teamData, showTeam ? import("./pages/team.js") : null
+  const [data, orgLogos, team, teamPage, preview] = await Promise.all([
+    dataPromise, orgLogosPromise, teamData, showTeam ? import("./pages/team.js") : null,
+    ["access", "dashboard", "all"].includes(pageKey) ? import("./pages/dashboard.js?v=preview-13") : null
   ]);
 
   runRenderStep("site-frame", () =>
@@ -2736,8 +2733,8 @@ async function main() {
     publications: () => renderPublicationsPage(data, locale, currentLang),
     search: () => renderSearchPage(data, locale, currentLang, team),
     talks: () => renderEditorialList('[data-render="talks-page"]', data.talks, currentLang),
-    access: () => renderAccess(locale),
-    dashboard: () => renderDashboard(data, locale, currentLang, renderEditorialList),
+    access: () => preview.renderAccess(locale),
+    dashboard: () => preview.renderDashboard(data, locale, currentLang),
     history: () => renderHeritage(locale, data, currentLang),
     hedge: () => renderHedge(locale),
     horizon: () => renderHorizon(locale),

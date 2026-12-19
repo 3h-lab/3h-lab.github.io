@@ -610,39 +610,32 @@
     "hero": {
       "eyebrow": "Öffentliche Vorschau",
       "title": "Forschungsübersicht",
-      "summary": "Beispieldaten zeigen Forschungsstand, Materialien und Aktivitäten."
+      "summary": "Öffentliche Materialien, Forschungsnotizen, Vorträge und Veranstaltungen von 3H Lab an einem Ort."
     },
-    "info": {
-      "title": "Beispieldaten",
-      "summary": "Zahlen und Dateien bilden keinen realen Laborbetrieb ab.",
-      "items": []
-    },
-    "note": {
-      "eyebrow": "Öffentliche Vorschau",
-      "text": "Die Vorschau gilt nur in diesem Tab."
-    },
-    "form": {
-      "submit": "Übersicht öffnen",
-      "hint": "Kein Konto oder Passwort nötig",
-      "success": "Vorschau wird geöffnet…"
-    }
+    "submit": "Übersicht öffnen",
+    "hint": "Kein Konto oder Passwort erforderlich. Alle Materialien sind öffentlich zugänglich.",
+    "privacy": "Dieser Tab speichert die Vorschau und die Kennungen der gemerkten Einträge im Sitzungsspeicher. Beim Beenden werden beide gelöscht. Ihre Spracheinstellung bleibt erhalten.",
+    "error": "Der Browser kann die Sitzung nicht speichern. Die öffentliche Bibliothek bleibt zugänglich.",
+    "library": "Öffentliche Bibliothek öffnen"
   },
   "dashboard": {
-    "hero": {
-      "eyebrow": "Öffentliche Vorschau",
-      "title": "Forschungsübersicht",
-      "summary": "Beispieldaten zeigen Forschungsstand, Materialien und Aktivitäten."
-    },
-    "previewRole": "Beispieldaten",
-    "actions": {
-      "signOut": "Vorschau schließen"
-    },
-    "sections": {
-      "updates": "Aktuelle Updates",
-      "files": "Dateien und Ressourcen",
-      "profile": "Profilübersicht",
-      "activity": "Aktivität und Implementierung"
-    }
+    "saved": "Merkliste",
+    "exit": "Vorschau beenden",
+    "method": "Gezählt werden öffentliche Einträge je Kategorie. Eine Studie kann mehrfach vertreten sein. Der Zeitraum umfasst nur datierte Einträge und zeigt keinen Live-Fortschritt.",
+    "all": "Alle",
+    "resources": "Materialien",
+    "notes": "Notizen",
+    "talks": "Vorträge",
+    "news": "Termine",
+    "search": "Titel, Thema oder Jahr",
+    "clear": "Suche löschen",
+    "save": "Merken",
+    "remove": "Von Merkliste entfernen",
+    "empty": "Keine Treffer in dieser Kategorie.",
+    "noSaved": "Die Merkliste ist leer.",
+    "reset": "Alle anzeigen",
+    "period": "Zeitraum",
+    "count": "Einträge"
   },
   "publications": {
     "water": "Wassertransport in Brennstoffzellen",

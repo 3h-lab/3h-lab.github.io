@@ -11,8 +11,12 @@ export function getSupportedLanguages() {
 }
 
 export function resolveInitialLanguage() {
-  const saved = window.localStorage.getItem("hx-lab-lang");
-  if (saved && SUPPORTED_LANGS.includes(saved)) return saved;
+  try {
+    const saved = window.localStorage.getItem("hx-lab-lang");
+    if (SUPPORTED_LANGS.includes(saved)) return saved;
+  } catch {
+    // 禁用存储时仍可通过网址切换语言。
+  }
   return DEFAULT_LANG;
 }
 
@@ -28,7 +32,11 @@ export async function loadLocale(lang) {
 
 export function setLanguage(lang) {
   const safeLang = SUPPORTED_LANGS.includes(lang) ? lang : DEFAULT_LANG;
-  window.localStorage.setItem("hx-lab-lang", safeLang);
+  try {
+    window.localStorage.setItem("hx-lab-lang", safeLang);
+  } catch {
+    // 语言只在当前页面生效。
+  }
   document.documentElement.lang = safeLang;
   return safeLang;
 }

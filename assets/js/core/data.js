@@ -9,7 +9,6 @@ export const DATA_SOURCES = {
       news: "/data/public/news.json",
       publications: "/data/public/publications.json",
       resources: "/data/public/resources.json",
-      dashboard: "/data/public/dashboard-preview.json",
       heritageLibrary: "/data/public/heritage-library.json",
       logos: "/data/public/logos.json"
     },

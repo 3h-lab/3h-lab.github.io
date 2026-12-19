@@ -7,7 +7,7 @@ History 的研究经历由 pages/research-path.js 提供统一顺序、年份、
 - index → hedge → tracks → experiments → notes：从应用条件到分析方法。
 - index → horizon → sdg/1…17 → 相关研究：从情景到可检验的问题。
 - about → team：平台边界与人的责任；news → talks：事件与演讲材料。
-- search、404 提供找回路径；access → dashboard 为预览路径，不代表安全认证。
+- search、404 提供找回路径；access → dashboard 为公开阅读工作台，非身份验证。资料直接链接站内来源，标签页会话存储只存收藏标识，退出清除。检索词保留在页面历史状态，不加入网址。
 
 ## 专题
 四份 locales 中的 sdg.questions 按目标编号维护研究设计；HOME_SDG_ITEMS 定义目标标题、主题和站内去向，供首页、专题与搜索共用。17 个目标独立于 16 张首页照片，照片不代表项目经历。专题的机构链接用于说明目标背景，并非本平台建议指标的数据出处。

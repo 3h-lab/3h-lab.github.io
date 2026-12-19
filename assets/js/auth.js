@@ -1,30 +1,25 @@
+// 仅用于公开预览的标签页状态，不是身份认证或访问控制。
 const SESSION_KEY = "hx-lab-session";
 
-export function createPreviewSession(username) {
-  const payload = {
-    username: username || "guest",
-    role: "Preview access",
-    createdAt: new Date().toISOString(),
-    source: "preview-json"
-  };
-  window.sessionStorage.setItem(SESSION_KEY, JSON.stringify(payload));
-  return payload;
-}
-
-export function getSession() {
-  const raw = window.sessionStorage.getItem(SESSION_KEY);
-  if (!raw) return null;
+export function readPreview() {
   try {
-    return JSON.parse(raw);
+    const ids = JSON.parse(sessionStorage.getItem(SESSION_KEY));
+    return Array.isArray(ids) ? new Set(ids.filter(id => typeof id === "string")) : null;
   } catch {
     return null;
   }
 }
 
-export function clearSession() {
-  window.sessionStorage.removeItem(SESSION_KEY);
+export function storePreview(ids) {
+  try {
+    sessionStorage.setItem(SESSION_KEY, JSON.stringify([...ids]));
+    return true;
+  } catch {
+    return false;
+  }
 }
 
-export function hasSession() {
-  return Boolean(getSession());
+export function exitPreview() {
+  sessionStorage.removeItem(SESSION_KEY);
+  location.replace("/access.html");
 }
