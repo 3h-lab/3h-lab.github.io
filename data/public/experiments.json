@@ -25,8 +25,15 @@
       "fr": "Distinguer résolutions temporelle et spatiale et tester l’effet du seuil de segmentation sur le volume estimé.",
       "de": "Zeitliche und räumliche Auflösung trennen und den Einfluss der Segmentierung auf das Wasservolumen prüfen."
     },
-    "href": "https://www.sciencedirect.com/science/article/pii/S0378775321000422",
+    "href": "/notes.html#note-3",
     "action": {
+      "zh": "重扫还是换样？",
+      "en": "Rescan or change samples?",
+      "fr": "Refaire le scan ou changer d’échantillon ?",
+      "de": "Erneut scannen oder die Probe wechseln?"
+    },
+    "reference": "https://doi.org/10.1016/j.jpowsour.2021.229492",
+    "referenceLabel": {
       "zh": "原始论文",
       "en": "Original paper",
       "fr": "Article original",
@@ -65,6 +72,13 @@
       "en": "Replication criteria",
       "fr": "Critères de reproduction",
       "de": "Prüfkriterien"
+    },
+    "relatedHref": "/history.html#transfer-imaging",
+    "relatedLabel": {
+      "zh": "成像技术转移",
+      "en": "Imaging transfer case",
+      "fr": "Transfert en imagerie",
+      "de": "Transfer der Bildgebung"
     }
   },
   {
@@ -93,7 +107,7 @@
       "fr": "Rejouer la même période en documentant lacunes et conversions avant comparaison.",
       "de": "Denselben Zeitraum simulieren und vor dem Vergleich Datenlücken und Einheiten dokumentieren."
     },
-    "href": "/history.html#history-transfer",
+    "href": "/history.html#transfer-water",
     "action": {
       "zh": "案例背景",
       "en": "Case background",
@@ -133,6 +147,13 @@
       "en": "Compare routes",
       "fr": "Comparer les filières",
       "de": "Wege vergleichen"
+    },
+    "relatedHref": "/notes.html#note-2",
+    "relatedLabel": {
+      "zh": "延期投产算例",
+      "en": "Delayed start-up example",
+      "fr": "Exemple de mise en service retardée",
+      "de": "Beispiel für einen verspäteten Start"
     }
   },
   {
@@ -167,6 +188,13 @@
       "en": "Reproducibility",
       "fr": "Reproductibilité",
       "de": "Reproduzierbarkeit"
+    },
+    "relatedHref": "/publications.html",
+    "relatedLabel": {
+      "zh": "核对论文题录",
+      "en": "Check publication records",
+      "fr": "Vérifier les références",
+      "de": "Literaturangaben prüfen"
     }
   }
 ]

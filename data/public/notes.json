@@ -1,7 +1,6 @@
 [
   {
     "id": "note-1",
-    "date": "2026-03-28",
     "category": {
       "zh": "基础设施",
       "en": "Infrastructure",
@@ -9,10 +8,10 @@
       "de": "Infrastruktur"
     },
     "title": {
-      "zh": "电动公交的成本，为什么不能只看车价？",
-      "en": "Why the price of an electric bus is not its operating cost",
-      "fr": "Au-delà du prix du bus électrique",
-      "de": "Was der Kaufpreis eines Elektrobusses nicht zeigt"
+      "zh": "充电站的位置，怎样改变公交运营成本？",
+      "en": "How does charger location affect the cost of running a bus?",
+      "fr": "Comment l’emplacement des bornes influe-t-il sur le coût d’exploitation d’un bus ?",
+      "de": "Wie beeinflusst der Standort der Ladestation die Betriebskosten eines Busses?"
     },
     "excerpt": {
       "zh": "两辆同价公交车，可能因为充电站位置不同而产生截然不同的空驶里程。",
@@ -32,11 +31,30 @@
       "en": "Transport metric",
       "fr": "Indicateur de transport",
       "de": "Verkehrskennzahl"
+    },
+    "revised": "2026-12-19",
+    "reference": "https://docs.nlr.gov/docs/fy21osti/76932.pdf",
+    "example": {
+      "zh": "假设换站后每天少空驶 12 公里，空驶电耗为每公里 1.2 千瓦时，电价为每千瓦时 0.8 元。每天可省 14.4 千瓦时，约 11.52 元。",
+      "en": "Suppose a new charger cuts empty travel by 12 km a day. At 1.2 kWh/km and CNY 0.80/kWh, the bus saves 14.4 kWh, or CNY 11.52 per day.",
+      "fr": "Supposons que la nouvelle borne évite 12 km à vide par jour. À 1,2 kWh/km et 0,80 CNY/kWh, l’économie atteint 14,4 kWh, soit 11,52 CNY par jour.",
+      "de": "Eine andere Ladesäule erspart dem Bus angenommen 12 km Leerfahrt pro Tag. Bei 1,2 kWh/km und 0,80 CNY/kWh spart er täglich 14,4 kWh oder 11,52 CNY."
+    },
+    "limit": {
+      "zh": "这里只算少跑的电费。如果新增的场租、接网费和司机等待成本更高，换站并不省钱。",
+      "en": "This counts electricity alone. Higher site rent, grid fees or driver waiting costs can outweigh the saving.",
+      "fr": "Ce calcul ne couvre que l’électricité. Le loyer, le raccordement ou le temps d’attente du conducteur peuvent absorber le gain.",
+      "de": "Die Rechnung erfasst nur Strom. Zusätzliche Miete, Netzanschluss und Wartezeit des Fahrpersonals können die Einsparung aufzehren."
+    },
+    "referenceLabel": {
+      "zh": "NREL 电动公交指南（PDF）",
+      "en": "NREL electric bus guide (PDF)",
+      "fr": "Guide du NREL sur les bus électriques (PDF)",
+      "de": "NREL-Leitfaden für Elektrobusse (PDF)"
     }
   },
   {
     "id": "note-2",
-    "date": "2026-03-14",
     "category": {
       "zh": "供应链",
       "en": "Supply chains",
@@ -44,10 +62,10 @@
       "de": "Lieferketten"
     },
     "title": {
-      "zh": "关键材料延迟交付，氢价会变吗？",
-      "en": "What does a materials delay cost a hydrogen project?",
-      "fr": "Quel est le coût d’un retard de livraison ?",
-      "de": "Was kostet eine verspätete Materiallieferung?"
+      "zh": "关键材料晚到，制氢成本会变吗？",
+      "en": "How does a materials delay affect hydrogen production costs?",
+      "fr": "Quel est l’effet d’un retard de livraison sur le coût de production de l’hydrogène ?",
+      "de": "Wie wirkt sich eine Lieferverzögerung auf die Wasserstoffkosten aus?"
     },
     "excerpt": {
       "zh": "材料在设备成本中占比很小，也可能决定整条生产线何时投产。",
@@ -67,16 +85,35 @@
       "en": "Delivery analysis",
       "fr": "Analyse des livraisons",
       "de": "Lieferanalyse"
+    },
+    "revised": "2026-12-19",
+    "reference": "https://www.hydrogen.energy.gov/program-areas/systems-analysis/h2a-analysis/h2a-production/h2a-prod-rules",
+    "example": {
+      "zh": "假设全年固定支出为 120 万元，计划产氢 12 万公斤。若投产延迟一个月，产量降到 11 万公斤，每公斤分摊的固定支出就从 10 元升到约 10.91 元。",
+      "en": "Assume annual fixed costs of CNY 1.2 million and planned output of 120,000 kg. If a month’s delay cuts output to 110,000 kg, fixed cost per kilogram rises from CNY 10 to about CNY 10.91.",
+      "fr": "Avec 1,2 million de CNY de frais fixes annuels, un mois de retard qui ramène la production de 120 000 à 110 000 kg fait passer la part fixe par kilo de 10 à environ 10,91 CNY.",
+      "de": "Bei 1,2 Mio. CNY jährlichen Fixkosten sinkt die angenommene Jahresmenge durch einen Monat Verzug von 120.000 auf 110.000 kg. Der Fixkostenanteil steigt von 10 auf rund 10,91 CNY/kg."
+    },
+    "limit": {
+      "zh": "若年内能追回产量，分摊差额就会消失。这不是完整的制氢成本，也不能据此推断合同售价。",
+      "en": "Catching up by year-end removes that difference. This is neither total production cost nor a prediction of the contract price.",
+      "fr": "Si le retard est rattrapé dans l’année, cet écart disparaît. Il ne s’agit ni du coût complet ni du prix contractuel.",
+      "de": "Wird die Menge noch im selben Jahr nachgeholt, entfällt die Differenz. Sie sagt weder die Vollkosten noch den Vertragspreis voraus."
+    },
+    "referenceLabel": {
+      "zh": "美国能源部 H2A 成本假设",
+      "en": "US DOE H2A cost assumptions",
+      "fr": "Hypothèses de coûts H2A du DOE",
+      "de": "Kostenannahmen des US-Programms H2A"
     }
   },
   {
     "id": "note-3",
-    "date": "2026-02-20",
     "category": {
-      "zh": "实验记录",
-      "en": "Lab practice",
-      "fr": "Pratique expérimentale",
-      "de": "Laborpraxis"
+      "zh": "成像方法",
+      "en": "Imaging methods",
+      "fr": "Méthodes d’imagerie",
+      "de": "Bildgebung"
     },
     "title": {
       "zh": "机时有限，先重扫还是换样？",
@@ -102,6 +139,26 @@
       "en": "Imaging methods",
       "fr": "Méthodes d’imagerie",
       "de": "Bildgebung"
+    },
+    "revised": "2026-12-19",
+    "reference": "https://www.psi.ch/en/sls/tomcat/imaging-techniques",
+    "example": {
+      "zh": "假设同一区域的平均灰度从 100 变为 105，参考样也从 200 变为 210。两者都上升了 5%，样品与参考样的灰度比仍为 0.5。",
+      "en": "Suppose mean intensity in one region rises from 100 to 105, while a reference rises from 200 to 210. Both increase by 5%; their ratio remains 0.5.",
+      "fr": "Supposons que le niveau de gris moyen passe de 100 à 105 et celui du témoin de 200 à 210. Tous deux augmentent de 5 % ; le rapport reste égal à 0,5.",
+      "de": "Der mittlere Grauwert steige von 100 auf 105, der Referenzwert von 200 auf 210. Beide steigen um 5 %, ihr Verhältnis bleibt bei 0,5."
+    },
+    "limit": {
+      "zh": "比值不变只提示两组信号可能同步变化。局部亮点仍需回看原始投影，不能用区域均值排除样品变化。",
+      "en": "A stable ratio suggests a shared change. Inspect the raw projections: regional averages cannot rule out a local change in the sample.",
+      "fr": "Un rapport stable suggère une évolution commune. Il faut revoir les projections brutes : la moyenne ne permet pas d’exclure un changement local.",
+      "de": "Ein konstantes Verhältnis deutet auf eine gemeinsame Änderung hin. Die Rohprojektionen bleiben entscheidend, da Mittelwerte lokale Änderungen nicht ausschließen."
+    },
+    "referenceLabel": {
+      "zh": "PSI 的 TOMCAT 成像方法",
+      "en": "PSI TOMCAT imaging techniques",
+      "fr": "Techniques d’imagerie TOMCAT du PSI",
+      "de": "TOMCAT-Bildgebung am PSI"
     }
   }
 ]

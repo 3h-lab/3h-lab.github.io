@@ -52,15 +52,14 @@ function buildSearchIndex(data, locale, currentLang, team, goals, transferCases,
     }
   }
 
-  (data.tracks || []).forEach((item) => {
-    pushEntry("track", textFor(item, currentLang, "title"), textFor(item, currentLang, "summary"), `/tracks.html#${item.id}`);
-  });
-  (data.experiments || []).forEach((item) => {
-    pushEntry("experiment", textFor(item, currentLang, "title"), textFor(item, currentLang, "excerpt"), `/experiments.html#${item.id}`);
-  });
-  (data.notes || []).forEach((item) => {
-    pushEntry("note", textFor(item, currentLang, "title"), textFor(item, currentLang, "excerpt"), `/notes.html#${item.id}`);
-  });
+  for (const kind of ["track", "experiment", "note"]) {
+    const page = `${kind}s`;
+    for (const item of data[page] || []) {
+      const field = key => textFor(item, currentLang, key);
+      const keywords = ["body", "example", "limit", "referenceLabel"].map(field).join(" ");
+      pushEntry(kind, field("title"), field("excerpt"), `/${page}.html#${item.id}`, keywords);
+    }
+  }
   (data.resources || []).forEach((item) => {
     pushEntry("library", textFor(item, currentLang, "title"), textFor(item, currentLang, "description"), `/library.html#${item.id}`);
   });

@@ -5,26 +5,34 @@
     "title": {
       "en": "Clean Energy Systems",
       "zh": "清洁能源系统",
-      "fr": "Systemes d'energie propre",
+      "fr": "Systèmes d’énergie propre",
       "de": "Saubere Energiesysteme"
     },
-    "subtitle": {
-      "en": "From materials and imaging to system efficiency and transition pathways.",
-      "zh": "从材料、成像到系统效率与转型路径。",
-      "fr": "Des materiaux et de l'imagerie vers l'efficacite systemique.",
-      "de": "Von Materialien und Bildgebung zu Effizienz und Transformationspfaden."
+    "excerpt": {
+      "zh": "燃料电池里的水会流向哪里？",
+      "en": "Where does water go inside a fuel cell?",
+      "fr": "Où va l’eau dans une pile à combustible ?",
+      "de": "Wohin fließt das Wasser in einer Brennstoffzelle?"
     },
-    "summary": {
-      "en": "Fuel cells, hydrogen systems, diagnostics, and clean transition infrastructure.",
-      "zh": "聚焦燃料电池、氢能系统、诊断成像与清洁转型基础设施。",
-      "fr": "Piles a combustible, hydrogene, diagnostic et infrastructures de transition.",
-      "de": "Brennstoffzellen, Wasserstoffsysteme, Diagnostik und Infrastruktur."
+    "body": {
+      "zh": "对照不同温度下的断层图像，区分液水通道与相变传输。解释局部积水之前，先检查扫描间隔和分割阈值。",
+      "en": "Compare scans at different temperatures to distinguish liquid pathways from phase change. Check scan intervals and segmentation thresholds before interpreting local flooding.",
+      "fr": "Comparer les images à différentes températures pour distinguer écoulement et changement de phase. Vérifier l’intervalle entre acquisitions et le seuil de segmentation.",
+      "de": "Aufnahmen bei verschiedenen Temperaturen unterscheiden Flüssigkeitspfade und Phasenwechsel. Vor der Deutung lokaler Wasseransammlungen sind Zeitabstände und Segmentierungsschwellen zu prüfen."
     },
-    "keywords": {
-      "en": ["Hydrogen", "Fuel Cells", "Imaging"],
-      "zh": ["氢能", "燃料电池", "成像"],
-      "fr": ["Hydrogene", "Piles", "Imagerie"],
-      "de": ["Wasserstoff", "Brennstoffzellen", "Bildgebung"]
+    "href": "/experiments.html#psi-fuel-cell-imaging",
+    "action": {
+      "zh": "成像方法",
+      "en": "Imaging methods",
+      "fr": "Méthode d’imagerie",
+      "de": "Bildgebungsverfahren"
+    },
+    "relatedHref": "/notes.html#note-3",
+    "relatedLabel": {
+      "zh": "重扫还是换样？",
+      "en": "Rescan or change samples?",
+      "fr": "Refaire le scan ou changer d’échantillon ?",
+      "de": "Erneut scannen oder die Probe wechseln?"
     }
   },
   {
@@ -32,27 +40,35 @@
     "order": 2,
     "title": {
       "en": "Materials to Industry",
-      "zh": "材料到产业",
-      "fr": "Des materiaux a l'industrie",
-      "de": "Materialien in die Industrie"
+      "zh": "从材料到产业",
+      "fr": "Des matériaux à l’industrie",
+      "de": "Vom Material zur Industrie"
     },
-    "subtitle": {
-      "en": "Bridging research insight with manufacturable solutions and patents.",
-      "zh": "连接研究洞察、可制造方案与专利转化。",
-      "fr": "Relier la recherche aux solutions industrielles et aux brevets.",
-      "de": "Forschung mit industriellen Losungen und Patenten verbinden."
+    "excerpt": {
+      "zh": "从样品到产线，哪些条件必须复现？",
+      "en": "What must transfer from a sample to a production line?",
+      "fr": "Que faut-il reproduire en passant à la production ?",
+      "de": "Was muss beim Übergang zur Fertigung reproduzierbar bleiben?"
     },
-    "summary": {
-      "en": "A track for materials innovation, technical translation, and industrial deployment.",
-      "zh": "面向材料创新、技术转化与工业部署的主线。",
-      "fr": "Une piste pour l'innovation materielle et le deploiement industriel.",
-      "de": "Eine Linie fur Materialinnovation und industrielle Umsetzung."
+    "body": {
+      "zh": "先让另一支团队独立复测，再看批次波动和供货周期。实验室表现相同的材料，可能需要不同的验收标准和备货计划。",
+      "en": "Ask another team to repeat the measurement, then compare batch variation and lead times. Two materials that perform alike in the lab may call for different acceptance tests and stock levels.",
+      "fr": "Faire répéter la mesure par une autre équipe, puis comparer les lots et les délais. À performances égales, deux matériaux peuvent exiger des contrôles et des stocks différents.",
+      "de": "Ein zweites Team wiederholt die Messung. Danach folgen Chargenvergleich und Lieferzeiten. Bei gleicher Laborleistung können andere Prüfverfahren und Lagerbestände nötig sein."
     },
-    "keywords": {
-      "en": ["Patents", "Scale-up", "Manufacturing"],
-      "zh": ["专利", "放大", "制造"],
-      "fr": ["Brevets", "Industrialisation", "Fabrication"],
-      "de": ["Patente", "Skalierung", "Fertigung"]
+    "href": "/hedge.html#hedge-transfer",
+    "action": {
+      "zh": "独立复测标准",
+      "en": "Replication criteria",
+      "fr": "Critères de reproduction",
+      "de": "Kriterien für Wiederholungsmessungen"
+    },
+    "relatedHref": "/notes.html#note-2",
+    "relatedLabel": {
+      "zh": "材料延期的成本",
+      "en": "Cost of a delay",
+      "fr": "Coût d’un retard",
+      "de": "Kosten einer Verzögerung"
     }
   },
   {
@@ -60,27 +76,35 @@
     "order": 3,
     "title": {
       "en": "Science-Industry-Policy",
-      "zh": "科学-产业-政策",
-      "fr": "Science-industrie-politique",
-      "de": "Wissenschaft-Industrie-Politik"
+      "zh": "科学、产业与政策",
+      "fr": "Science, industrie et politiques publiques",
+      "de": "Wissenschaft, Industrie und Politik"
     },
-    "subtitle": {
-      "en": "A framework for connecting technical evidence with institutional action.",
-      "zh": "将技术证据与制度行动连接起来的方法框架。",
-      "fr": "Relier la preuve technique a l'action institutionnelle.",
-      "de": "Technische Evidenz mit institutionellem Handeln verbinden."
+    "excerpt": {
+      "zh": "相同的证据为何导向不同的政策选择？",
+      "en": "Why can the same evidence lead to different policies?",
+      "fr": "Pourquoi les mêmes données mènent-elles à des politiques différentes ?",
+      "de": "Warum führen dieselben Daten zu anderen politischen Entscheidungen?"
     },
-    "summary": {
-      "en": "Policy research, transition governance, and cross-sector coordination.",
-      "zh": "涵盖政策研究、转型治理与跨部门协同。",
-      "fr": "Recherche politique, gouvernance de transition et coordination.",
-      "de": "Politikforschung, Transformationsgovernance und Koordination."
+    "body": {
+      "zh": "以公交充电为例，先区分车辆购置费、场站投资和运营支出，再看费用由谁承担。改变核算边界可能改变方案排序。",
+      "en": "Separate vehicle purchases, charging infrastructure and running costs. Identify who pays for each: changing the accounting boundary can change which option ranks first.",
+      "fr": "Distinguer achat des bus, investissement dans les bornes et exploitation. Selon le périmètre et la répartition des coûts, le classement des options peut changer.",
+      "de": "Fahrzeugkauf, Ladeinfrastruktur und Betrieb getrennt betrachten. Wer welche Kosten trägt und wo die Bilanzgrenze liegt, kann die Rangfolge verändern."
     },
-    "keywords": {
-      "en": ["Governance", "Standards", "Transition"],
-      "zh": ["治理", "标准", "转型"],
-      "fr": ["Gouvernance", "Normes", "Transition"],
-      "de": ["Governance", "Standards", "Transformation"]
+    "href": "/horizon.html#horizon-thinktank",
+    "action": {
+      "zh": "模型与政策分歧",
+      "en": "Models and policy choices",
+      "fr": "Modèles et arbitrages",
+      "de": "Modelle und politische Entscheidungen"
+    },
+    "relatedHref": "/notes.html#note-1",
+    "relatedLabel": {
+      "zh": "公交充电成本",
+      "en": "Bus charging costs",
+      "fr": "Coût de recharge des bus",
+      "de": "Ladekosten von Bussen"
     }
   },
   {
@@ -89,26 +113,34 @@
     "title": {
       "en": "Digital Sustainability",
       "zh": "数字可持续性",
-      "fr": "Durabilite numerique",
+      "fr": "Durabilité numérique",
       "de": "Digitale Nachhaltigkeit"
     },
-    "subtitle": {
-      "en": "Using digital systems to improve resilience, equity, and environmental impact.",
-      "zh": "利用数字系统提升韧性、公平性与环境效益。",
-      "fr": "Utiliser le numerique pour la resilience et l'impact environnemental.",
-      "de": "Digitale Systeme fur Resilienz, Fairness und Umweltwirkung."
+    "excerpt": {
+      "zh": "公开一张图表，别人就能复算吗？",
+      "en": "Can someone reproduce a published chart?",
+      "fr": "Peut-on retrouver les chiffres d’un graphique publié ?",
+      "de": "Lässt sich eine veröffentlichte Grafik nachrechnen?"
     },
-    "summary": {
-      "en": "A bridge between clean technology, data systems, and sustainable operations.",
-      "zh": "连接清洁技术、数据系统与可持续运营。",
-      "fr": "Un lien entre technologie propre, donnees et operations durables.",
-      "de": "Eine Bruecke zwischen Clean Tech, Daten und nachhaltigem Betrieb."
+    "body": {
+      "zh": "选择一个指标，从图表追到原始数据、版本和换算步骤。把找不到输入与计算不一致分开记录。",
+      "en": "Trace one indicator back to its source data, version and unit conversions. Report missing inputs separately from differences in calculation.",
+      "fr": "Remonter d’un indicateur aux données, à leur version et aux conversions. Distinguer une source manquante d’un écart de calcul.",
+      "de": "Eine Kennzahl bis zu Quelldaten, Version und Umrechnungen zurückverfolgen. Fehlende Eingaben und Rechenabweichungen getrennt dokumentieren."
     },
-    "keywords": {
-      "en": ["Data", "Resilience", "Sustainability"],
-      "zh": ["数据", "韧性", "可持续"],
-      "fr": ["Donnees", "Resilience", "Durabilite"],
-      "de": ["Daten", "Resilienz", "Nachhaltigkeit"]
+    "href": "/sdg/16.html",
+    "action": {
+      "zh": "复算指标",
+      "en": "Reproducibility measure",
+      "fr": "Indicateur de reproductibilité",
+      "de": "Kennzahl zur Nachprüfbarkeit"
+    },
+    "relatedHref": "/library.html#resource-7",
+    "relatedLabel": {
+      "zh": "指标资料",
+      "en": "Indicator sources",
+      "fr": "Sources des indicateurs",
+      "de": "Quellen zu Indikatoren"
     }
   },
   {
@@ -117,26 +149,34 @@
     "title": {
       "en": "AI for Energy Knowledge",
       "zh": "AI 能源知识系统",
-      "fr": "IA pour la connaissance energetique",
-      "de": "KI fur Energiewissen"
+      "fr": "IA et connaissances sur l’énergie",
+      "de": "KI für Energiewissen"
     },
-    "subtitle": {
-      "en": "Knowledge graphs, retrieval systems, and AI-native infrastructure for energy insight.",
-      "zh": "面向能源洞察的知识图谱、检索系统与 AI 原生基础设施。",
-      "fr": "Graphes de connaissance et infrastructures IA pour l'energie.",
-      "de": "Wissensgraphen und KI-Infrastruktur fur Energieeinsichten."
+    "excerpt": {
+      "zh": "AI 提取的材料性能能否追溯到实验条件？",
+      "en": "Can AI link a material property to its test conditions?",
+      "fr": "L’IA peut-elle relier une propriété aux conditions d’essai ?",
+      "de": "Kann KI Materialwerte ihren Prüfbedingungen zuordnen?"
     },
-    "summary": {
-      "en": "Transforming cross-domain expertise into usable digital systems.",
-      "zh": "把跨领域知识转化为可用的数字系统。",
-      "fr": "Transformer l'expertise en systemes numeriques exploitables.",
-      "de": "Domänenwissen in nutzbare digitale Systeme uberfuhren."
+    "body": {
+      "zh": "把材料、温度和测量方法作为一组信息抽取，再回到论文核对。数值相同，不代表工况相同。",
+      "en": "Extract the material, temperature and measurement method together, then verify them against the paper. Equal values need not imply equal test conditions.",
+      "fr": "Extraire ensemble matériau, température et méthode, puis vérifier dans l’article. Deux valeurs identiques peuvent correspondre à des conditions différentes.",
+      "de": "Material, Temperatur und Messmethode gemeinsam erfassen und am Original prüfen. Gleiche Werte bedeuten nicht automatisch gleiche Versuchsbedingungen."
     },
-    "keywords": {
-      "en": ["Knowledge Graphs", "AI", "Retrieval"],
-      "zh": ["知识图谱", "AI", "检索"],
-      "fr": ["Graphes", "IA", "Recherche"],
-      "de": ["Wissensgraphen", "KI", "Retrieval"]
+    "href": "/experiments.html#energy-knowledge-graph",
+    "action": {
+      "zh": "知识图谱验证",
+      "en": "Testing a knowledge graph",
+      "fr": "Vérification du graphe",
+      "de": "Wissensgraph prüfen"
+    },
+    "relatedHref": "/publications.html?collection=fuel-cell-water",
+    "relatedLabel": {
+      "zh": "水传输文献",
+      "en": "Water transport papers",
+      "fr": "Articles sur le transport de l’eau",
+      "de": "Publikationen zum Wassertransport"
     }
   },
   {
@@ -145,26 +185,34 @@
     "title": {
       "en": "Global Transition Dialogues",
       "zh": "全球转型对话",
-      "fr": "Dialogues de transition mondiale",
+      "fr": "Dialogues sur la transition mondiale",
       "de": "Globale Transformationsdialoge"
     },
-    "subtitle": {
-      "en": "International forums, convening, and next-generation education around transition.",
-      "zh": "围绕转型议题的国际论坛、组织协作与下一代教育。",
-      "fr": "Forums internationaux et education autour de la transition.",
-      "de": "Internationale Foren und Bildung rund um den Wandel."
+    "excerpt": {
+      "zh": "国际会议中的方案如何落到本地？",
+      "en": "How can a proposal travel from a conference to local practice?",
+      "fr": "Comment adapter une proposition internationale au terrain ?",
+      "de": "Wie wird aus einem Konferenzvorschlag lokale Praxis?"
     },
-    "summary": {
-      "en": "Connecting conferences, policy sessions, and global cooperation platforms.",
-      "zh": "连接会议、政策场景与全球合作平台。",
-      "fr": "Relier conferences, politiques et cooperation mondiale.",
-      "de": "Konferenzen, Politikformate und globale Kooperation verbinden."
+    "body": {
+      "zh": "从能源、交通与气候议程中选一个问题，核对当地数据和执行条件。区分会议讨论、个人发言与已实施的政策。",
+      "en": "Choose an issue on an energy, transport or climate agenda and check local data and implementation conditions. Distinguish discussions, individual contributions and adopted policies.",
+      "fr": "Partir d’une question d’énergie, de transport ou de climat et vérifier les données locales. Distinguer débats, interventions individuelles et mesures appliquées.",
+      "de": "Für eine Energie-, Verkehrs- oder Klimafrage lokale Daten und Voraussetzungen prüfen. Diskussionen, persönliche Beiträge und umgesetzte Politik getrennt betrachten."
     },
-    "keywords": {
-      "en": ["Forums", "Policy", "Education"],
-      "zh": ["论坛", "政策", "教育"],
-      "fr": ["Forums", "Politique", "Education"],
-      "de": ["Foren", "Politik", "Bildung"]
+    "href": "/talks.html",
+    "action": {
+      "zh": "演讲与主持",
+      "en": "Talks and moderation",
+      "fr": "Interventions et animation",
+      "de": "Vorträge und Moderation"
+    },
+    "relatedHref": "/news.html?group=policy",
+    "relatedLabel": {
+      "zh": "政策交流记录",
+      "en": "Policy events",
+      "fr": "Rencontres sur les politiques publiques",
+      "de": "Politikdialoge"
     }
   }
 ]

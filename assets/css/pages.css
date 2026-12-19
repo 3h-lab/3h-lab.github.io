@@ -3631,6 +3631,16 @@ body:is([data-page="hedge"], [data-page="horizon"]) .page-subnav a {
   .reading-entry :is(h2,h3) { font-size: 1.2rem; }
 }
 
+.reading-checks {
+  max-width: 70ch;
+  margin: var(--space-3) 0 0;
+  padding-inline-start: var(--space-3);
+  border-inline-start: 2px solid var(--color-accent);
+}
+.reading-checks dt { font-size: var(--small); font-weight: 700; color: var(--color-accent); }
+.reading-checks dd { margin: var(--space-1) 0 0; line-height: 1.75; }
+.reading-checks dd + dt { margin-top: var(--space-2); }
+
 .reading-links {
   display: flex;
   align-items: baseline;

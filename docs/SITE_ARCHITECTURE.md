@@ -1,4 +1,5 @@
 # 信息架构
+方向的主链接及延伸阅读由 tracks.json 提供，保留原始 id 与顺序。实验条目直接指向 transfer-water 和 transfer-imaging 等案例。研究笔记以 revised 表示修订时间，不能在工作台中当成原始事件日期。
 共用页脚在 core/framework.js，每个入口只保留一个 data-site-footer。山形背景仅在 961px 以上使用。pages/search.js 按需构建检索索引，和出版目录共用 core/search-text.js。全站搜索使用 q 和 type 公开查询参数；工作台独立保留私有检索词，不同步到地址栏。
 活动和演讲复用 renderEditorialList，reference 指向主办方资料或正式摘要，href 指向站内阅读。活动类别用稳定的 group 参数，支持 data、industry、policy；直达条目优先于分类。首页、工作台、研究路径和搜索共用原始标识。
 页头结构由 app.js 生成，core/navigation.js 统一处理主导航与语言菜单的开合、键盘和焦点。栏目菜单顺序由各语种 nav 的键顺序决定，需与正文一致。History 的路径归入创始人入口。更新公共资源引用后运行 node --test tests/*.test.mjs。

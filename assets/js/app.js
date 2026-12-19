@@ -1,7 +1,7 @@
 import { bindNavigation } from "./core/navigation.js";
 import { applyLocaleToDom, getSupportedLanguages, loadLocale, resolveInitialLanguage, setLanguage, translate } from "/assets/js/i18n.js";
 import { readPreview } from "/assets/js/auth.js?v=preview-13";
-import { getJson, loadAllData, loadDataKeys } from "/assets/js/core/data.js?v=goals-18";
+import { getJson, loadAllData, loadDataKeys } from "/assets/js/core/data.js?v=reading-20";
 import { renderSiteFrame } from "/assets/js/core/framework.js?v=footer-19";
 import { renderHistoryRecords } from "/assets/js/pages/history-records.js?v=goals-18";
 import { renderResearchPath, researchPath } from "/assets/js/pages/research-path.js";
@@ -891,25 +891,33 @@ function renderHorizon(locale) {
   renderResearchBriefs("horizon", locale);
 }
 
-function renderEditorialList(selector, items, currentLang, count = items.length) {
+function renderEditorialList(selector, items, currentLang, labels = {}) {
   const target = document.querySelector(selector);
   if (!target) return;
   target.className = "reading-list";
-  target.innerHTML = items.slice(0, count).map(item => {
+  target.innerHTML = items.map(item => {
     const field = key => textFor(item, currentLang, key);
+    const date = item.revised || item.date;
+    const showDate = date && (item.revised || item.group);
+    const heading = item.order ? String(item.order).padStart(2, "0") + " · " + field("title") : field("category") || field("type");
     return `
       <article class="reading-entry" id="${item.id}">
         <header>
-          <strong>${field("category") || field("type")}</strong>
-          ${item.date ? `<time datetime="${item.date}">${item.group ? new Date(item.date).toLocaleDateString(currentLang, { dateStyle: "medium", timeZone: "UTC" }) : item.date}</time>` : ""}
+          <strong>${heading}</strong>
+          ${date ? `<time datetime="${date}">${item.revised ? labels.revised + " " : ""}${showDate ? new Date(date).toLocaleDateString(currentLang, { dateStyle: "medium", timeZone: "UTC" }) : date}</time>` : ""}
         </header>
         <div>
-          <h2>${field("title")}</h2>
-          <p>${field("excerpt") || field("location") || field("description") || field("summary")}</p>
+          <h2>${field(item.order ? "excerpt" : "title")}</h2>
+          ${item.order ? "" : `<p>${field("excerpt") || field("location") || field("description") || field("summary")}</p>`}
           ${item.body ? `<p>${field("body")}</p>` : ""}
+          ${item.example ? `<dl class="reading-checks">
+            <dt>${labels.example}</dt><dd>${field("example")}</dd>
+            <dt>${labels.limit}</dt><dd>${field("limit")}</dd>
+          </dl>` : ""}
           <div class="reading-links">
             ${item.reference ? `<a class="reading-source" href="${item.reference}">${field("referenceLabel")}</a>` : ""}
             <a class="research-link" href="${item.href}">${field("action") || field("type")}</a>
+            ${item.relatedHref ? `<a class="research-link" href="${item.relatedHref}">${field("relatedLabel")}</a>` : ""}
           </div>
         </div>
       </article>`;
@@ -1064,29 +1072,12 @@ function teamOrgIcon(name) {
 
 function renderTracksPage(data, locale, currentLang) {
   const directory = document.querySelector('[data-render="track-map"]');
-  const list = document.querySelector('[data-render="tracks-page"]');
-  const routes = {
-    "clean-energy-systems": "/experiments.html#psi-fuel-cell-imaging",
-    "materials-to-industry": "/hedge.html#hedge-transfer",
-    "science-industry-policy": "/horizon.html#horizon-thinktank",
-    "digital-sustainability": "/sdg/16.html",
-    "ai-for-energy-knowledge": "/experiments.html#energy-knowledge-graph",
-    "global-transition-dialogues": "/talks.html"
-  };
-  if (!directory || !list) return;
+  if (!directory) return;
+  directory.setAttribute("aria-label", locale.tracks.hero.title);
   directory.innerHTML = data.tracks.map(track =>
     `<a href="#${track.id}">${textFor(track, currentLang, "title")}</a>`
   ).join("");
-  list.innerHTML = data.tracks.map(track => `
-    <article class="reading-entry" id="${track.id}">
-      <header><strong>${String(track.order).padStart(2, "0")}</strong></header>
-      <div>
-        <h2>${textFor(track, currentLang, "title")}</h2>
-        <p>${textFor(track, currentLang, "summary")}</p>
-        <a class="research-link" href="${routes[track.id]}">${textFor(track, currentLang, "subtitle")}</a>
-      </div>
-    </article>
-  `).join("");
+  renderEditorialList('[data-render="tracks-page"]', data.tracks, currentLang);
 }
 
 function renderNewsPage(data, locale, currentLang) {
@@ -1226,7 +1217,7 @@ async function main() {
     showGoal || ["home", "search"].includes(pageKey) ? import("./pages/goals.js") : null,
     showGoal ? import("./pages/sdg.js") : null,
     showGoal ? getJson(`/locales/sdg/${currentLang}.json?v=goals-18`).catch(() => null) : null,
-    ["search", "all"].includes(pageKey) ? import("./pages/search.js") : null
+    ["search", "all"].includes(pageKey) ? import("./pages/search.js?v=reading-20") : null
   ]);
 
   runRenderStep("site-frame", () =>
@@ -1259,7 +1250,7 @@ async function main() {
     team: () => teamPage.renderTeam(locale.team, team, teamOrgIcon),
     tracks: () => renderTracksPage(data, locale, currentLang),
     experiments: () => renderEditorialList('[data-render="experiments-page"]', data.experiments, currentLang),
-    notes: () => renderEditorialList('[data-render="notes-page"]', data.notes, currentLang, data.notes.length),
+    notes: () => renderEditorialList('[data-render="notes-page"]', data.notes, currentLang, locale.notes),
     library: () => renderEditorialList('[data-render="library-page"]', data.resources, currentLang),
     news: () => renderNewsPage(data, locale, currentLang),
     publications: () => publications.renderPublicationsPage(data.publications, locale.publications, currentLang, searchIconMarkup()),

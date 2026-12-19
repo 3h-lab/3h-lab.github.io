@@ -2,9 +2,9 @@ export const DATA_SOURCES = {
   mode: "json",
   placeholders: {
     json: {
-      tracks: "/data/public/tracks.json",
-      experiments: "/data/public/experiments.json",
-      notes: "/data/public/notes.json",
+      tracks: "/data/public/tracks.json?v=reading-20",
+      experiments: "/data/public/experiments.json?v=reading-20",
+      notes: "/data/public/notes.json?v=reading-20",
       talks: "/data/public/talks.json?v=events-17",
       news: "/data/public/news.json?v=events-17",
       publications: "/data/public/publications.json?v=catalog-16",

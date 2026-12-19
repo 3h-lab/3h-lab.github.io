@@ -623,12 +623,7 @@
     "hero": {
       "eyebrow": "3H Lab / TRACKS",
       "title": "Six research tracks",
-      "summary": "Follow the evidence from the internal structure of fuel cells to international energy policy."
-    },
-    "relatedLabel": "Working lens",
-    "map": {
-      "title": "Track relations",
-      "summary": "The tracks are not isolated categories; they intersect across materials, systems, policy, and digital infrastructure."
+      "summary": "Six research questions, each paired with methods, case studies or public records."
     }
   },
   "experiments": {
@@ -642,8 +637,11 @@
     "hero": {
       "eyebrow": "3H Lab / NOTES",
       "title": "Research notes",
-      "summary": "Working notes on what to compare, what might be missing and what to test next."
-    }
+      "summary": "Three worked examples on bus charging, hydrogen costs and imaging. References explain the methods. The numbers are illustrative, not measurements."
+    },
+    "example": "Worked example",
+    "limit": "Limits of the comparison",
+    "revised": "Revised"
   },
   "library": {
     "hero": {

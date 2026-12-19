@@ -1,4 +1,5 @@
 # 素材台账
+第二十轮：笔记方法背景为 [NREL 公交指南](https://docs.nlr.gov/docs/fy21osti/76932.pdf#page=36)、[DOE H2A](https://www.hydrogen.energy.gov/program-areas/systems-analysis/h2a-analysis/h2a-production/h2a-prod-rules)、[PSI TOMCAT](https://www.psi.ch/en/sls/tomcat/imaging-techniques)。算例数字为编辑假设，不是项目数据。成像实验链接至[原始论文](https://doi.org/10.1016/j.jpowsour.2021.229492)。
 第十九轮：assets/img/footer/mountain.svg 提取自 4f0a48c 的 assets/js/app.js 内联山形图及 components.css 对应图形样式，保留原路径和三条英文栏目名。装饰性背景不承担导航功能，栏目含义以四语文本链接为准。
 
 ## 第十八轮：资料与指标
