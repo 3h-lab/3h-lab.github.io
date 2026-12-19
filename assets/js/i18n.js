@@ -19,7 +19,8 @@ export function resolveInitialLanguage() {
 export async function loadLocale(lang) {
   const safeLang = SUPPORTED_LANGS.includes(lang) ? lang : DEFAULT_LANG;
   if (CACHE.has(safeLang)) return CACHE.get(safeLang);
-  const response = await fetch(`/locales/${safeLang}.json`);
+  const response = await fetch(`/locales/${safeLang}.json`, { cache: "no-cache" });
+  if (!response.ok) throw new Error(`读取语言文件失败：${safeLang} (${response.status})`);
   const json = await response.json();
   CACHE.set(safeLang, json);
   return json;

@@ -148,7 +148,7 @@
           "panelButtonLabel": "进入 HISTORY",
           "panelHref": "/history.html",
           "primaryHref": "/history.html",
-          "tags": ["ETH Zurich", "PSI", "0.1s / 0.4μm"]
+          "tags": ["ETH Zurich", "PSI", "TOMCAT"]
         },
         {
           "eyebrow": "3H Lab",
@@ -362,301 +362,54 @@
       "summary": "从徐泓的科研路径出发，查看燃料电池成像实验、论文与专利文献，以及研究方法如何在团队之间传递。"
     },
     "founder": {
-      "title": "Lab创始人路径",
-      "summary": "这是一条从北京出发，经慕尼黑与苏黎世延伸到全球平台的研究路径。其核心不是简单的履历累积，而是把材料、能源、成像、产业合作与国际政策逐步整合成一个可执行的方法体系。",
-      "gantt": {
-        "birth": "1993.04",
-        "ageLabel": "岁",
-        "legend": [
-          {
-            "key": "family",
-            "label": "家庭"
-          },
-          {
-            "key": "study",
-            "label": "学术界"
-          },
-          {
-            "key": "intlorg",
-            "label": "国际组织"
-          },
-          {
-            "key": "career",
-            "label": "工业界"
-          },
-          {
-            "key": "milestone",
-            "label": "历史事件"
-          }
-        ],
-        "ageTicks": [
-          15,
-          20,
-          25,
-          30,
-          35,
-          40
-        ],
-        "yearTicks": [
-          2008,
-          2012,
-          2016,
-          2020,
-          2024,
-          2028,
-          2032
-        ],
-        "entries": [
-          {
-            "start": "2008.04",
-            "end": "2009.09",
-            "type": "family",
-            "title": "少年时期成长于皖南水乡",
-            "logos": [],
-            "country": "CN"
-          },
-          {
-            "start": "2009.09",
-            "end": "2013.06",
-            "type": "study",
-            "title": "16岁考入北京交通大学修读材料学",
-            "logos": [
-              "/assets/img/org_logo/bjtu2.png"
-            ],
-            "country": "CN"
-          },
-          {
-            "start": "2014.09",
-            "end": "2016.10",
-            "type": "study",
-            "title": "在德国慕尼黑工大以及法国雷恩大学修读材料与物理学双学位",
-            "logos": [
-              "/assets/img/org_logo/tum2.png",
-              "/assets/img/org_logo/ur1.png"
-            ],
-            "country": "DE"
-          },
-          {
-            "start": "2017.02",
-            "end": "2021.06",
-            "type": "study",
-            "title": "进入苏黎世联邦理工修读新能源博士学位",
-            "logos": [
-              "/assets/img/org_logo/eth.png"
-            ],
-            "country": "CH"
-          },
-          {
-            "start": "2015.05",
-            "end": "2015.07",
-            "type": "career",
-            "title": "在欧盟电子激光器公司进行成像机械设计实习",
-            "logos": [
-              "/assets/img/org_logo/xfel.png"
-            ],
-            "country": "DE"
-          },
-          {
-            "start": "2015.12",
-            "end": "2016.06",
-            "type": "career",
-            "title": "在德国英飞凌科技从事芯片分析实习",
-            "logos": [
-              "/assets/img/org_logo/inf.png"
-            ],
-            "country": "DE"
-          },
-          {
-            "start": "2016.12",
-            "end": "2021.02",
-            "type": "career",
-            "title": "担任保罗谢尔研究院能源部氢能研究员",
-            "logos": [
-              "/assets/img/org_logo/psi.png"
-            ],
-            "country": "CH"
-          },
-          {
-            "start": "2017.05",
-            "end": "2019.02",
-            "type": "career",
-            "title": "负责丰田欧洲氢能合作项目担任技术转移负责人",
-            "logos": [
-              "/assets/img/org_logo/toyota.png"
-            ],
-            "country": "DE"
-          },
-          {
-            "start": "2021.07",
-            "end": "2025.12",
-            "type": "career",
-            "title": "进入德国科德宝集团担任专家组研发工程师",
-            "logos": [
-              "/assets/img/org_logo/freudenberg.png"
-            ],
-            "country": "DE"
-          },
-          {
-            "start": "2023.09",
-            "end": "2023.12",
-            "type": "intlorg",
-            "title": "在牛津能源研究所担任访问研究员",
-            "logos": [
-              "/assets/img/org_logo/oies.png"
-            ],
-            "country": "GB"
-          },
-          {
-            "start": "2026.01",
-            "end": "2039.12",
-            "type": "intlorg",
-            "title": "创立3H实验室：回望历史/对冲现在/展望未来",
-            "logos": [
-              ""
-            ],
-            "country": "GB"
-          },
-          {
-            "start": "2026.01",
-            "end": "2026.11",
-            "type": "study",
-            "title": "开启法国工程师商学院MBA课程学习",
-            "logos": [
-              "/assets/img/org_logo/cdi.png"
-            ],
-            "country": "FR"
-          },
-          {
-            "start": "2024.05",
-            "end": "2025.09",
-            "type": "intlorg",
-            "title": "担任联合国欧洲经济委员会氢能工作组专家",
-            "logos": [
-              "/assets/img/org_logo/unece2.jpg"
-            ],
-            "country": "CH"
-          },
-          {
-            "start": "2023.01",
-            "end": "2024.05",
-            "type": "intlorg",
-            "title": "担任瑞士圣加仑论坛学术评审",
-            "logos": [
-              "/assets/img/org_logo/sgs.png"
-            ],
-            "country": "CH"
-          },
-          {
-            "start": "2026.01",
-            "end": "2028.04",
-            "type": "career",
-            "title": "担任德国贺利氏集团战略咨询顾问",
-            "logos": [
-              "/assets/img/org_logo/heraeus.png"
-            ],
-            "country": "DE"
-          }
-        ],
-        "milestones": [
-          {
-            "year": 2008,
-            "title": "全球金融危机",
-            "text": "对制造业、能源与全球化路径形成早期认知背景"
-          },
-          {
-            "year": 2009,
-            "title": "北京交通大学入学",
-            "text": "本科训练正式开启"
-          },
-          {
-            "year": 2013,
-            "title": "语言强化与欧洲转场",
-            "text": "为法德双学位和跨文化科研切换做准备"
-          },
-          {
-            "year": 2017,
-            "title": "ETH / SNSF / PSI 汇合",
-            "text": "博士阶段与大设施科研主线形成"
-          },
-          {
-            "year": 2020,
-            "title": "COVID-19",
-            "text": "显著改变国际科研协作、产业链与能源议题"
-          },
-          {
-            "year": 2021,
-            "title": "加入科德宝集团",
-            "text": "主线从博士研究转向工业研发与转化"
-          },
-          {
-            "year": 2022,
-            "title": "俄乌战争",
-            "text": "重塑欧洲能源安全、氢能与关键矿物议程"
-          },
-          {
-            "year": 2023,
-            "title": "牛津能源研究所",
-            "text": "访问研究与政策平台拓展"
-          },
-          {
-            "year": 2026,
-            "title": "贺利氏集团",
-            "text": "进入战略咨询与管理协同阶段"
-          }
-        ]
-      },
-      "items": [
-        {
-          "label": "创始人",
-          "value": "Dr. Hong Xu"
+      "title": "研究路径",
+      "summary": "从材料化学到燃料电池成像，再到能源政策。以下按学习和项目发生的年份列出部分经历。",
+      "source": "创始人履历",
+      "entries": {
+        "chemistry": {
+          "title": "材料化学",
+          "text": "在北京交通大学学习材料化学，获学士学位。"
         },
-        {
-          "label": "博士",
-          "value": "ETH Zurich"
+        "physics": {
+          "title": "材料与物理",
+          "text": "在慕尼黑工业大学与雷恩大学完成硕士阶段学习。"
         },
-        {
-          "label": "科研资助",
-          "value": "SNSF 支持研究"
+        "water": {
+          "title": "水库建模",
+          "text": "在法国国立路桥大学研究于桥水库的蓝藻动力学。"
         },
-        {
-          "label": "路径",
-          "value": "PEK → ZRH"
+        "doctorate": {
+          "title": "可再生能源博士研究",
+          "text": "在苏黎世联邦理工学院攻读博士学位，在 PSI 用 X 射线观察燃料电池中的液态水。"
+        },
+        "industry": {
+          "title": "工业测试",
+          "text": "与日本丰田团队分享燃料电池成像方法，协助搭建实验装置。"
+        },
+        "climate": {
+          "title": "气候与能源",
+          "text": "在波恩联合国气候变化会议上主持讨论并发言。"
+        },
+        "hydrogen": {
+          "title": "氢能政策",
+          "text": "在牛津能源研究所的活动上讨论氢能经济所需的政策和法规。"
+        },
+        "energy": {
+          "title": "可持续能源",
+          "text": "参加联合国欧洲经济委员会可持续能源周。"
         }
-      ],
-      "highlights": [
-        "以 ETH Zurich Renewable Energy 博士训练作为科学方法、问题定义与系统整合能力的起点",
-        "以 SNSF 支持研究和 PSI 大设施工作构成科研可信度的重要背书",
-        "以 PEK → MUC → ZRH → Global 的路径串联起实验室训练、产业协作与国际流动性"
-      ]
+      }
     },
     "tech": {
-      "title": "关键技术",
-      "eyebrow": "PSI 研究亮点",
-      "headline": "Ultra-fast (0.1s) High-res (0.4μm) X-ray CT Technology",
-      "summary": "围绕超高速成像、诊断和科学突破建立这一页的旗舰技术叙事，突出与 Paul Scherrer Institute 相关的研究亮点。",
-      "tags": [
-        "0.1s 时间分辨率",
-        "0.4μm 空间分辨率",
-        "PSI 成像",
-        "研究亮点"
-      ],
-      "highlights": [
-        {
-          "value": "0.1s",
-          "title": "Ultra-fast",
-          "text": "适用于动态工况下成像的超高时间分辨率。"
-        },
-        {
-          "value": "0.4μm",
-          "title": "High-res",
-          "text": "适用于结构与材料细节分析的高空间分辨率。"
-        },
-        {
-          "value": "PSI",
-          "title": "Research Link",
-          "text": "围绕 PSI 成像平台、燃料电池水管理诊断与 operando 表征建立技术可信度。"
-        }
-      ]
+      "title": "成像方法",
+      "headline": "扫描时间如何影响水的可见度？",
+      "summary": "燃料电池运行时，液态水在气体扩散层的孔隙中移动。为了看清这些变化，研究者需要在扫描速度和图像噪声之间取舍。",
+      "method": "徐泓等人在瑞士光源 TOMCAT 光束线上比较了不同扫描时间和降噪方法对液态水识别的影响。",
+      "duration": "50 毫秒至 12.8 秒",
+      "limit": "论文比较的单次扫描时长范围，并非设备的空间分辨率或连续成像帧率。",
+      "caption": "瑞士光源的燃料电池 X 射线成像装置，2019 年。",
+      "paper": "阅读成像论文",
+      "collection": "水传输专题"
     },
     "library": {
       "title": "论文与专利文献",

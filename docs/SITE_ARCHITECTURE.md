@@ -1,4 +1,5 @@
 # 信息架构
+History 的研究经历由 pages/research-path.js 提供统一顺序、年份、链接及标志，语言文件提供文字。搜索结果指向 #path-节点名，#history-path 与 #history-tech 为原有章节入口。
 现有 17 个根页面与 17 个 SDG 文件。路径保持不变，以下为目标阅读关系，不代表链接已全部上线。
 
 - index → history → publications / library：从实验到证据。

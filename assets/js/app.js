@@ -6,6 +6,7 @@ import { renderSiteFrame } from "/assets/js/core/framework.js";
 import { renderDashboard } from "/assets/js/pages/dashboard.js";
 import { renderHomePage } from "/assets/js/pages/home.js";
 import { renderHistoryRecords } from "/assets/js/pages/history-records.js";
+import { renderResearchPath, researchPath } from "/assets/js/pages/research-path.js";
 
 let collaborationLogoInterval = null;
 let collaborationLogoTimeouts = [];
@@ -2163,191 +2164,7 @@ function renderHeritage(locale, data, currentLang) {
     founderProfile.innerHTML = renderFounderProfileMarkup(locale.history.profile);
   }
 
-  const founderGantt = document.querySelector('[data-render="history-founder-gantt"]');
-  if (founderGantt) {
-    const gantt = translate(locale, "history.founder.gantt", {});
-    const ageTicks = gantt.ageTicks || [];
-    const yearTicks = gantt.yearTicks || [];
-    const milestones = gantt.milestones || [];
-    const legend = gantt.legend || [];
-    const birth = String(gantt.birth || "1993.04");
-    const parseYearMonth = (value) => {
-      if (typeof value === "number" && Number.isFinite(value)) {
-        return { year: 1993 + Math.floor(value), month: 1, scalar: value };
-      }
-      const match = String(value || "").match(/^(\d{4})\.(\d{2})$/);
-      if (!match) return null;
-      const year = Number(match[1]);
-      const month = Number(match[2]);
-      return {
-        year,
-        month,
-        scalar: year + (month - 1) / 12,
-      };
-    };
-    const birthPoint = parseYearMonth(birth) || { year: 1993, month: 4, scalar: 1993.25 };
-    const ageFromYearMonth = (value) => {
-      const point = parseYearMonth(value);
-      if (!point) return null;
-      return point.scalar - birthPoint.scalar;
-    };
-    const entries = (gantt.entries || [])
-      .slice()
-      .map((item) => ({
-        ...item,
-        __startAge: typeof item.start === "number" ? item.start : ageFromYearMonth(item.start),
-        __endAge:
-          typeof item.end === "number"
-            ? item.end
-            : ageFromYearMonth(item.end) ?? ageFromYearMonth(item.start),
-      }))
-      .sort((a, b) => (a.__startAge ?? 0) - (b.__startAge ?? 0));
-    const minAge = ageTicks.length ? Math.min(...ageTicks) : 15;
-    const maxAge = ageTicks.length ? Math.max(...ageTicks) : 40;
-    const ageSpan = Math.max(1, maxAge - minAge);
-    const minYear = yearTicks.length ? Math.min(...yearTicks) : 2008;
-    const maxYear = yearTicks.length ? Math.max(...yearTicks) : 2032;
-    const yearSpan = Math.max(1, maxYear - minYear);
-    const agePos = (age) => `${((age - minAge) / ageSpan) * 100}%`;
-    const yearPos = (year) => `${((year - minYear) / yearSpan) * 100}%`;
-
-    founderGantt.innerHTML = `
-      <div class="founder-gantt">
-        <div class="founder-gantt__legend">
-          ${legend
-            .map(
-              (item) => `
-                <span class="founder-gantt__legend-item">
-                  <i class="founder-gantt__legend-dot founder-gantt__legend-dot--${item.key}"></i>
-                  ${item.label}
-                </span>
-              `
-            )
-            .join("")}
-        </div>
-
-        <div class="founder-gantt__age-axis">
-          <div class="founder-gantt__axis-line"></div>
-          ${ageTicks
-            .map(
-              (tick) => `
-                <div class="founder-gantt__age-tick" style="left:${agePos(tick)};">
-                  <span>${tick}</span>
-                </div>
-              `
-            )
-            .join("")}
-          <span class="founder-gantt__age-unit">${gantt.ageLabel || ""}</span>
-        </div>
-
-        <div class="founder-gantt__body">
-          <div class="founder-gantt__grid">
-            ${ageTicks
-              .map((tick) => `<span class="founder-gantt__grid-line" style="left:${agePos(tick)};"></span>`)
-              .join("")}
-          </div>
-          <div class="founder-gantt__rows">
-            ${entries
-              .map((item, index) => {
-                const start = Number(item.__startAge ?? minAge);
-                const end = Number(item.__endAge ?? start + 1);
-                const mid = (start + end) / 2;
-                const left = agePos(start);
-                const width = `${Math.max(5.2, ((end - start) / ageSpan) * 100)}%`;
-                const alignEnd = mid > minAge + ageSpan * 0.72;
-                const logos = Array.isArray(item.logos) ? item.logos : [];
-                return `
-                  <article class="founder-gantt__row founder-gantt__row--${item.type}" style="--row-index:${index};">
-                    <div class="founder-gantt__row-track">
-                      <div class="founder-gantt__bar-wrap" style="left:${left}; width:${width};">
-                        <div class="founder-gantt__bar founder-gantt__bar--${item.type}"></div>
-                      </div>
-                      ${
-                        logos.length
-                          ? `
-                            <div class="founder-gantt__side founder-gantt__side--logo${alignEnd ? " founder-gantt__side--right" : " founder-gantt__side--left"}" style="${alignEnd ? `left:calc(${left} + ${width} + 0.95rem);` : `right:calc(100% - ${left} + 0.95rem);`}">
-                              <div class="founder-gantt__logos">
-                                ${logos
-                                  .map(
-                                    (logo, logoIndex) => `
-                                      <span class="founder-gantt__logo">
-                                        <img src="${logo}" alt="" loading="lazy" decoding="async" style="--logo-index:${logoIndex};" />
-                                      </span>
-                                    `
-                                  )
-                                  .join("")}
-                              </div>
-                            </div>
-                          `
-                          : ""
-                      }
-                      <div class="founder-gantt__side founder-gantt__side--text${alignEnd ? " founder-gantt__side--left" : " founder-gantt__side--right"}" style="${alignEnd ? `right:calc(100% - ${left} + 0.95rem);` : `left:calc(${left} + ${width} + 0.95rem);`}">
-                        <div class="founder-gantt__title founder-gantt__title--single">${item.title}</div>
-                      </div>
-                    </div>
-                  </article>
-                `;
-              })
-              .join("")}
-          </div>
-        </div>
-
-        <div class="founder-gantt__milestones">
-          <div class="founder-gantt__milestone-axis"></div>
-          ${yearTicks
-            .map(
-              (tick) => `
-                <div class="founder-gantt__year-tick" style="left:${yearPos(tick)};">
-                  <span>${tick}</span>
-                </div>
-              `
-            )
-            .join("")}
-          ${milestones
-            .map((item) => {
-              const reverse = Number(item.year) > minYear + yearSpan * 0.72;
-              return `
-                <article class="founder-gantt__milestone${reverse ? " founder-gantt__milestone--reverse" : ""}" style="left:${yearPos(item.year)};">
-                  <i></i>
-                  <strong>${item.year}</strong>
-                  <h3>${item.title}</h3>
-                  <p>${item.text}</p>
-                </article>
-              `;
-            })
-            .join("")}
-        </div>
-      </div>
-    `;
-  }
-
-  const founderHighlights = document.querySelector('[data-render="history-founder-highlights"]');
-  if (founderHighlights) {
-    const items = translate(locale, "history.founder.highlights", []);
-    founderHighlights.innerHTML = items.map((item) => `<li>${item}</li>`).join("");
-  }
-
-  const tags = document.querySelector('[data-render="history-tech-tags"]');
-  if (tags) {
-    const items = translate(locale, "history.tech.tags", []);
-    tags.innerHTML = items.map((item) => `<span class="chip chip--light">${item}</span>`).join("");
-  }
-
-  const techHighlights = document.querySelector('[data-render="history-tech-highlights"]');
-  if (techHighlights) {
-    const items = translate(locale, "history.tech.highlights", []);
-    techHighlights.innerHTML = items
-      .map(
-        (item) => `
-          <article class="chapter-card">
-            <div class="metric-number">${item.value}</div>
-            <h3>${item.title}</h3>
-            <p>${item.text}</p>
-          </article>
-        `
-      )
-      .join("");
-  }
+  renderResearchPath(locale.history.founder);
 
   renderTransferCases(locale.history.cases);
   renderHistoryRecords(data, locale.history, currentLang);
@@ -3919,6 +3736,12 @@ function buildSearchIndex(data, locale, currentLang) {
   pushEntry("about", locale.about.sections[3].title, locale.about.sections[3].text, "/about.html#contact");
   pushEntry("history", locale.history.nav.transfer, locale.history.cases.intro, "/history.html#history-transfer");
   const profile = locale.history.profile;
+  const { founder, tech } = locale.history;
+  pushEntry("history", founder.title, founder.summary, "/history.html#history-path");
+  for (const stage of researchPath(founder)) {
+    pushEntry("history", stage.title, `${stage.years} · ${stage.text}`, `/history.html#path-${stage.key}`);
+  }
+  pushEntry("history", tech.headline, `${tech.method} ${tech.duration} · ${tech.limit}`, "/history.html#history-tech");
   pushEntry("history", `${profile.name} · ${profile.role}`, profile.summary, "/history.html#history-founder");
   for (const { key, years } of transferCases) {
     const item = locale.history.cases[key];

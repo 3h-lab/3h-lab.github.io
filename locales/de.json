@@ -394,190 +394,54 @@
       "summary": "Hong Xus Werdegang, Bildgebung an Brennstoffzellen, Publikationen, Patentschriften und der Transfer von Versuchsmethoden zwischen Teams."
     },
     "founder": {
-      "title": "Gründer und Werdegang",
-      "summary": "Ein Forschungsweg von Peking nach Zuerich, verankert in ETH Zurich, SNSF-gefoerderter Arbeit und hochaufloesender Bildgebung.",
-      "gantt": {
-        "ageLabel": "Alter",
-        "legend": [
-          {
-            "key": "family",
-            "label": "Familie und Praegung"
-          },
-          {
-            "key": "study",
-            "label": "Studium und Ausbildung"
-          },
-          {
-            "key": "career",
-            "label": "Forschung und Industrie"
-          },
-          {
-            "key": "milestone",
-            "label": "Meilensteine"
-          }
-        ],
-        "ageTicks": [
-          10,
-          15,
-          20,
-          25,
-          30,
-          35
-        ],
-        "yearTicks": [
-          2006,
-          2011,
-          2016,
-          2021,
-          2026,
-          2031
-        ],
-        "entries": [
-          {
-            "start": 10,
-            "end": 16,
-            "type": "family",
-            "range": "10-16 Jahre",
-            "title": "Praegende Schulzeit in der Heimat",
-            "subtitle": "Ursprung von Methode, Neugier und Eigenantrieb"
-          },
-          {
-            "start": 16,
-            "end": 20,
-            "type": "study",
-            "range": "16-20 Jahre (2009-2013)",
-            "title": "Beijing Jiaotong University",
-            "subtitle": "Ingenieurgrundlage und analytische Ausbildung"
-          },
-          {
-            "start": 20,
-            "end": 21,
-            "type": "study",
-            "range": "20-21 Jahre",
-            "title": "Sprachphase",
-            "subtitle": "Englisch, Franzoesisch und Deutsch"
-          },
-          {
-            "start": 21,
-            "end": 22,
-            "type": "study",
-            "range": "21-22 Jahre",
-            "title": "Universite de Rennes 1",
-            "subtitle": "Europaeischer Einstieg und interkultureller Wechsel"
-          },
-          {
-            "start": 22,
-            "end": 23,
-            "type": "study",
-            "range": "22-23 Jahre",
-            "title": "Technical University of Munich",
-            "subtitle": "Vertiefung in Materialwissenschaft und Engineering"
-          },
-          {
-            "start": 24,
-            "end": 28,
-            "type": "career",
-            "range": "24-28 Jahre (2017-2021)",
-            "title": "ETH Zurich",
-            "subtitle": "Promotion in Renewable Energy und wissenschaftlicher Systemaufbau"
-          },
-          {
-            "start": 28,
-            "end": 32,
-            "type": "career",
-            "range": "28-32 Jahre (2021-2025)",
-            "title": "Freudenberg Group",
-            "subtitle": "Industrialisierung, Technologie-Management und globale Zusammenarbeit"
-          },
-          {
-            "start": 33,
-            "end": 34,
-            "type": "career",
-            "range": "33 Jahre (2026)",
-            "title": "CDI MBA und Heraeus Group",
-            "subtitle": "Managementtraining und naechste industrielle Plattform"
-          }
-        ],
-        "milestones": [
-          {
-            "year": 2009,
-            "title": "Schulabschlusspruefung",
-            "text": "Erste entscheidende Weiche in Richtung Technik"
-          },
-          {
-            "year": 2013,
-            "title": "Studienstart an der BJTU",
-            "text": "Formeller Beginn der Ingenieur- und Materialausbildung"
-          },
-          {
-            "year": 2017,
-            "title": "Schweizer Exzellenzstipendium",
-            "text": "Einstieg in die ETH-Zurich-PhD-Phase"
-          },
-          {
-            "year": 2021,
-            "title": "Eintritt bei Freudenberg",
-            "text": "Deep-Tech-Kompetenz im industriellen Umfeld"
-          },
-          {
-            "year": 2026,
-            "title": "CDI MBA und Heraeus",
-            "text": "Neue Phase in Management und industrieller Koordination"
-          }
-        ]
-      },
-      "items": [
-        {
-          "label": "Gruender",
-          "value": "Dr. Hong Xu"
+      "title": "Forschungsweg",
+      "summary": "Ausgewählte Stationen führen von der Materialchemie über die Bildgebung an Brennstoffzellen bis zur Energiepolitik.",
+      "source": "Biografie des Gründers",
+      "entries": {
+        "chemistry": {
+          "title": "Materialchemie",
+          "text": "Bachelorabschluss in Materialchemie an der Jiaotong-Universität Peking."
         },
-        {
-          "label": "Promotion",
-          "value": "ETH Zurich"
+        "physics": {
+          "title": "Materialien und Physik",
+          "text": "Masterstudium an der Technischen Universität München und der Universität Rennes."
         },
-        {
-          "label": "Foerderung",
-          "value": "SNSF-supported research"
+        "water": {
+          "title": "Modellierung von Stauseen",
+          "text": "Modellierung der Cyanobakterien im Yuqiao-Stausee an der École des Ponts ParisTech."
         },
-        {
-          "label": "Route",
-          "value": "PEK → ZRH"
+        "doctorate": {
+          "title": "Promotion zu erneuerbaren Energien",
+          "text": "Promotion an der ETH Zürich und Untersuchung von flüssigem Wasser in Brennstoffzellen mit Röntgenstrahlen am PSI."
+        },
+        "industry": {
+          "title": "Industrielle Prüfverfahren",
+          "text": "Vermittlung der Bildgebungsmethoden an das Toyota-Team in Japan und Unterstützung beim Versuchsaufbau."
+        },
+        "climate": {
+          "title": "Klima und Energie",
+          "text": "Moderation und Vortrag bei der UN-Klimakonferenz in Bonn."
+        },
+        "hydrogen": {
+          "title": "Wasserstoffpolitik",
+          "text": "Vortrag über politische und rechtliche Rahmenbedingungen der Wasserstoffwirtschaft beim Oxford Institute for Energy Studies."
+        },
+        "energy": {
+          "title": "Nachhaltige Energie",
+          "text": "Teilnahme an der UNECE-Woche für nachhaltige Energie."
         }
-      ],
-      "highlights": [
-        "ETH-Zurich-Doktorat in erneuerbarer Energie",
-        "Von PSI getragene experimentelle Kampagnen",
-        "Bruecke zwischen Materialwissenschaft und Energiesystemen"
-      ]
+      }
     },
     "tech": {
-      "title": "Schlüsseltechnologie",
-      "eyebrow": "Forschungsschwerpunkt",
-      "headline": "Ultra-schnelle X-ray CT mit 0,1s und 0,4 um Aufloesung",
-      "summary": "Die Technikschicht zeigt, wie fortgeschrittene Bildgebung zu einer Schnittstelle fuer Evidenz, Diagnose und industriellen Transfer wurde.",
-      "tags": [
-        "PSI",
-        "0.1s",
-        "0.4um",
-        "X-ray CT"
-      ],
-      "highlights": [
-        {
-          "label": "Infrastruktur",
-          "value": "Paul Scherrer Institute",
-          "text": "Forschung zwischen Bildgebung, Energie und Materialien."
-        },
-        {
-          "label": "Wirkung",
-          "value": "PSI anerkennt Highlights",
-          "text": "Intensive Kampagnen fuehren zu sichtbaren wissenschaftlichen Ergebnissen."
-        },
-        {
-          "label": "Transfer",
-          "value": "Richtung Toyota",
-          "text": "Diagnostik wird zur Schnittstelle zwischen Labor und Industrie."
-        }
-      ]
+      "title": "Bildgebungsverfahren",
+      "headline": "Wie beeinflusst die Scandauer den Nachweis von Wasser?",
+      "summary": "Im Betrieb bewegt sich flüssiges Wasser durch die Poren der Gasdiffusionsschicht einer Brennstoffzelle. Um diese Bewegung zu verfolgen, muss man zwischen kurzen Messzeiten und geringem Bildrauschen abwägen.",
+      "method": "An der TOMCAT-Strahllinie der Synchrotron Lichtquelle Schweiz verglichen Hong Xu und sein Team, wie sich Scandauer und Rauschunterdrückung auf den Wassernachweis auswirken.",
+      "duration": "50 ms bis 12,8 s",
+      "limit": "Untersuchte Dauer eines einzelnen Scans. Die Spanne beschreibt weder die räumliche Auflösung noch die Bildrate.",
+      "caption": "Versuchsaufbau zur Röntgenbildgebung an Brennstoffzellen an der Synchrotron Lichtquelle Schweiz, 2019.",
+      "paper": "Zur Studie",
+      "collection": "Arbeiten zum Wassertransport"
     },
     "library": {
       "title": "Artikel und Patentschriften",

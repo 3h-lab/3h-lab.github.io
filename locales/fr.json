@@ -394,190 +394,54 @@
       "summary": "Du parcours de Hong Xu à l’imagerie des piles à combustible : articles, documents de brevet et transfert de méthodes expérimentales."
     },
     "founder": {
-      "title": "Fondateur et parcours",
-      "summary": "Une trajectoire de recherche allant de Pekin a Zurich, ancree dans ETH Zurich, soutenue par le SNSF et approfondie par l'imagerie avancee.",
-      "gantt": {
-        "ageLabel": "Age",
-        "legend": [
-          {
-            "key": "family",
-            "label": "Famille et croissance"
-          },
-          {
-            "key": "study",
-            "label": "Etudes et formation"
-          },
-          {
-            "key": "career",
-            "label": "Recherche et industrie"
-          },
-          {
-            "key": "milestone",
-            "label": "Jalons"
-          }
-        ],
-        "ageTicks": [
-          10,
-          15,
-          20,
-          25,
-          30,
-          35
-        ],
-        "yearTicks": [
-          2006,
-          2011,
-          2016,
-          2021,
-          2026,
-          2031
-        ],
-        "entries": [
-          {
-            "start": 10,
-            "end": 16,
-            "type": "family",
-            "range": "10-16 ans",
-            "title": "Education heureuse dans la ville natale",
-            "subtitle": "Origine de la methode, de la curiosite et de l'autonomie"
-          },
-          {
-            "start": 16,
-            "end": 20,
-            "type": "study",
-            "range": "16-20 ans (2009-2013)",
-            "title": "Beijing Jiaotong University",
-            "subtitle": "Base d'ingenierie et formation analytique"
-          },
-          {
-            "start": 20,
-            "end": 21,
-            "type": "study",
-            "range": "20-21 ans",
-            "title": "Immersion linguistique",
-            "subtitle": "Anglais, francais et allemand"
-          },
-          {
-            "start": 21,
-            "end": 22,
-            "type": "study",
-            "range": "21-22 ans",
-            "title": "Universite de Rennes 1",
-            "subtitle": "Entree europeenne et bascule interculturelle"
-          },
-          {
-            "start": 22,
-            "end": 23,
-            "type": "study",
-            "range": "22-23 ans",
-            "title": "Technical University of Munich",
-            "subtitle": "Approfondissement en science des materiaux et ingenierie"
-          },
-          {
-            "start": 24,
-            "end": 28,
-            "type": "career",
-            "range": "24-28 ans (2017-2021)",
-            "title": "ETH Zurich",
-            "subtitle": "Doctorat en energie renouvelable et construction d'un systeme scientifique"
-          },
-          {
-            "start": 28,
-            "end": 32,
-            "type": "career",
-            "range": "28-32 ans (2021-2025)",
-            "title": "Freudenberg Group",
-            "subtitle": "Translation industrielle, gestion technologique et collaboration globale"
-          },
-          {
-            "start": 33,
-            "end": 34,
-            "type": "career",
-            "range": "33 ans (2026)",
-            "title": "CDI MBA et Heraeus Group",
-            "subtitle": "Formation managériale et nouvelle plateforme industrielle"
-          }
-        ],
-        "milestones": [
-          {
-            "year": 2009,
-            "title": "Examen du secondaire",
-            "text": "Premier tournant vers une trajectoire scientifique"
-          },
-          {
-            "year": 2013,
-            "title": "Entree en licence a BJTU",
-            "text": "Debut formel de la formation en ingenierie et materiaux"
-          },
-          {
-            "year": 2017,
-            "title": "Bourse d'excellence du gouvernement suisse",
-            "text": "Entree dans la phase doctorale a ETH Zurich"
-          },
-          {
-            "year": 2021,
-            "title": "Entree chez Freudenberg",
-            "text": "Passage de la deep tech au cadre industriel"
-          },
-          {
-            "year": 2026,
-            "title": "CDI MBA et Heraeus",
-            "text": "Nouvelle etape en management et coordination industrielle"
-          }
-        ]
-      },
-      "items": [
-        {
-          "label": "Fondateur",
-          "value": "Dr. Hong Xu"
+      "title": "Parcours de recherche",
+      "summary": "Une sélection de travaux retrace le passage de la chimie des matériaux à l’imagerie des piles à combustible puis aux politiques énergétiques.",
+      "source": "Biographie du fondateur",
+      "entries": {
+        "chemistry": {
+          "title": "Chimie des matériaux",
+          "text": "Licence en chimie des matériaux à l’Université Jiaotong de Pékin."
         },
-        {
-          "label": "Doctorat",
-          "value": "ETH Zurich"
+        "physics": {
+          "title": "Matériaux et physique",
+          "text": "Études de master à l’Université technique de Munich et à l’Université de Rennes."
         },
-        {
-          "label": "Financement",
-          "value": "Recherche soutenue par le SNSF"
+        "water": {
+          "title": "Modélisation des réservoirs",
+          "text": "Modélisation de la dynamique des cyanobactéries du réservoir de Yuqiao à l’École des Ponts ParisTech."
         },
-        {
-          "label": "Trajet",
-          "value": "PEK → ZRH"
+        "doctorate": {
+          "title": "Doctorat en énergies renouvelables",
+          "text": "Doctorat à l’ETH Zurich et observation de l’eau liquide dans les piles à combustible par rayons X au PSI."
+        },
+        "industry": {
+          "title": "Essais industriels",
+          "text": "Transmission des méthodes d’imagerie à l’équipe de Toyota au Japon et aide au montage du dispositif."
+        },
+        "climate": {
+          "title": "Climat et énergie",
+          "text": "Animation d’une discussion et intervention à la conférence des Nations unies sur le climat à Bonn."
+        },
+        "hydrogen": {
+          "title": "Politique de l’hydrogène",
+          "text": "Intervention sur le cadre réglementaire de l’économie de l’hydrogène lors d’une rencontre de l’Oxford Institute for Energy Studies."
+        },
+        "energy": {
+          "title": "Énergie durable",
+          "text": "Participation à la Semaine de l’énergie durable de la CEE-ONU."
         }
-      ],
-      "highlights": [
-        "Doctorat ETH Zurich en energie renouvelable",
-        "Campagnes experimentales soutenues par PSI",
-        "Interface entre science des materiaux et energie"
-      ]
+      }
     },
     "tech": {
-      "title": "Technologie clé",
-      "eyebrow": "Point fort de recherche",
-      "headline": "X-ray CT ultra-rapide (0,1s) et haute resolution (0,4 um)",
-      "summary": "La couche technique montre comment l'imagerie avancee est devenue un levier de preuve, de diagnostic et de transfert industriel.",
-      "tags": [
-        "PSI",
-        "0.1s",
-        "0.4um",
-        "X-ray CT"
-      ],
-      "highlights": [
-        {
-          "label": "Infrastructure",
-          "value": "Paul Scherrer Institute",
-          "text": "Recherche a l'interface entre imagerie, energie et materiaux."
-        },
-        {
-          "label": "Impact",
-          "value": "Highlights reconnus par PSI",
-          "text": "Des sorties scientifiques construites par des campagnes intensives."
-        },
-        {
-          "label": "Translation",
-          "value": "Vers Toyota",
-          "text": "Le diagnostic devient une interface entre science et industrie."
-        }
-      ]
+      "title": "Méthodes d’imagerie",
+      "headline": "Comment la durée du balayage influe-t-elle sur la détection de l’eau ?",
+      "summary": "Dans une pile en fonctionnement, l’eau liquide se déplace dans les pores de la couche de diffusion des gaz. Pour suivre ce mouvement, il faut trouver un compromis entre vitesse et bruit de l’image.",
+      "method": "Sur la ligne TOMCAT de la Source de Lumière Suisse, Hong Xu et ses collègues ont comparé les effets de la durée du balayage et du débruitage sur la détection de l’eau liquide.",
+      "duration": "50 ms à 12,8 s",
+      "limit": "Plage des durées de balayage étudiées. Elle ne décrit ni la résolution spatiale ni la cadence des images.",
+      "caption": "Dispositif d’imagerie aux rayons X des piles à combustible à la Source de Lumière Suisse, 2019.",
+      "paper": "Lire l’étude",
+      "collection": "Travaux sur le transport de l’eau"
     },
     "library": {
       "title": "Articles et documents de brevet",

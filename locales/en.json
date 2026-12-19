@@ -147,7 +147,7 @@
           "panelButtonLabel": "Open HISTORY",
           "panelHref": "/history.html",
           "primaryHref": "/history.html",
-          "tags": ["ETH Zurich", "PSI", "0.1s / 0.4μm"]
+          "tags": ["ETH Zurich", "PSI", "TOMCAT"]
         },
         {
           "eyebrow": "3H Lab",
@@ -361,190 +361,54 @@
       "summary": "Trace Hong Xu’s research through fuel cell imaging, publications, patent documents and the transfer of experimental methods between teams."
     },
     "founder": {
-      "title": "Founder and path",
-      "summary": "A research-led foundation built from Beijing to Zurich, strengthened by ETH Zurich, SNSF-backed work, and high-end imaging research.",
-      "gantt": {
-        "ageLabel": "Age",
-        "legend": [
-          {
-            "key": "family",
-            "label": "Family & growth"
-          },
-          {
-            "key": "study",
-            "label": "Study & training"
-          },
-          {
-            "key": "career",
-            "label": "Research & industry"
-          },
-          {
-            "key": "milestone",
-            "label": "Milestones"
-          }
-        ],
-        "ageTicks": [
-          10,
-          15,
-          20,
-          25,
-          30,
-          35
-        ],
-        "yearTicks": [
-          2006,
-          2011,
-          2016,
-          2021,
-          2026,
-          2031
-        ],
-        "entries": [
-          {
-            "start": 10,
-            "end": 16,
-            "type": "family",
-            "range": "Age 10-16",
-            "title": "Happy education in hometown",
-            "subtitle": "Origin of method, curiosity, and self-drive"
-          },
-          {
-            "start": 16,
-            "end": 20,
-            "type": "study",
-            "range": "Age 16-20 (2009-2013)",
-            "title": "Beijing Jiaotong University",
-            "subtitle": "Engineering foundation and analytical training"
-          },
-          {
-            "start": 20,
-            "end": 21,
-            "type": "study",
-            "range": "Age 20-21",
-            "title": "Language immersion",
-            "subtitle": "English, French, and German"
-          },
-          {
-            "start": 21,
-            "end": 22,
-            "type": "study",
-            "range": "Age 21-22",
-            "title": "University of Rennes 1",
-            "subtitle": "European entry point and cross-cultural shift"
-          },
-          {
-            "start": 22,
-            "end": 23,
-            "type": "study",
-            "range": "Age 22-23",
-            "title": "Technical University of Munich",
-            "subtitle": "Deeper materials science and engineering training"
-          },
-          {
-            "start": 24,
-            "end": 28,
-            "type": "career",
-            "range": "Age 24-28 (2017-2021)",
-            "title": "ETH Zurich",
-            "subtitle": "PhD in Renewable Energy and scientific system building"
-          },
-          {
-            "start": 28,
-            "end": 32,
-            "type": "career",
-            "range": "Age 28-32 (2021-2025)",
-            "title": "Freudenberg Group",
-            "subtitle": "Industrial translation, technology management, and global collaboration"
-          },
-          {
-            "start": 33,
-            "end": 34,
-            "type": "career",
-            "range": "Age 33 (2026)",
-            "title": "CDI MBA and Heraeus Group",
-            "subtitle": "Management training and the next industrial platform"
-          }
-        ],
-        "milestones": [
-          {
-            "year": 2009,
-            "title": "Secondary school exam",
-            "text": "First decisive turning point toward engineering"
-          },
-          {
-            "year": 2013,
-            "title": "BJTU undergraduate entry",
-            "text": "Formal start of engineering and materials training"
-          },
-          {
-            "year": 2017,
-            "title": "Swiss Government Excellence Scholarship",
-            "text": "Entry into the ETH Zurich PhD stage"
-          },
-          {
-            "year": 2021,
-            "title": "Joined Freudenberg",
-            "text": "Took deep-tech capabilities into industrial settings"
-          },
-          {
-            "year": 2026,
-            "title": "CDI MBA and Heraeus",
-            "text": "New stage of management and industrial coordination"
-          }
-        ]
-      },
-      "items": [
-        {
-          "label": "Founder",
-          "value": "Dr. Hong Xu"
+      "title": "Research path",
+      "summary": "Selected projects and studies trace a path from materials chemistry to fuel cell imaging and energy policy.",
+      "source": "Founder biography",
+      "entries": {
+        "chemistry": {
+          "title": "Materials chemistry",
+          "text": "Completed a bachelor’s degree in materials chemistry at Beijing Jiaotong University."
         },
-        {
-          "label": "PhD",
-          "value": "ETH Zurich"
+        "physics": {
+          "title": "Materials and physics",
+          "text": "Studied at the Technical University of Munich and the University of Rennes for his master’s degrees."
         },
-        {
-          "label": "Funding",
-          "value": "SNSF-supported research"
+        "water": {
+          "title": "Reservoir modelling",
+          "text": "Modelled cyanobacteria in Yuqiao Reservoir at École des Ponts ParisTech."
         },
-        {
-          "label": "Path",
-          "value": "PEK → ZRH"
+        "doctorate": {
+          "title": "Doctoral research in renewable energy",
+          "text": "Pursued a PhD at ETH Zurich and used X-rays at PSI to observe liquid water in fuel cells."
+        },
+        "industry": {
+          "title": "Industrial testing",
+          "text": "Shared imaging methods with Toyota’s team in Japan and helped set up test equipment."
+        },
+        "climate": {
+          "title": "Climate and energy",
+          "text": "Moderated a discussion and spoke at the UN Climate Change Conference in Bonn."
+        },
+        "hydrogen": {
+          "title": "Hydrogen policy",
+          "text": "Discussed policies and regulations for a hydrogen economy at an Oxford Institute for Energy Studies event."
+        },
+        "energy": {
+          "title": "Sustainable energy",
+          "text": "Attended UNECE Sustainable Energy Week."
         }
-      ],
-      "highlights": [
-        "ETH Zurich PhD in Renewable Energy as the core scientific credential",
-        "Swiss National Science Foundation linked research support and credibility",
-        "A founder path that spans PEK, MUC, ZRH, and PSI-level scientific environments"
-      ]
+      }
     },
     "tech": {
-      "title": "Key technology",
-      "eyebrow": "PSI Research Highlight",
-      "headline": "Ultra-fast (0.1s) High-res (0.4μm) X-ray CT Technology",
-      "summary": "A flagship technical story around imaging, diagnostics, and the scientific edge developed through Paul Scherrer Institute related research.",
-      "tags": [
-        "0.1s Temporal Resolution",
-        "0.4μm Spatial Resolution",
-        "PSI Imaging",
-        "Research Highlight"
-      ],
-      "highlights": [
-        {
-          "value": "0.1s",
-          "title": "Ultra-fast",
-          "text": "Temporal resolution designed for dynamic imaging under operational conditions."
-        },
-        {
-          "value": "0.4μm",
-          "title": "High-res",
-          "text": "Fine spatial resolution for detailed structural and material insight."
-        },
-        {
-          "value": "PSI",
-          "title": "Research Link",
-          "text": "Positioned as a Paul Scherrer Institute related research highlight."
-        }
-      ]
+      "title": "Imaging methods",
+      "headline": "How does scan time affect our ability to see water?",
+      "summary": "Liquid water moves through the pores of a fuel cell’s gas diffusion layer during operation. Following that motion requires balancing scan speed against image noise.",
+      "method": "At the TOMCAT beamline of the Swiss Light Source, Hong Xu and colleagues compared how scan time and noise reduction affected the detection of liquid water.",
+      "duration": "50 ms to 12.8 s",
+      "limit": "Range of individual scan times compared in the study, not a spatial resolution or a continuous frame rate.",
+      "caption": "Fuel cell X-ray imaging setup at the Swiss Light Source, 2019.",
+      "paper": "Read the imaging study",
+      "collection": "Water transport papers"
     },
     "library": {
       "title": "Papers and patent documents",

@@ -1,4 +1,6 @@
 # 素材台账
+第十一轮：教育年份取自 DrHongXu.github.io/en-1p.html:751–770，波恩与牛津活动见 1166、1150，2025 年 UNECE 见 news-2025-10-01-un-3；两项转移沿用第九轮来源。仅保留可核实的节点，不发布未来任期、出生年月及未核实职衔。实验照片取自 DrHeliosXu.github.io/images/img_h_35.png，cn-projects.html:390–397 标注 2019 年瑞士光源，非特定扫描参数证明。
+原履历 en-1p.html:551 提到 0.1 s 与 0.4 μm，未确认同工况及空间分辨率定义，不作组合指标。改用 [Xu 等，2020](https://doi.org/10.1149/1945-7111/ab9820) 的扫描时间范围，参照 [ETH 收录摘要](https://www.research-collection.ethz.ch/entities/person/f7484368-f199-47fb-beb4-2aa55202217f)。
 第十轮：创始人介绍依据 DrHeliosXu.github.io/cn-about.html:702、cn-projects.html:395–411 与现有 3H Lab 研究者审核职责。保留站内 assets/img/footer/profile-pic.png，职责为平台分工，不作外部职称使用。
 第九轮：DrHeliosXu.github.io/en-about.html 记录 ENPC 与海委培训、PSI 至日本丰田的技术转移。cn-projects.html:547 及 :407 对应 images/img_h_25.jpg（于桥水库，2015）和 img_h_15.jpg（水传输，2021），原样引入为 yuqiao-model.jpg 与 pefc-water.jpg。后者为相关研究而非日本培训记录。案例日期、培训与装置协助细节依据站主提供的设计稿，四步为方法说明，非独立验收结论。
 第八轮：assets/img/research-overview.png 来自同级 DrHeliosXu.github.io/images/research_overview.png，1137×783。首页 banner 为原图导出的 640、1280 宽 WebP，key_area 为 640 宽 WebP，质量参数 82，保留原图。机构标志不表示合作或背书。
