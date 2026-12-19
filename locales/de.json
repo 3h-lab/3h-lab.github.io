@@ -324,6 +324,35 @@
     }
   },
   "history": {
+    "profile": {
+      "title": "Der Gründer",
+      "name": "Hong Xu",
+      "role": "Gründer",
+      "fields": [
+        "Energiematerialien",
+        "Röntgenbildgebung",
+        "Technologietransfer"
+      ],
+      "summary": "Am Paul Scherrer Institut in der Schweiz verfolgte Hong Xu mit Röntgenstrahlen, wie sich Wasser in laufenden Brennstoffzellen bewegt. Bei 3H Lab untersucht er, wie sich damit Prüfverfahren verbessern lassen, und bewertet Ergebnisse aus KI-gestützten Arbeiten.",
+      "roles": [
+        {
+          "title": "Forschung",
+          "text": "Fragen stellen"
+        },
+        {
+          "title": "Versuche",
+          "text": "Methoden wählen"
+        },
+        {
+          "title": "KI-Einsatz",
+          "text": "Quellen prüfen"
+        },
+        {
+          "title": "Bewertung",
+          "text": "Befunde prüfen"
+        }
+      ]
+    },
     "cases": {
       "title": "Technologietransfer",
       "intro": "Was braucht ein anderes Team, um ein Modell einzusetzen oder einen Versuch zu wiederholen?",

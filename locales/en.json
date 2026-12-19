@@ -291,6 +291,35 @@
     }
   },
   "history": {
+    "profile": {
+      "title": "Meet the founder",
+      "name": "Hong Xu",
+      "role": "Founder",
+      "fields": [
+        "Energy materials",
+        "X-ray imaging",
+        "Technology transfer"
+      ],
+      "summary": "At the Paul Scherrer Institute in Switzerland, Hong Xu used X-rays to follow water moving through operating fuel cells. At 3H Lab, he studies how these observations can improve engineering tests and reviews conclusions drawn with AI assistance.",
+      "roles": [
+        {
+          "title": "Research",
+          "text": "Frame questions"
+        },
+        {
+          "title": "Experiments",
+          "text": "Select methods"
+        },
+        {
+          "title": "AI support",
+          "text": "Check sources"
+        },
+        {
+          "title": "Review",
+          "text": "Assess findings"
+        }
+      ]
+    },
     "cases": {
       "title": "Technology transfer",
       "intro": "What does a second team need to run a model or repeat an experiment?",

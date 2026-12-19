@@ -275,20 +275,6 @@ const TEAM_FALLBACK = {
     summary:
       "以实验室负责人为中心，结合三省统筹与六部分工，把 AI Agent 组织成一个可执行、可审查、可持续迭代的研究协作系统。"
   },
-  founderTitle: "创始人介绍",
-  founder: {
-    name: "徐泓",
-    role: "Lab Head",
-    title: "Principal Investigator",
-    specialty: "Scientific Direction · Systems Synthesis · Cross-domain Strategy",
-    summary:
-      "作为 3H Lab 的发起人与首席研究者，你负责定义实验室的研究方向、方法论框架与关键议题，把科学根基、战略价值与未来愿景组织成统一的知识生产系统。",
-    highlights: [
-      "负责实验室总体研究方向与结构设计",
-      "连接能源、材料、政策、AI 与产业转化",
-      "担任所有 Agent 协作链路中的最终决策者"
-    ]
-  },
   provincesTitle: "三省",
   provincesSummary:
     "三省对应实验室中负责起草、审议与执行的上层治理结构。每一省都由一位主官统筹，并组织若干 AI Agent 完成不同类型的认知任务。",
@@ -2174,8 +2160,7 @@ function renderResearchBriefs(page, locale) {
 function renderHeritage(locale, data, currentLang) {
   const founderProfile = document.querySelector('[data-render="history-founder-profile"]');
   if (founderProfile) {
-    const content = getTeamData(locale);
-    founderProfile.innerHTML = renderFounderProfileMarkup(content);
+    founderProfile.innerHTML = renderFounderProfileMarkup(locale.history.profile);
   }
 
   const founderGantt = document.querySelector('[data-render="history-founder-gantt"]');
@@ -2514,57 +2499,44 @@ function getTeamData(locale) {
       ...TEAM_FALLBACK.hero,
       ...(localized.hero || {})
     },
-    founder: {
-      ...TEAM_FALLBACK.founder,
-      ...(localized.founder || {})
-    },
     provinces: Array.isArray(localized.provinces) && localized.provinces.length ? localized.provinces : TEAM_FALLBACK.provinces,
     ministries: Array.isArray(localized.ministries) && localized.ministries.length ? localized.ministries : TEAM_FALLBACK.ministries
   };
 }
 
-function renderFounderProfileMarkup(content) {
-  const capabilityItems = (content.founder.specialty || "")
-    .split(/\s*·\s*/)
-    .map((item) => item.trim())
-    .filter(Boolean);
-  const roleCards = [
-    { icon: "users", title: "Human Root Node", text: "人类根节点" },
-    { icon: "link", title: "Research Direction", text: "研究方向定义" },
-    { icon: "shield", title: "Agent Governance", text: "代理治理与协作" },
-    { icon: "hammer", title: "Final Judgment", text: "最终判断与决策" }
-  ];
+function renderFounderProfileMarkup(profile) {
+  const roleIcons = ["users", "link", "shield", "hammer"];
 
   return `
     <div class="team-intro team-intro--history">
       <div class="section-heading">
         <span class="section-heading__marker"></span>
-        <h2>${content.founderTitle || TEAM_FALLBACK.founderTitle}</h2>
+        <h2>${profile.title}</h2>
       </div>
       <div class="team-founder team-founder--feature">
-        <div class="team-founder__portrait" aria-hidden="true">
+        <div class="team-founder__portrait">
           <div class="team-founder__portrait-copy">
-            <p>${content.founder.role}</p>
+            <p>3H Lab</p>
             <i></i>
-            <strong>${content.founder.name}</strong>
-            <span>Founder · Lab Head</span>
+            <strong>${profile.name}</strong>
+            <span>${profile.role}</span>
           </div>
-          <span class="team-founder__watermark">3H</span>
+          <span class="team-founder__watermark" aria-hidden="true">3H</span>
           <img src="/assets/img/footer/profile-pic.png" alt="" loading="lazy" decoding="async">
         </div>
         <div class="team-founder__body">
           <div class="team-founder__capabilities">
-            ${capabilityItems
+            ${profile.fields
               .map((item, index) => `<span>${teamOrgIcon(index === 0 ? "leaf" : index === 1 ? "group" : "shield")}${item}</span>`)
               .join("")}
           </div>
-          <p class="team-founder__summary">${content.founder.summary}</p>
+          <p class="team-founder__summary">${profile.summary}</p>
           <div class="team-founder__role-grid">
-            ${roleCards
+            ${profile.roles
               .map(
-                (item) => `
+                (item, index) => `
                   <article>
-                    ${teamOrgIcon(item.icon)}
+                    ${teamOrgIcon(roleIcons[index])}
                     <strong>${item.title}</strong>
                     <span>${item.text}</span>
                   </article>
@@ -3946,6 +3918,8 @@ function buildSearchIndex(data, locale, currentLang) {
   pushEntry("about", translate(locale, "about.hero.title"), translate(locale, "about.hero.summary"), "/about.html");
   pushEntry("about", locale.about.sections[3].title, locale.about.sections[3].text, "/about.html#contact");
   pushEntry("history", locale.history.nav.transfer, locale.history.cases.intro, "/history.html#history-transfer");
+  const profile = locale.history.profile;
+  pushEntry("history", `${profile.name} · ${profile.role}`, profile.summary, "/history.html#history-founder");
   for (const { key, years } of transferCases) {
     const item = locale.history.cases[key];
     pushEntry("history", item.title, `${years} · ${item.text}`, `/history.html#transfer-${key}`);

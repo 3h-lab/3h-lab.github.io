@@ -324,6 +324,35 @@
     }
   },
   "history": {
+    "profile": {
+      "title": "Le fondateur",
+      "name": "Hong Xu",
+      "role": "Fondateur",
+      "fields": [
+        "Matériaux pour l’énergie",
+        "Imagerie X",
+        "Transfert de technologie"
+      ],
+      "summary": "À l’Institut Paul Scherrer en Suisse, Hong Xu a suivi par rayons X le déplacement de l’eau dans des piles à combustible en fonctionnement. Chez 3H Lab, il étudie comment ces observations peuvent améliorer les essais et vérifie les conclusions des travaux menés avec l’aide de l’IA.",
+      "roles": [
+        {
+          "title": "Recherche",
+          "text": "Poser la question"
+        },
+        {
+          "title": "Essais",
+          "text": "Choisir la méthode"
+        },
+        {
+          "title": "Appui de l’IA",
+          "text": "Vérifier les sources"
+        },
+        {
+          "title": "Bilan",
+          "text": "Évaluer les résultats"
+        }
+      ]
+    },
     "cases": {
       "title": "Transfert de technologie",
       "intro": "De quoi une autre équipe a-t-elle besoin pour utiliser un modèle ou reproduire une expérience ?",
