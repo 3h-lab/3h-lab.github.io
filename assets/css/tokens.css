@@ -21,10 +21,10 @@
   --radius-md: 20px;
   --site-max: min(1280px, calc(100vw - 96px));
   --site-max-narrow: min(1100px, calc(100vw - 96px));
-  --font-display-latin: "Roboto", Arial, sans-serif;
-  --font-body-latin: "Roboto", Arial, sans-serif;
-  --font-display-cjk: "Noto Sans SC", sans-serif;
-  --font-body-cjk: "Noto Sans SC", sans-serif;
+  --font-display-latin: "Roboto", "Helvetica Neue", Arial, sans-serif;
+  --font-body-latin: var(--font-display-latin);
+  --font-display-cjk: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-body-cjk: var(--font-display-cjk);
   --font-display: var(--font-display-latin);
   --font-body: var(--font-body-latin);
   --display-xl: clamp(2.8rem, 5.2vw, 5.6rem);

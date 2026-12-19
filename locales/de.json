@@ -144,20 +144,32 @@
   },
   "home": {
     "hero": {
-      "eyebrow": "Hong Xu Virtual Lab",
-      "title": "An der Schnittstelle von Wissenschaft, Industrie und Politik.",
-      "summary": "Ein persönliches virtuelles Labor für saubere Energiesysteme, industrielle Übersetzung, digitale Nachhaltigkeit und KI-native Wissensinfrastrukturen.",
-      "path": "PEK → CDG → HAM → MUC → ZRH → ?",
-      "panelLabel": "Aktuelle Richtung",
-      "panelTitle": "Digitale Nachhaltigkeit für die saubere Transformation aufbauen",
-      "panelText": "Diese erste Version positioniert das Lab als Forschungs- und Kollaborationsplattform mit offenem Pfad zu Google Sheet.",
+      "label": "Fallstudien",
+      "previous": "Vorheriges Beispiel",
+      "next": "Nächstes Beispiel",
+      "goals": "Nachhaltigkeitsziele: 17 Forschungsfragen",
       "slides": [
-        { "eyebrow": "Helios Lab", "title": "An der Schnittstelle von Wissenschaft, Industrie und Politik.", "summary": "Ein persönliches virtuelles Labor für saubere Energiesysteme, Transfer und digitale Nachhaltigkeit.", "primaryLabel": "Tracks ansehen", "primaryHref": "/tracks.html", "secondaryLabel": "Experimente ansehen", "secondaryHref": "/experiments.html", "tags": ["Transition", "Wasserstoff", "Politik"], "path": "PEK → CDG → HAM → MUC → ZRH → ?" },
-        { "eyebrow": "Helios Lab", "title": "Von Wasserstoffsystemen zur industriellen Umsetzung.", "summary": "Wissenschaftliche Tiefe und deploybare Wirkung in einer Oberfläche.", "primaryLabel": "Bibliothek", "primaryHref": "/library.html", "secondaryLabel": "Talks", "secondaryHref": "/talks.html", "tags": ["Brennstoffzellen", "Patente", "Industrie"], "path": "Labor → Industrie" },
-        { "eyebrow": "Helios Lab", "title": "KI-native Wissenssysteme für Energie.", "summary": "Graphen, Retrieval und Entscheidungshilfen über Domänengrenzen hinweg.", "primaryLabel": "Notizen", "primaryHref": "/notes.html", "secondaryLabel": "Zugang", "secondaryHref": "/access.html", "tags": ["KI", "Graphen", "Retrieval"], "path": "Evidenz → Struktur → Handlung" },
-        { "eyebrow": "Helios Lab", "title": "Globale Dialoge, getragen von technischer Evidenz.", "summary": "Multilaterale Foren, industrielle Kooperation und Forschungsperspektive zusammenführen.", "primaryLabel": "Talks", "primaryHref": "/talks.html", "secondaryLabel": "About", "secondaryHref": "/about.html", "tags": ["UNECE", "UNFCCC", "Foren"], "path": "Wissenschaft → Industrie → Dialog" },
-        { "eyebrow": "Helios Lab", "title": "Eine Forschungsbiografie als Arbeitsoberfläche.", "summary": "Kein statisches Profil, sondern ein System für Projekte, Notizen und Zusammenarbeit.", "primaryLabel": "About", "primaryHref": "/about.html", "secondaryLabel": "Zugang", "secondaryHref": "/access.html", "tags": ["Biografie", "Forschung", "Kooperation"], "path": "Weg → Methode → Plattform" },
-        { "eyebrow": "Helios Lab", "title": "Außen öffentlich, innen strukturiert.", "summary": "Heute eine GitHub-Pages-Hülle, später kontrollierte Ebenen für Ressourcen und Dashboards.", "primaryLabel": "Zugang", "primaryHref": "/access.html", "secondaryLabel": "Bibliothek", "secondaryHref": "/library.html", "tags": ["GitHub Pages", "Google Sheet", "Kontrollierter Zugang"], "path": "Statische Hülle → sichere Schnittstelle" }
+        {
+          "source": "Schweizer Lichtquelle · 2019",
+          "title": "Wasser in der Brennstoffzelle",
+          "question": "Wie lässt sich flüssiges Wasser in den porösen Schichten verfolgen, während die Brennstoffzelle Strom liefert?",
+          "action": "Zur Bildgebung",
+          "alt": "Versuchsaufbau zur Bildgebung an der Schweizer Lichtquelle"
+        },
+        {
+          "source": "H. Xu et al. · Journal of Power Sources · 2021",
+          "title": "Wasser in der Gasdiffusionsschicht",
+          "question": "Wasser strömt durch Poren oder verdampft und kondensiert wieder. Wie lassen sich diese Wege im Bild unterscheiden?",
+          "action": "Zu den Publikationen",
+          "alt": "Kapillartransport und Phasenwechsel in der Gasdiffusionsschicht"
+        },
+        {
+          "source": "H. Xu · École des Ponts · 2015",
+          "title": "Cyanobakterien im Yuqiao-Stausee",
+          "question": "Welche Messdaten aus dem Einzugsgebiet und welche Modellparameter müssen gemeinsam mit dem Team vor Ort geprüft werden?",
+          "action": "Zum Technologietransfer",
+          "alt": "Einzugsgebiet des Yuqiao-Stausees und Datenaustausch zwischen Hydrodynamik und Ökologie"
+        }
       ]
     },
     "focus": {
@@ -186,36 +198,52 @@
     },
     "tracks": { "title": "Forschungslinien" },
     "spotlight": {
-      "title": "Aktuelle Schwerpunkte",
-      "eyebrow": "Sechs Prioritaten",
-      "summary": "Die aktuelle strategische Ebene ist in sechs verbundene Themen gegliedert, die Ressourcen, Industriesysteme und neue Intelligenzen zusammenbringen.",
-      "detailLabel": "Zukunftige strategische Bedeutung",
+      "title": "Sechs Fragen zur Technologiewahl",
+      "eyebrow": "Forschungsthemen",
+      "summary": "Vom Rohstoff bis zur Automatisierung: Welche Bedingungen müssen für einen fairen Vergleich gleich bleiben?",
+      "detailLabel": "Offene Frage",
       "items": [
-        { "key": "renewable", "title": "Erneuerbare Energien", "detail": "Erneuerbare Energien bleiben die Grundschicht künftiger Energiesysteme und bestimmen Tempo und Struktur von Dekarbonisierung, Speicherung und Kopplung." },
-        { "key": "critical", "title": "Kritische Mineralien", "detail": "Kritische Mineralien definieren die upstream-Beschränkungen der nächsten Industriephase und machen Ressourcensicherheit sowie resiliente Lieferketten zu strategischen Fähigkeiten." },
-        { "key": "circular", "title": "Kreislaufwirtschaft", "detail": "Die Kreislaufwirtschaft entwickelt sich zu einer neuen Wettbewerbslogik, getragen von Kosten, Effizienz und Regulierung, mit Folgen für Materialien, Produktion und urbane Systeme." },
-        { "key": "embodied", "title": "Embodied Intelligence", "detail": "Embodied Intelligence verlagert KI von reiner Informationsverarbeitung in reale Ausführung und verändert damit Robotik, industrielle Systeme und Automatisierung." },
-        { "key": "genai", "title": "GenAI", "detail": "Die strategische Bedeutung von GenAI liegt weniger in der Inhaltserzeugung als in ihrer Rolle als Infrastruktur für Wissensverdichtung, Entscheidungsunterstützung und domänenübergreifende Koordination." },
-        { "key": "lowalt", "title": "Low-Altitude Economy", "detail": "Die Low-Altitude Economy verbindet Verkehr, Logistik, Sensorik, urbane Steuerung und neue Ausrüstungssysteme zu einem neuen Ökosystem im bodennahen Luftraum." }
+        {
+          "key": "renewable",
+          "title": "Erneuerbare Energien",
+          "detail": "Wie beeinflusst die schwankende Wind- und Solarstromerzeugung bei gleicher Versorgungssicherheit den Bedarf an Batterie- und Wasserstoffspeichern?"
+        },
+        {
+          "key": "critical",
+          "title": "Kritische Mineralien",
+          "detail": "Wie stark sinkt das Lieferrisiko durch den Ersatz eines kritischen Rohstoffs? Verkürzt sich dabei die Lebensdauer des Geräts?"
+        },
+        {
+          "key": "circular",
+          "title": "Kreislaufwirtschaft",
+          "detail": "Wie viel Material aus einer Tonne Abfall erfüllt die Qualitätsvorgaben des ursprünglichen Verfahrens?"
+        },
+        {
+          "key": "embodied",
+          "title": "Verkörperte KI",
+          "detail": "Wie oft müssen Menschen bei hundert Robotergriffen eingreifen, wenn die Proben unterschiedliche Formen haben?"
+        },
+        {
+          "key": "genai",
+          "title": "Generative KI",
+          "detail": "Spart eine KI-gestützte Literaturauswertung mehr Zeit, als die Prüfung der Quellen und Daten erfordert?"
+        },
+        {
+          "key": "lowalt",
+          "title": "Flüge in geringer Höhe",
+          "detail": "Wie verändert eine größere Batteriereserve bei gleicher Reichweite und Startmasse die maximale Nutzlast?"
+        }
       ]
     },
     "pathway": {
       "title": "Forschungsweg",
-      "summary": "Von der Materialforschung zu Energiesystemen: Wie haben sich die Fragen verändert?",
-      "nodes": [
-        { "code": "PEK", "city": "", "country": "中国", "greeting": "NǐHǎo<br>Peking", "note": "Ausgangspunkt, an dem sich zuerst Disziplin, Ausdauer und ein früher Ingenieursinstinkt formten." },
-        { "code": "CDG", "city": "", "country": "法国", "greeting": "Bonjour<br>Paris", "note": "Der erste wirkliche Eintritt in einen europäischen Raum, in dem sich der Horizont vom Lokalen ins Interkulturelle verschob." },
-        { "code": "HAM", "city": "", "country": "德国", "greeting": "MoinMoin<br>Hamburg", "note": "Eine norddeutsche industrielle Perspektive, die das Gefühl für Systeme, Fertigung und Maßstab geschärft hat." },
-        { "code": "MUC", "city": "", "country": "德国", "greeting": "Servus<br>München", "note": "Materialwissenschaft und Ingenieurtraining vertieften sich zu einer deutlich strengeren technischen Grundlage." },
-        { "code": "ZRH", "city": "", "country": "瑞士", "greeting": "Grüezi<br>Zürich", "note": "Phase wissenschaftlicher Konsolidierung, in der Methode, Experimente und Glaubwürdigkeit zusammenfanden." },
-        { "code": "MUC", "city": "", "country": "德国", "greeting": "Servus<br>München", "note": "Rückkehr zur industriellen Übersetzung und zu einer stärker wertschöpfungsnahen Perspektive." },
-        { "code": "LHR", "city": "", "country": "英国", "greeting": "Hello<br>London", "note": "Think Tanks, Politik und globaler Dialog treten stärker in den Vordergrund und erweitern den Maßstab der Arbeit." },
-        { "code": "FRA", "city": "", "country": "德国", "greeting": "Ei Gude<br>Frankfurt", "note": "Finanzen, Industrie und internationale Koordination beginnen sich zu überlagern und machen die strategische Ebene sichtbarer.", "highlight": true },
-        { "code": "CDG", "city": "", "country": "法国", "greeting": "Bonjour<br>Paris", "note": "Paris erscheint erneut als Kooperationsschleife, die Institutionen, Plattformen und eine erneuerte europäische Schnittstelle verbindet.", "highlight": true },
-        { "code": "TRN", "city": "", "country": "意大利", "greeting": "Ciao<br>Turin", "note": "Ingenieurpraxis und industrielle Übersetzung rücken noch näher zusammen und machen Turin zur neuesten Station der Route.", "highlight": true }
-      ]
+      "summary": "Von der Materialforschung zu Energiesystemen: Wie haben sich die Fragen verändert?"
     },
     "collaboration": {
+      "study": "Studium und Forschung",
+      "events": "Tagungen",
+      "studyCities": "Peking · München · Rennes · Zürich",
+      "eventsCities": "Bonn · Oxford · Genf",
       "title": "Forschung und Austausch",
       "eyebrow": "Auswahl",
       "subtitle": "Vom Labor zur Konferenz",

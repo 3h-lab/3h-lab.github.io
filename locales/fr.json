@@ -144,20 +144,32 @@
   },
   "home": {
     "hero": {
-      "eyebrow": "Laboratoire virtuel Hong Xu",
-      "title": "Au croisement de la science, de l'industrie et de la politique.",
-      "summary": "Un laboratoire virtuel personnel pour les systemes energetiques propres, la traduction industrielle, la durabilite numerique et les infrastructures de connaissance pilotees par l'IA.",
-      "path": "PEK → CDG → HAM → MUC → ZRH → ?",
-      "panelLabel": "Direction actuelle",
-      "panelTitle": "Construire une durabilite numerique pour la transition propre",
-      "panelText": "Cette premiere version presente le laboratoire comme une plateforme de recherche et de collaboration, prete pour une future synchronisation Google Sheet.",
+      "label": "Études de cas",
+      "previous": "Cas précédent",
+      "next": "Cas suivant",
+      "goals": "Objectifs de développement durable : 17 questions de recherche",
       "slides": [
-        { "eyebrow": "Helios Lab", "title": "Au croisement de la science, de l'industrie et de la politique.", "summary": "Un laboratoire virtuel personnel pour l'energie propre, la traduction industrielle et la durabilite numerique.", "primaryLabel": "Explorer les axes", "primaryHref": "/tracks.html", "secondaryLabel": "Voir les experiences", "secondaryHref": "/experiments.html", "tags": ["Transition", "Hydrogene", "Politique"], "path": "PEK → CDG → HAM → MUC → ZRH → ?" },
-        { "eyebrow": "Helios Lab", "title": "Des systemes hydrogene vers la traduction industrielle.", "summary": "Relier profondeur scientifique et impact deployable.", "primaryLabel": "Bibliotheque", "primaryHref": "/library.html", "secondaryLabel": "Interventions", "secondaryHref": "/talks.html", "tags": ["Piles", "Brevets", "Industrie"], "path": "Laboratoire → industrie" },
-        { "eyebrow": "Helios Lab", "title": "Des systemes de connaissance pilotes par l'IA pour l'energie.", "summary": "Graphes, recherche et aide a la decision au croisement des domaines.", "primaryLabel": "Notes", "primaryHref": "/notes.html", "secondaryLabel": "Acces", "secondaryHref": "/access.html", "tags": ["IA", "Graphes", "Retrieval"], "path": "Preuve → structure → action" },
-        { "eyebrow": "Helios Lab", "title": "Des dialogues mondiaux nourris par la preuve technique.", "summary": "Relier forums multilateraux, cooperation industrielle et recherche.", "primaryLabel": "Talks", "primaryHref": "/talks.html", "secondaryLabel": "A propos", "secondaryHref": "/about.html", "tags": ["UNECE", "UNFCCC", "Forums"], "path": "Science → industrie → dialogue" },
-        { "eyebrow": "Helios Lab", "title": "Une biographie de recherche traduite en interface.", "summary": "Pas une page CV, mais un systeme pour projets, notes et collaboration.", "primaryLabel": "A propos", "primaryHref": "/about.html", "secondaryLabel": "Acces", "secondaryHref": "/access.html", "tags": ["Biographie", "Recherche", "Collaboration"], "path": "Trajectoire → methode → plateforme" },
-        { "eyebrow": "Helios Lab", "title": "Public a l'exterieur, structure a l'interieur.", "summary": "Une coque GitHub Pages aujourd'hui, avec des couches controlees demain.", "primaryLabel": "Acces", "primaryHref": "/access.html", "secondaryLabel": "Bibliotheque", "secondaryHref": "/library.html", "tags": ["GitHub Pages", "Google Sheet", "Acces controle"], "path": "Coque statique → interface sure" }
+        {
+          "source": "Source de Lumière Suisse · 2019",
+          "title": "L’eau dans une pile en fonctionnement",
+          "question": "Comment suivre l’eau liquide dans les couches poreuses d’une pile à combustible pendant la production d’électricité ?",
+          "action": "Découvrir la méthode d’imagerie",
+          "alt": "Dispositif d’imagerie d’une pile à combustible à la Source de Lumière Suisse"
+        },
+        {
+          "source": "H. Xu et al. · Journal of Power Sources · 2021",
+          "title": "Comment l’eau traverse-t-elle la couche de diffusion des gaz ?",
+          "question": "L’eau peut circuler dans les pores ou s’évaporer puis se condenser. Comment distinguer ces mécanismes sur les images ?",
+          "action": "Consulter les publications",
+          "alt": "Transport capillaire et changement de phase dans la couche de diffusion"
+        },
+        {
+          "source": "H. Xu · École des Ponts · 2015",
+          "title": "Les cyanobactéries du réservoir de Yuqiao",
+          "question": "Quelles données du bassin versant et quels paramètres du modèle faut-il valider avec les équipes locales ?",
+          "action": "Voir les transferts de technologie",
+          "alt": "Bassin versant de Yuqiao et échanges entre les modèles hydrodynamique et écologique"
+        }
       ]
     },
     "focus": {
@@ -186,36 +198,52 @@
     },
     "tracks": { "title": "Axes de recherche" },
     "spotlight": {
-      "title": "Priorites actuelles",
-      "eyebrow": "Six priorites",
-      "summary": "Le niveau strategique actuel s'organise autour de six themes relies aux ressources, aux systemes industriels et aux intelligences emergentes.",
-      "detailLabel": "Portee strategique future",
+      "title": "Six questions sur les choix techniques",
+      "eyebrow": "Thèmes de recherche",
+      "summary": "Des matières premières à l’automatisation, quels paramètres faut-il fixer pour comparer deux solutions ?",
+      "detailLabel": "Question ouverte",
       "items": [
-        { "key": "renewable", "title": "Energies renouvelables", "detail": "Les energies renouvelables restent la base des futurs systemes energetiques et reconfigurent le rythme de la decarbonation, du stockage et du couplage regional." },
-        { "key": "critical", "title": "Mineraux critiques", "detail": "Les mineraux critiques deviennent une contrainte amont majeure de la transition industrielle, faisant de la securite des ressources et de la resilience des chaines d'approvisionnement des enjeux centraux." },
-        { "key": "circular", "title": "Economie circulaire", "detail": "L'economie circulaire devient une logique concurrentielle nouvelle, a l'intersection des couts, de l'efficacite et de la conformite reglementaire." },
-        { "key": "embodied", "title": "Intelligence incarnee", "detail": "L'intelligence incarnee deplace l'IA du traitement de l'information vers l'action dans le monde reel, avec des consequences pour la robotique et les systemes industriels." },
-        { "key": "genai", "title": "GenAI", "detail": "La portee strategique de GenAI depasse la generation de contenu: elle devient une infrastructure pour comprimer la connaissance, assister la decision et coordonner plusieurs domaines." },
-        { "key": "lowalt", "title": "Economie basse altitude", "detail": "L'economie basse altitude relie transport, logistique, capteurs, gouvernance urbaine et fabrication d'equipements dans un nouvel espace de croissance." }
+        {
+          "key": "renewable",
+          "title": "Énergies renouvelables",
+          "detail": "À fiabilité égale, comment les variations de production éolienne et solaire influencent-elles le choix entre batteries et stockage d’hydrogène ?"
+        },
+        {
+          "key": "critical",
+          "title": "Minéraux critiques",
+          "detail": "Remplacer un minéral critique réduit-il le risque d’approvisionnement au prix d’une durée de vie plus courte ?"
+        },
+        {
+          "key": "circular",
+          "title": "Économie circulaire",
+          "detail": "Sur une tonne de déchets, quelle masse de matière recyclée répond aux exigences du procédé initial ?"
+        },
+        {
+          "key": "embodied",
+          "title": "IA incarnée",
+          "detail": "Pour cent manipulations robotisées d’échantillons de formes différentes, combien nécessitent une intervention humaine ?"
+        },
+        {
+          "key": "genai",
+          "title": "IA générative",
+          "detail": "Lors d’une revue de littérature assistée par IA, le temps gagné compense-t-il celui consacré à vérifier les sources et les données ?"
+        },
+        {
+          "key": "lowalt",
+          "title": "Vol à basse altitude",
+          "detail": "À distance de vol et masse au décollage constantes, comment une réserve de batterie accrue modifie-t-elle la charge utile maximale ?"
+        }
       ]
     },
     "pathway": {
       "title": "Parcours scientifique",
-      "summary": "Des matériaux aux systèmes énergétiques, suivez l’évolution des questions de recherche.",
-      "nodes": [
-        { "code": "PEK", "city": "", "country": "中国", "greeting": "NǐHǎo<br>Pekin", "note": "Point de depart, ou se forment d'abord la discipline, l'endurance et un instinct d'ingenierie." },
-        { "code": "CDG", "city": "", "country": "法国", "greeting": "Bonjour<br>Paris", "note": "Premiere entree reelle dans un espace europeen, ou le regard passe du local au multiculturel." },
-        { "code": "HAM", "city": "", "country": "德国", "greeting": "MoinMoin<br>Hambourg", "note": "Une perspective industrielle du nord qui renforce la sensibilite aux systemes, a la fabrication et a l'echelle." },
-        { "code": "MUC", "city": "", "country": "德国", "greeting": "Servus<br>Munich", "note": "L'approfondissement en science des materiaux et en ingenierie construit une base technique plus rigoureuse." },
-        { "code": "ZRH", "city": "", "country": "瑞士", "greeting": "Grüezi<br>Zurich", "note": "Phase de consolidation scientifique, ou methode, experimentation et credibilite se rejoignent." },
-        { "code": "MUC", "city": "", "country": "德国", "greeting": "Servus<br>Munich", "note": "Retour vers la traduction industrielle et la logique de chaine de valeur." },
-        { "code": "LHR", "city": "", "country": "英国", "greeting": "Hello<br>Londres", "note": "Think tanks, politique et dialogue global entrent davantage dans le cadre et changent l'echelle de lecture." },
-        { "code": "FRA", "city": "", "country": "德国", "greeting": "Ei Gude<br>Francfort", "note": "Finance, industrie et coordination internationale commencent a se croiser, rendant la couche strategique plus lisible.", "highlight": true },
-        { "code": "CDG", "city": "", "country": "法国", "greeting": "Bonjour<br>Paris", "note": "Paris revient comme boucle de cooperation, reliant institutions, plateformes et une nouvelle interface europeenne.", "highlight": true },
-        { "code": "TRN", "city": "", "country": "意大利", "greeting": "Ciao<br>Turin", "note": "L'application de l'ingenierie et la traduction industrielle se rapprochent encore, faisant de Turin la station la plus recente.", "highlight": true }
-      ]
+      "summary": "Des matériaux aux systèmes énergétiques, suivez l’évolution des questions de recherche."
     },
     "collaboration": {
+      "study": "Études et recherche",
+      "events": "Conférences",
+      "studyCities": "Pékin · Munich · Rennes · Zurich",
+      "eventsCities": "Bonn · Oxford · Genève",
       "title": "Recherche et échanges",
       "eyebrow": "Sélection",
       "subtitle": "Du laboratoire aux conférences",

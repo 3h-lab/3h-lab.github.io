@@ -139,40 +139,31 @@
   },
   "home": {
     "hero": {
-      "panelLabel": "3H 概念",
+      "label": "研究案例",
+      "previous": "上一个案例",
+      "next": "下一个案例",
+      "goals": "可持续发展目标：17 个研究问题",
       "slides": [
         {
-          "eyebrow": "3H Lab",
-          "title": "HISTORY。以科学基础建立深科技可信度。",
-          "summary": "以 ETH Zurich 博士训练、SNSF 支持研究，以及 PSI 的超高速高分辨 X-ray CT 技术为根基。",
-          "panelTitle": "HISTORY | 科学根基",
-          "panelText": "这一页承载创始人路径、核心成像技术、论文专利与荣誉体系。",
-          "panelButtonLabel": "进入 HISTORY",
-          "panelHref": "/history.html",
-          "primaryHref": "/history.html",
-          "tags": ["ETH Zurich", "PSI", "TOMCAT"]
+          "source": "瑞士光源 · 2019",
+          "title": "运行中的燃料电池，水在哪里？",
+          "question": "燃料电池发电时，液态水如何穿过多孔材料？用连续的 X 射线断层图像追踪水的位置变化。",
+          "action": "查看成像方法",
+          "alt": "瑞士光源的燃料电池 X 射线成像装置"
         },
         {
-          "eyebrow": "3H Lab",
-          "title": "HEDGE。以战略与价值管理承接当下。",
-          "summary": "围绕氢能战略、LCOH、市场研究、投资逻辑、AI 效率和技术转化构建当前价值层。",
-          "panelTitle": "HEDGE | 战略与价值",
-          "panelText": "这一页聚焦氢能、估值、VC、AI 效率与跨国技术转移。",
-          "panelButtonLabel": "进入 HEDGE",
-          "panelHref": "/hedge.html",
-          "primaryHref": "/hedge.html",
-          "tags": ["Hydrogen", "LCOH", "Tech Transfer"]
+          "source": "H. Xu 等 · Journal of Power Sources · 2021",
+          "title": "水如何穿过气体扩散层？",
+          "question": "水沿孔隙流动，也会蒸发和凝结。如何从图像中区分这两条传输路径？",
+          "action": "阅读相关论文",
+          "alt": "气体扩散层中毛细传输和相变传输的对比图"
         },
         {
-          "eyebrow": "3H Lab",
-          "title": "HORIZON。以全球影响与未来系统打开愿景。",
-          "summary": "围绕气候外交、智库参与、ESG 战略，以及从 Hydrogen 走向 Hybrid Systems 的未来路径展开。",
-          "panelTitle": "HORIZON | 全球影响",
-          "panelText": "这一页关注外交、机构影响力、可持续管理与未来生态。",
-          "panelButtonLabel": "进入 HORIZON",
-          "panelHref": "/horizon.html",
-          "primaryHref": "/horizon.html",
-          "tags": ["UN Bonn", "UNECE", "Hybrid Systems"]
+          "source": "H. Xu · 巴黎国立路桥大学 · 2015",
+          "title": "于桥水库的蓝藻如何变化？",
+          "question": "将流域观测数据接入水库模型，哪些输入和参数需要与使用模型的当地团队一起校验？",
+          "action": "查看技术转移案例",
+          "alt": "于桥水库流域图及水动力与生态模型的数据流程"
         }
       ]
     },
@@ -229,36 +220,52 @@
       "title": "3H 架构"
     },
     "spotlight": {
-      "title": "战略重点",
-      "eyebrow": "六大重点",
-      "summary": "围绕资源、产业与智能系统三条主线，当前战略重点被组织成六个相互关联的主题单元。",
-      "detailLabel": "未来战略意义",
+      "title": "技术选择中的六个问题",
+      "eyebrow": "研究议题",
+      "summary": "从原料、能源到自动化，比较不同方案时，哪些条件必须保持一致？",
+      "detailLabel": "待验证的问题",
       "items": [
-        { "key": "renewable", "title": "可再生能源", "detail": "可再生能源将继续作为未来能源系统的底盘，不只决定电力侧脱碳速度，也会重新定义储能、氢能与跨区域能源耦合的节奏。" },
-        { "key": "critical", "title": "关键矿物", "detail": "关键矿物决定了下一阶段能源转型与高端制造的上游约束，理解资源安全、材料替代与供应链韧性将成为核心战略能力。" },
-        { "key": "circular", "title": "循环经济", "detail": "循环经济会从环保议题升级为成本、效率与政策合规共同驱动的新竞争逻辑，深刻影响材料、制造和城市系统设计。" },
-        { "key": "embodied", "title": "具身智能", "detail": "具身智能意味着 AI 将从信息处理进一步进入真实世界执行层，未来会重塑机器人、制造系统、服务场景与工业自动化边界。" },
-        { "key": "genai", "title": "GenAI", "detail": "GenAI 的战略意义不止于内容生成，而在于它将成为知识压缩、决策辅助和跨域协同的新基础设施，改变科研、产业与政策分析方式。" },
-        { "key": "lowalt", "title": "低空经济", "detail": "低空经济正在把交通、物流、遥感、城市治理与新型装备制造重新拼接成一个新生态，其长期意义在于打开近地空域这一新增量空间。" }
+        {
+          "key": "renewable",
+          "title": "可再生能源",
+          "detail": "同样的供电可靠性要求下，风光出力变化会怎样影响电池与储氢的容量选择？"
+        },
+        {
+          "key": "critical",
+          "title": "关键矿物",
+          "detail": "替代一种关键矿物后，原料供应风险降低了多少？是否以更短的器件寿命为代价？"
+        },
+        {
+          "key": "circular",
+          "title": "循环经济",
+          "detail": "一吨废料中，有多少再生材料能通过原工艺的质量检验？"
+        },
+        {
+          "key": "embodied",
+          "title": "具身智能",
+          "detail": "让机器人处理不同形状的样品时，每百次操作需要多少次人工干预？"
+        },
+        {
+          "key": "genai",
+          "title": "生成式人工智能",
+          "detail": "用生成式模型整理同一批实验文献，节省的时间能否抵消核对引文和数据的成本？"
+        },
+        {
+          "key": "lowalt",
+          "title": "低空经济",
+          "detail": "在航程和起飞重量相同的条件下，增加电池储备会怎样改变飞行器的有效载荷上限？"
+        }
       ]
     },
     "pathway": {
       "title": "研究路径",
-      "summary": "从材料科学到能源系统，沿时间线查看研究主题如何变化。",
-      "nodes": [
-        { "code": "PEK", "city": "", "country": "中国", "greeting": "NǐHǎo<br>北京", "note": "起点，方法感" },
-        { "code": "CDG", "city": "", "country": "法国", "greeting": "Bonjour<br>巴黎", "note": "欧洲语境，视野开始从本土走向跨文化" },
-        { "code": "HAM", "city": "", "country": "德国", "greeting": "Moin Moin<br>汉堡", "note": "制造业观察，方法感开始更偏工程与产业" },
-        { "code": "MUC", "city": "", "country": "德国", "greeting": "Servus<br>慕尼黑", "note": "材料科学训练深入展开，研究框架变得更扎实" },
-        { "code": "ZRH", "city": "", "country": "瑞士", "greeting": "Grüezi<br>苏黎世", "note": "科研整合与高强度输出这里闭环" },
-        { "code": "MUC", "city": "", "country": "德国", "greeting": "Grüß Gott<br>慕尼黑", "note": "再次回到产业转化语境，研究开始更贴近价值链" },
-        { "code": "LHR", "city": "", "country": "英国", "greeting": "Hello<br>伦敦", "note": "智库、政策与全球对话指向更大尺度" },
-        { "code": "FRA", "city": "", "country": "德国", "greeting": "Ei Gude<br>法兰克福", "note": "金融、产业与国际协作逐渐变得清晰", "highlight": true },
-        { "code": "CDG", "city": "", "country": "法国", "greeting": "Salut<br>巴黎", "note": "以巴黎为节点重新进入欧洲平台之间的联动", "highlight": true },
-        { "code": "TRN", "city": "", "country": "意大利", "greeting": "Ciao<br>都灵", "note": "工程应用与产业落地进路径上的最新一站", "highlight": true }
-      ]
+      "summary": "从材料科学到能源系统，沿时间线查看研究主题如何变化。"
     },
     "collaboration": {
+      "study": "学习与研究",
+      "events": "会议交流",
+      "studyCities": "北京 · 慕尼黑 · 雷恩 · 苏黎世",
+      "eventsCities": "波恩 · 牛津 · 日内瓦",
       "title": "研究与交流",
       "eyebrow": "资料索引",
       "subtitle": "从实验室到国际会议",

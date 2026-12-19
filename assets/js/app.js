@@ -1,243 +1,44 @@
 import { bindNavigation } from "./core/navigation.js";
 import { applyLocaleToDom, getSupportedLanguages, loadLocale, resolveInitialLanguage, setLanguage, translate } from "/assets/js/i18n.js";
 import { readPreview } from "/assets/js/auth.js?v=preview-13";
-import { loadAllData, loadDataKeys, loadOrgLogos } from "/assets/js/core/data.js";
+import { loadAllData, loadDataKeys } from "/assets/js/core/data.js";
 import { renderSiteFrame } from "/assets/js/core/framework.js";
-import { renderHomePage } from "/assets/js/pages/home.js";
 import { renderHistoryRecords } from "/assets/js/pages/history-records.js";
 import { renderResearchPath, researchPath } from "/assets/js/pages/research-path.js";
 
-let collaborationLogoInterval = null;
-let collaborationLogoTimeouts = [];
-let collaborationSectionObserver = null;
-
 const DEFAULT_ORG_LOGOS = [
   { src: "/assets/img/org_logo/bjtu.png", alt: "BJTU", shape: "square" },
-  { src: "/assets/img/org_logo/cas.png", alt: "CAS", shape: "square" },
-  { src: "/assets/img/org_logo/cjbs.png", alt: "CJBS", shape: "wide" },
-  { src: "/assets/img/org_logo/desy.png", alt: "DESY", shape: "square" },
-  { src: "/assets/img/org_logo/elettra.png", alt: "Elettra", shape: "wide" },
-  { src: "/assets/img/org_logo/em.png", alt: "EM Scholarship", shape: "wide" },
   { src: "/assets/img/org_logo/enpc.png", alt: "ENPC", shape: "portrait" },
   { src: "/assets/img/org_logo/eth.png", alt: "ETH Zurich", shape: "ultra-wide" },
-  { src: "/assets/img/org_logo/freudenberg.png", alt: "Freudenberg", shape: "wide" },
-  { src: "/assets/img/org_logo/inf.png", alt: "Infineon", shape: "wide" },
-  { src: "/assets/img/org_logo/lmu.png", alt: "LMU", shape: "wide" },
-  { src: "/assets/img/org_logo/montpellier.png", alt: "Montpellier", shape: "square" },
   { src: "/assets/img/org_logo/oies.png", alt: "OIES", shape: "wide" },
   { src: "/assets/img/org_logo/psi.png", alt: "PSI", shape: "wide" },
-  { src: "/assets/img/org_logo/salzburg.png", alt: "Salzburg Global", shape: "ultra-wide" },
-  { src: "/assets/img/org_logo/sgs.png", alt: "St. Gallen Symposium", shape: "ultra-wide" },
   { src: "/assets/img/org_logo/sls.png", alt: "Swiss Light Source", shape: "ultra-wide" },
   { src: "/assets/img/org_logo/toyota.png", alt: "Toyota", shape: "square" },
   { src: "/assets/img/org_logo/tum.png", alt: "TUM", shape: "portrait" },
   { src: "/assets/img/org_logo/unece.jpg", alt: "UNECE", shape: "square" },
   { src: "/assets/img/org_logo/unfccc.png", alt: "UNFCCC", shape: "square" },
   { src: "/assets/img/org_logo/ur1.png", alt: "University of Rennes 1", shape: "wide" },
-  { src: "/assets/img/org_logo/xfel.png", alt: "European XFEL", shape: "square" }
 ];
-
-const HOME_BANNER_FILENAMES = [
-  "1_UN.png",
-  "2_AT.jpg",
-  "3_CN.png",
-  "4_CH.png",
-  "5_DE.png",
-  "6_UN.png",
-  "7_CH.jpg",
-  "8_UN.png",
-  "9_CN.jpg",
-  "10_TR.jpg",
-  "11_CN.jpg",
-  "12_UN.jpg",
-  "13_FR.jpg",
-  "14_FR.jpeg",
-  "15_FR.png",
-  "16_FR.png"
-];
-
-const HOME_BANNER_IMAGES = HOME_BANNER_FILENAMES
-  .map((filename) => {
-    const match = filename.match(/^(\d+)(?:_([A-Za-z]+))?\.[^.]+$/);
-    if (!match) return null;
-    const order = Number(match[1]);
-    const source = (match[2] || "UN").toUpperCase();
-    return {
-      order,
-      src: `/assets/img/banner/${filename.split(".")[0]}`,
-      source
-    };
-  })
-  .filter(Boolean)
-  .sort((a, b) => a.order - b.order);
-
-const HOME_HERO_COPY = {
-  zh: {
-    panelLabel: "联合国可持续发展目标",
-    imageLabel: "3H Lab 视觉档案",
-    buttonLabel: "查看相关页"
-  },
-  en: {
-    panelLabel: "United Nations SDGs",
-    imageLabel: "3H Lab Visual Archive",
-    buttonLabel: "Open related page"
-  },
-  fr: {
-    panelLabel: "Objectifs de développement durable",
-    imageLabel: "Archive visuelle de 3H Lab",
-    buttonLabel: "Ouvrir la page liée"
-  },
-  de: {
-    panelLabel: "UN-Ziele für nachhaltige Entwicklung",
-    imageLabel: "Visuelles Archiv des 3H Lab",
-    buttonLabel: "Zugehörige Seite öffnen"
-  }
-};
 
 const HOME_SDG_ITEMS = [
-  {
-    id: "01",
-    href: "/history.html",
-    zh: { title: "无贫穷", summary: "把减贫、基础保障与系统韧性放回发展议程的起点，关注长期包容性增长。", tags: ["减贫", "包容增长", "社会韧性"] },
-    en: { title: "No Poverty", summary: "Restore poverty reduction, basic protection, and systemic resilience to the foundation of long-term development.", tags: ["Poverty", "Inclusion", "Resilience"] },
-    fr: { title: "Pas de pauvreté", summary: "Remettre la réduction de la pauvreté, la protection de base et la résilience au cœur du développement durable.", tags: ["Pauvreté", "Inclusion", "Résilience"] },
-    de: { title: "Keine Armut", summary: "Armutsbekämpfung, Grundsicherung und gesellschaftliche Resilienz wieder an den Anfang nachhaltiger Entwicklung stellen.", tags: ["Armut", "Inklusion", "Resilienz"] }
-  },
-  {
-    id: "02",
-    href: "/history.html",
-    zh: { title: "零饥饿", summary: "围绕农业、营养和供应链安全构建更稳健的食物系统，减少脆弱性与地区失衡。", tags: ["粮食系统", "营养", "供应链"] },
-    en: { title: "Zero Hunger", summary: "Build stronger food systems through agriculture, nutrition, and supply-chain security with less systemic fragility.", tags: ["Food systems", "Nutrition", "Supply chain"] },
-    fr: { title: "Faim zéro", summary: "Renforcer les systèmes alimentaires via l’agriculture, la nutrition et la sécurité des chaînes d’approvisionnement.", tags: ["Systèmes alimentaires", "Nutrition", "Chaîne d’approvisionnement"] },
-    de: { title: "Kein Hunger", summary: "Widerstandsfähige Ernährungssysteme durch Landwirtschaft, Ernährung und sichere Lieferketten aufbauen.", tags: ["Ernährungssysteme", "Ernährung", "Lieferkette"] }
-  },
-  {
-    id: "03",
-    href: "/history.html",
-    zh: { title: "良好健康与福祉", summary: "把公共健康、预防医学与可及性放在技术与政策设计的核心位置。", tags: ["公共健康", "福祉", "医疗可及性"] },
-    en: { title: "Good Health and Well-being", summary: "Place public health, prevention, and equitable access at the center of technology and policy design.", tags: ["Public health", "Well-being", "Access"] },
-    fr: { title: "Bonne santé et bien-être", summary: "Placer la santé publique, la prévention et l’accès équitable au cœur des politiques et des technologies.", tags: ["Santé publique", "Bien-être", "Accès"] },
-    de: { title: "Gesundheit und Wohlergehen", summary: "Öffentliche Gesundheit, Prävention und gerechter Zugang müssen im Zentrum von Technologie und Politik stehen.", tags: ["Gesundheit", "Wohlergehen", "Zugang"] }
-  },
-  {
-    id: "04",
-    href: "/history.html",
-    zh: { title: "优质教育", summary: "推动终身学习、跨学科训练与知识共享，让教育成为创新与流动性的底层基础设施。", tags: ["教育", "终身学习", "知识共享"] },
-    en: { title: "Quality Education", summary: "Advance lifelong learning, interdisciplinary training, and knowledge access as infrastructure for innovation.", tags: ["Education", "Lifelong learning", "Knowledge"] },
-    fr: { title: "Éducation de qualité", summary: "Faire de l’apprentissage tout au long de la vie et du partage des connaissances une infrastructure de l’innovation.", tags: ["Éducation", "Apprentissage", "Connaissance"] },
-    de: { title: "Hochwertige Bildung", summary: "Lebenslanges Lernen, Interdisziplinarität und Wissenszugang als Infrastruktur für Innovation stärken.", tags: ["Bildung", "Lernen", "Wissen"] }
-  },
-  {
-    id: "05",
-    href: "/horizon.html",
-    zh: { title: "性别平等", summary: "通过公平机会、代表性和制度设计，让人才与资源配置更具长期效率。", tags: ["平等", "机会", "代表性"] },
-    en: { title: "Gender Equality", summary: "Use representation, fair opportunity, and institutional design to improve long-term talent allocation.", tags: ["Equality", "Opportunity", "Representation"] },
-    fr: { title: "Égalité entre les sexes", summary: "Renforcer les opportunités, la représentation et les institutions pour une allocation plus juste des talents.", tags: ["Égalité", "Opportunité", "Représentation"] },
-    de: { title: "Geschlechtergleichheit", summary: "Repräsentation, faire Chancen und institutionelles Design verbessern die langfristige Talentallokation.", tags: ["Gleichheit", "Chancen", "Repräsentation"] }
-  },
-  {
-    id: "06",
-    href: "/history.html",
-    zh: { title: "清洁饮水和卫生设施", summary: "把水资源、基础设施和公共卫生视为现代工业与社会系统运行的共同底座。", tags: ["水资源", "卫生", "基础设施"] },
-    en: { title: "Clean Water and Sanitation", summary: "Treat water systems, sanitation, and infrastructure as shared foundations of modern industry and society.", tags: ["Water", "Sanitation", "Infrastructure"] },
-    fr: { title: "Eau propre et assainissement", summary: "Considérer l’eau, l’assainissement et les infrastructures comme des bases communes de la société moderne.", tags: ["Eau", "Assainissement", "Infrastructure"] },
-    de: { title: "Sauberes Wasser und Sanitärversorgung", summary: "Wasser, Sanitärversorgung und Infrastruktur als gemeinsame Grundlage moderner Systeme verstehen.", tags: ["Wasser", "Sanitär", "Infrastruktur"] }
-  },
-  {
-    id: "07",
-    href: "/hedge.html",
-    zh: { title: "经济适用的清洁能源", summary: "围绕可再生能源、储能和氢能构建更低碳、更可靠、更可扩展的能源体系。", tags: ["清洁能源", "储能", "氢能"] },
-    en: { title: "Affordable and Clean Energy", summary: "Build lower-carbon, reliable, and scalable systems through renewables, storage, and hydrogen.", tags: ["Clean energy", "Storage", "Hydrogen"] },
-    fr: { title: "Énergie propre et d’un coût abordable", summary: "Développer des systèmes énergétiques fiables et extensibles grâce aux renouvelables, au stockage et à l’hydrogène.", tags: ["Énergie propre", "Stockage", "Hydrogène"] },
-    de: { title: "Bezahlbare und saubere Energie", summary: "Skalierbare und verlässliche Energiesysteme mit Erneuerbaren, Speicher und Wasserstoff aufbauen.", tags: ["Saubere Energie", "Speicher", "Wasserstoff"] }
-  },
-  {
-    id: "08",
-    href: "/hedge.html",
-    zh: { title: "体面工作和经济增长", summary: "把创新、生产率提升和高质量就业结合起来，形成更健康的产业升级路径。", tags: ["就业", "增长", "生产率"] },
-    en: { title: "Decent Work and Economic Growth", summary: "Link innovation, productivity gains, and quality employment into a healthier growth model.", tags: ["Employment", "Growth", "Productivity"] },
-    fr: { title: "Travail décent et croissance économique", summary: "Relier innovation, productivité et emploi de qualité pour soutenir une croissance plus robuste.", tags: ["Emploi", "Croissance", "Productivité"] },
-    de: { title: "Menschenwürdige Arbeit und Wirtschaftswachstum", summary: "Innovation, Produktivität und hochwertige Beschäftigung zu einem tragfähigen Wachstumsmodell verbinden.", tags: ["Beschäftigung", "Wachstum", "Produktivität"] }
-  },
-  {
-    id: "09",
-    href: "/hedge.html",
-    zh: { title: "产业、创新和基础设施", summary: "把硬科技研发、先进制造与现代基础设施编织成下一阶段竞争力的主骨架。", tags: ["产业升级", "创新", "基础设施"] },
-    en: { title: "Industry, Innovation and Infrastructure", summary: "Weave deep tech, advanced manufacturing, and modern infrastructure into the backbone of competitiveness.", tags: ["Industry", "Innovation", "Infrastructure"] },
-    fr: { title: "Industrie, innovation et infrastructure", summary: "Faire des technologies avancées, de l’industrie et des infrastructures modernes l’ossature de la compétitivité.", tags: ["Industrie", "Innovation", "Infrastructure"] },
-    de: { title: "Industrie, Innovation und Infrastruktur", summary: "Deep Tech, moderne Industrie und Infrastruktur als Rückgrat zukünftiger Wettbewerbsfähigkeit aufbauen.", tags: ["Industrie", "Innovation", "Infrastruktur"] }
-  },
-  {
-    id: "10",
-    href: "/horizon.html",
-    zh: { title: "减少不平等", summary: "通过制度包容、区域协同和跨境合作，降低全球化与技术变迁带来的结构性差距。", tags: ["包容性", "区域协同", "合作"] },
-    en: { title: "Reduced Inequalities", summary: "Reduce structural gaps created by globalization and technology through inclusion and cross-border cooperation.", tags: ["Inclusion", "Regions", "Cooperation"] },
-    fr: { title: "Inégalités réduites", summary: "Réduire les écarts structurels par l’inclusion, la coopération transfrontalière et une meilleure gouvernance.", tags: ["Inclusion", "Régions", "Coopération"] },
-    de: { title: "Weniger Ungleichheiten", summary: "Strukturelle Lücken durch Inklusion, regionale Zusammenarbeit und grenzüberschreitende Kooperation verringern.", tags: ["Inklusion", "Regionen", "Kooperation"] }
-  },
-  {
-    id: "11",
-    href: "/hedge.html",
-    zh: { title: "可持续城市和社区", summary: "从空间、交通、能源和治理四个维度提升城市系统的韧性与宜居性。", tags: ["城市", "韧性", "治理"] },
-    en: { title: "Sustainable Cities and Communities", summary: "Strengthen urban resilience and livability across space, mobility, energy, and governance.", tags: ["Cities", "Resilience", "Governance"] },
-    fr: { title: "Villes et communautés durables", summary: "Renforcer la résilience urbaine par l’espace, la mobilité, l’énergie et la gouvernance.", tags: ["Villes", "Résilience", "Gouvernance"] },
-    de: { title: "Nachhaltige Städte und Gemeinden", summary: "Städtische Resilienz durch Raum, Mobilität, Energie und Governance systemisch stärken.", tags: ["Städte", "Resilienz", "Governance"] }
-  },
-  {
-    id: "12",
-    href: "/hedge.html",
-    zh: { title: "负责任消费和生产", summary: "让循环经济、材料效率和供应链透明度成为产业竞争力的一部分。", tags: ["循环经济", "材料效率", "透明供应链"] },
-    en: { title: "Responsible Consumption and Production", summary: "Turn circularity, material efficiency, and supply-chain transparency into core industrial capabilities.", tags: ["Circularity", "Efficiency", "Supply chains"] },
-    fr: { title: "Consommation et production responsables", summary: "Faire de la circularité, de l’efficacité matière et de la transparence des chaînes d’approvisionnement un avantage compétitif.", tags: ["Circularité", "Efficacité", "Chaînes d’approvisionnement"] },
-    de: { title: "Nachhaltige Konsum- und Produktionsmuster", summary: "Kreislaufwirtschaft, Materialeffizienz und transparente Lieferketten als industrielle Kernfähigkeit etablieren.", tags: ["Kreislauf", "Effizienz", "Lieferketten"] }
-  },
-  {
-    id: "13",
-    href: "/horizon.html",
-    zh: { title: "气候行动", summary: "把减排、适应与国际协同整合成一个可执行的能源转型与治理议程。", tags: ["减排", "适应", "国际协同"] },
-    en: { title: "Climate Action", summary: "Integrate mitigation, adaptation, and international coordination into an actionable transition agenda.", tags: ["Mitigation", "Adaptation", "Coordination"] },
-    fr: { title: "Mesures relatives à la lutte contre les changements climatiques", summary: "Relier atténuation, adaptation et coopération internationale dans un agenda climatique exécutable.", tags: ["Atténuation", "Adaptation", "Coordination"] },
-    de: { title: "Maßnahmen zum Klimaschutz", summary: "Minderung, Anpassung und internationale Koordination zu einer umsetzbaren Transformationsagenda verbinden.", tags: ["Minderung", "Anpassung", "Koordination"] }
-  },
-  {
-    id: "14",
-    href: "/horizon.html",
-    zh: { title: "水下生物", summary: "把海洋治理、生态保护与蓝色经济放在长期资源安全和全球协作框架中理解。", tags: ["海洋", "生态", "蓝色经济"] },
-    en: { title: "Life Below Water", summary: "Understand marine governance, ecological protection, and the blue economy as long-term strategic systems.", tags: ["Oceans", "Ecology", "Blue economy"] },
-    fr: { title: "Vie aquatique", summary: "Penser la gouvernance marine, la protection des écosystèmes et l’économie bleue comme des systèmes stratégiques de long terme.", tags: ["Océans", "Écologie", "Économie bleue"] },
-    de: { title: "Leben unter Wasser", summary: "Meeresgovernance, Ökoschutz und blaue Wirtschaft als langfristig strategische Systeme begreifen.", tags: ["Ozeane", "Ökologie", "Blaue Wirtschaft"] }
-  },
-  {
-    id: "15",
-    href: "/horizon.html",
-    zh: { title: "陆地生物", summary: "从生态系统修复、土地利用到资源治理，重新理解自然资本的长期价值。", tags: ["生态修复", "土地利用", "自然资本"] },
-    en: { title: "Life on Land", summary: "Reconnect ecosystem restoration, land use, and resource governance to the long-term value of natural capital.", tags: ["Restoration", "Land use", "Natural capital"] },
-    fr: { title: "Vie terrestre", summary: "Relier restauration des écosystèmes, usage des sols et gouvernance des ressources à la valeur du capital naturel.", tags: ["Restauration", "Usage des sols", "Capital naturel"] },
-    de: { title: "Leben an Land", summary: "Ökosysteme, Landnutzung und Ressourcengovernance wieder mit dem langfristigen Wert natürlichen Kapitals verbinden.", tags: ["Renaturierung", "Landnutzung", "Naturkapital"] }
-  },
-  {
-    id: "16",
-    href: "/horizon.html",
-    zh: { title: "和平、正义与强大机构", summary: "通过制度可信度、规则治理与国际合作，为复杂系统建立可持续的稳定框架。", tags: ["制度", "治理", "合作"] },
-    en: { title: "Peace, Justice and Strong Institutions", summary: "Build durable stability through institutional trust, rule-based governance, and international cooperation.", tags: ["Institutions", "Governance", "Cooperation"] },
-    fr: { title: "Paix, justice et institutions efficaces", summary: "Construire une stabilité durable grâce à la confiance institutionnelle, à l’État de droit et à la coopération.", tags: ["Institutions", "Gouvernance", "Coopération"] },
-    de: { title: "Frieden, Gerechtigkeit und starke Institutionen", summary: "Dauerhafte Stabilität durch institutionelles Vertrauen, regelbasierte Governance und Kooperation schaffen.", tags: ["Institutionen", "Governance", "Kooperation"] }
-  },
-  {
-    id: "17",
-    href: "/horizon.html",
-    zh: { title: "促进目标实现的伙伴关系", summary: "把跨学科、跨部门与跨区域协作组织成真正可执行的长期伙伴网络。", tags: ["伙伴关系", "协同", "共同执行"] },
-    en: { title: "Partnerships for the Goals", summary: "Organize interdisciplinary, cross-sector, and cross-regional collaboration into durable execution networks.", tags: ["Partnerships", "Coordination", "Execution"] },
-    fr: { title: "Partenariats pour la réalisation des objectifs", summary: "Transformer la coopération interdisciplinaire et intersectorielle en réseaux d’exécution durables.", tags: ["Partenariats", "Coordination", "Exécution"] },
-    de: { title: "Partnerschaften zur Erreichung der Ziele", summary: "Interdisziplinäre, sektorübergreifende und internationale Zusammenarbeit in belastbare Umsetzungsnetzwerke überführen.", tags: ["Partnerschaften", "Koordination", "Umsetzung"] }
-  }
+  {"id":"01","href":"/sdg/1.html","pillarHref":"/history.html","zh":"无贫穷","en":"No Poverty","fr":"Pas de pauvreté","de":"Keine Armut"},
+  {"id":"02","href":"/sdg/2.html","pillarHref":"/history.html","zh":"零饥饿","en":"Zero Hunger","fr":"Faim zéro","de":"Kein Hunger"},
+  {"id":"03","href":"/sdg/3.html","pillarHref":"/history.html","zh":"良好健康与福祉","en":"Good Health and Well-being","fr":"Bonne santé et bien-être","de":"Gesundheit und Wohlergehen"},
+  {"id":"04","href":"/sdg/4.html","pillarHref":"/history.html","zh":"优质教育","en":"Quality Education","fr":"Éducation de qualité","de":"Hochwertige Bildung"},
+  {"id":"05","href":"/sdg/5.html","pillarHref":"/horizon.html","zh":"性别平等","en":"Gender Equality","fr":"Égalité entre les sexes","de":"Geschlechtergleichheit"},
+  {"id":"06","href":"/sdg/6.html","pillarHref":"/history.html","zh":"清洁饮水和卫生设施","en":"Clean Water and Sanitation","fr":"Eau propre et assainissement","de":"Sauberes Wasser und Sanitärversorgung"},
+  {"id":"07","href":"/sdg/7.html","pillarHref":"/hedge.html","zh":"经济适用的清洁能源","en":"Affordable and Clean Energy","fr":"Énergie propre et d’un coût abordable","de":"Bezahlbare und saubere Energie"},
+  {"id":"08","href":"/sdg/8.html","pillarHref":"/hedge.html","zh":"体面工作和经济增长","en":"Decent Work and Economic Growth","fr":"Travail décent et croissance économique","de":"Menschenwürdige Arbeit und Wirtschaftswachstum"},
+  {"id":"09","href":"/sdg/9.html","pillarHref":"/hedge.html","zh":"产业、创新和基础设施","en":"Industry, Innovation and Infrastructure","fr":"Industrie, innovation et infrastructure","de":"Industrie, Innovation und Infrastruktur"},
+  {"id":"10","href":"/sdg/10.html","pillarHref":"/horizon.html","zh":"减少不平等","en":"Reduced Inequalities","fr":"Inégalités réduites","de":"Weniger Ungleichheiten"},
+  {"id":"11","href":"/sdg/11.html","pillarHref":"/hedge.html","zh":"可持续城市和社区","en":"Sustainable Cities and Communities","fr":"Villes et communautés durables","de":"Nachhaltige Städte und Gemeinden"},
+  {"id":"12","href":"/sdg/12.html","pillarHref":"/hedge.html","zh":"负责任消费和生产","en":"Responsible Consumption and Production","fr":"Consommation et production responsables","de":"Nachhaltige Konsum- und Produktionsmuster"},
+  {"id":"13","href":"/sdg/13.html","pillarHref":"/horizon.html","zh":"气候行动","en":"Climate Action","fr":"Mesures relatives à la lutte contre les changements climatiques","de":"Maßnahmen zum Klimaschutz"},
+  {"id":"14","href":"/sdg/14.html","pillarHref":"/horizon.html","zh":"水下生物","en":"Life Below Water","fr":"Vie aquatique","de":"Leben unter Wasser"},
+  {"id":"15","href":"/sdg/15.html","pillarHref":"/horizon.html","zh":"陆地生物","en":"Life on Land","fr":"Vie terrestre","de":"Leben an Land"},
+  {"id":"16","href":"/sdg/16.html","pillarHref":"/horizon.html","zh":"和平、正义与强大机构","en":"Peace, Justice and Strong Institutions","fr":"Paix, justice et institutions efficaces","de":"Frieden, Gerechtigkeit und starke Institutionen"},
+  {"id":"17","href":"/sdg/17.html","pillarHref":"/horizon.html","zh":"促进目标实现的伙伴关系","en":"Partnerships for the Goals","fr":"Partenariats pour la réalisation des objectifs","de":"Partnerschaften zur Erreichung der Ziele"}
 ];
-
-HOME_SDG_ITEMS.forEach((item) => {
-  item.pillarHref = item.href;
-  item.href = `/sdg/${Number(item.id)}.html`;
-});
-
 
 function buildRegionFlag(source) {
   const countryCodeMap = {
@@ -731,9 +532,9 @@ function renderHomeSpotlight(locale) {
           `;
         })
         .join("")}
-    </div>
-    <div class="spotlight-stage__detail" data-spotlight-detail>
-      ${renderDetail(items[0])}
+      <div class="spotlight-stage__detail" data-spotlight-detail aria-live="polite">
+        ${renderDetail(items[0])}
+      </div>
     </div>
   `;
 
@@ -747,6 +548,14 @@ function renderHomeSpotlight(locale) {
   }, { rootMargin: "240px" });
   target.querySelectorAll("[data-image]").forEach(node => images.observe(node));
   const cards = Array.from(target.querySelectorAll("[data-spotlight-key]"));
+  const narrow = matchMedia("(max-width: 720px)");
+  function placeDetail() {
+    const active = target.querySelector(".spotlight-card.is-active");
+    if (narrow.matches) active.after(detailRoot);
+    else cards.at(-1).after(detailRoot);
+  }
+  narrow.addEventListener("change", placeDetail);
+  placeDetail();
   const activateCard = (key) => {
     const activeItem = items.find((item) => (item.key || "") === key) ?? items[0];
     cards.forEach((card) => {
@@ -755,6 +564,7 @@ function renderHomeSpotlight(locale) {
       card.setAttribute("aria-pressed", isActive ? "true" : "false");
     });
     if (detailRoot) {
+      placeDetail();
       detailRoot.innerHTML = renderDetail(activeItem);
     }
   };
@@ -770,215 +580,6 @@ function renderHomeSpotlight(locale) {
   });
 }
 
-function renderHeroCarousel(locale, currentLang = "en") {
-  const root = document.querySelector('[data-render="hero-carousel"]');
-  if (!root) return;
-
-  const localeKey = ["zh", "en", "fr", "de"].includes(currentLang) ? currentLang : "en";
-  const heroCopy = HOME_HERO_COPY[localeKey] || HOME_HERO_COPY.en;
-  const slides = HOME_SDG_ITEMS.map((sdg, imageIndex) => {
-    const image = HOME_BANNER_IMAGES[imageIndex % HOME_BANNER_IMAGES.length];
-    const localizedSdg = sdg[localeKey] || sdg.en;
-    return {
-      imageSrc: image.src,
-      imageSource: image.source || "UN",
-      sdgLogoSrc: `/assets/img/sdg_logo/sdg${Number(sdg.id)}.png`,
-      imageLabel: heroCopy.imageLabel,
-      panelLabel: heroCopy.panelLabel,
-      panelTitle: localizedSdg.title,
-      panelText: localizedSdg.summary,
-      panelHref: sdg.href,
-      panelButtonLabel: heroCopy.buttonLabel,
-      tags: localizedSdg.tags || [],
-      goalCode: `SDG ${sdg.id}`,
-      goalCount: `${sdg.id} / ${HOME_SDG_ITEMS.length}`
-    };
-  });
-  if (!slides.length) return;
-
-  const track = root.querySelector("[data-hero-track]");
-  const dots = root.querySelector("[data-hero-dots]");
-  const prev = root.querySelector("[data-hero-prev]");
-  const next = root.querySelector("[data-hero-next]");
-  let index = 1;
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  let isAnimating = false;
-
-  const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
-  const seededUnit = (seed) => {
-    const x = Math.sin(seed * 127.1 + 311.7) * 43758.5453123;
-    return x - Math.floor(x);
-  };
-  const buildEdgeStyle = (seed, options = {}) => {
-    const {
-      tMin = 0.18,
-      tMax = 0.8,
-      offsetX = 24,
-      offsetY = 24,
-      scaleMin = 0.92,
-      scaleMax = 1.12,
-      delay = 0,
-      duration = 6
-    } = options;
-    const t = clamp(tMin + seededUnit(seed) * (tMax - tMin), tMin, tMax);
-    const side = seededUnit(seed + 1) > 0.5 ? 1 : -1;
-    const driftX = Math.round((seededUnit(seed + 2) * 2 - 1) * offsetX);
-    const driftY = Math.round((seededUnit(seed + 3) * 2 - 1) * offsetY);
-    const scale = (scaleMin + seededUnit(seed + 4) * (scaleMax - scaleMin)).toFixed(3);
-    const delayValue = `${(delay + seededUnit(seed + 5) * 1.8).toFixed(2)}s`;
-    const durationValue = `${(duration + seededUnit(seed + 6) * 1.6).toFixed(2)}s`;
-    return `style="--edge-t:${t.toFixed(3)}; --edge-side:${side}; --edge-offset-x:${driftX}px; --edge-offset-y:${driftY}px; --edge-scale:${scale}; --anim-delay:${delayValue}; --anim-duration:${durationValue};"`;
-  };
-
-  const renderSlide = (slide, slideIndex) => {
-    const isInitialVisibleSlide = slideIndex === 1;
-    const flag = buildRegionFlag(slide.imageSource);
-    const secondaryStyle = buildEdgeStyle(slideIndex * 11 + 3, { tMin: 0.68, tMax: 0.86, offsetX: 18, offsetY: 10, scaleMin: 0.92, scaleMax: 1.12, duration: 5.2 });
-    const tertiaryStyle = buildEdgeStyle(slideIndex * 13 + 7, { tMin: 0.74, tMax: 0.9, offsetX: 14, offsetY: 8, scaleMin: 0.84, scaleMax: 1.18, delay: 0.4, duration: 4.4 });
-    const diamondAStyle = buildEdgeStyle(slideIndex * 17 + 11, { tMin: 0.7, tMax: 0.88, offsetX: 10, offsetY: 8, scaleMin: 0.92, scaleMax: 1.22, delay: 0.2, duration: 4.8 });
-    const diamondBStyle = buildEdgeStyle(slideIndex * 19 + 13, { tMin: 0.78, tMax: 0.92, offsetX: 8, offsetY: 8, scaleMin: 0.88, scaleMax: 1.16, delay: 0.8, duration: 4.1 });
-    const dotWhiteStyle = buildEdgeStyle(slideIndex * 23 + 17, { tMin: 0.72, tMax: 0.9, offsetX: 8, offsetY: 6, scaleMin: 0.9, scaleMax: 1.3, delay: 0.1, duration: 3.8 });
-    const dotVioletStyle = buildEdgeStyle(slideIndex * 29 + 19, { tMin: 0.8, tMax: 0.94, offsetX: 10, offsetY: 8, scaleMin: 0.92, scaleMax: 1.34, delay: 0.6, duration: 3.2 });
-    const lineOneStyle = buildEdgeStyle(slideIndex * 31 + 23, { tMin: 0.68, tMax: 0.84, offsetX: 8, offsetY: 6, scaleMin: 0.92, scaleMax: 1.08, duration: 5.1 });
-    const lineTwoStyle = buildEdgeStyle(slideIndex * 37 + 29, { tMin: 0.8, tMax: 0.94, offsetX: 10, offsetY: 8, scaleMin: 0.9, scaleMax: 1.1, delay: 0.5, duration: 4.4 });
-    return `
-    <article class="hero-slide">
-      <div class="hero-slide__media">
-        <img
-          class="hero-slide__image"
-          src="${slide.imageSrc}-640.webp"
-          srcset="${slide.imageSrc}-640.webp 640w, ${slide.imageSrc}-1280.webp 1280w"
-          sizes="(max-width: 1024px) 100vw, 700px"
-          alt=""
-          loading="${isInitialVisibleSlide ? "eager" : "lazy"}"
-          fetchpriority="${isInitialVisibleSlide ? "high" : "low"}"
-          decoding="async"
-        />
-        <div class="hero-slide__image-overlay" aria-hidden="true"></div>
-        <div class="hero-slide__triangles" aria-hidden="true">
-          <span class="hero-slide__triangle hero-slide__triangle--primary"></span>
-          <span class="hero-slide__triangle hero-slide__triangle--secondary" ${secondaryStyle}></span>
-          <span class="hero-slide__triangle hero-slide__triangle--tertiary" ${tertiaryStyle}></span>
-          <span class="hero-slide__diamond hero-slide__diamond--a" ${diamondAStyle}></span>
-          <span class="hero-slide__diamond hero-slide__diamond--b" ${diamondBStyle}></span>
-          <span class="hero-slide__dot hero-slide__dot--white" ${dotWhiteStyle}></span>
-          <span class="hero-slide__dot hero-slide__dot--violet" ${dotVioletStyle}></span>
-          <span class="hero-slide__triangle-line hero-slide__triangle-line--one" ${lineOneStyle}></span>
-          <span class="hero-slide__triangle-line hero-slide__triangle-line--two" ${lineTwoStyle}></span>
-        </div>
-        <img
-          class="hero-slide__sdg-logo"
-          src="${slide.sdgLogoSrc}"
-          alt="${slide.goalCode}"
-          loading="lazy"
-          decoding="async"
-        />
-        <div class="hero-slide__image-meta">
-          <span class="hero-slide__count">${slide.goalCount}</span>
-        </div>
-        <div class="hero-slide__image-flag">
-          <img
-            class="hero-slide__flag${flag.shape === "square" ? " is-square" : ""}"
-            src="${flag.src}"
-            alt="${flag.alt}"
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-      </div>
-      <aside class="hero-slide__panel">
-        <p class="hero__panel-label">${slide.panelLabel}</p>
-        <p class="hero-slide__goal-code">${slide.goalCode}</p>
-        <h2 class="hero-slide__panel-title">${slide.panelTitle}</h2>
-        <p class="hero__panel-text">${slide.panelText}</p>
-        <div class="hero-slide__meta">
-          ${slide.tags.map((tag) => `<span class="chip chip--light">${tag}</span>`).join("")}
-        </div>
-        <a class="button button--light" href="${slide.panelHref}">${slide.panelButtonLabel}</a>
-      </aside>
-    </article>
-  `;
-  };
-
-  const slidesWithClone = [slides[slides.length - 1], ...slides, slides[0]];
-  track.innerHTML = slidesWithClone.map((slide, slideIndex) => renderSlide(slide, slideIndex)).join("");
-  const slideNodes = Array.from(track.querySelectorAll(".hero-slide"));
-
-  dots.innerHTML = slides
-    .map((slide, slideIndex) => `<button class="hero-carousel__dot${slideIndex === 0 ? " is-active" : ""}" type="button" data-hero-dot="${slideIndex}" aria-label="Go to ${slide.goalCode}"></button>`)
-    .join("");
-
-  const syncSlides = (activeCloneIndex) => {
-    slideNodes.forEach((slide, slideIndex) => {
-      const isCurrent = slideIndex === activeCloneIndex;
-      slide.classList.toggle("is-current", isCurrent);
-      slide.inert = !isCurrent;
-      slide.setAttribute("aria-hidden", isCurrent ? "false" : "true");
-    });
-  };
-
-  const syncDots = (activeIndex) => {
-    dots.querySelectorAll(".hero-carousel__dot").forEach((dot, dotIndex) => {
-      dot.classList.toggle("is-active", dotIndex === activeIndex);
-    });
-  };
-
-  const moveTo = (nextIndex, animate = true) => {
-    index = nextIndex;
-    track.style.transition = animate ? "transform 760ms ease" : "none";
-    track.style.transform = `translateX(-${index * 100}%)`;
-    syncSlides(index);
-  };
-
-  const update = (nextIndex) => {
-    if (isAnimating) return;
-    if (reducedMotion.matches) {
-      const position = (nextIndex - 1 + slides.length) % slides.length;
-      moveTo(position + 1, false);
-      syncDots(position);
-      return;
-    }
-    isAnimating = true;
-    moveTo(nextIndex, true);
-    if (nextIndex === 0) {
-      syncDots(slides.length - 1);
-    } else if (nextIndex === slides.length + 1) {
-      syncDots(0);
-    } else {
-      syncDots(nextIndex - 1);
-    }
-  };
-
-  dots.querySelectorAll("[data-hero-dot]").forEach((dot) => {
-    dot.addEventListener("click", () => {
-      update(Number(dot.dataset.heroDot) + 1);
-    });
-  });
-
-  prev?.addEventListener("click", () => {
-    update(index - 1);
-  });
-
-  next?.addEventListener("click", () => {
-    update(index + 1);
-  });
-
-  track.addEventListener("transitionend", event => {
-    if (event.target !== track || event.propertyName !== "transform") return;
-    if (index === 0) {
-      moveTo(slides.length, false);
-      syncDots(slides.length - 1);
-    } else if (index === slides.length + 1) {
-      moveTo(1, false);
-      syncDots(0);
-    }
-    isAnimating = false;
-  });
-
-  moveTo(1, false);
-  syncDots(0);
-}
-
 function renderSdgPost(locale, currentLang = "en") {
   const target = document.querySelector('[data-render="sdg-post"]');
   if (!target) return;
@@ -987,13 +588,13 @@ function renderSdgPost(locale, currentLang = "en") {
   const ui = locale.sdg;
   const number = Number(document.body.dataset.sdgId);
   const item = HOME_SDG_ITEMS[number - 1];
-  const localizedSdg = item[localeKey];
+  const title = item[localeKey];
   const { question, metric, method } = ui.questions[number];
   const links = HOME_SDG_ITEMS.map(goal => `
-    <a href="${goal.href}" aria-label="${goal.id} · ${goal[localeKey].title}"
+    <a href="${goal.href}" aria-label="${goal.id} · ${goal[localeKey]}"
        ${goal === item ? 'aria-current="page"' : ""}>${goal.id}</a>`).join("");
 
-  document.title = `${localizedSdg.title} | 3H Lab`;
+  document.title = `${title} | 3H Lab`;
 
   target.innerHTML = `
     <section class="sdg-post__hero">
@@ -1004,7 +605,7 @@ function renderSdgPost(locale, currentLang = "en") {
             <span class="sdg-post__goal-code">SDG ${item.id}</span>
             <img class="sdg-post__goal-logo" src="/assets/img/sdg_logo/sdg${number}.png" alt="" width="80" height="80" />
           </div>
-          <h1 class="sdg-post__title">${localizedSdg.title}</h1>
+          <h1 class="sdg-post__title">${title}</h1>
           <p class="sdg-post__subtitle">${question}</p>
           </div>
         </div>
@@ -1206,153 +807,14 @@ function renderHomeTracks(data, currentLang) {
     .join("");
 }
 
-function renderSpotlight(data, currentLang) {
-  const target = document.querySelector('[data-render="spotlight"]');
-  if (!target) return;
-  const item = data.experiments[0];
-  target.innerHTML = `
-    <div class="spotlight-stage__media" aria-hidden="true"></div>
-    <article class="spotlight-stage__copy">
-      <p class="eyebrow">${textFor(item, currentLang, "category")}</p>
-      <h3>${textFor(item, currentLang, "title")}</h3>
-      <p>${textFor(item, currentLang, "excerpt")}</p>
-      <div class="track-strip__meta">
-        ${listFor(item, currentLang, "tags").map((tag) => `<span class="chip">${tag}</span>`).join("")}
-      </div>
-    </article>
-  `;
-}
-
 function renderPathway(locale) {
   const target = document.querySelector('[data-render="pathway"]');
   if (!target) return;
-  const items = translate(locale, "home.pathway.nodes", []);
-  const activeIndices = items
-    .map((node, index) => (node.highlight ? index : -1))
-    .filter((index) => index >= 0);
-  const activeStart = activeIndices.length ? activeIndices[0] : -1;
-  const activeEnd = activeIndices.length ? activeIndices[activeIndices.length - 1] : -1;
-  target.innerHTML = `
-    <div class="pathway-metro">
-      <div
-        class="pathway-metro__track"
-        style="--pathway-count:${items.length}; --pathway-active-start:${activeStart}; --pathway-active-end:${activeEnd};"
-      >
-        ${items
-          .map((node, index) => {
-            const isActive = Boolean(node.highlight);
-            return `
-              <button
-                type="button"
-                class="pathway-station${isActive ? " is-active" : ""}"
-                data-pathway-index="${index}"
-                aria-label="${node.code} ${stripHtml(node.greeting ?? "")}"
-              >
-                <span class="pathway-station__greeting">${node.greeting ?? ""}</span>
-                ${node.city ? `<span class="pathway-station__city">${node.city}</span>` : ""}
-                <span class="pathway-station__dot" aria-hidden="true"></span>
-                <span class="pathway-station__code">${node.code}</span>
-              </button>
-            `;
-          })
-          .join("")}
-      </div>
-      <div class="pathway-note" data-pathway-note hidden style="--pathway-selected-x:0px;">
-        <div class="pathway-note__body">
-          <img class="pathway-note__flag" data-pathway-flag alt="" loading="lazy" decoding="async" />
-          <p class="pathway-note__text" data-pathway-note-text></p>
-        </div>
-      </div>
-    </div>
-  `;
-
-  const stations = Array.from(target.querySelectorAll("[data-pathway-index]"));
-  const notePanel = target.querySelector("[data-pathway-note]");
-  const noteText = target.querySelector("[data-pathway-note-text]");
-  const noteFlag = target.querySelector("[data-pathway-flag]");
-  let selectedIndex = -1;
-
-  const activateStation = (index) => {
-    const node = items[index];
-    if (!node || !notePanel || !noteText || !noteFlag) return;
-    const station = stations[index];
-    if (!station) return;
-
-    notePanel.hidden = false;
-    const noteRect = notePanel.getBoundingClientRect();
-    const stationRect = station.getBoundingClientRect();
-    const centerX = stationRect.left + stationRect.width / 2 - noteRect.left;
-    const reverse = index >= Math.floor(items.length / 2);
-
-    stations.forEach((station, stationIndex) => {
-      station.classList.toggle("is-selected", stationIndex === index);
-    });
-    notePanel.style.setProperty("--pathway-selected-x", `${centerX}px`);
-    notePanel.classList.toggle("is-reverse", reverse);
-    notePanel.classList.remove("is-visible");
-    void notePanel.offsetWidth;
-    notePanel.classList.add("is-visible");
-    noteText.textContent = `${node.code} ${node.note ?? ""}`.trim();
-    const countryName = node.country ?? getCountryNameFromCode(node.code);
-    noteFlag.classList.toggle("is-square", countryName === "瑞士");
-    noteFlag.src = getCountryFlagUrl(countryName);
-    noteFlag.alt = countryName ? `${countryName} 国旗` : "国旗";
-    selectedIndex = index;
-  };
-
-  const clearStation = () => {
-    stations.forEach((station) => station.classList.remove("is-selected"));
-    if (notePanel) {
-      notePanel.hidden = true;
-      notePanel.classList.remove("is-visible");
-      notePanel.classList.remove("is-reverse");
-    }
-    selectedIndex = -1;
-  };
-
-  stations.forEach((station) => {
-    station.addEventListener("click", () => {
-      const index = Number(station.dataset.pathwayIndex);
-      if (selectedIndex === index) {
-        clearStation();
-        return;
-      }
-      activateStation(index);
-    });
-  });
-}
-
-function stripHtml(value) {
-  return String(value).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
-}
-
-const countryCodeMap = {
-  中国: "cn",
-  法国: "fr",
-  德国: "de",
-  瑞士: "ch",
-  英国: "gb",
-  意大利: "it"
-};
-
-const pathwayCountryByCode = {
-  PEK: "中国",
-  CDG: "法国",
-  HAM: "德国",
-  MUC: "德国",
-  ZRH: "瑞士",
-  LHR: "英国",
-  FRA: "德国",
-  TRN: "意大利"
-};
-
-function getCountryNameFromCode(code) {
-  return pathwayCountryByCode[code] || "";
-}
-
-function getCountryFlagUrl(countryName) {
-  const code = countryCodeMap[countryName] || "un";
-  return `/assets/img/flag/${code}.svg`;
+  target.innerHTML = researchPath(locale.history.founder).map(({ key, years, title }) => `
+    <li><a href="/history.html#path-${key}">
+      <span>${years}</span>
+      <strong>${title}</strong>
+    </a></li>`).join("");
 }
 
 function renderCollaboration(locale) {
@@ -1404,19 +866,9 @@ function shuffleArray(items) {
   return next;
 }
 
-function clearCollaborationLogoTimers() {
-  if (collaborationLogoInterval) {
-    window.clearInterval(collaborationLogoInterval);
-    collaborationLogoInterval = null;
-  }
-  collaborationLogoTimeouts.forEach((timeoutId) => window.clearTimeout(timeoutId));
-  collaborationLogoTimeouts = [];
-}
-
-function initCollaborationLogoRotation(orgLogos = DEFAULT_ORG_LOGOS) {
-  clearCollaborationLogoTimers();
+function initCollaborationLogoRotation() {
+  const orgLogos = DEFAULT_ORG_LOGOS;
   const slots = Array.from(document.querySelectorAll("[data-logo-slot]"));
-  if (!slots.length || !orgLogos.length) return;
   const SHAPE_CLASSES = ["is-logo-square", "is-logo-wide", "is-logo-ultra-wide", "is-logo-portrait"];
   const currentBySlot = new Array(slots.length).fill(null);
   const lastUpdatedAt = new Array(slots.length).fill(0);
@@ -1452,27 +904,21 @@ function initCollaborationLogoRotation(orgLogos = DEFAULT_ORG_LOGOS) {
 
     const nextLogo = pickNextLogo(slotIndex);
     image.classList.remove("is-visible");
-    const swapTimeoutId = window.setTimeout(() => {
+    window.setTimeout(() => {
       currentBySlot[slotIndex] = nextLogo;
       lastUpdatedAt[slotIndex] = Date.now();
       applyLogoToImage(image, nextLogo);
     }, 460);
-    collaborationLogoTimeouts.push(swapTimeoutId);
   };
 
-  const scheduleRandomUpdate = (delay) => {
-    const timeoutId = window.setTimeout(() => {
+  let timer;
+  const schedule = () => {
+    timer = setTimeout(() => {
       const now = Date.now();
-      const eligibleSlots = slots
-        .map((_, index) => index)
-        .filter((index) => now - lastUpdatedAt[index] > 4800);
-      const fallbackSlots = slots.map((_, index) => index);
-      const pool = eligibleSlots.length ? eligibleSlots : fallbackSlots;
-      const slotIndex = pool[Math.floor(Math.random() * pool.length)];
-      updateSlot(slotIndex);
-      scheduleRandomUpdate(1400 + Math.random() * 2400);
-    }, delay);
-    collaborationLogoTimeouts.push(timeoutId);
+      const available = slots.map((_, i) => i).filter(i => now - lastUpdatedAt[i] > 4800);
+      if (available.length) updateSlot(available[Math.floor(Math.random() * available.length)]);
+      schedule();
+    }, 3200);
   };
 
   const initialSelection = shuffleArray(orgLogos).slice(0, slots.length);
@@ -1485,127 +931,46 @@ function initCollaborationLogoRotation(orgLogos = DEFAULT_ORG_LOGOS) {
     applyLogoToImage(image, logo);
   });
 
-  scheduleRandomUpdate(4200 + Math.random() * 900);
+  return visible => {
+    clearTimeout(timer);
+    if (visible) schedule();
+  };
 }
 
-async function initCobeGlobe() {
+async function initCobeGlobe(labels, motion) {
   const canvas = document.querySelector("[data-cobe-globe]");
+  const stage = canvas.closest(".globe-stage");
   const cityListRoot = document.querySelector("[data-cobe-city-list]");
-  if (!canvas) return;
-
+  const places = document.querySelector("[data-city-names]");
   try {
     const { default: createGlobe } = await import("https://esm.sh/cobe?bundle");
-    let phi = 0;
+    let phi = 4.25;
     let globe = null;
     let animationFrame = null;
     let resizeObserver = null;
-    const theta = 0.22;
-    let tick = 0;
+    const theta = 0.68;
     let activeLegendGroup = null;
     const legendGroups = [
-      { key: "study", label: "学习", color: [1, 0.76, 0.48] },
-      { key: "work", label: "工作", color: [0.86, 0.72, 1] },
-      { key: "travel", label: "旅游", color: [0.62, 0.84, 1] },
-      { key: "collab", label: "合作", color: [0.66, 0.92, 0.7] }
+      { key: "study", label: labels.study, color: [1, 0.76, 0.48] },
+      { key: "events", label: labels.events, color: [0.62, 0.95, 1] }
     ];
     const cities = [
-      { group: "study", location: [39.9042, 116.4074], size: 0.034 },
-      { group: "study", location: [48.1351, 11.582], size: 0.03 },
-      { group: "study", location: [47.3769, 8.5417], size: 0.032 },
-      { group: "study", location: [48.1173, -1.6778], size: 0.029 },
-      { group: "study", location: [38.9072, -77.0369], size: 0.03 },
-      { group: "study", location: [30.5088, 117.0635], size: 0.028 },
-      { group: "study", location: [45.0703, 7.6869], size: 0.028 },
-      { group: "work", location: [48.1351, 11.582], size: 0.029 },
-      { group: "work", location: [50.1109, 8.6821], size: 0.028 },
-      { group: "work", location: [51.5072, -0.1276], size: 0.028 },
-      { group: "work", location: [48.8566, 2.3522], size: 0.028 },
-      { group: "work", location: [53.5511, 9.9937], size: 0.028 },
-      { group: "travel", location: [40.7128, -74.006], size: 0.022 },
-      { group: "travel", location: [13.7563, 100.5018], size: 0.022 },
-      { group: "travel", location: [35.6762, 139.6503], size: 0.022 },
-      { group: "travel", location: [34.6937, 135.5023], size: 0.021 },
-      { group: "travel", location: [35.0116, 135.7681], size: 0.021 },
-      { group: "travel", location: [43.6532, -79.3832], size: 0.021 },
-      { group: "travel", location: [49.2827, -123.1207], size: 0.021 },
-      { group: "travel", location: [31.2304, 121.4737], size: 0.021 },
-      { group: "travel", location: [24.4539, 54.3773], size: 0.021 },
-      { group: "travel", location: [41.0082, 28.9784], size: 0.021 },
-      { group: "travel", location: [22.3193, 114.1694], size: 0.021 },
-      { group: "travel", location: [25.033, 121.5654], size: 0.021 },
-      { group: "travel", location: [34.3416, 108.9398], size: 0.021 },
-      { group: "travel", location: [25.0389, 102.7183], size: 0.021 },
-      { group: "travel", location: [59.9311, 30.3609], size: 0.021 },
-      { group: "travel", location: [7.8804, 98.3923], size: 0.021 },
-      { group: "travel", location: [64.1466, -21.9426], size: 0.021 },
-      { group: "travel", location: [36.1408, -5.3536], size: 0.021 },
-      { group: "travel", location: [60.1699, 24.9384], size: 0.021 },
-      { group: "travel", location: [55.9533, -3.1883], size: 0.021 },
-      { group: "travel", location: [51.5072, -0.1276], size: 0.021 },
-      { group: "travel", location: [53.3498, -6.2603], size: 0.021 },
-      { group: "travel", location: [54.5973, -5.9301], size: 0.021 },
-      { group: "travel", location: [40.8518, 14.2681], size: 0.021 },
-      { group: "travel", location: [33.749, -84.388], size: 0.021 },
-      { group: "travel", location: [36.8969, 30.7133], size: 0.021 },
-      { group: "travel", location: [30.5728, 104.0668], size: 0.021 },
-      { group: "travel", location: [29.4316, 106.9123], size: 0.021 },
-      { group: "travel", location: [45.4642, 9.19], size: 0.021 },
-      { group: "travel", location: [45.4408, 12.3155], size: 0.021 },
-      { group: "travel", location: [40.4168, -3.7038], size: 0.021 },
-      { group: "travel", location: [41.1579, -8.6291], size: 0.021 },
-      { group: "travel", location: [38.7223, -9.1393], size: 0.021 },
-      { group: "travel", location: [39.6953, 3.0176], size: 0.021 },
-      { group: "travel", location: [28.2916, -16.6291], size: 0.021 },
-      { group: "travel", location: [30.5928, 114.3055], size: 0.021 },
-      { group: "travel", location: [28.2282, 112.9388], size: 0.021 },
-      { group: "travel", location: [25.6065, 100.2676], size: 0.021 },
-      { group: "travel", location: [52.3676, 4.9041], size: 0.021 },
-      { group: "travel", location: [36.0671, 28.0182], size: 0.021 },
-      { group: "travel", location: [44.7866, 20.4489], size: 0.021 },
-      { group: "travel", location: [43.8563, 18.4131], size: 0.021 },
-      { group: "travel", location: [44.4056, 8.9463], size: 0.021 },
-      { group: "travel", location: [59.3293, 18.0686], size: 0.021 },
-      { group: "travel", location: [36.0671, 120.3826], size: 0.021 },
-      { group: "travel", location: [41.8057, 123.4315], size: 0.021 },
-      { group: "travel", location: [43.8171, 125.3235], size: 0.021 },
-      { group: "travel", location: [29.8683, 121.544], size: 0.021 },
-      { group: "collab", location: [48.1351, 11.582], size: 0.028 },
-      { group: "collab", location: [47.3769, 8.5417], size: 0.028 },
-      { group: "collab", location: [39.9042, 116.4074], size: 0.028 },
-      { group: "collab", location: [30.7466, 120.7555], size: 0.027 },
-      { group: "collab", location: [46.2044, 6.1432], size: 0.027 },
-      { group: "collab", location: [43.6108, 3.8767], size: 0.027 },
-      { group: "collab", location: [48.1173, -1.6778], size: 0.027 },
-      { group: "collab", location: [51.752, -1.2577], size: 0.027 },
-      { group: "collab", location: [50.7374, 7.0982], size: 0.027 },
-      { group: "collab", location: [31.8206, 117.229], size: 0.027 }
-    ];
-    const longArcs = [
-      { from: [39.9042, 116.4074], to: [51.5072, -0.1276], groups: ["study", "work"] },
-      { from: [47.3769, 8.5417], to: [38.9072, -77.0369], groups: ["study"] },
-      { from: [48.1351, 11.582], to: [35.6762, 139.6503], groups: ["study", "travel"] },
-      { from: [48.8566, 2.3522], to: [49.2827, -123.1207], groups: ["work", "travel"] },
-      { from: [39.9042, 116.4074], to: [43.6532, -79.3832], groups: ["study", "travel"] },
-      { from: [51.5072, -0.1276], to: [24.4539, 54.3773], groups: ["work", "travel"] },
-      { from: [24.4539, 54.3773], to: [31.2304, 121.4737], groups: ["travel"] },
-      { from: [39.9042, 116.4074], to: [13.7563, 100.5018], groups: ["travel"] },
-      { from: [48.1351, 11.582], to: [28.2916, -16.6291], groups: ["travel"] },
-      { from: [22.3193, 114.1694], to: [34.6937, 135.5023], groups: ["travel"] },
-      { from: [48.1351, 11.582], to: [47.3769, 8.5417], groups: ["collab"] },
-      { from: [47.3769, 8.5417], to: [46.2044, 6.1432], groups: ["collab"] },
-      { from: [46.2044, 6.1432], to: [51.752, -1.2577], groups: ["collab"] },
-      { from: [48.1173, -1.6778], to: [43.6108, 3.8767], groups: ["collab"] },
-      { from: [39.9042, 116.4074], to: [31.8206, 117.229], groups: ["collab"] },
-      { from: [39.9042, 116.4074], to: [30.7466, 120.7555], groups: ["collab"] }
+      { group: "study", location: [39.9042, 116.4074] },
+      { group: "study", location: [48.1351, 11.582] },
+      { group: "study", location: [48.1173, -1.6778] },
+      { group: "study", location: [47.3769, 8.5417] },
+      { group: "events", location: [50.7374, 7.0982] },
+      { group: "events", location: [51.752, -1.2577] },
+      { group: "events", location: [46.2044, 6.1432] }
     ];
 
     const setLegendState = () => {
       if (!cityListRoot) return;
+      places.textContent = legendGroups.filter(group => !activeLegendGroup || group.key === activeLegendGroup)
+        .map(group => labels[group.key + "Cities"]).join(" · ");
       cityListRoot.querySelectorAll("[data-legend-group]").forEach((node) => {
         const isActive = node.dataset.legendGroup === activeLegendGroup;
-        const isInactive = activeLegendGroup && !isActive;
         node.classList.toggle("is-active", isActive);
-        node.classList.toggle("is-inactive", Boolean(isInactive));
         node.setAttribute("aria-pressed", isActive ? "true" : "false");
       });
     };
@@ -1626,6 +991,7 @@ async function initCobeGlobe() {
         button.addEventListener("click", () => {
           const nextGroup = button.dataset.legendGroup;
           activeLegendGroup = activeLegendGroup === nextGroup ? null : nextGroup;
+          phi = 4.25;
           setLegendState();
           buildGlobe();
         });
@@ -1639,14 +1005,9 @@ async function initCobeGlobe() {
     };
 
     const animate = () => {
-      if (!globe) return;
+      if (!globe || !motion.enabled) return;
       phi += 0.0032;
-      tick += 0.018;
-      globe.update({
-        phi,
-        arcWidth: 0.24 + Math.sin(tick) * 0.04,
-        arcHeight: 0.12 + Math.cos(tick * 0.9) * 0.02
-      });
+      globe.update({ phi });
       animationFrame = window.requestAnimationFrame(animate);
     };
 
@@ -1657,17 +1018,13 @@ async function initCobeGlobe() {
       canvas.height = dimension;
       globe?.destroy?.();
       if (animationFrame) window.cancelAnimationFrame(animationFrame);
-      const activeGroupConfig = legendGroups.find((group) => group.key === activeLegendGroup);
-      const visibleCities = activeLegendGroup ? cities.filter((city) => city.group === activeLegendGroup) : cities;
-      const activeArcs = activeLegendGroup ? longArcs.filter((arc) => arc.groups.includes(activeLegendGroup)) : longArcs;
-      const defaultArcColor = [0.92, 0.62, 0.9];
-      const activeArcColor = activeGroupConfig ? [...activeGroupConfig.color] : defaultArcColor;
+      const visibleCities = activeLegendGroup ? cities.filter(city => city.group === activeLegendGroup) : cities;
       globe = createGlobe(canvas, {
         devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1.45),
         width: dimension,
         height: dimension,
-        phi: 0,
-        theta: 0.22,
+        phi,
+        theta,
         dark: 0.72,
         diffuse: 1.22,
         scale: 1.06,
@@ -1687,79 +1044,63 @@ async function initCobeGlobe() {
           const color = legendGroups.find((group) => group.key === city.group)?.color ?? [0.86, 0.9, 0.96];
           return {
             location: city.location,
-            size: city.size,
+            size: 0.032,
             color
           };
         }),
-        arcs: activeLegendGroup ? activeArcs : longArcs,
-        arcColor: activeLegendGroup ? activeArcColor : defaultArcColor,
-        arcWidth: 0.24,
-        arcHeight: 0.28,
         markerElevation: 0.015
       });
       animate();
     };
 
-    renderLegend();
     buildGlobe();
-    resizeObserver = new ResizeObserver(() => buildGlobe());
+    if (!globe) throw new Error("WebGL");
+    renderLegend();
+    motion.refresh = () => {
+      cancelAnimationFrame(animationFrame);
+      animate();
+    };
+    resizeObserver = new ResizeObserver(() => {
+      if (canvas.width !== size()) buildGlobe();
+    });
     resizeObserver.observe(canvas);
-
-    window.addEventListener(
-      "pagehide",
-      () => {
-        if (animationFrame) window.cancelAnimationFrame(animationFrame);
-        resizeObserver?.disconnect?.();
-        globe?.destroy?.();
-      },
-      { once: true }
-    );
-  } catch (error) {
-    console.error("COBE globe init failed:", error);
+    window.addEventListener("pagehide", event => {
+      if (event.persisted) return;
+      cancelAnimationFrame(animationFrame);
+      resizeObserver.disconnect();
+      globe.destroy();
+    });
+  } catch {
+    // 外部模块或图形加速不可用时，保留文字地点列表。
+    stage.hidden = true;
+    cityListRoot.hidden = true;
   }
 }
 
-function initDeferredHomeCollaboration(orgLogos = DEFAULT_ORG_LOGOS) {
-  const section =
-    document.querySelector("#home-collaboration") ||
-    document.querySelector("[data-render='collaboration']")?.closest("section");
+function initDeferredHomeCollaboration(labels) {
+  const section = document.querySelector(".collaboration-layout");
   if (!section) return;
-
-  let hasStarted = false;
-  const start = () => {
-    if (hasStarted) return;
-    hasStarted = true;
-    initCollaborationLogoRotation(orgLogos);
-    const schedule = window.requestIdleCallback
-      ? window.requestIdleCallback.bind(window)
-      : (callback) => window.setTimeout(callback, 140);
-    schedule(() => {
-      initCobeGlobe().catch((error) => {
-        console.error("[3H Lab] render step failed: cobe-globe", error);
-      });
-    });
-  };
-
-  const rect = section.getBoundingClientRect();
-  const isAlreadyNearViewport = rect.top < window.innerHeight + 240 && rect.bottom > -180;
-  if (isAlreadyNearViewport) {
-    start();
-    return;
+  section.querySelector("[data-city-names]").textContent = labels.studyCities + " · " + labels.eventsCities;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const motion = { enabled: false };
+  let rotate;
+  let visible = false;
+  function refresh() {
+    motion.enabled = visible && !document.hidden && !reduced.matches;
+    rotate?.(motion.enabled);
+    motion.refresh?.();
   }
-
-  collaborationSectionObserver?.disconnect?.();
-  collaborationSectionObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        start();
-        collaborationSectionObserver?.disconnect?.();
-        collaborationSectionObserver = null;
-      });
-    },
-    { rootMargin: "240px 0px 180px 0px", threshold: 0.05 }
-  );
-  collaborationSectionObserver.observe(section);
+  const observer = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    if (visible && !rotate) {
+      rotate = initCollaborationLogoRotation();
+      initCobeGlobe(labels, motion);
+    }
+    refresh();
+  });
+  observer.observe(section);
+  document.addEventListener("visibilitychange", refresh);
+  reduced.addEventListener("change", refresh);
 }
 
 const researchPaths = {
@@ -2402,7 +1743,7 @@ function buildSearchIndex(data, locale, currentLang, team) {
 
   for (const goal of HOME_SDG_ITEMS) {
     const { question, metric } = locale.sdg.questions[Number(goal.id)];
-    pushEntry("sdg", `SDG ${goal.id} · ${goal[currentLang].title}`, `${question} ${metric}`, goal.href);
+    pushEntry("sdg", `SDG ${goal.id} · ${goal[currentLang]}`, `${question} ${metric}`, goal.href);
   }
   for (const page of ["hedge", "horizon"]) {
     for (const brief of locale[page].sections) {
@@ -2613,7 +1954,6 @@ function resolveDataDependencies(pageKey) {
 async function main() {
   const urlLang = new URLSearchParams(window.location.search).get("lang");
   const currentLang = setLanguage(urlLang || resolveInitialLanguage());
-  const locale = await loadLocale(currentLang);
   const pageKey = getCurrentPageKey();
   if (pageKey === "dashboard" && !readPreview()) {
     location.replace("/access.html");
@@ -2621,14 +1961,14 @@ async function main() {
   }
   const dataDependencies = resolveDataDependencies(pageKey);
   const dataPromise = dataDependencies === null ? loadAllData() : loadDataKeys(dataDependencies);
-  const orgLogosPromise = pageKey === "home" ? loadOrgLogos(DEFAULT_ORG_LOGOS) : Promise.resolve(DEFAULT_ORG_LOGOS);
   const showTeam = pageKey === "team" || pageKey === "all";
   const teamData = showTeam || pageKey === "search"
     ? import("./pages/team-models.js").then(module => module.loadTeamModels(currentLang))
     : null;
-  const [data, orgLogos, team, teamPage, preview] = await Promise.all([
-    dataPromise, orgLogosPromise, teamData, showTeam ? import("./pages/team.js") : null,
-    ["access", "dashboard", "all"].includes(pageKey) ? import("./pages/dashboard.js?v=preview-13") : null
+  const [locale, data, team, teamPage, preview, home] = await Promise.all([
+    loadLocale(currentLang), dataPromise, teamData, showTeam ? import("./pages/team.js") : null,
+    ["access", "dashboard", "all"].includes(pageKey) ? import("./pages/dashboard.js?v=preview-13") : null,
+    ["home", "all"].includes(pageKey) ? import("./pages/home.js?v=research-15") : null
   ]);
 
   runRenderStep("site-frame", () =>
@@ -2644,13 +1984,11 @@ async function main() {
   );
 
   const renderers = {
-    home: () =>
-    renderHomePage({
+    home: () => home.renderHomePage({
       locale,
       currentLang,
       data,
-      orgLogos,
-      renderHeroCarousel,
+      goals: HOME_SDG_ITEMS,
       renderFocus,
       renderHomeSpotlight,
       renderPathway,

@@ -138,40 +138,31 @@
   },
   "home": {
     "hero": {
-      "panelLabel": "3H Concept",
+      "label": "Research in focus",
+      "previous": "Previous case",
+      "next": "Next case",
+      "goals": "Sustainable Development Goals: 17 research questions",
       "slides": [
         {
-          "eyebrow": "3H Lab",
-          "title": "HISTORY. Scientific foundation with deep-tech credibility.",
-          "summary": "Built on ETH Zurich research, SNSF-backed work, and ultra-fast high-resolution X-ray CT at PSI.",
-          "panelTitle": "HISTORY | Scientific Foundation",
-          "panelText": "A page for the founder journey, core imaging technology, publications, patents, and honors.",
-          "panelButtonLabel": "Open HISTORY",
-          "panelHref": "/history.html",
-          "primaryHref": "/history.html",
-          "tags": ["ETH Zurich", "PSI", "TOMCAT"]
+          "source": "Swiss Light Source · 2019",
+          "title": "Water inside a working fuel cell",
+          "question": "How can we follow liquid water through the porous layers of a fuel cell while it generates electricity?",
+          "action": "Explore the imaging method",
+          "alt": "Fuel cell imaging apparatus at the Swiss Light Source"
         },
         {
-          "eyebrow": "3H Lab",
-          "title": "HEDGE. Strategy, value management, and industrial translation.",
-          "summary": "Hydrogen strategy, LCOH, market intelligence, venture logic, AI efficiency, and Swiss-Japan transfer.",
-          "panelTitle": "HEDGE | Strategy and Value",
-          "panelText": "A page for current work: hydrogen, finance, venture, AI efficiency, and technology transfer.",
-          "panelButtonLabel": "Open HEDGE",
-          "panelHref": "/hedge.html",
-          "primaryHref": "/hedge.html",
-          "tags": ["Hydrogen", "LCOH", "Tech Transfer"]
+          "source": "H. Xu et al. · Journal of Power Sources · 2021",
+          "title": "How does water cross a gas diffusion layer?",
+          "question": "Water can flow through pores or evaporate and condense. How can images distinguish these routes?",
+          "action": "Read the papers",
+          "alt": "Capillary transport and phase change in a gas diffusion layer"
         },
         {
-          "eyebrow": "3H Lab",
-          "title": "HORIZON. Global influence and future ecosystems.",
-          "summary": "Climate diplomacy, think tank engagement, ESG strategy, and the path from hydrogen to hybrid systems.",
-          "panelTitle": "HORIZON | Global Influence",
-          "panelText": "A page for diplomacy, institutions, sustainability strategy, and future system thinking.",
-          "panelButtonLabel": "Open HORIZON",
-          "panelHref": "/horizon.html",
-          "primaryHref": "/horizon.html",
-          "tags": ["UN Bonn", "UNECE", "Hybrid Systems"]
+          "source": "H. Xu · École des Ponts · 2015",
+          "title": "Modelling cyanobacteria in the Yuqiao Reservoir",
+          "question": "When a local team uses catchment observations in a reservoir model, which inputs and parameters need joint validation?",
+          "action": "See technology transfer cases",
+          "alt": "Yuqiao catchment map and data flow between hydrodynamic and ecological models"
         }
       ]
     },
@@ -228,36 +219,52 @@
       "title": "3H Architecture"
     },
     "spotlight": {
-      "title": "Current strategic focus",
-      "eyebrow": "Six priorities",
-      "summary": "The current strategic layer is organized into six connected themes across resources, industrial systems, and emerging intelligence.",
-      "detailLabel": "Future significance",
+      "title": "Six questions about technology choices",
+      "eyebrow": "Research topics",
+      "summary": "From raw materials to automation, what must stay constant for a fair comparison?",
+      "detailLabel": "Open question",
       "items": [
-        { "key": "renewable", "title": "Renewable Energy", "detail": "Renewable energy remains the foundational layer of future energy systems, shaping not only decarbonization speed but also storage, hydrogen, and cross-regional coupling." },
-        { "key": "critical", "title": "Critical Minerals", "detail": "Critical minerals define the upstream constraints of the next industrial transition, making resource security, substitution, and supply-chain resilience strategic capabilities." },
-        { "key": "circular", "title": "Circular Economy", "detail": "The circular economy is becoming a new competitive logic driven by cost, efficiency, and regulation, with long-term consequences for materials, manufacturing, and urban systems." },
-        { "key": "embodied", "title": "Embodied Intelligence", "detail": "Embodied intelligence signals the move of AI from information processing into real-world execution, reshaping robotics, manufacturing systems, services, and industrial automation." },
-        { "key": "genai", "title": "GenAI", "detail": "The long-term significance of GenAI lies less in content generation than in becoming infrastructure for knowledge compression, decision support, and cross-domain coordination." },
-        { "key": "lowalt", "title": "Low-altitude Economy", "detail": "The low-altitude economy is stitching together transport, logistics, sensing, urban governance, and equipment manufacturing into a new ecosystem around near-ground airspace." }
+        {
+          "key": "renewable",
+          "title": "Renewable Energy",
+          "detail": "For a given level of supply reliability, how does variable wind and solar output affect the mix of battery and hydrogen storage?"
+        },
+        {
+          "key": "critical",
+          "title": "Critical Minerals",
+          "detail": "When a critical mineral is replaced, how much supply risk is avoided, and does the device last as long?"
+        },
+        {
+          "key": "circular",
+          "title": "Circular Economy",
+          "detail": "How much material recovered from a tonne of waste passes the original process specification?"
+        },
+        {
+          "key": "embodied",
+          "title": "Embodied Intelligence",
+          "detail": "When a robot handles samples of different shapes, how often does a person need to intervene per 100 operations?"
+        },
+        {
+          "key": "genai",
+          "title": "GenAI",
+          "detail": "When a generative model reviews a set of papers, does the time saved outweigh the effort of verifying citations and data?"
+        },
+        {
+          "key": "lowalt",
+          "title": "Low-altitude Economy",
+          "detail": "For a fixed flight range and takeoff mass, how does a larger battery reserve affect maximum payload?"
+        }
       ]
     },
     "pathway": {
       "title": "Research journey",
-      "summary": "Trace how the research questions evolved from materials science to energy systems.",
-      "nodes": [
-        { "code": "PEK", "city": "", "country": "中国", "greeting": "NǐHǎo<br>Beijing", "note": "The starting point, where discipline, stamina, and an early engineering instinct first took shape." },
-        { "code": "CDG", "city": "", "country": "法国", "greeting": "Bonjour<br>Paris", "note": "The first real entry into a European setting, where the horizon turned from local to cross-cultural." },
-        { "code": "HAM", "city": "", "country": "德国", "greeting": "MoinMoin<br>Hamburg", "note": "A northern industrial lens that sharpened the feel for systems, manufacturing, and scale." },
-        { "code": "MUC", "city": "", "country": "德国", "greeting": "Servus<br>Munich", "note": "Materials science and engineering training deepened into a more rigorous technical foundation." },
-        { "code": "ZRH", "city": "", "country": "瑞士", "greeting": "Grüezi<br>Zurich", "note": "A phase of scientific consolidation, where method, experimentation, and credibility came together." },
-        { "code": "MUC", "city": "", "country": "德国", "greeting": "Servus<br>Munich", "note": "A return to applied and industrial thinking, bringing research closer to value translation." },
-        { "code": "LHR", "city": "", "country": "英国", "greeting": "Hello<br>London", "note": "Think tanks, policy, and global dialogue entered the frame, widening the scale of the work." },
-        { "code": "FRA", "city": "", "country": "德国", "greeting": "Ei Gude<br>Frankfurt", "note": "Finance, industry, and international coordination begin to intersect, making the strategic layer more explicit.", "highlight": true },
-        { "code": "CDG", "city": "", "country": "法国", "greeting": "Bonjour<br>Paris", "note": "Paris reappears as a collaborative loop, linking institutions, platforms, and a renewed European interface.", "highlight": true },
-        { "code": "TRN", "city": "", "country": "意大利", "greeting": "Ciao<br>Turin", "note": "Engineering application and industrial translation come closer together, turning Turin into the latest stop on the route.", "highlight": true }
-      ]
+      "summary": "Trace how the research questions evolved from materials science to energy systems."
     },
     "collaboration": {
+      "study": "Study and research",
+      "events": "Conferences",
+      "studyCities": "Beijing · Munich · Rennes · Zurich",
+      "eventsCities": "Bonn · Oxford · Geneva",
       "title": "Research and exchange",
       "eyebrow": "Selected records",
       "subtitle": "From laboratory to conference",

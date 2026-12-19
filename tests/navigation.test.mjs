@@ -9,11 +9,12 @@ const read = file => readFileSync(new URL(file, root), "utf8");
 test("页头使用同一版脚本和样式，每个页面提供唯一正文入口", () => {
   const files = ["", "sdg/"].flatMap(dir => readdirSync(new URL(dir, root))
     .filter(name => name.endsWith(".html")).map(name => dir + name));
-  const assets = html => Array.from(html.matchAll(/(?:src|href)="(\/assets\/(?:js\/app\.js|css\/(?:components|pages)\.css)[^"]*)"/g), match => match[1]);
+  const assets = html => Array.from(html.matchAll(/(?:src|href)="(\/assets\/(?:js\/app\.js|css\/(?:tokens|components|pages)\.css)[^"]*)"/g), match => match[1]);
   const expected = assets(read("index.html"));
-  assert.equal(expected.length, 3);
+  assert.equal(expected.length, 4);
   for (const file of files) {
     const html = read(file);
+    assert.doesNotMatch(html, /fonts\.googleapis\.com/, file);
     assert.equal(html.match(/<main\b/g)?.length, 1, file);
     assert.equal(html.match(/data-site-header/g)?.length, 1, file);
     assert.deepEqual(assets(html), expected, file);
