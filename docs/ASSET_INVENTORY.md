@@ -12,10 +12,36 @@ About 合作联系使用 DrHeliosXu.github.io/en-about.html:116 已公开的 Lin
 
 来源 | 用途 | 核验状态
 ---|---|---
-data/public/publications.json（66 条）、heritage-library.json（3 条） | 论文索引、专利文献 | History 复用五条专题论文；公开号取自 DrHeliosXu.github.io/cn-research.html:723–743，不推断授权状态
+data/public/publications.json（13 条）、heritage-library.json（3 条） | 论文索引、专利文献 | History 复用五条专题论文；公开号取自 DrHeliosXu.github.io/cn-research.html:723–743，不推断授权状态
 九条荣誉记录 | History 分类 | DrHongXu.github.io/cn-1p.html#awards，2012–2023 年精选，含 PSI 研究亮点，非获奖总数
 pub-062 至 pub-066 | 燃料电池水传输 | DrHeliosXu.github.io/cn-research.html 的 2022、2021 期刊条目，按作者、年份和出版链接录入；温度研究亦见 DrHongXu.github.io/cn-1p.html:1035
-pub-001 至 pub-061 | 旧目录 | 均指向同一目录，不能当作原文；与个人站中文研究页按英文题名规范化匹配未命中，待逐项核实
+pub-001 至 pub-061 | 旧目录（暂停展示） | 历史快照 08f2c26:data/public/publications.json，仅供内部核对，不纳入检索
+
+## 第十六轮：论文来源
+DrHongXu.github.io/en-research.html:758–929 提供研究线索；DrHeliosXu.github.io/en-research.html:377–429 列出五篇专题。以 Crossref 核对正式英文标题、出版年、作者顺序和卷页，另对照 [PSI 清单](https://www.psi.ch/en/lec/fuel-cell-dystems-and-diagnostics-publications)。中文为辅助译题。此处记录题录，不代表阅读全文或完整个人成果统计。
+
+- pub-062：[10.1149/1945-7111/ac94a2](https://api.crossref.org/works/10.1149/1945-7111/ac94a2)
+- pub-063：[10.1149/1945-7111/ac4e5c](https://api.crossref.org/works/10.1149/1945-7111/ac4e5c)
+- pub-064：[10.1016/j.jpowsour.2021.229492](https://api.crossref.org/works/10.1016/j.jpowsour.2021.229492)
+- pub-065：[10.1149/1945-7111/ac1035](https://api.crossref.org/works/10.1149/1945-7111/ac1035)
+- pub-066：[10.1021/acsaem.1c02454](https://api.crossref.org/works/10.1021/acsaem.1c02454)
+- pub-067：[10.1038/s41598-021-03546-8](https://api.crossref.org/works/10.1038/s41598-021-03546-8)
+- pub-068：[10.1038/s41598-020-73036-w](https://api.crossref.org/works/10.1038/s41598-020-73036-w)
+- pub-069：[10.1149/1945-7111/ab9820](https://api.crossref.org/works/10.1149/1945-7111/ab9820)
+- pub-070：[10.1149/09208.0011ecst](https://api.crossref.org/works/10.1149/09208.0011ecst)
+- pub-071：[10.1016/j.jpowsour.2024.234179](https://api.crossref.org/works/10.1016/j.jpowsour.2024.234179)
+- pub-072：[10.1016/j.jpowsour.2019.226809](https://api.crossref.org/works/10.1016/j.jpowsour.2019.226809)
+- pub-073：[10.1149/08008.0395ecst](https://api.crossref.org/works/10.1149/08008.0395ecst)
+- pub-074：[10.1039/C6RA27235E](https://api.crossref.org/works/10.1039/C6RA27235E)
+
+### 待核范围
+旧条目共用同一个目录链接，部分署名不完整。英文标题忽略大小写、标记、空白与标点，对照两个站点的中英研究页和 DrHongXu 中英履历，仅 043 命中活动名。en-1p.html:1155、1176 记录的是 2023、2024 评审，不能证明 2025 发表。未命中不代表不存在。重新公开前先核对姓名、角色、日期与以下独立记录，保留原编号，不用汇总页替代原文。
+
+- 001–002 政策工作稿、003–018 论文：机构库或出版题录及版本。
+- 019–021 专利、022–023 申请：公开号、发明人、法律状态，归入专利文献。
+- 024–026 技术报告、027–037 行业研究：发布机构、报告编号及署名。
+- 038 数据集、039 教学：仓库版本、课程页及许可。
+- 040–052 会议论坛、053–061 海报：会议日程、摘要集或海报原件；区分参会、评审、报告与出版。
 data/public/logos.json（27 条） | 旧机构图标清单 | 首页仅使用 app.js 中与教育、成像、技术转移及会议记录对应的 11 项，不加载整份清单
 data/public/{resources,notes,talks,news}.json | 公开阅读工作台 | 复用四类公开条目，不再维护独立示例数据
 assets/img/sdg_logo | 专题编号 | 待核来源与使用规范

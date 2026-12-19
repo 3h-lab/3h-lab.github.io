@@ -691,23 +691,41 @@
     "count": "entries"
   },
   "publications": {
-    "water": "Water transport in fuel cells",
     "hero": {
       "eyebrow": "Publications",
-      "title": "Publications",
-      "summary": "A structured page for public papers, policy texts, research notes, and downloadable outputs, with a future Google Sheet data path reserved."
+      "title": "Selected papers",
+      "summary": "Journal and conference papers by Hong Xu and co-authors on fuel cells, X-ray imaging and energy materials. Each entry links to the publisher via its DOI."
     },
-    "searchLabel": "Search",
-    "searchPlaceholder": "Search by keywords",
-    "sortLabel": "Sort by",
-    "sortDateDesc": "Publication date",
-    "sortDateAsc": "Oldest first",
-    "sortTitleAsc": "Title A-Z",
-    "resultsLabel": "result(s)",
-    "filterTitle": "Filter by",
-    "policyTitle": "Themes",
-    "typeTitle": "Content type",
-    "readMore": "Read more"
+    "water": "Fuel cell water transport · selection",
+    "search": "Title, author, journal or DOI",
+    "kind": "Type",
+    "topic": "Topic",
+    "year": "Year",
+    "sort": "Sort by",
+    "all": "All",
+    "results": "Results",
+    "reset": "Reset filters",
+    "empty": "No papers match. Try fewer filters or another search term.",
+    "copy": "Copy citation",
+    "copied": "Copied",
+    "kinds": {
+      "journal": "Journal article",
+      "proceedings": "Conference paper"
+    },
+    "orders": {
+      "date-desc": "Newest first",
+      "date-asc": "Oldest first",
+      "title-asc": "Title A–Z"
+    },
+    "topics": {
+      "diffusion": "Gas diffusion layers",
+      "water": "Water transport",
+      "heat": "Heat transfer",
+      "imaging": "X-ray imaging",
+      "data": "Image analysis",
+      "diagnostics": "Electrochemical diagnostics",
+      "solar": "Solar cells"
+    }
   },
   "news": {
     "hero": {

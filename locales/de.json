@@ -668,23 +668,41 @@
     "count": "Einträge"
   },
   "publications": {
-    "water": "Wassertransport in Brennstoffzellen",
     "hero": {
-      "eyebrow": "Publications",
-      "title": "Publikationen",
-      "summary": "Eine strukturierte Seite fur offentliche Papers, Policy-Texte, Research Notes und Downloads."
+      "eyebrow": "Publikationen",
+      "title": "Ausgewählte Arbeiten",
+      "summary": "Zeitschriftenartikel und Konferenzbeiträge von Hong Xu und seinem Forschungsteam zu Brennstoffzellen, Röntgenbildgebung und Energiematerialien."
     },
-    "searchLabel": "Suche",
-    "searchPlaceholder": "Nach Stichworten suchen",
-    "sortLabel": "Sortieren nach",
-    "sortDateDesc": "Publikationsdatum",
-    "sortDateAsc": "Alteste zuerst",
-    "sortTitleAsc": "Titel A-Z",
-    "resultsLabel": "Ergebnis(se)",
-    "filterTitle": "Filtern nach",
-    "policyTitle": "Themen",
-    "typeTitle": "Inhaltstyp",
-    "readMore": "Mehr lesen"
+    "water": "Auswahl: Wassertransport in Brennstoffzellen",
+    "search": "Titel, Autor, Zeitschrift oder DOI",
+    "kind": "Typ",
+    "topic": "Thema",
+    "year": "Jahr",
+    "sort": "Sortierung",
+    "all": "Alle",
+    "results": "Ergebnisse",
+    "reset": "Zurücksetzen",
+    "empty": "Keine Treffer. Ändern Sie den Suchbegriff oder entfernen Sie einen Filter.",
+    "copy": "Quellenangabe kopieren",
+    "copied": "Kopiert",
+    "kinds": {
+      "journal": "Zeitschriftenartikel",
+      "proceedings": "Konferenzbeitrag"
+    },
+    "orders": {
+      "date-desc": "Neueste zuerst",
+      "date-asc": "Älteste zuerst",
+      "title-asc": "Titel A–Z"
+    },
+    "topics": {
+      "diffusion": "Gasdiffusionsschichten",
+      "water": "Wassertransport",
+      "heat": "Wärmetransport",
+      "imaging": "Röntgenbildgebung",
+      "data": "Bildanalyse",
+      "diagnostics": "Elektrochemische Diagnostik",
+      "solar": "Solarzellen"
+    }
   },
   "news": {
     "hero": {

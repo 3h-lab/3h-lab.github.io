@@ -668,23 +668,41 @@
     "count": "entrées"
   },
   "publications": {
-    "water": "Transport de l’eau dans les piles à combustible",
     "hero": {
       "eyebrow": "Publications",
-      "title": "Publications",
-      "summary": "Une page structuree pour les articles publics, les textes de politique, les notes de recherche et les telechargements."
+      "title": "Articles choisis",
+      "summary": "Articles de revues et de conférences signés par Hong Xu et ses coauteurs sur les piles à combustible, l’imagerie par rayons X et les matériaux pour l’énergie."
     },
-    "searchLabel": "Recherche",
-    "searchPlaceholder": "Rechercher par mots-cles",
-    "sortLabel": "Trier par",
-    "sortDateDesc": "Date de publication",
-    "sortDateAsc": "Les plus anciens d'abord",
-    "sortTitleAsc": "Titre A-Z",
-    "resultsLabel": "resultat(s)",
-    "filterTitle": "Filtrer par",
-    "policyTitle": "Themes",
-    "typeTitle": "Type de contenu",
-    "readMore": "Lire"
+    "water": "Sélection : transport de l’eau dans les piles",
+    "search": "Titre, auteur, revue ou DOI",
+    "kind": "Type",
+    "topic": "Thème",
+    "year": "Année",
+    "sort": "Trier par",
+    "all": "Tous",
+    "results": "Résultats",
+    "reset": "Réinitialiser",
+    "empty": "Aucun article ne correspond à ces critères. Modifiez la recherche ou les filtres.",
+    "copy": "Copier la référence",
+    "copied": "Copiée",
+    "kinds": {
+      "journal": "Article de revue",
+      "proceedings": "Communication publiée"
+    },
+    "orders": {
+      "date-desc": "Plus récents",
+      "date-asc": "Plus anciens",
+      "title-asc": "Titre A–Z"
+    },
+    "topics": {
+      "diffusion": "Couches de diffusion des gaz",
+      "water": "Transport de l’eau",
+      "heat": "Transfert thermique",
+      "imaging": "Imagerie par rayons X",
+      "data": "Analyse d’images",
+      "diagnostics": "Diagnostic électrochimique",
+      "solar": "Cellules solaires"
+    }
   },
   "news": {
     "hero": {

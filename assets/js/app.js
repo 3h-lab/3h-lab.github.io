@@ -1,7 +1,7 @@
 import { bindNavigation } from "./core/navigation.js";
 import { applyLocaleToDom, getSupportedLanguages, loadLocale, resolveInitialLanguage, setLanguage, translate } from "/assets/js/i18n.js";
 import { readPreview } from "/assets/js/auth.js?v=preview-13";
-import { loadAllData, loadDataKeys } from "/assets/js/core/data.js";
+import { loadAllData, loadDataKeys } from "/assets/js/core/data.js?v=catalog-16";
 import { renderSiteFrame } from "/assets/js/core/framework.js";
 import { renderHistoryRecords } from "/assets/js/pages/history-records.js";
 import { renderResearchPath, researchPath } from "/assets/js/pages/research-path.js";
@@ -71,13 +71,6 @@ function buildRegionFlag(source) {
 
 function textFor(item, lang, key) {
   return item?.[key]?.[lang] ?? item?.[key]?.en ?? "";
-}
-
-function splitKeywords(value) {
-  return String(value || "")
-    .split(/[;；]/)
-    .map((part) => part.trim())
-    .filter(Boolean);
 }
 
 function listFor(item, lang, key) {
@@ -1390,229 +1383,6 @@ function renderTracksPage(data, locale, currentLang) {
   `).join("");
 }
 
-function formatPublicationDate(value) {
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return value;
-  const day = String(date.getDate()).padStart(2, "0");
-  const month = date.toLocaleString("en-GB", { month: "short" }).toUpperCase();
-  const year = date.getFullYear();
-  return `${day} ${month} ${year}`;
-}
-
-function renderPublicationsPage(data, locale, currentLang) {
-  const target = document.querySelector('[data-render="publications-page"]');
-  if (!target) return;
-
-  const labels = translate(locale, "publications", {});
-  const items = Array.isArray(data.publications) ? [...data.publications] : [];
-  const keywordFrequency = items
-    .flatMap((item) => splitKeywords(textFor(item, currentLang, "policy")))
-    .reduce((acc, keyword) => {
-      acc[keyword] = (acc[keyword] || 0) + 1;
-      return acc;
-    }, {});
-  const policyOptions = Object.entries(keywordFrequency)
-    .sort((a, b) => {
-      if (b[1] !== a[1]) return b[1] - a[1];
-      return a[0].localeCompare(b[0], currentLang === "zh" ? "zh-CN" : "en");
-    })
-    .slice(0, 20)
-    .map(([keyword]) => keyword);
-  const typeCounts = items.reduce((acc, item) => {
-    const type = textFor(item, currentLang, "type");
-    if (!type) return acc;
-    acc[type] = (acc[type] || 0) + 1;
-    return acc;
-  }, {});
-  const typeOptions = Object.entries(typeCounts)
-    .sort((a, b) => {
-      if (b[1] !== a[1]) return b[1] - a[1];
-      return a[0].localeCompare(b[0], currentLang === "zh" ? "zh-CN" : "en");
-    })
-    .map(([type]) => type);
-
-  target.innerHTML = `
-    <div class="publications-shell">
-      <section class="publications-main">
-        <div class="publications-toolbar">
-          <label class="publications-search publications-search--catalog">
-            <span class="sr-only">${labels.searchLabel ?? "Search"}</span>
-            <span class="publications-search__icon" aria-hidden="true">⌕</span>
-            <input type="search" placeholder="${labels.searchPlaceholder ?? "Search by keywords"}" data-publication-search aria-label="${labels.searchLabel ?? "Search"}" />
-          </label>
-          <div class="publications-toolbar__meta">
-            <p class="publications-result-count" aria-live="polite" data-publication-count></p>
-            <label class="publications-sort">
-              <span>${labels.sortLabel ?? "Sort by"}</span>
-              <select data-publication-sort>
-                <option value="date-desc">${labels.sortDateDesc ?? "Publication date"}</option>
-                <option value="date-asc">${labels.sortDateAsc ?? "Oldest first"}</option>
-                <option value="title-asc">${labels.sortTitleAsc ?? "Title A-Z"}</option>
-              </select>
-            </label>
-          </div>
-        </div>
-        <div class="publications-list" data-publication-list></div>
-      </section>
-      <aside class="publications-filter">
-        <div class="publications-filter__group">
-          <div class="publications-filter__head">
-            <h3>${labels.typeTitle ?? "Content type"}</h3>
-          </div>
-          <div class="publications-type-list">
-            ${typeOptions
-              .map(
-                (type) => `
-                  <label class="publications-type-row">
-                    <input type="checkbox" value="${type}" data-publication-type />
-                    <span class="publications-type-row__label">${type}</span>
-                    <span class="publications-type-row__count">${typeCounts[type] ?? 0}</span>
-                  </label>
-                `
-              )
-              .join("")}
-          </div>
-        </div>
-        <div class="publications-filter__group">
-          <div class="publications-filter__head">
-            <h3>${labels.policyTitle ?? "Themes"}</h3>
-          </div>
-          <div class="publications-filter__options">
-            ${policyOptions
-              .map(
-                (policy) => `
-                  <label class="publications-check">
-                    <input type="checkbox" value="${policy}" data-publication-policy />
-                    <span class="publications-check__tag">${policy}</span>
-                  </label>
-                `
-              )
-              .join("")}
-          </div>
-        </div>
-      </aside>
-    </div>
-  `;
-
-  const list = target.querySelector("[data-publication-list]");
-  const count = target.querySelector("[data-publication-count]");
-  const search = target.querySelector("[data-publication-search]");
-  const sort = target.querySelector("[data-publication-sort]");
-  const policyChecks = Array.from(target.querySelectorAll("[data-publication-policy]"));
-  const typeChecks = Array.from(target.querySelectorAll("[data-publication-type]"));
-  const params = new URLSearchParams(location.search);
-  if (search) search.value = params.get("q") || "";
-  const collection = params.get("collection");
-  const collectionLabel = translate(locale, "publications.water", "Water transport in fuel cells");
-  if (collection === "fuel-cell-water" && search) search.value = collectionLabel;
-
-  const makeExclusive = (inputs) => {
-    inputs.forEach((input) => {
-      input.addEventListener("change", () => {
-        if (!input.checked) {
-          renderList();
-          return;
-        }
-        inputs.forEach((peer) => {
-          if (peer !== input) peer.checked = false;
-        });
-        renderList();
-      });
-    });
-  };
-
-  const renderList = () => {
-    const keyword = String(search?.value || "").trim().toLowerCase();
-    const selectedPolicies = policyChecks.filter((input) => input.checked).map((input) => input.value);
-    const selectedTypes = typeChecks.filter((input) => input.checked).map((input) => input.value);
-    const sortValue = String(sort?.value || "date-desc");
-
-    let filtered = items.filter((item) => {
-      const title = textFor(item, currentLang, "title");
-      const summary = textFor(item, currentLang, "summary");
-      const policy = textFor(item, currentLang, "policy");
-      const type = textFor(item, currentLang, "type");
-      const category = textFor(item, currentLang, "category");
-      const venue = textFor(item, currentLang, "venue");
-      const authors = textFor(item, currentLang, "authors");
-      const keywords = splitKeywords(policy);
-      const haystack = [title, item.title.en, item.title.zh, item.collection, summary, policy, type, category, venue, authors, ...keywords].join(" ").toLowerCase();
-
-      const matches = keyword === collectionLabel.toLowerCase()
-        ? item.collection === "fuel-cell-water"
-        : haystack.includes(keyword);
-      if (!matches) return false;
-      if (selectedPolicies.length && !selectedPolicies.some((selected) => keywords.includes(selected))) return false;
-      if (selectedTypes.length && !selectedTypes.includes(type)) return false;
-      return true;
-    });
-
-    filtered.sort((a, b) => {
-      if (sortValue === "date-asc") return new Date(a.date) - new Date(b.date);
-      if (sortValue === "title-asc") return textFor(a, currentLang, "title").localeCompare(textFor(b, currentLang, "title"));
-      return new Date(b.date) - new Date(a.date);
-    });
-
-    if (count) {
-      count.textContent = `${filtered.length} ${labels.resultsLabel ?? "result(s)"}`;
-    }
-
-    if (!list) return;
-    list.innerHTML = filtered
-      .map(
-        (item) => {
-          const displayDate = textFor(item, currentLang, "displayDate") || formatPublicationDate(item.date);
-          const venue = textFor(item, currentLang, "venue");
-          const authors = textFor(item, currentLang, "authors");
-          const keywords = splitKeywords(textFor(item, currentLang, "policy"));
-          const summary = textFor(item, currentLang, "summary");
-          const actionHref = publicationHref(item);
-          const actionLabel = textFor(item, currentLang, "linkLabel") || labels.openLink || "链接";
-          const actionAttrs = actionHref !== "#" ? ' target="_blank" rel="noreferrer"' : "";
-          const isCompact = !venue && !summary;
-          return `
-          <article class="publication-row${isCompact ? " publication-row--compact" : ""}">
-            <div class="publication-row__main">
-              <div class="publication-row__meta">
-                <span>${displayDate}</span>
-                <span class="publication-row__type">${textFor(item, currentLang, "type")}</span>
-              </div>
-              <h3>${textFor(item, currentLang, "title")}</h3>
-              ${authors ? `<p class="publication-row__authors">${authors}</p>` : ""}
-              ${venue ? `<p class="publication-row__summary publication-row__summary--venue">${venue}</p>` : ""}
-              ${
-                keywords.length
-                  ? `<div class="publication-row__policy">${keywords
-                      .map((keyword) => `<span class="chip publication-row__tag">${keyword}</span>`)
-                      .join("")}</div>`
-                  : ""
-              }
-              ${summary ? `<p class="publication-row__summary">${summary}</p>` : ""}
-            </div>
-            <div class="publication-row__actions">
-              <a class="publication-row__pdf" href="${actionHref}"${actionAttrs}>${actionLabel}</a>
-            </div>
-          </article>
-        `;
-        }
-      )
-      .join("");
-  };
-
-  search?.addEventListener("input", () => {
-    const url = new URL(location.href);
-    url.searchParams.delete("collection");
-    if (search.value) url.searchParams.set("q", search.value);
-    else url.searchParams.delete("q");
-    history.replaceState(history.state, "", url);
-    renderList();
-  });
-  sort?.addEventListener("change", renderList);
-  makeExclusive(policyChecks);
-  makeExclusive(typeChecks);
-  renderList();
-}
-
 function renderNewsPage(data, locale, currentLang) {
   const target = document.querySelector('[data-render="news-page"]');
   if (!target) return;
@@ -1703,15 +1473,11 @@ function renderNewsPage(data, locale, currentLang) {
   renderList();
 }
 
-function publicationHref(item) {
-  return [item.slug, item.link, item.pdf].find(url => url && url !== "#") || "/publications.html";
-}
-
 function buildSearchIndex(data, locale, currentLang, team) {
   const items = [];
-  const pushEntry = (type, title, summary, href) => {
+  const pushEntry = (type, title, summary, href, keywords = "") => {
     if (!title) return;
-    items.push({ type, title, summary: summary || "", href: href || "#" });
+    items.push({ type, title, summary: summary || "", href: href || "#", keywords });
   };
 
   pushEntry("about", translate(locale, "about.hero.title"), translate(locale, "about.hero.summary"), "/about.html");
@@ -1778,9 +1544,9 @@ function buildSearchIndex(data, locale, currentLang, team) {
   });
   (data.publications || []).forEach((item) => {
     const title = textFor(item, currentLang, "title");
-    const href = item.collection ? publicationHref(item) : `/publications.html?q=${encodeURIComponent(title)}`;
-    const citation = ["authors", "venue", "displayDate"].map(key => textFor(item, currentLang, key)).filter(Boolean);
-    pushEntry("publication", title, citation.join(" · "), href);
+    const citation = [item.date, item.authors.en, item.venue.en, item.doi];
+    const keywords = [item.title.en, item.title.zh, item.link, ...item.topics.map(key => locale.publications.topics[key])];
+    pushEntry("publication", title, citation.join(" · "), `/publications.html#${item.id}`, keywords.join(" "));
   });
   return items;
 }
@@ -1851,7 +1617,7 @@ function renderSearchPage(data, locale, currentLang, team) {
       tab.setAttribute("aria-pressed", String(selected));
     });
     let filtered = index.filter((item) => {
-      const haystack = `${item.title} ${item.summary} ${typeLabels[item.type] || item.type}`.toLowerCase();
+      const haystack = `${item.title} ${item.summary} ${item.keywords || ""} ${typeLabels[item.type] || item.type}`.toLowerCase();
       if (activeType !== "all" && item.type !== activeType) return false;
       if (keyword && !haystack.includes(keyword)) return false;
       return true;
@@ -1965,10 +1731,11 @@ async function main() {
   const teamData = showTeam || pageKey === "search"
     ? import("./pages/team-models.js").then(module => module.loadTeamModels(currentLang))
     : null;
-  const [locale, data, team, teamPage, preview, home] = await Promise.all([
+  const [locale, data, team, teamPage, preview, home, publications] = await Promise.all([
     loadLocale(currentLang), dataPromise, teamData, showTeam ? import("./pages/team.js") : null,
     ["access", "dashboard", "all"].includes(pageKey) ? import("./pages/dashboard.js?v=preview-13") : null,
-    ["home", "all"].includes(pageKey) ? import("./pages/home.js?v=research-15") : null
+    ["home", "all"].includes(pageKey) ? import("./pages/home.js?v=research-15") : null,
+    ["publications", "all"].includes(pageKey) ? import("./pages/publications.js") : null
   ]);
 
   runRenderStep("site-frame", () =>
@@ -2004,7 +1771,7 @@ async function main() {
     notes: () => renderEditorialList('[data-render="notes-page"]', data.notes, currentLang, data.notes.length),
     library: () => renderEditorialList('[data-render="library-page"]', data.resources, currentLang),
     news: () => renderNewsPage(data, locale, currentLang),
-    publications: () => renderPublicationsPage(data, locale, currentLang),
+    publications: () => publications.renderPublicationsPage(data.publications, locale.publications, currentLang, searchIconMarkup()),
     search: () => renderSearchPage(data, locale, currentLang, team),
     talks: () => renderEditorialList('[data-render="talks-page"]', data.talks, currentLang),
     access: () => preview.renderAccess(locale),

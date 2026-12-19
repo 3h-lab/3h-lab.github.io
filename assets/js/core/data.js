@@ -7,7 +7,7 @@ export const DATA_SOURCES = {
       notes: "/data/public/notes.json",
       talks: "/data/public/talks.json",
       news: "/data/public/news.json",
-      publications: "/data/public/publications.json",
+      publications: "/data/public/publications.json?v=catalog-16",
       resources: "/data/public/resources.json",
       heritageLibrary: "/data/public/heritage-library.json",
       logos: "/data/public/logos.json"
