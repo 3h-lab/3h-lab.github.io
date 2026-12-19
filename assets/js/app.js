@@ -2364,7 +2364,38 @@ function renderHeritage(locale, data, currentLang) {
       .join("");
   }
 
+  renderTransferCases(locale.history.cases);
   renderHistoryRecords(data, locale.history, currentLang);
+}
+
+const transferCases = [
+  { key: "water", years: "2015–2016", image: "yuqiao-model.jpg", width: 1053, height: 632 },
+  { key: "imaging", years: "2017–2019", image: "pefc-water.jpg", width: 544, height: 327 }
+];
+
+function renderTransferCases(copy) {
+  const root = document.querySelector('[data-render="transfer-cases"]');
+  if (!root) return;
+  root.innerHTML = transferCases.map(({ key, years, image, width, height }) => {
+    const item = copy[key];
+    return `
+      <article class="transfer-case" id="transfer-${key}">
+        <div>
+          <strong>${years}</strong>
+          <h3>${item.title}</h3>
+          <p>${item.text}</p>
+          <div class="transfer-case__sources">
+            <a class="research-link" href="https://dr.h-xu.com/en-about.html">${copy.source} · EN</a>
+            ${key === "imaging" ? `<a class="research-link" href="https://www.sciencedirect.com/science/article/pii/S0378775321000422">${copy.paper}</a>` : ""}
+          </div>
+        </div>
+        <figure>
+          <a href="/assets/img/${image}"><img src="/assets/img/${image}" alt="${item.caption}" width="${width}" height="${height}" loading="lazy"></a>
+          <figcaption>${item.caption}</figcaption>
+        </figure>
+        <ol>${item.steps.map(step => `<li>${step}</li>`).join("")}</ol>
+      </article>`;
+  }).join("");
 }
 
 function renderHedge(locale) {
@@ -3914,7 +3945,11 @@ function buildSearchIndex(data, locale, currentLang) {
 
   pushEntry("about", translate(locale, "about.hero.title"), translate(locale, "about.hero.summary"), "/about.html");
   pushEntry("about", locale.about.sections[3].title, locale.about.sections[3].text, "/about.html#contact");
-  pushEntry("history", locale.history.nav.transfer, locale.history.hero.summary, "/history.html#history-transfer");
+  pushEntry("history", locale.history.nav.transfer, locale.history.cases.intro, "/history.html#history-transfer");
+  for (const { key, years } of transferCases) {
+    const item = locale.history.cases[key];
+    pushEntry("history", item.title, `${years} · ${item.text}`, `/history.html#transfer-${key}`);
+  }
   pushEntry("team", translate(locale, "team.hero.title", TEAM_FALLBACK.hero.title), translate(locale, "team.hero.summary", TEAM_FALLBACK.hero.summary), "/team.html");
   pushEntry("history", translate(locale, "history.hero.title"), translate(locale, "history.hero.summary"), "/history.html");
   pushEntry("hedge", translate(locale, "hedge.hero.title"), translate(locale, "hedge.hero.summary"), "/hedge.html");

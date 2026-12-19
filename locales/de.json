@@ -324,6 +324,34 @@
     }
   },
   "history": {
+    "cases": {
+      "title": "Technologietransfer",
+      "intro": "Was braucht ein anderes Team, um ein Modell einzusetzen oder einen Versuch zu wiederholen?",
+      "source": "Zum Projekt",
+      "paper": "Fachartikel",
+      "water": {
+        "title": "China und Frankreich: Cyanobakterien im Yuqiao-Stausee modellieren",
+        "text": "Hong Xu untersuchte an der École des Ponts ParisTech (ENPC) die Dynamik von Cyanobakterien und leitete eine Schulung für die Wasserkommission des Haihe in Tianjin. Am Beispiel von Yuqiao lässt sich zeigen, welche Eingaben zeitlich variieren, welche Parameter vor Ort zu kalibrieren sind und wie sich Ergebnisse nach Tiefe auswerten lassen.",
+        "caption": "Hong Xu, Praktikumsbericht der ENPC (2015). Eingaben, Module und Ausgaben des Yuqiao-Modells.",
+        "steps": [
+          "Abfluss-, Zufluss- und Wetterdaten aufbereiten",
+          "See- und Ökosystemmodell konfigurieren",
+          "Zeitreihen nach Tiefe auswerten",
+          "Der Kommission den Ablauf zeigen"
+        ]
+      },
+      "imaging": {
+        "title": "Schweiz und Japan: Röntgenbilder von Brennstoffzellen im Betrieb",
+        "text": "Am Paul Scherrer Institut (PSI) plante und leitete Hong Xu Versuche zur Bildgebung an Brennstoffzellen. Er schulte das technische Team von Toyota in Japan und unterstützte den Aufbau an der Strahllinie. Für eine Wiederholung muss jedes Bild den Betriebsbedingungen der Zelle zum Aufnahmezeitpunkt zugeordnet sein.",
+        "caption": "H. Xu et al., Journal of Power Sources (2021). Zwei Mechanismen des Wassertransports in der Gasdiffusionsschicht.",
+        "steps": [
+          "Betriebsbedingungen festlegen",
+          "Röntgenbilder aufnehmen",
+          "Wassertransportwege vergleichen",
+          "Team schulen und Aufbau begleiten"
+        ]
+      }
+    },
     "nav": {
       "founder": "Gründer und Werdegang",
       "tech": "Schlüsseltechnologie",

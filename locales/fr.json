@@ -324,6 +324,34 @@
     }
   },
   "history": {
+    "cases": {
+      "title": "Transfert de technologie",
+      "intro": "De quoi une autre équipe a-t-elle besoin pour utiliser un modèle ou reproduire une expérience ?",
+      "source": "Contexte du projet",
+      "paper": "Article associé",
+      "water": {
+        "title": "Chine et France : modéliser les cyanobactéries du réservoir de Yuqiao",
+        "text": "À l’École des Ponts ParisTech (ENPC), Hong Xu a étudié la dynamique des cyanobactéries. Il a animé une formation pour la commission du bassin du Haihe à Tianjin. Le cas de Yuqiao permet de distinguer les données qui évoluent dans le temps des paramètres à calibrer sur place, puis de lire les résultats à différentes profondeurs.",
+        "caption": "Hong Xu, rapport de stage à l’ENPC (2015). Entrées, modules et sorties du modèle de Yuqiao.",
+        "steps": [
+          "Préparer les débits et les données météo",
+          "Configurer les modèles du réservoir et de son écosystème",
+          "Lire les séries par profondeur",
+          "Présenter la méthode à la commission"
+        ]
+      },
+      "imaging": {
+        "title": "Suisse et Japon : imagerie aux rayons X de piles en fonctionnement",
+        "text": "À l’Institut Paul Scherrer (PSI), Hong Xu a conçu et mené des expériences sur les piles à combustible. Il a formé des ingénieurs de Toyota au Japon et a aidé à installer le dispositif sur une ligne de lumière. Pour reproduire un essai, il faut relier chaque image aux conditions de fonctionnement de la pile au même instant.",
+        "caption": "H. Xu et al., Journal of Power Sources (2021). Deux mécanismes de transport de l’eau dans la couche de diffusion des gaz.",
+        "steps": [
+          "Définir les conditions de fonctionnement",
+          "Acquérir les images aux rayons X",
+          "Comparer les trajets de l’eau",
+          "Former les ingénieurs et aider au montage"
+        ]
+      }
+    },
     "nav": {
       "founder": "Fondateur et parcours",
       "tech": "Technologie clé",

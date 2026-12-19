@@ -291,6 +291,34 @@
     }
   },
   "history": {
+    "cases": {
+      "title": "Technology transfer",
+      "intro": "What does a second team need to run a model or repeat an experiment?",
+      "source": "Project background",
+      "paper": "Related paper",
+      "water": {
+        "title": "China and France: modelling cyanobacteria in Yuqiao Reservoir",
+        "text": "Hong Xu studied cyanobacterial dynamics at École des Ponts ParisTech (ENPC) and led technical training for the Haihe River Water Conservancy Commission in Tianjin. The Yuqiao model illustrates what a new team needs to know: which inputs vary over time, which parameters require local calibration and how to read results at different depths.",
+        "caption": "Hong Xu, ENPC training report (2015). Inputs, modules and outputs of the Yuqiao model.",
+        "steps": [
+          "Prepare flow and weather data",
+          "Configure the reservoir and ecosystem models",
+          "Read time series by depth",
+          "Demonstrate the workflow to the commission"
+        ]
+      },
+      "imaging": {
+        "title": "Switzerland and Japan: X-ray imaging of operating fuel cells",
+        "text": "At the Paul Scherrer Institute (PSI), Hong Xu designed and ran fuel cell imaging experiments. He trained Toyota engineers in Japan on the method and helped set up beamline equipment. To repeat a test, the team needs to match each image to the operating conditions of the cell at that moment.",
+        "caption": "H. Xu et al., Journal of Power Sources (2021). Two mechanisms of water transport in the gas diffusion layer.",
+        "steps": [
+          "Define operating conditions",
+          "Acquire X-ray images",
+          "Compare water transport paths",
+          "Train engineers and support setup"
+        ]
+      }
+    },
     "nav": {
       "founder": "Bio / Founder",
       "tech": "Key Tech",
