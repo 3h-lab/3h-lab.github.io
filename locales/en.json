@@ -106,7 +106,14 @@
     "news": "News",
     "publications": "Publications",
     "search": "Search",
-    "access": "Access"
+    "access": "Dashboard preview",
+    "home": "Home",
+    "menu": "Menu",
+    "tracks": "Research tracks",
+    "notes": "Research notes",
+    "experiments": "Experiments",
+    "missing": "Page not found",
+    "explanation": "This address may have changed. Search for a research topic or return home."
   },
   "team": {
     "hero": {
@@ -122,7 +129,7 @@
     "actions": {
       "exploreTracks": "Explore tracks",
       "viewExperiments": "View experiments",
-      "requestAccess": "Request access",
+      "requestAccess": "Dashboard preview",
       "learnMore": "Learn more",
       "openLibrary": "Open library"
     }
@@ -634,47 +641,40 @@
   },
   "about": {
     "hero": {
-      "eyebrow": "About the Lab",
-      "title": "A research practice between science, industry, and policy",
-      "summary": "This page turns biography into method: interdisciplinary depth, institutional range, and a digital sustainability lens."
+      "eyebrow": "About 3H Lab",
+      "title": "Energy materials, engineering and policy",
+      "summary": "Founded by Hong Xu, 3H Lab explores how experiments inform engineering and policy. We start with specific problems, such as water transport in fuel cells, and ask which resource and policy constraints change the choice of technology."
     },
-    "intro": {
-      "title": "Biography in motion",
-      "body": "Hong Xu moves across clean energy research, industrial translation, and international policy dialogue. 3H Lab is not a CV archive, but a structured interface for knowledge and collaboration."
-    },
-    "chapters": {
-      "title": "Four chapters",
-      "items": [
-        { "title": "Scientific formation", "text": "ETH Zurich, LMU, TUM, PSI, European XFEL, and IPP shaped the lab's deep-tech foundation." },
-        { "title": "Industrial translation", "text": "Work with Toyota, Freudenberg, and Infineon links research to real industrial systems." },
-        { "title": "Global policy layer", "text": "The work extends from engineering into UNECE, UNFCCC, and wider transition dialogue." },
-        { "title": "Digital sustainability", "text": "The next layer connects knowledge graphs, AI workflows, and resilient infrastructure." }
-      ]
-    },
-    "metrics": {
-      "title": "Selected markers",
-      "items": [
-        { "value": "15", "label": "Papers", "text": "Publications and research highlights." },
-        { "value": "5", "label": "Patents", "text": "Technical and industrial translation assets." },
-        { "value": "48h", "label": "Campaigns", "text": "High-intensity research as an operating method." },
-        { "value": "Global", "label": "Forums", "text": "Invited talks, moderation, and policy participation." }
-      ]
-    },
-    "timeline": {
-      "title": "Milestones",
-      "items": [
-        { "year": "MSc", "title": "LMU / TUM", "text": "Joint formation in materials science." },
-        { "year": "PhD", "title": "ETH Zurich", "text": "Doctoral work in renewable energy." },
-        { "year": "Research", "title": "PSI / XFEL / IPP", "text": "Imaging, materials, and large-scale research infrastructure." },
-        { "year": "Industry", "title": "Toyota / Freudenberg / Infineon", "text": "Industrial collaboration and technology translation." },
-        { "year": "Policy", "title": "UNECE / UNFCCC / Think Tanks", "text": "A widening move from systems to global dialogue." }
-      ]
-    },
-    "cta": {
-      "eyebrow": "Open layers",
-      "title": "Open the structure first, then the resource layers",
-      "summary": "This version establishes the method and interface first. Public and controlled resources can grow on top of it over time."
-    }
+    "sections": [
+      {
+        "label": "Evidence",
+        "title": "What can an experiment establish?",
+        "text": "X-ray imaging tracks liquid water inside fuel cells. Before applying an observation to another material, compare sample structure, temperature and measurement methods.",
+        "link": "Read the imaging studies",
+        "href": "/publications.html?collection=fuel-cell-water"
+      },
+      {
+        "label": "Application",
+        "title": "Will a process work at industrial scale?",
+        "text": "A promising laboratory result leaves open questions about power supply, transport, reliability and cost. We state assumptions and identify conditions that would change the conclusion.",
+        "link": "Compare hydrogen supply routes",
+        "href": "/hedge.html#hedge-hydrogen"
+      },
+      {
+        "label": "Collaboration",
+        "title": "Who is responsible for a conclusion?",
+        "text": "AI can help retrieve sources and surface disagreements. Researchers verify the evidence and make the final call. Our four team models compare workflows using simulated metrics.",
+        "link": "Explore collaboration models",
+        "href": "/team.html"
+      },
+      {
+        "label": "Contact",
+        "title": "Research enquiries and speaking invitations",
+        "text": "Contact Hong Xu about energy materials, imaging or technology transfer. Include the question, available materials and timing.",
+        "link": "Contact Hong Xu on LinkedIn",
+        "href": "https://www.linkedin.com/in/xuhong/"
+      }
+    ]
   },
   "tracks": {
     "hero": {
@@ -786,9 +786,9 @@
   },
   "search": {
     "hero": {
-      "eyebrow": "Search",
-      "title": "Site Search",
-      "summary": "Search across projects, notes, publications, news, talks, and the core thematic pages."
+      "eyebrow": "3H Lab",
+      "title": "Search 3H Lab",
+      "summary": "Find a research question, author, publication title or SDG number."
     },
     "searchLabel": "Site search",
     "searchPlaceholder": "Type keywords such as Hydrogen, PSI, policy, or AI",
@@ -808,13 +808,18 @@
       "talk": "Talk",
       "news": "News",
       "publication": "Publication"
-    }
+    },
+    "clear": "Clear filters"
   },
   "footer": {
     "cta": {
-      "eyebrow": "3H Lab",
-      "title": "Past foundation. Present strategy. Future horizon.",
-      "summary": "A single conceptual framework for scientific proof, strategic value, and global influence."
+      "title": "Find research materials",
+      "summary": "Explore experimental methods, publications and technology transfer cases by research topic.",
+      "axes": [
+        "Evidence",
+        "Practice",
+        "Scenarios"
+      ]
     },
     "meta": {
       "description": "3H Lab connects scientific foundation, strategic value management, and global future systems thinking.",

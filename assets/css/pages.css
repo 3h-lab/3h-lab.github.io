@@ -390,9 +390,11 @@
 
 .hero-slide__panel-title {
   margin-top: 0.2rem;
-  font-size: clamp(2rem, 3vw, 3.15rem);
-  line-height: 0.96;
-  max-width: 8ch;
+  font-size: 2.25rem;
+  line-height: 1.15;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
 }
 
 .hero-slide__meta {
@@ -779,6 +781,9 @@
 
 .focus-element {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
+  hyphens: auto;
   gap: 0.85rem;
   border: 0;
   background: transparent;
@@ -5217,9 +5222,18 @@ body:is([data-page="hedge"], [data-page="horizon"]) .page-subnav a {
   gap: var(--space-3);
 }
 
-.search-shell__input {
-  max-width: 58rem;
+.search-head .search-shell__input {
+  min-width: 0;
+  min-height: 3.25rem;
+  border: 1px solid var(--color-line);
+  background: white;
+  border-radius: 6px;
 }
+.search-shell__input input { min-width: 0; font-size: 1rem; box-shadow: none; }
+.search-shell__input svg { width: 20px; height: 20px; }
+.search-status { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.search-status button { color: var(--color-accent); text-decoration: underline; background: none; border: 0; cursor: pointer; }
+.search-status button[hidden] { display: none; }
 
 .search-list {
   display: grid;
@@ -5229,9 +5243,9 @@ body:is([data-page="hedge"], [data-page="horizon"]) .page-subnav a {
 .search-row {
   display: grid;
   gap: 0.7rem;
-  padding: 1.15rem 1.2rem 1.05rem;
-  background: #fff;
-  border: 1px solid rgba(37, 54, 216, 0.18);
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--color-line);
+  overflow-wrap: anywhere;
 }
 
 .search-row__meta {
@@ -5751,12 +5765,20 @@ body[data-page="publications"] .page-hero__lede {
 }
 
 .not-found {
-  min-height: 100svh;
+  grid-template-columns: minmax(0, 36rem);
+  min-height: 75svh;
+  padding-block: calc(var(--header-height) + var(--space-5)) var(--space-6);
+  overflow-wrap: anywhere;
   display: grid;
   place-content: center;
   gap: var(--space-3);
   text-align: center;
 }
+.not-found h1 { font-size: 2rem; line-height: 1.25; text-wrap: balance; }
+.not-found .eyebrow { justify-self: center; }
+.not-found p { min-width: 0; overflow-wrap: anywhere; }
+.recovery-search { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-2); }
+.recovery-search input { width: 100%; height: 100%; border: 1px solid var(--color-line); padding: 0.6rem; font-size: 1rem; }
 
 .page-hero--about {
   position: relative;
@@ -6327,7 +6349,7 @@ body[data-page="publications"] .page-hero__lede {
 
   .hero-slide__panel-title {
     max-width: none;
-    font-size: clamp(1.8rem, 9vw, 2.6rem);
+    font-size: 1.75rem;
   }
 
   .pathway-metro__track {

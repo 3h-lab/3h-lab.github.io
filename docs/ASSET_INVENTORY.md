@@ -1,4 +1,5 @@
 # 素材台账
+About 合作联系使用 DrHeliosXu.github.io/en-about.html:116 已公开的 LinkedIn 主页地址。未导入私人联系方式。
 第六轮来源：活动取自同级 DrHeliosXu.github.io/data/news.json，保留原始事件 ID 和日期，主题为编辑译述。演讲取自 cn-research.html:846、895、937，2023 年波恩与 2019 年亚特兰大另见 DrHongXu.github.io/cn-1p.html:1335、1374。仅有年份时不补月份。相关研究链接不是演讲录像。笔记沿用旧记录的日期和编号，正文为本轮编辑稿，非个人原话。
 
 来源 | 用途 | 核验状态

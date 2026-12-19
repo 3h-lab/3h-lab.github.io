@@ -99,14 +99,21 @@
     "history": "HISTORY",
     "hedge": "HEDGE",
     "horizon": "HORIZON",
-    "about": "A propos",
-    "team": "Equipe",
-    "library": "Bibliotheque",
+    "about": "À propos",
+    "team": "Équipe",
+    "library": "Bibliothèque",
     "talks": "Interventions",
-    "news": "Actualites",
+    "news": "Actualités",
     "publications": "Publications",
     "search": "Recherche",
-    "access": "Acces"
+    "access": "Aperçu du tableau de bord",
+    "home": "Accueil",
+    "menu": "Menu",
+    "tracks": "Axes de recherche",
+    "notes": "Carnet de recherche",
+    "experiments": "Expériences",
+    "missing": "Page introuvable",
+    "explanation": "Cette adresse a peut-être changé. Recherchez un thème ou revenez à l’accueil."
   },
   "team": {
     "hero": {
@@ -128,7 +135,7 @@
     "actions": {
       "exploreTracks": "Explorer les axes",
       "viewExperiments": "Voir les experiences",
-      "requestAccess": "Demander l'acces",
+      "requestAccess": "Aperçu du tableau de bord",
       "learnMore": "En savoir plus",
       "openLibrary": "Ouvrir la bibliotheque"
     }
@@ -230,47 +237,40 @@
   },
   "about": {
     "hero": {
-      "eyebrow": "A propos du labo",
-      "title": "Une pratique de recherche entre science, industrie et politique",
-      "summary": "Cette page transforme une biographie en methode de travail, avec profondeur interdisciplinaire et vision de durabilite numerique."
+      "eyebrow": "À propos de 3H Lab",
+      "title": "Matériaux, ingénierie et politiques énergétiques",
+      "summary": "Créé par Hong Xu, 3H Lab étudie le passage de l’expérience à la pratique industrielle. À partir de sujets comme le transport de l’eau dans les piles à combustible, nous examinons les contraintes de ressources et de politique publique."
     },
-    "intro": {
-      "title": "Biographie en mouvement",
-      "body": "Hong Xu relie recherche en energie, implementation industrielle et dialogue politique. Le labo n'est pas une archive CV, mais une interface de connaissance et de collaboration."
-    },
-    "chapters": {
-      "title": "Quatre chapitres",
-      "items": [
-        { "title": "Fondations academiques", "text": "ETH Zurich, LMU, TUM, PSI, European XFEL et IPP ont forme une base scientifique solide." },
-        { "title": "Traduction industrielle", "text": "Les collaborations avec Toyota, Freudenberg et Infineon relient recherche et impact industriel." },
-        { "title": "Engagement politique global", "text": "Le travail s'etend de l'ingenierie aux dialogues multilateraux." },
-        { "title": "Vision de durabilite numerique", "text": "La prochaine couche integrera graphes de connaissance, IA et infrastructures numeriques resilientes." }
-      ]
-    },
-    "metrics": {
-      "title": "Marqueurs choisis",
-      "items": [
-        { "value": "15", "label": "Articles", "text": "Productions et faits marquants de recherche." },
-        { "value": "5", "label": "Brevets", "text": "Reflet de la traduction technique et industrielle." },
-        { "value": "48h", "label": "Campagnes", "text": "Des campagnes intenses comme methode operationnelle." },
-        { "value": "Global", "label": "Forums", "text": "Conferences invitees et sessions politiques." }
-      ]
-    },
-    "timeline": {
-      "title": "Etapes",
-      "items": [
-        { "year": "MSc", "title": "LMU / TUM", "text": "Formation conjointe en science des materiaux." },
-        { "year": "PhD", "title": "ETH Zurich", "text": "Recherche sur les energies renouvelables." },
-        { "year": "Research", "title": "PSI / European XFEL / IPP", "text": "Materiaux, imagerie et infrastructures scientifiques." },
-        { "year": "Industry", "title": "Toyota / Freudenberg / Infineon", "text": "Translation technique et cooperation industrielle." },
-        { "year": "Policy", "title": "UNECE / UNFCCC / Global forums", "text": "Groupes d'experts et dialogues de transition." }
-      ]
-    },
-    "cta": {
-      "eyebrow": "Materiaux ouverts",
-      "title": "Ouvrir progressivement la bibliotheque et les couches controlees",
-      "summary": "Cette premiere version montre la structure avant l'arrivee de ressources publiques et privees."
-    }
+    "sections": [
+      {
+        "label": "Preuves",
+        "title": "Que démontre une expérience ?",
+        "text": "L’imagerie X suit l’eau liquide dans les piles. Avant de transposer une observation à un autre matériau, il faut comparer structure, température et méthode de mesure.",
+        "link": "Lire les études d’imagerie",
+        "href": "/publications.html?collection=fuel-cell-water"
+      },
+      {
+        "label": "Application",
+        "title": "Comment passer à l’échelle industrielle ?",
+        "text": "Au-delà du laboratoire, il faut évaluer l’alimentation électrique, le transport, la fiabilité et les coûts. Nous précisons les hypothèses qui pourraient modifier les conclusions.",
+        "link": "Comparer les filières de l’hydrogène",
+        "href": "/hedge.html#hedge-hydrogen"
+      },
+      {
+        "label": "Coopération",
+        "title": "Qui répond des conclusions ?",
+        "text": "L’IA peut repérer des sources et des désaccords. Les chercheurs vérifient les données et tranchent. Les quatre modèles de coopération utilisent des indicateurs simulés.",
+        "link": "Voir les modèles",
+        "href": "/team.html"
+      },
+      {
+        "label": "Contact",
+        "title": "Échanges et conférences",
+        "text": "Pour contacter Hong Xu au sujet des matériaux, de l’imagerie ou du transfert de technologie, précisez votre question, les documents disponibles et le calendrier.",
+        "link": "Contacter Hong Xu sur LinkedIn",
+        "href": "https://www.linkedin.com/in/xuhong/"
+      }
+    ]
   },
   "tracks": {
     "hero": {
@@ -315,7 +315,7 @@
   "history": {
     "nav": {
       "founder": "Fondateur et parcours",
-      "tech": "Technologie cle",
+      "tech": "Technologie clé",
       "library": "Publications et brevets",
       "honors": "Distinctions",
       "transfer": "Transfert de technologie"
@@ -483,7 +483,7 @@
       ]
     },
     "tech": {
-      "title": "Technologie cle",
+      "title": "Technologie clé",
       "eyebrow": "Point fort de recherche",
       "headline": "X-ray CT ultra-rapide (0,1s) et haute resolution (0,4 um)",
       "summary": "La couche technique montre comment l'imagerie avancee est devenue un levier de preuve, de diagnostic et de transfert industriel.",
@@ -742,9 +742,9 @@
   },
   "search": {
     "hero": {
-      "eyebrow": "Search",
-      "title": "Recherche globale",
-      "summary": "Rechercher a travers projets, notes, publications, actualites, interventions et pages thematiques."
+      "eyebrow": "3H Lab",
+      "title": "Recherche dans 3H Lab",
+      "summary": "Rechercher une question, un auteur, un titre ou un numéro d’ODD."
     },
     "searchLabel": "Recherche du site",
     "searchPlaceholder": "Saisir des mots-cles comme Hydrogen, PSI, policy ou AI",
@@ -764,13 +764,18 @@
       "talk": "Intervention",
       "news": "Actualite",
       "publication": "Publication"
-    }
+    },
+    "clear": "Effacer les filtres"
   },
   "footer": {
     "cta": {
-      "eyebrow": "Couches ouvertes et controlees",
-      "title": "Un site statique a l'exterieur, une interface de connaissance a l'interieur",
-      "summary": "La couche publique peut rester sur GitHub Pages tandis que les couches privees seront reliees a un service d'acces."
+      "title": "Ressources de recherche",
+      "summary": "Parcourez les méthodes, les publications et les exemples de transfert par sujet.",
+      "axes": [
+        "Preuves",
+        "Pratique",
+        "Scénarios"
+      ]
     },
     "meta": {
       "description": "Un laboratoire virtuel personnel pour les systemes energetiques propres et la durabilite numerique.",

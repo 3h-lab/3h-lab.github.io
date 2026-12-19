@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>404 | 3H Lab</title>
+    <meta name="robots" content="noindex" />
     <link rel="stylesheet" href="/assets/css/tokens.css?v=perf-20260611-01" />
     <link rel="stylesheet" href="/assets/css/base.css?v=perf-20260611-01" />
     <link rel="stylesheet" href="/assets/css/layout.css?v=perf-20260611-01" />
@@ -12,12 +13,19 @@
   </head>
   <body data-page="not-found">
     <div class="site-shell">
+      <header data-site-header></header>
       <main class="not-found container">
-        <p class="eyebrow">3H Lab</p>
-        <h1>404</h1>
-        <p>This route is not available yet.</p>
-        <a class="button button--primary" href="/index.html">Back to home</a>
+        <p class="eyebrow">3H Lab / 404</p>
+        <h1 data-i18n="nav.missing">Page not found</h1>
+        <p data-i18n="nav.explanation">Search for a topic or return home.</p>
+        <form class="recovery-search" action="/search.html" role="search">
+          <label><span class="sr-only" data-i18n="nav.search">Search</span><input name="q" type="search" /></label>
+          <button class="button button--primary" data-i18n="nav.search">Search</button>
+        </form>
+        <a class="research-link" href="/index.html" data-i18n="nav.home">Home</a>
       </main>
+      <footer data-site-footer></footer>
     </div>
+    <script type="module" src="/assets/js/app.js?v=perf-20260611-01"></script>
   </body>
 </html>

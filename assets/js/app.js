@@ -740,281 +740,45 @@ function wechatIconMarkup() {
 }
 
 function buildHeaderMenus(locale) {
-  return [
-    {
-      key: "history",
-      href: "/history.html",
-      summary: translate(locale, "history.hero.summary"),
-      items: [
-        { href: "/history.html#history-founder", label: translate(locale, "history.nav.founder") },
-        { href: "/history.html#history-tech", label: translate(locale, "history.nav.tech") },
-        { href: "/history.html#history-library", label: translate(locale, "history.nav.library") },
-        { href: "/history.html#history-honors", label: translate(locale, "history.nav.honors") }
-      ]
-    },
-    {
-      key: "hedge",
-      href: "/hedge.html",
-      summary: translate(locale, "hedge.hero.summary"),
-      items: [
-        { href: "/hedge.html#hedge-hydrogen", label: translate(locale, "hedge.nav.hydrogen") },
-        { href: "/hedge.html#hedge-market", label: translate(locale, "hedge.nav.market") },
-        { href: "/hedge.html#hedge-vc", label: translate(locale, "hedge.nav.vc") },
-        { href: "/hedge.html#hedge-ai", label: translate(locale, "hedge.nav.ai") },
-        { href: "/hedge.html#hedge-transfer", label: translate(locale, "hedge.nav.transfer") }
-      ]
-    },
-    {
-      key: "horizon",
-      href: "/horizon.html",
-      summary: translate(locale, "horizon.hero.summary"),
-      items: [
-        { href: "/horizon.html#horizon-diplomacy", label: translate(locale, "horizon.nav.diplomacy") },
-        { href: "/horizon.html#horizon-thinktank", label: translate(locale, "horizon.nav.thinktank") },
-        { href: "/horizon.html#horizon-sustainability", label: translate(locale, "horizon.nav.sustainability") },
-        { href: "/horizon.html#horizon-future", label: translate(locale, "horizon.nav.future") }
-      ]
-    }
-  ];
+  const groups = {
+    history: ["publications", "library", "about"],
+    hedge: ["tracks", "experiments", "notes"],
+    horizon: ["team", "news", "talks"]
+  };
+  return Object.entries(groups).map(([key, pages]) => ({
+    key, pages,
+    items: [
+      ...Object.entries(locale[key].nav).map(([id, label]) => ({
+        href: `/${key}.html#${key}-${id}`, label
+      })),
+      ...pages.map(page => ({ href: `/${page}.html`, label: locale.nav[page] }))
+    ]
+  }));
 }
 
-function buildElementNavMeta(locale, key) {
-  const symbolMap = {
-    history: "Hs",
-    hedge: "Hg",
-    horizon: "Hr"
-  };
-  const zhMap = {
-    history: "认知",
-    hedge: "决策",
-    horizon: "前瞻"
-  };
-  const enMap = {
-    history: "HISTORY",
-    hedge: "HEDGE",
-    horizon: "HORIZON"
-  };
-  return {
-    symbol: symbolMap[key] || key.slice(0, 2),
-    title: translate(locale, `search.types.${key}`, key),
-    zh: zhMap[key] || key,
-    en: enMap[key] || String(key).toUpperCase()
-  };
-}
-
-function buildElementMegaMeta(key) {
-  const megaMap = {
-    history: {
-      summary: "构建对世界的深度理解",
-      footerTitle: "认知的价值",
-      footerText: "从科学、工业与政策的交汇处，建立系统性认知，为决策与前瞻提供坚实基础。",
-      sections: [
-        {
-          title: "科学视角",
-          items: [
-            { href: "/history.html#history-founder", label: "创始人与路径" },
-            { href: "/history.html#history-technology", label: "关键技术" },
-            { href: "/history.html#history-library", label: "实验设施" },
-            { href: "/publications.html", label: "学术成果" }
-          ]
-        },
-        {
-          title: "工业实践",
-          items: [
-            { href: "/history.html#history-founder", label: "跨界训练" },
-            { href: "/history.html#history-technology", label: "技术理解" },
-            { href: "/history.html#history-library", label: "工程经验" },
-            { href: "/team.html", label: "机构网络" }
-          ]
-        },
-        {
-          title: "政策洞察",
-          items: [
-            { href: "/horizon.html#horizon-diplomacy", label: "国际组织参与" },
-            { href: "/horizon.html#horizon-thinktank", label: "全球语境" },
-            { href: "/publications.html", label: "政策研究" },
-            { href: "/history.html#history-founder", label: "问题定义" }
-          ]
-        }
-      ]
-    },
-    hedge: {
-      summary: "把认知转成行动与判断",
-      footerTitle: "决策的方法",
-      footerText: "在能源、资本与技术转化之间，形成判断框架与执行路径，把复杂问题转成可操作决策。",
-      sections: [
-        {
-          title: "能源战略",
-          items: [
-            { href: "/hedge.html#hedge-hydrogen", label: "氢能战略" },
-            { href: "/hedge.html#hedge-hydrogen", label: "LCOH 分析" },
-            { href: "/hedge.html#hedge-ai", label: "系统效率" },
-            { href: "/hedge.html#hedge-transfer", label: "产业路径" }
-          ]
-        },
-        {
-          title: "资本判断",
-          items: [
-            { href: "/hedge.html#hedge-market", label: "市场研究" },
-            { href: "/hedge.html#hedge-vc", label: "投资逻辑" },
-            { href: "/hedge.html#hedge-market", label: "估值框架" },
-            { href: "/hedge.html#hedge-vc", label: "风险识别" }
-          ]
-        },
-        {
-          title: "转化执行",
-          items: [
-            { href: "/hedge.html#hedge-transfer", label: "技术转移" },
-            { href: "/hedge.html#hedge-transfer", label: "项目协同" },
-            { href: "/team.html", label: "合作企业" },
-            { href: "/news.html", label: "落地案例" }
-          ]
-        }
-      ]
-    },
-    horizon: {
-      summary: "把当下判断延展到长期未来",
-      footerTitle: "前瞻的边界",
-      footerText: "连接全球治理、智库网络与未来系统问题，让前瞻不止停留在想象，而成为长期结构判断。",
-      sections: [
-        {
-          title: "全球议程",
-          items: [
-            { href: "/horizon.html#horizon-diplomacy", label: "气候外交" },
-            { href: "/horizon.html#horizon-diplomacy", label: "国际治理" },
-            { href: "/horizon.html#horizon-sustainability", label: "绿色转型" },
-            { href: "/horizon.html#horizon-future", label: "系统议题" }
-          ]
-        },
-        {
-          title: "智库网络",
-          items: [
-            { href: "/horizon.html#horizon-thinktank", label: "OIES 研究" },
-            { href: "/horizon.html#horizon-thinktank", label: "论坛参与" },
-            { href: "/horizon.html#horizon-thinktank", label: "政策对话" },
-            { href: "/talks.html", label: "全球平台" }
-          ]
-        },
-        {
-          title: "未来前瞻",
-          items: [
-            { href: "/horizon.html#horizon-future", label: "混合系统" },
-            { href: "/horizon.html#horizon-future", label: "AI 治理" },
-            { href: "/horizon.html#horizon-sustainability", label: "韧性设计" },
-            { href: "/horizon.html#horizon-future", label: "长期视角" }
-          ]
-        }
-      ]
-    }
-  };
-  return megaMap[key] || megaMap.history;
-}
-
-function buildHeaderMenuLinkMarkup(locale, menu, currentPage, isHomeExperiment = false) {
-  const currentClass = currentPage === menu.key ? " is-current" : "";
-  if (!isHomeExperiment) {
-    return `
-      <li class="site-nav__item site-nav__item--has-menu${currentClass}">
-        <a class="site-nav__link" href="${menu.href}">
-          ${translate(locale, `nav.${menu.key}`)}
-          <span class="site-nav__caret" aria-hidden="true">▾</span>
-        </a>
-        <div class="site-nav__dropdown" role="menu" aria-label="${translate(locale, `nav.${menu.key}`)}">
-          <div class="site-nav__dropdown-inner">
-            <a class="site-nav__dropdown-overview" href="${menu.href}" role="menuitem">
-              <span class="site-nav__dropdown-kicker">${translate(locale, `nav.${menu.key}`)}</span>
-              <span class="site-nav__dropdown-summary">${menu.summary}</span>
-            </a>
-            <div class="site-nav__dropdown-list">
-              ${menu.items
-                .map(
-                  (item) => `
-                    <a class="site-nav__dropdown-link" href="${item.href}" role="menuitem">
-                      <span class="site-nav__dropdown-link-text">${item.label}</span>
-                      <span class="site-nav__dropdown-link-arrow" aria-hidden="true">→</span>
-                    </a>
-                  `
-                )
-                .join("")}
-            </div>
-          </div>
-        </div>
-      </li>
-    `;
-  }
-
-  const meta = buildElementNavMeta(locale, menu.key);
-  const mega = buildElementMegaMeta(menu.key);
+function buildHeaderMenuLinkMarkup(locale, menu, currentPage) {
+  const { key, pages, items } = menu;
+  const current = currentPage === key;
   return `
-    <li class="site-nav__item site-nav__item--has-menu site-nav__item--element${currentClass}">
-      <a class="site-nav__link site-nav__link--element" href="${menu.href}" aria-label="${meta.title}">
-        <span class="site-nav__element-unit" aria-hidden="true">
-          <span class="site-nav__element site-nav__element--${menu.key}">
-            <span class="site-nav__element-symbol site-nav__element-symbol--${menu.key}">${meta.symbol}</span>
-          </span>
-          <span class="site-nav__element-copy">
-            <span class="site-nav__element-copy-zh">${meta.zh}</span>
-            <span class="site-nav__element-copy-en">${meta.en}</span>
-          </span>
-        </span>
+    <li class="site-nav__item site-nav__item--has-menu${current || pages.includes(currentPage) ? " is-current" : ""}">
+      <a class="site-nav__link" href="/${key}.html" ${current ? 'aria-current="page"' : ""}>
+        ${locale.nav[key]} <span class="site-nav__caret" aria-hidden="true">▾</span>
       </a>
-      <div class="site-nav__dropdown" role="menu" aria-label="${translate(locale, `nav.${menu.key}`)}">
-        <div class="site-nav__dropdown-inner site-nav__dropdown-inner--mega">
-          <div class="site-nav__dropdown-mega">
-            <a class="site-nav__dropdown-hero" href="${menu.href}" role="menuitem">
-              <div class="site-nav__dropdown-hero-head">
-                <span class="site-nav__dropdown-hero-element site-nav__dropdown-hero-element--${menu.key}">
-                  <span class="site-nav__element-symbol site-nav__element-symbol--${menu.key}">${meta.symbol}</span>
-                </span>
-                <span class="site-nav__dropdown-hero-copy">
-                  <span class="site-nav__dropdown-hero-zh">${meta.zh}</span>
-                  <span class="site-nav__dropdown-hero-en">${meta.en}</span>
-                </span>
-              </div>
-              <span class="site-nav__dropdown-hero-summary">${mega.summary}</span>
-              <span class="site-nav__dropdown-orbit" aria-hidden="true">
-                <span class="site-nav__dropdown-orbit-core"></span>
-                <span class="site-nav__dropdown-orbit-ring site-nav__dropdown-orbit-ring--one"></span>
-                <span class="site-nav__dropdown-orbit-ring site-nav__dropdown-orbit-ring--two"></span>
-                <span class="site-nav__dropdown-orbit-ring site-nav__dropdown-orbit-ring--three"></span>
-              </span>
-            </a>
-            <div class="site-nav__dropdown-columns">
-              ${mega.sections
-                .map(
-                  (section) => `
-                    <div class="site-nav__dropdown-column">
-                      <div class="site-nav__dropdown-column-head">
-                        <span class="site-nav__dropdown-column-title">${section.title}</span>
-                        <span class="site-nav__dropdown-column-arrow" aria-hidden="true">›</span>
-                      </div>
-                      <div class="site-nav__dropdown-list">
-                        ${section.items
-                          .map(
-                            (item) => `
-                              <a class="site-nav__dropdown-link" href="${item.href}" role="menuitem">
-                                <span class="site-nav__dropdown-link-dot" aria-hidden="true"></span>
-                                <span class="site-nav__dropdown-link-text">${item.label}</span>
-                              </a>
-                            `
-                          )
-                          .join("")}
-                      </div>
-                    </div>
-                  `
-                )
-                .join("")}
-            </div>
-            <a class="site-nav__dropdown-footer" href="${menu.href}" role="menuitem">
-              <span class="site-nav__dropdown-footer-title">${mega.footerTitle}</span>
-              <span class="site-nav__dropdown-footer-text">${mega.footerText}</span>
-              <span class="site-nav__dropdown-footer-arrow" aria-hidden="true">→</span>
-            </a>
+      <div class="site-nav__dropdown">
+        <div class="site-nav__dropdown-inner">
+          <a class="site-nav__dropdown-overview" href="/${key}.html">
+            <span class="site-nav__dropdown-kicker">${locale[key].hero.title}</span>
+          </a>
+          <div class="site-nav__dropdown-list">
+            ${items.map(item => `
+              <a class="site-nav__dropdown-link" href="${item.href}">
+                <span class="site-nav__dropdown-link-text">${item.label}</span>
+                <span class="site-nav__dropdown-link-arrow" aria-hidden="true">→</span>
+              </a>`).join("")}
           </div>
         </div>
       </div>
-    </li>
-  `;
+    </li>`;
 }
 
 function renderHeader(locale, currentLang, data) {
@@ -1024,18 +788,15 @@ function renderHeader(locale, currentLang, data) {
   const currentPage = document.body.dataset.page;
   const navMenus = buildHeaderMenus(locale);
   target.innerHTML = "";
-  const isHomeExperiment = currentPage === "home";
-  target.className = `site-header${isHomeExperiment ? " site-header--element-experiment" : ""}`;
+  target.className = "site-header";
   target.innerHTML = `
     <div class="site-header__inner">
       <a class="brand" href="/index.html" aria-label="3H Lab">
         ${brandMarkup()}
       </a>
-      <nav class="site-nav" aria-label="Primary navigation">
+      <nav class="site-nav" id="primary-nav" aria-label="${locale.nav.menu}">
         <ul class="site-nav__list">
-          ${navMenus
-            .map((menu) => buildHeaderMenuLinkMarkup(locale, menu, currentPage, isHomeExperiment))
-            .join("")}
+          ${navMenus.map(menu => buildHeaderMenuLinkMarkup(locale, menu, currentPage)).join("")}
         </ul>
       </nav>
       <div class="header-actions">
@@ -1046,7 +807,7 @@ function renderHeader(locale, currentLang, data) {
         <a class="access-icon" href="/access.html" aria-label="${translate(locale, "nav.access")}">
           ${accessIconMarkup()}
         </a>
-        <button class="mobile-toggle" type="button" aria-label="Menu"><span></span></button>
+        <button class="mobile-toggle" type="button" aria-label="${locale.nav.menu}" aria-controls="primary-nav" aria-expanded="false"><span></span></button>
       </div>
     </div>
   `;
@@ -1055,22 +816,43 @@ function renderHeader(locale, currentLang, data) {
 
   const mobileToggle = target.querySelector(".mobile-toggle");
 
-  if (mobileToggle) {
-    mobileToggle.addEventListener("click", () => {
-      target.classList.toggle("is-mobile-open");
+  const mobile = window.matchMedia("(max-width: 1100px)");
+  const links = target.querySelectorAll(".site-nav__item > .site-nav__link");
+  const collapseMenus = () => {
+    links.forEach(link => {
+      link.parentElement.classList.remove("is-open");
+      if (mobile.matches) link.setAttribute("aria-expanded", "false");
+      else link.removeAttribute("aria-expanded");
     });
-  }
-
-  target.querySelectorAll(".site-nav__item--has-menu > .site-nav__link").forEach((link) => {
-    link.addEventListener("click", (event) => {
-      if (window.innerWidth > 1100) return;
-      const item = link.closest(".site-nav__item--has-menu");
-      if (!item) return;
-      const isOpen = item.classList.contains("is-open");
-      event.preventDefault();
-      target.querySelectorAll(".site-nav__item--has-menu").forEach((node) => node.classList.remove("is-open"));
-      if (!isOpen) item.classList.add("is-open");
-    });
+  };
+  const setMenu = open => {
+    target.classList.toggle("is-mobile-open", open);
+    mobileToggle.setAttribute("aria-expanded", String(open));
+    collapseMenus();
+  };
+  collapseMenus();
+  mobile.addEventListener("change", () => setMenu(false));
+  mobileToggle.addEventListener("click", () => {
+    const open = !target.classList.contains("is-mobile-open");
+    setMenu(open);
+    if (open) links[0].focus({ preventScroll: true });
+  });
+  links.forEach(link => link.addEventListener("click", event => {
+    if (!mobile.matches) return;
+    event.preventDefault();
+    const open = !link.parentElement.classList.contains("is-open");
+    collapseMenus();
+    link.parentElement.classList.toggle("is-open", open);
+    link.setAttribute("aria-expanded", String(open));
+  }));
+  document.addEventListener("click", event => {
+    if (!target.contains(event.target) || event.target.closest(".site-nav__dropdown a")) setMenu(false);
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && target.classList.contains("is-mobile-open")) {
+      setMenu(false);
+      mobileToggle.focus();
+    }
   });
 
   const languageSwitcher = target.querySelector(".language-switcher");
@@ -1099,7 +881,9 @@ function renderHeader(locale, currentLang, data) {
     languageSwitcher.querySelectorAll("[data-lang-option]").forEach((option) => {
       option.addEventListener("click", () => {
         const nextLang = setLanguage(option.dataset.langOption);
-        window.location.search = `?lang=${nextLang}`;
+        const url = new URL(location.href);
+        url.searchParams.set("lang", nextLang);
+        window.location.assign(url);
       });
     });
 
@@ -1133,43 +917,8 @@ function renderHeader(locale, currentLang, data) {
 function renderFooter(locale) {
   const target = document.querySelector("[data-site-footer]");
   if (!target) return;
-  const axisGroups = [
-    {
-      key: "history",
-      titleZh: "认知",
-      titleEn: "HISTORY",
-      links: [
-        { href: "/history.html", label: translate(locale, "nav.history") },
-        { href: "/publications.html", label: translate(locale, "nav.publications") },
-        { href: "/library.html", label: translate(locale, "nav.library") }
-      ]
-    },
-    {
-      key: "hedge",
-      titleZh: "决策",
-      titleEn: "HEDGE",
-      links: [
-        { href: "/hedge.html", label: translate(locale, "nav.hedge") },
-        { href: "/news.html", label: translate(locale, "nav.news") },
-        { href: "/talks.html", label: translate(locale, "nav.talks") }
-      ]
-    },
-    {
-      key: "horizon",
-      titleZh: "前瞻",
-      titleEn: "HORIZON",
-      links: [
-        { href: "/horizon.html", label: translate(locale, "nav.horizon") },
-        { href: "/team.html", label: translate(locale, "nav.team", "团队") },
-        { href: "/access.html", label: translate(locale, "nav.access") }
-      ]
-    }
-  ];
-  const isZh = document.documentElement.lang === "zh";
-  const footerTitle = isZh ? "从根基出发，走向前瞻。" : translate(locale, "footer.cta.title", "From foundations to foresight.");
-  const footerSummary = isZh
-    ? "从认知、决策到前瞻，探索科学基础、价值管理与未来系统思维。"
-    : translate(locale, "footer.cta.summary", "Move from history and hedge to horizon: scientific foundations, value judgment, and future systems thinking.");
+  const { title: footerTitle, summary: footerSummary, axes } = locale.footer.cta;
+  const axisGroups = buildHeaderMenus(locale);
   const currentYear = new Date().getFullYear();
   const copyrightYears = currentYear > 2025 ? `2025 - ${currentYear}` : "2025";
   target.className = "site-footer";
@@ -1179,8 +928,8 @@ function renderFooter(locale) {
         <h2 class="footer-portal__title">${footerTitle}</h2>
         <p class="footer-portal__summary">${footerSummary}</p>
         <div class="footer-portal__actions">
-          <a class="button button--light" href="/access.html">${translate(locale, "common.actions.requestAccess")}</a>
-          <a class="button button--ghost-light" href="/access.html">${translate(locale, "nav.access")}</a>
+          <a class="button button--light" href="/tracks.html">${locale.nav.tracks}</a>
+          <a class="button button--ghost-light" href="/library.html">${locale.nav.library}</a>
           <a class="button button--ghost-light" href="/publications.html">${translate(locale, "nav.publications")}</a>
         </div>
       </div>
@@ -1244,15 +993,15 @@ function renderFooter(locale) {
           <path d="M353 4 L391 13 L353 25 Z" class="footer-portal__scene-flag" />
           <circle cx="353" cy="30" r="6.5" class="footer-portal__scene-dot" />
           <g class="footer-portal__scene-label footer-portal__scene-label--history">
-            <text x="28" y="219">${isZh ? "过去的根基" : "Past foundation"}</text>
+            <text x="28" y="219">${axes[0]}</text>
             <text x="28" y="237" class="footer-portal__scene-label-en">HISTORY</text>
           </g>
           <g class="footer-portal__scene-label footer-portal__scene-label--hedge">
-            <text x="190" y="106">${isZh ? "当下的战略" : "Present hedge"}</text>
+            <text x="190" y="106">${axes[1]}</text>
             <text x="190" y="124" class="footer-portal__scene-label-en">HEDGE</text>
           </g>
           <g class="footer-portal__scene-label footer-portal__scene-label--horizon">
-            <text x="382" y="66">${isZh ? "未来的鸿图" : "Future horizon"}</text>
+            <text x="382" y="66">${axes[2]}</text>
             <text x="382" y="84" class="footer-portal__scene-label-en">HORIZON</text>
           </g>
         </svg>
@@ -1263,7 +1012,7 @@ function renderFooter(locale) {
         <a class="footer-dock__brand" href="/index.html">${brandMarkup()}</a>
         <nav class="footer-dock__nav" aria-label="Footer">
           ${axisGroups
-            .map((group) => `<a href="${group.links[0].href}"><span>${group.titleZh}</span><small>${group.titleEn}</small></a>`)
+            .map((group, i) => `<a href="/${group.key}.html"><span>${axes[i]}</span><small>${group.key.toUpperCase()}</small></a>`)
             .join("")}
           <a href="/about.html"><span>${translate(locale, "nav.about")}</span><small>ABOUT</small></a>
           <a href="/access.html"><span>${translate(locale, "nav.access")}</span><small>ACCESS</small></a>
@@ -2698,54 +2447,17 @@ function renderHomeNews(selector, items, currentLang, count = 3) {
 
 
 function renderAbout(locale) {
-  const chaptersTarget = document.querySelector('[data-render="about-chapters"]');
-  if (chaptersTarget) {
-    const chapters = translate(locale, "about.chapters.items", []);
-    chaptersTarget.innerHTML = chapters
-      .map(
-        (item) => `
-          <article class="chapter-card">
-            <h3>${item.title}</h3>
-            <p>${item.text}</p>
-          </article>
-        `
-      )
-      .join("");
-  }
-
-  const metricsTarget = document.querySelector('[data-render="about-metrics"]');
-  if (metricsTarget) {
-    const metrics = translate(locale, "about.metrics.items", []);
-    metricsTarget.innerHTML = metrics
-      .map(
-        (item) => `
-          <article class="chapter-card">
-            <div class="metric-number">${item.value}</div>
-            <h3>${item.label}</h3>
-            <p>${item.text}</p>
-          </article>
-        `
-      )
-      .join("");
-  }
-
-  const timelineTarget = document.querySelector('[data-render="timeline"]');
-  if (timelineTarget) {
-    const items = translate(locale, "about.timeline.items", []);
-    timelineTarget.innerHTML = items
-      .map(
-        (item) => `
-          <article class="timeline-entry">
-            <div class="timeline-entry__year">${item.year}</div>
-            <div>
-              <h3>${item.title}</h3>
-              <p>${item.text}</p>
-            </div>
-          </article>
-        `
-      )
-      .join("");
-  }
+  const target = document.querySelector('[data-render="about-sections"]');
+  if (!target) return;
+  target.innerHTML = locale.about.sections.map((entry, index) => `
+    <article class="reading-entry" id="${["evidence", "application", "team", "contact"][index]}">
+      <header><strong>${entry.label}</strong></header>
+      <div>
+        <h2>${entry.title}</h2>
+        <p>${entry.text}</p>
+        <a class="research-link" href="${entry.href}">${entry.link}</a>
+      </div>
+    </article>`).join("");
 }
 
 function getTeamData(locale) {
@@ -4187,6 +3899,8 @@ function buildSearchIndex(data, locale, currentLang) {
   };
 
   pushEntry("about", translate(locale, "about.hero.title"), translate(locale, "about.hero.summary"), "/about.html");
+  pushEntry("about", locale.about.sections[3].title, locale.about.sections[3].text, "/about.html#contact");
+  pushEntry("history", locale.history.nav.transfer, locale.history.hero.summary, "/history.html#history-transfer");
   pushEntry("team", translate(locale, "team.hero.title", TEAM_FALLBACK.hero.title), translate(locale, "team.hero.summary", TEAM_FALLBACK.hero.summary), "/team.html");
   pushEntry("history", translate(locale, "history.hero.title"), translate(locale, "history.hero.summary"), "/history.html");
   pushEntry("hedge", translate(locale, "hedge.hero.title"), translate(locale, "hedge.hero.summary"), "/hedge.html");
@@ -4238,7 +3952,8 @@ function buildSearchIndex(data, locale, currentLang) {
   (data.publications || []).forEach((item) => {
     const title = textFor(item, currentLang, "title");
     const href = item.collection ? publicationHref(item) : `/publications.html?q=${encodeURIComponent(title)}`;
-    pushEntry("publication", title, textFor(item, currentLang, "summary") || textFor(item, currentLang, "venue"), href);
+    const citation = ["authors", "venue", "displayDate"].map(key => textFor(item, currentLang, key)).filter(Boolean);
+    pushEntry("publication", title, citation.join(" · "), href);
   });
   return items;
 }
@@ -4259,8 +3974,8 @@ function renderSearchPage(data, locale, currentLang) {
       <div class="search-head">
         <label class="publications-search search-shell__input">
           <span class="sr-only">${labels.searchLabel ?? "Search"}</span>
-          <input type="search" value="${initialQuery.replace(/"/g, "&quot;")}" placeholder="${labels.searchPlaceholder ?? "Search"}" data-site-search />
-          <span class="publications-search__icon" aria-hidden="true">⌕</span>
+          <span class="publications-search__icon" aria-hidden="true">${searchIconMarkup()}</span>
+          <input type="search" placeholder="${labels.searchPlaceholder ?? "Search"}" data-site-search />
         </label>
         <div class="news-tabs" data-search-tabs>
           <button class="news-tab is-active" type="button" data-search-type="all">${labels.allTab ?? "All"}</button>
@@ -4272,7 +3987,10 @@ function renderSearchPage(data, locale, currentLang) {
             )
             .join("")}
         </div>
-        <p class="news-count" data-search-count></p>
+        <div class="search-status">
+          <p class="news-count" aria-live="polite" data-search-count></p>
+          <button type="button" data-clear-search>${labels.clear}</button>
+        </div>
       </div>
       <div class="search-list" data-search-list></div>
     </div>
@@ -4282,12 +4000,16 @@ function renderSearchPage(data, locale, currentLang) {
   const count = target.querySelector("[data-search-count]");
   const list = target.querySelector("[data-search-list]");
   const tabs = Array.from(target.querySelectorAll("[data-search-type]"));
-  let activeType = "all";
+  input.value = initialQuery;
+  const reset = target.querySelector("[data-clear-search]");
+  let activeType = types.includes(params.get("type")) ? params.get("type") : "all";
 
   const updateQueryString = (value) => {
     const url = new URL(window.location.href);
     if (value) url.searchParams.set("q", value);
     else url.searchParams.delete("q");
+    if (activeType === "all") url.searchParams.delete("type");
+    else url.searchParams.set("type", activeType);
     window.history.replaceState({}, "", url);
   };
 
@@ -4295,6 +4017,12 @@ function renderSearchPage(data, locale, currentLang) {
     const query = String(input?.value || "").trim();
     const keyword = query.toLowerCase().replace(/^sdg\s*0?([1-9]|1[0-7])$/, (_, n) => "sdg " + n.padStart(2, "0"));
     updateQueryString(query);
+    reset.hidden = !query && activeType === "all";
+    tabs.forEach(tab => {
+      const selected = tab.dataset.searchType === activeType;
+      tab.classList.toggle("is-active", selected);
+      tab.setAttribute("aria-pressed", String(selected));
+    });
     let filtered = index.filter((item) => {
       const haystack = `${item.title} ${item.summary} ${typeLabels[item.type] || item.type}`.toLowerCase();
       if (activeType !== "all" && item.type !== activeType) return false;
@@ -4324,10 +4052,15 @@ function renderSearchPage(data, locale, currentLang) {
   };
 
   input?.addEventListener("input", renderList);
+  reset.addEventListener("click", () => {
+    input.value = "";
+    activeType = "all";
+    renderList();
+    input.focus();
+  });
   tabs.forEach((tab) => {
     tab.addEventListener("click", () => {
       activeType = tab.dataset.searchType || "all";
-      tabs.forEach((node) => node.classList.toggle("is-active", node === tab));
       renderList();
     });
   });

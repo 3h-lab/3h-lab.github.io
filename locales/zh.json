@@ -106,7 +106,14 @@
     "news": "新闻",
     "publications": "出版物",
     "search": "搜索",
-    "access": "访问入口"
+    "access": "工作台预览",
+    "home": "首页",
+    "menu": "菜单",
+    "tracks": "研究方向",
+    "notes": "研究笔记",
+    "experiments": "实验与方法",
+    "missing": "页面未找到",
+    "explanation": "这个地址可能已更改。可以搜索研究主题，或返回首页。"
   },
   "team": {
     "structureTitle": "组织架构",
@@ -123,7 +130,7 @@
     "actions": {
       "exploreTracks": "浏览方向",
       "viewExperiments": "查看项目",
-      "requestAccess": "申请访问",
+      "requestAccess": "工作台预览",
       "learnMore": "进一步了解",
       "openLibrary": "打开资源库"
     }
@@ -746,47 +753,40 @@
   },
   "about": {
     "hero": {
-      "eyebrow": "关于实验室",
-      "title": "一个连接科学、产业与政策的研究实践界面",
-      "summary": "这一页不是简历堆叠，而是把一条横跨科学、产业与政策的平台型路径转译成一种工作方法：跨学科、跨机构、跨语境。"
+      "eyebrow": "关于 3H Lab",
+      "title": "能源材料、工程与政策",
+      "summary": "3H Lab 是徐泓发起的研究平台。我们从燃料电池中的水传输等具体问题出发，考察实验方法如何进入工程实践，以及技术选择受到哪些政策与资源条件的约束。"
     },
-    "intro": {
-      "title": "流动中的方法论",
-      "body": "徐泓长期在清洁能源、工业转化与国际政策之间穿梭：从 ETH Zurich 的可再生能源博士训练，到 PSI、European XFEL、IPP 等科研设施，再到 Toyota、Freudenberg、Infineon 等产业合作，以及 UNECE、UNFCCC、OIES、Salzburg Global、St. Gallen Symposium 等多边与智库平台。3H Lab 不是简历档案，而是一个可阅读、可协作、可继续扩展的知识界面。"
-    },
-    "chapters": {
-      "title": "四个章节",
-      "items": [
-        { "title": "科学训练", "text": "ETH Zurich、LMU、TUM、PSI、European XFEL 与 IPP 共同构成深科技根基，研究对象贯穿能源材料、成像诊断与系统机理。" },
-        { "title": "产业转化", "text": "与 Toyota、Freudenberg、Infineon 以及中法合作项目的协作，把实验室洞察带入工业语境与工程场景。" },
-        { "title": "全球政策", "text": "工作逐渐延伸到 UNECE、UNFCCC、OIES、St. Gallen Symposium 与 Salzburg Global 等国际平台。" },
-        { "title": "数字可持续", "text": "下一层将继续连接知识图谱、AI 工作流、产业 intelligence 与韧性基础设施。" }
-      ]
-    },
-    "metrics": {
-      "title": "关键标记",
-      "items": [
-        { "value": "15+", "label": "论文", "text": "围绕能源材料、成像与系统转型的持续产出。" },
-        { "value": "5", "label": "专利", "text": "从实验室原理到工程化转化的知识产权成果。" },
-        { "value": "48h", "label": "连续攻关", "text": "高强度科研实验与问题求解节奏。" },
-        { "value": "Global", "label": "平台", "text": "国际演讲、论坛主持与政策参与网络。" }
-      ]
-    },
-    "timeline": {
-      "title": "路径节点",
-      "items": [
-        { "year": "MSc", "title": "LMU / TUM", "text": "材料科学联合培养，建立从微观结构到工程应用的跨学科底座。" },
-        { "year": "PhD", "title": "ETH Zurich", "text": "可再生能源博士研究，形成系统性问题定义与实验框架。" },
-        { "year": "Research", "title": "PSI / XFEL / IPP", "text": "进入科研大设施与先进成像平台，形成深科技证明能力。" },
-        { "year": "Industry", "title": "Toyota / Freudenberg / Infineon", "text": "把研究成果带入产业合作、项目管理与技术转移。" },
-        { "year": "Policy", "title": "UNECE / UNFCCC / OIES", "text": "从系统工程走向全球对话、政策研究与机构平台。" }
-      ]
-    },
-    "cta": {
-      "eyebrow": "开放材料",
-      "title": "从公开知识层进入更深的研究与协作层",
-      "summary": "这一页把方法、轨迹与工作版图先整理清楚，方便继续进入论文、项目、演讲资料与合作接口。"
-    }
+    "sections": [
+      {
+        "label": "证据",
+        "title": "实验能说明什么？",
+        "text": "X 射线成像可以记录燃料电池内部液态水的变化。要把观察结果用于另一种材料，先要对照样品结构、温度和测量方法。",
+        "link": "阅读成像论文",
+        "href": "/publications.html?collection=fuel-cell-water"
+      },
+      {
+        "label": "应用",
+        "title": "怎样判断一项技术能否落地？",
+        "text": "一项工艺在实验室表现良好，到了工厂还要回答供电、运输、可靠性和成本问题。我们把假设列在分析之前，说明哪些条件会改变结论。",
+        "link": "比较制氢路线",
+        "href": "/hedge.html#hedge-hydrogen"
+      },
+      {
+        "label": "协作",
+        "title": "谁对结论负责？",
+        "text": "AI 可以帮助检索资料、梳理分歧。研究人员负责核对来源并作出判断。团队页的四种组织模型用于比较协作方式，展示的指标是模拟值。",
+        "link": "查看协作模型",
+        "href": "/team.html"
+      },
+      {
+        "label": "联系",
+        "title": "研究交流与演讲邀请",
+        "text": "欢迎围绕能源材料、成像实验和技术转移联系徐泓。请说明想讨论的问题、已有资料和时间安排。",
+        "link": "在 LinkedIn 联系徐泓",
+        "href": "https://www.linkedin.com/in/xuhong/"
+      }
+    ]
   },
   "tracks": {
     "hero": {
@@ -899,9 +899,9 @@
   },
   "search": {
     "hero": {
-      "eyebrow": "全站搜索",
-      "title": "全站搜索",
-      "summary": "在项目、笔记、出版物、新闻、演讲与核心专题页面之间进行统一检索。"
+      "eyebrow": "3H Lab",
+      "title": "搜索 3H Lab",
+      "summary": "按研究问题、作者、论文题名或 SDG 编号查找资料。"
     },
     "searchLabel": "全站搜索",
     "searchPlaceholder": "输入关键词，例如 Hydrogen、PSI、政策、AI",
@@ -921,13 +921,18 @@
       "talk": "演讲",
       "news": "新闻",
       "publication": "出版物"
-    }
+    },
+    "clear": "清除筛选"
   },
   "footer": {
     "cta": {
-      "eyebrow": "3H Lab",
-      "title": "过去的根基，当下的战略，未来的鸿图。",
-      "summary": "一个把科学根基、战略价值和未来影响统一起来的结构化框架。"
+      "title": "从问题找到研究资料",
+      "summary": "沿研究方向查找实验方法、公开论文和技术转移案例。",
+      "axes": [
+        "证据",
+        "应用",
+        "情景"
+      ]
     },
     "meta": {
       "description": "3H Lab 连接科学基础、价值管理和全球未来系统思维。",

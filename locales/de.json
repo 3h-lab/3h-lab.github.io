@@ -99,14 +99,21 @@
     "history": "HISTORY",
     "hedge": "HEDGE",
     "horizon": "HORIZON",
-    "about": "About",
+    "about": "Über uns",
     "team": "Team",
     "library": "Bibliothek",
     "talks": "Talks",
     "news": "Aktuelles",
     "publications": "Publikationen",
     "search": "Suche",
-    "access": "Zugang"
+    "access": "Vorschau",
+    "home": "Startseite",
+    "menu": "Menü",
+    "tracks": "Forschungsfelder",
+    "notes": "Forschungsnotizen",
+    "experiments": "Experimente",
+    "missing": "Seite nicht gefunden",
+    "explanation": "Die Adresse hat sich möglicherweise geändert. Suchen Sie nach einem Thema oder öffnen Sie die Startseite."
   },
   "team": {
     "hero": {
@@ -128,7 +135,7 @@
     "actions": {
       "exploreTracks": "Tracks ansehen",
       "viewExperiments": "Experimente ansehen",
-      "requestAccess": "Zugang anfragen",
+      "requestAccess": "Vorschau",
       "learnMore": "Mehr erfahren",
       "openLibrary": "Bibliothek öffnen"
     }
@@ -230,47 +237,40 @@
   },
   "about": {
     "hero": {
-      "eyebrow": "Über das Lab",
-      "title": "Eine forschungsgetriebene Praxis zwischen Wissenschaft, Industrie und Politik",
-      "summary": "Diese Seite übersetzt Biografie in Methode: interdisziplinäre Tiefe, internationale Mobilität, industrieller Transfer und digitale Nachhaltigkeit."
+      "eyebrow": "Über 3H Lab",
+      "title": "Materialien, Technik und Energiepolitik",
+      "summary": "Die von Hong Xu gegründete Forschungsplattform 3H Lab untersucht, wie Experimente technische Entscheidungen beeinflussen. Ausgangspunkt sind konkrete Fragen wie der Wassertransport in Brennstoffzellen und die Grenzen durch Ressourcen und Politik."
     },
-    "intro": {
-      "title": "Biografie in Bewegung",
-      "body": "Hong Xu verbindet Forschung zu erneuerbarer Energie, industrielle Umsetzung und politische Dialoge. Das Lab ist kein CV-Archiv, sondern eine strukturierte Schnittstelle für Wissen und Kooperation."
-    },
-    "chapters": {
-      "title": "Vier Kapitel",
-      "items": [
-        { "title": "Akademische Grundlagen", "text": "ETH Zürich, LMU, TUM, PSI, European XFEL und IPP formten eine starke wissenschaftliche Basis." },
-        { "title": "Industrieller Transfer", "text": "Kooperationen mit Toyota, Freudenberg und Infineon verbinden Forschung mit industrieller Wirkung." },
-        { "title": "Globale Politikarbeit", "text": "Die Arbeit erweitert sich von Systemtechnik zu multilateralen Dialogen." },
-        { "title": "Vision digitaler Nachhaltigkeit", "text": "Die nächste Ebene integriert Wissensgraphen, KI-Workflows und resiliente Infrastrukturen." }
-      ]
-    },
-    "metrics": {
-      "title": "Ausgewählte Marker",
-      "items": [
-        { "value": "15", "label": "Papers", "text": "Publikationen und Forschungshighlights." },
-        { "value": "5", "label": "Patente", "text": "Technischer und industrieller Transfer." },
-        { "value": "48h", "label": "Kampagnen", "text": "Intensive Forschung als operative Methode." },
-        { "value": "Global", "label": "Foren", "text": "Eingeladene Talks und Policy-Sessions." }
-      ]
-    },
-    "timeline": {
-      "title": "Meilensteine",
-      "items": [
-        { "year": "MSc", "title": "LMU / TUM", "text": "Gemeinsame Ausbildung in Materialwissenschaft." },
-        { "year": "PhD", "title": "ETH Zurich", "text": "Forschung zu erneuerbarer Energie." },
-        { "year": "Research", "title": "PSI / European XFEL / IPP", "text": "Materialien, Bildgebung und Forschungsinfrastruktur." },
-        { "year": "Industry", "title": "Toyota / Freudenberg / Infineon", "text": "Transfer, Schulung und Kooperation." },
-        { "year": "Policy", "title": "UNECE / UNFCCC / Global forums", "text": "Expertengruppen und globale Transformationsdialoge." }
-      ]
-    },
-    "cta": {
-      "eyebrow": "Offene Materialien",
-      "title": "Bibliothek und kontrollierte Ebenen schrittweise öffnen",
-      "summary": "Diese erste Version zeigt die Struktur, bevor öffentliche und private Materialien folgen."
-    }
+    "sections": [
+      {
+        "label": "Belege",
+        "title": "Was zeigt ein Experiment?",
+        "text": "Röntgenaufnahmen zeigen flüssiges Wasser in Brennstoffzellen. Vor einer Übertragung auf andere Materialien sind Probenstruktur, Temperatur und Messverfahren zu vergleichen.",
+        "link": "Studien zur Bildgebung",
+        "href": "/publications.html?collection=fuel-cell-water"
+      },
+      {
+        "label": "Praxis",
+        "title": "Wann ist ein Verfahren industriell einsetzbar?",
+        "text": "Nach dem Laborversuch bleiben Fragen zu Stromversorgung, Transport, Zuverlässigkeit und Kosten. Wir benennen Annahmen und Bedingungen, die das Ergebnis verändern würden.",
+        "link": "Wasserstoffversorgung vergleichen",
+        "href": "/hedge.html#hedge-hydrogen"
+      },
+      {
+        "label": "Team",
+        "title": "Wer verantwortet die Ergebnisse?",
+        "text": "KI kann Quellen finden und Widersprüche aufzeigen. Forschende prüfen die Belege und entscheiden. Vier Organisationsmodelle vergleichen Abläufe mit simulierten Kennzahlen.",
+        "link": "Modelle ansehen",
+        "href": "/team.html"
+      },
+      {
+        "label": "Kontakt",
+        "title": "Fachaustausch und Vorträge",
+        "text": "Kontaktieren Sie Hong Xu zu Materialien, Bildgebung oder Technologietransfer. Nennen Sie Fragestellung, verfügbare Unterlagen und Zeitrahmen.",
+        "link": "Hong Xu auf LinkedIn kontaktieren",
+        "href": "https://www.linkedin.com/in/xuhong/"
+      }
+    ]
   },
   "tracks": {
     "hero": {
@@ -314,8 +314,8 @@
   },
   "history": {
     "nav": {
-      "founder": "Gruender und Weg",
-      "tech": "Schluesseltechnologie",
+      "founder": "Gründer und Werdegang",
+      "tech": "Schlüsseltechnologie",
       "library": "Publikationen und Patente",
       "honors": "Auszeichnungen",
       "transfer": "Technologietransfer"
@@ -326,7 +326,7 @@
       "summary": "Hong Xus Werdegang, Bildgebung an Brennstoffzellen, Publikationen, Patentschriften und der Transfer von Versuchsmethoden zwischen Teams."
     },
     "founder": {
-      "title": "Gruender und Weg",
+      "title": "Gründer und Werdegang",
       "summary": "Ein Forschungsweg von Peking nach Zuerich, verankert in ETH Zurich, SNSF-gefoerderter Arbeit und hochaufloesender Bildgebung.",
       "gantt": {
         "ageLabel": "Alter",
@@ -483,7 +483,7 @@
       ]
     },
     "tech": {
-      "title": "Schluesseltechnologie",
+      "title": "Schlüsseltechnologie",
       "eyebrow": "Forschungsschwerpunkt",
       "headline": "Ultra-schnelle X-ray CT mit 0,1s und 0,4 um Aufloesung",
       "summary": "Die Technikschicht zeigt, wie fortgeschrittene Bildgebung zu einer Schnittstelle fuer Evidenz, Diagnose und industriellen Transfer wurde.",
@@ -742,9 +742,9 @@
   },
   "search": {
     "hero": {
-      "eyebrow": "Search",
-      "title": "Seitensuche",
-      "summary": "Suche ueber Projekte, Notizen, Publikationen, News, Talks und die zentralen Themenseiten."
+      "eyebrow": "3H Lab",
+      "title": "3H Lab durchsuchen",
+      "summary": "Nach Forschungsfrage, Autor, Titel oder SDG-Nummer suchen."
     },
     "searchLabel": "Seitensuche",
     "searchPlaceholder": "Suchbegriffe wie Hydrogen, PSI, policy oder AI eingeben",
@@ -764,13 +764,18 @@
       "talk": "Talk",
       "news": "Aktuelles",
       "publication": "Publikation"
-    }
+    },
+    "clear": "Filter löschen"
   },
   "footer": {
     "cta": {
-      "eyebrow": "Offene und kontrollierte Ebenen",
-      "title": "Außen eine statische Website, innen eine strukturierte Wissensoberfläche",
-      "summary": "Die öffentliche Schicht kann auf GitHub Pages bleiben, während kontrollierte Inhalte später an einen Zugangsdienst angebunden werden."
+      "title": "Forschungsmaterialien",
+      "summary": "Finden Sie Methoden, Publikationen und Transferbeispiele nach Forschungsgebiet.",
+      "axes": [
+        "Belege",
+        "Praxis",
+        "Szenarien"
+      ]
     },
     "meta": {
       "description": "Ein persönliches virtuelles Lab für saubere Energiesysteme und digitale Nachhaltigkeit.",
