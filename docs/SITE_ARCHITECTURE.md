@@ -1,4 +1,5 @@
 # 信息架构
+活动和演讲复用 renderEditorialList，reference 指向主办方资料或正式摘要，href 指向站内阅读。活动类别用稳定的 group 参数，支持 data、industry、policy；直达条目优先于分类。首页、工作台、研究路径和搜索共用原始标识。
 页头结构由 app.js 生成，core/navigation.js 统一处理主导航与语言菜单的开合、键盘和焦点。栏目菜单顺序由各语种 nav 的键顺序决定，需与正文一致。History 的路径归入创始人入口。更新公共资源引用后运行 node --test tests/*.test.mjs。
 Team 和搜索按需加载 assets/js/pages/team-models.js 及 locales/team/{语言}.json。team.js 只在 Team 页面负责布局、模型选择、键盘与定位。#team-tab-文明标识、#team-org-panel-文明标识和 #role-岗位标识可直接访问。岗位标识不得随翻译改变。
 History 的研究经历由 pages/research-path.js 提供统一顺序、年份、链接及标志，语言文件提供文字。搜索结果指向 #path-节点名，#history-path 与 #history-tech 为原有章节入口。

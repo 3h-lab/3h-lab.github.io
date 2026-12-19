@@ -731,10 +731,10 @@
     "hero": {
       "eyebrow": "3H Lab / NEWS",
       "title": "Events and exchanges",
-      "summary": "Selected events attended by Hong Xu, paired with related research questions."
+      "summary": "Events from Hong Xu’s archive, dated by entry. Each pairs a research question with material from the organizer."
     },
     "allTab": "All",
-    "resultsLabel": "articles",
+    "resultsLabel": "Events",
     "readMore": "Read more",
     "empty": "No news available in this category yet."
   },

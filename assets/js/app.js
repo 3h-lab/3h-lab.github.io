@@ -1,7 +1,7 @@
 import { bindNavigation } from "./core/navigation.js";
 import { applyLocaleToDom, getSupportedLanguages, loadLocale, resolveInitialLanguage, setLanguage, translate } from "/assets/js/i18n.js";
 import { readPreview } from "/assets/js/auth.js?v=preview-13";
-import { loadAllData, loadDataKeys } from "/assets/js/core/data.js?v=catalog-16";
+import { loadAllData, loadDataKeys } from "/assets/js/core/data.js?v=events-17";
 import { renderSiteFrame } from "/assets/js/core/framework.js";
 import { renderHistoryRecords } from "/assets/js/pages/history-records.js";
 import { renderResearchPath, researchPath } from "/assets/js/pages/research-path.js";
@@ -1198,13 +1198,16 @@ function renderEditorialList(selector, items, currentLang, count = items.length)
       <article class="reading-entry" id="${item.id}">
         <header>
           <strong>${field("category") || field("type")}</strong>
-          ${item.date ? `<time datetime="${item.date}">${item.date}</time>` : ""}
+          ${item.date ? `<time datetime="${item.date}">${item.group ? new Date(item.date).toLocaleDateString(currentLang, { dateStyle: "medium", timeZone: "UTC" }) : item.date}</time>` : ""}
         </header>
         <div>
           <h2>${field("title")}</h2>
-          <p>${field("excerpt") || field("location") || field("description")}</p>
+          <p>${field("excerpt") || field("location") || field("description") || field("summary")}</p>
           ${item.body ? `<p>${field("body")}</p>` : ""}
-          <a class="research-link" href="${item.href}">${field("action") || field("type")}</a>
+          <div class="reading-links">
+            ${item.reference ? `<a class="reading-source" href="${item.reference}">${field("referenceLabel")}</a>` : ""}
+            <a class="research-link" href="${item.href}">${field("action") || field("type")}</a>
+          </div>
         </div>
       </article>`;
   }).join("");
@@ -1226,7 +1229,7 @@ function renderHomeNews(selector, items, currentLang, count = 3) {
 
   const renderCard = (item, featured = false) => {
     const badge = formatDateBadge(item.date);
-    const flag = buildRegionFlag(item.source || "UN");
+    const flag = item.source && buildRegionFlag(item.source);
     return `
       <article class="home-news-item${featured ? " home-news-item--featured" : ""}">
         <div class="home-news-item__badge">
@@ -1235,9 +1238,9 @@ function renderHomeNews(selector, items, currentLang, count = 3) {
             <span>${badge.month}</span>
             <span>${badge.year}</span>
           </div>
-          <div class="home-news-item__badge-flag">
+          ${flag ? `<div class="home-news-item__badge-flag">
             <img class="home-news-item__flag${flag.shape === "square" ? " is-square" : ""}" src="${flag.src}" alt="${flag.alt}" loading="lazy" decoding="async">
-          </div>
+          </div>` : ""}
         </div>
         <div class="home-news-item__media" aria-hidden="true"></div>
         <div class="home-news-item__content">
@@ -1386,91 +1389,59 @@ function renderTracksPage(data, locale, currentLang) {
 function renderNewsPage(data, locale, currentLang) {
   const target = document.querySelector('[data-render="news-page"]');
   if (!target) return;
-
-  const labels = translate(locale, "news", {});
-  const items = Array.isArray(data.news) ? [...data.news] : [];
-  const categories = [...new Set(items.map((item) => textFor(item, currentLang, "category")).filter(Boolean))];
-
+  const labels = locale.news;
+  const items = [...data.news].sort((a, b) => b.date.localeCompare(a.date));
+  const groups = new Map([["all", labels.allTab]]);
+  for (const item of items) groups.set(item.group, textFor(item, currentLang, "category"));
   target.innerHTML = `
     <div class="news-shell">
       <div class="news-head">
         <div class="news-tabs" data-news-tabs>
-          <button class="news-tab is-active" type="button" data-news-tab="all">${labels.allTab ?? "All"}</button>
-          ${categories
-            .map(
-              (category) => `
-                <button class="news-tab" type="button" data-news-tab="${category}">${category}</button>
-              `
-            )
-            .join("")}
+          ${Array.from(groups, ([id, label]) => `<button class="news-tab" type="button" data-news-tab="${id}">${label}</button>`).join("")}
         </div>
-        <p class="news-count" data-news-count></p>
+        <p class="news-count" data-news-count aria-live="polite"></p>
       </div>
-      <div class="news-list" data-news-list></div>
-    </div>
-  `;
+      <div class="reading-list" data-news-list></div>
+    </div>`;
 
+  const tabs = target.querySelectorAll("[data-news-tab]");
   const count = target.querySelector("[data-news-count]");
-  const list = target.querySelector("[data-news-list]");
-  const tabs = Array.from(target.querySelectorAll("[data-news-tab]"));
-  let activeCategory = "all";
-
-  const renderList = () => {
-    const filtered =
-      activeCategory === "all"
-        ? items
-        : items.filter((item) => textFor(item, currentLang, "category") === activeCategory);
-
-    filtered.sort((a, b) => new Date(b.date) - new Date(a.date));
-
-    if (count) {
-      count.textContent = `${filtered.length} ${labels.resultsLabel ?? "articles"}`;
+  const url = new URL(location.href);
+  const selected = url.searchParams.get("group");
+  function show(group) {
+    for (const tab of tabs) {
+      const active = tab.dataset.newsTab === group;
+      tab.classList.toggle("is-active", active);
+      tab.setAttribute("aria-pressed", String(active));
     }
+    const filtered = items.filter(item => group === "all" || item.group === group);
+    count.textContent = `${labels.resultsLabel}: ${filtered.length}`;
+    renderEditorialList("[data-news-list]", filtered, currentLang);
+  }
 
-    if (!list) return;
-    if (!filtered.length) {
-      list.innerHTML = `<p class="news-empty">${labels.empty ?? "No news available in this category yet."}</p>`;
-      return;
-    }
-
-    list.innerHTML = filtered
-      .map(
-        (item) => `
-          <article class="news-row" id="${item.id}">
-            <div class="news-row__main">
-              <div class="news-row__meta">
-                <time datetime="${item.date}">${new Date(item.date).toLocaleDateString(currentLang, { dateStyle: "medium", timeZone: "UTC" })}</time>
-                <span class="news-row__category">${textFor(item, currentLang, "category")}</span>
-              </div>
-              <h3>${textFor(item, currentLang, "title")}</h3>
-              <p class="news-row__summary">${textFor(item, currentLang, "summary")}</p>
-              <details class="news-topic">
-                <summary>${textFor(item, currentLang, "details")}</summary>
-                <p>${textFor(item, currentLang, "topic")}</p>
-              </details>
-            </div>
-            <div class="news-row__actions">
-              <a class="news-row__read" href="${item.slug}">${textFor(item, currentLang, "action")}</a>
-            </div>
-          </article>
-        `
-      )
-      .join("");
-  };
-
-  tabs.forEach((tab) => {
+  for (const tab of tabs) {
     tab.addEventListener("click", () => {
-      const nextCategory = tab.dataset.newsTab || "all";
-      if (activeCategory === nextCategory) {
-        return;
-      }
-      activeCategory = nextCategory;
-      tabs.forEach((node) => node.classList.toggle("is-active", node === tab));
-      renderList();
+      const group = tab.dataset.newsTab;
+      const next = new URL(location.href);
+      next.hash = "";
+      if (group === "all") next.searchParams.delete("group");
+      else next.searchParams.set("group", group);
+      history.replaceState(history.state, "", next);
+      show(group);
     });
-  });
-
-  renderList();
+  }
+  function revealEntry() {
+    const id = location.hash.slice(1);
+    if (!items.some(item => item.id === id) || document.getElementById(id)) return;
+    const next = new URL(location.href);
+    next.searchParams.delete("group");
+    history.replaceState(history.state, "", next);
+    show("all");
+    document.getElementById(id).scrollIntoView({ behavior: "instant" });
+  }
+  show(groups.has(selected) ? selected : "all");
+  revealEntry();
+  window.addEventListener("hashchange", revealEntry);
 }
 
 function buildSearchIndex(data, locale, currentLang, team) {
@@ -1537,10 +1508,10 @@ function buildSearchIndex(data, locale, currentLang, team) {
     pushEntry("library", textFor(item, currentLang, "title"), textFor(item, currentLang, "description"), `/library.html#${item.id}`);
   });
   (data.talks || []).forEach((item) => {
-    pushEntry("talk", textFor(item, currentLang, "title"), textFor(item, currentLang, "location"), `/talks.html#${item.id}`);
+    pushEntry("talk", textFor(item, currentLang, "title"), textFor(item, currentLang, "location"), `/talks.html#${item.id}`, `${item.date} ${textFor(item, currentLang, "category")} ${item.title.en}`);
   });
   (data.news || []).forEach((item) => {
-    pushEntry("news", textFor(item, currentLang, "title"), textFor(item, currentLang, "summary"), `/news.html#${item.id}`);
+    pushEntry("news", textFor(item, currentLang, "title"), textFor(item, currentLang, "summary"), `/news.html#${item.id}`, `${item.date} ${textFor(item, currentLang, "body")} ${item.title.en}`);
   });
   (data.publications || []).forEach((item) => {
     const title = textFor(item, currentLang, "title");
@@ -1788,8 +1759,6 @@ async function main() {
   runRenderStep("reveal", () => initReveal());
   const anchor = document.getElementById(location.hash.slice(1));
   if (anchor) {
-    const topic = anchor.querySelector(".news-topic");
-    if (topic) topic.open = true;
     anchor.scrollIntoView({ behavior: "instant" });
   }
 }

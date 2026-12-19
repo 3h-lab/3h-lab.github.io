@@ -732,10 +732,10 @@
     "hero": {
       "eyebrow": "3H Lab / NEWS",
       "title": "交流与动态",
-      "summary": "徐泓参与的能源、交通与政策活动。每条记录附有相关研究问题。"
+      "summary": "徐泓的活动记录，按记录日期排列。每条从议程中提取一个研究问题，并附主办方资料。"
     },
     "allTab": "全部",
-    "resultsLabel": "条新闻",
+    "resultsLabel": "活动记录",
     "readMore": "阅读更多",
     "empty": "这个分类下暂时还没有内容。"
   },

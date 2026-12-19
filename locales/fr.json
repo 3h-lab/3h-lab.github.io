@@ -708,10 +708,10 @@
     "hero": {
       "eyebrow": "3H Lab / NEWS",
       "title": "Rencontres et actualités",
-      "summary": "Rencontres auxquelles Hong Xu a participé et pistes de recherche associées."
+      "summary": "Rencontres consignées par Hong Xu, classées par date de suivi. Chaque entrée associe une question de recherche à une source de l’organisateur."
     },
     "allTab": "Tout",
-    "resultsLabel": "articles",
+    "resultsLabel": "Événements",
     "readMore": "Lire plus",
     "empty": "Aucun contenu n'est encore disponible dans cette categorie."
   },

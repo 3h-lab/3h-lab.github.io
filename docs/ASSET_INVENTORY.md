@@ -1,4 +1,19 @@
 # 素材台账
+
+## 第十七轮：活动和演讲
+记录日期、个人身份沿用第六轮个人站来源。活动时间可能跨日，例如能源周为 9 月 29 日至 10 月 2 日，10 月 1 日是个人记录日期。国际能源署第 31 期课程正文明确为线上，覆盖旧地址提示，不再显示法国国旗。活动问题为编辑提炼，不作为主办方或当事人原话。演讲角色依据 DrHeliosXu.github.io/cn-research.html:846、895、937 及 DrHongXu.github.io/en-1p.html:1165–1167。2023 年为分会场主持，非大会主持。2024 年仅列会议名；主办方页面证明场合而非个人发言，不推断报告标题或录音。2019 年报告英文名按 Crossref 会议摘要还原。
+
+- news-2026-03-23-fr-1：[国际能源署第 31 期能源统计课程](https://www.iea.org/events/31st-energy-statistics-course)
+- news-2025-10-01-un-3：[联合国欧经委可持续能源周](https://unece.org/info/Sustainable-Energy/Renewable-Energy/events/398955)
+- news-2025-09-24-un-4：[交通趋势与经济工作组第 38 届会议](https://unece.org/info/Transport/events/404682)
+- news-2025-08-23-at-5：[萨尔茨堡全球未来论坛](https://www.salzburgglobal.org/newsroom/latest-news/decoding-whats-next-the-inaugural-salzburg-global-future-forum)
+- news-2025-05-08-de-9：[欧洲智慧能源展](https://www.thesmartere.de/press-release/special-exhibit-bidirectional-charging)
+- news-2025-03-24-un-15：[可持续氢能市场研讨会](https://unece.org/info/Sustainable-Energy/Task-Force-on-Hydrogen/events/397079)
+- talk-3：[科学和技术咨询附属机构第六十届会议](https://unfccc.int/event/sbsta-60)
+- talk-2：[中国能源转型与技术创新](https://unfccc.int/sb58)
+- talk-1：[孔径分布对运行中气体扩散层液水饱和度的影响](https://doi.org/10.1149/MA2019-02/32/1409)
+
+## 其他素材
 favicon.ico：取自本站页头 .brand__mark 的浏览器渲染，包含 16、32、48、64px 四种尺寸。
 第十五轮：首页使用第十一轮 TOMCAT 实验照片（WebP，638px 质量 85、400px 质量 79）和第九轮两幅研究图，后两幅分别指向论文与模型转移案例。复核 DrHeliosXu.github.io/cn-projects.html:390、405、546；图源说明不等同于第三方再授权证明。交流地点为个人公开教育和活动所在城市，参见 DrHongXu.github.io/en-1p.html:555、1140、1150、1166，沿用旧地图的城市中心位置，不表示精确场所、现居地或合作网络。
 第十二轮：四种文明图标复用 assets/img/civilization。39 岗取自原演示图，而非真实人员目录。所用职名、格言和分工是历史类比，非史料引文。模型选项沿用 agent-api-catalog.js，不表示真实服务接入、可用性或实测性能。

@@ -708,10 +708,10 @@
     "hero": {
       "eyebrow": "3H Lab / NEWS",
       "title": "Veranstaltungen und Austausch",
-      "summary": "Veranstaltungen mit Hong Xu und passende Forschungsfragen."
+      "summary": "Veranstaltungen aus Hong Xus Archiv nach Eintragsdatum. Jeder Eintrag verbindet eine Forschungsfrage mit Unterlagen des Veranstalters."
     },
     "allTab": "Alle",
-    "resultsLabel": "Meldungen",
+    "resultsLabel": "Veranstaltungen",
     "readMore": "Mehr lesen",
     "empty": "In dieser Kategorie gibt es noch keine Inhalte."
   },

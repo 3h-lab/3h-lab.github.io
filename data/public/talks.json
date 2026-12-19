@@ -26,6 +26,13 @@
       "en": "Climate diplomacy questions",
       "fr": "Diplomatie climatique",
       "de": "Klimadiplomatie"
+    },
+    "reference": "https://unfccc.int/event/sbsta-60",
+    "referenceLabel": {
+      "zh": "会议议程",
+      "en": "Conference agenda",
+      "fr": "Ordre du jour",
+      "de": "Tagesordnung"
     }
   },
   {
@@ -38,10 +45,10 @@
       "de": "UNFCCC · Bonn"
     },
     "category": {
-      "zh": "主持与演讲",
-      "en": "Chair and speaker",
-      "fr": "Animation et intervention",
-      "de": "Moderation und Vortrag"
+      "zh": "分会场主持与演讲",
+      "en": "Session moderator and speaker",
+      "fr": "Animation et intervention en session parallèle",
+      "de": "Moderation und Vortrag in einer Teilsitzung"
     },
     "title": {
       "zh": "中国能源转型与技术创新",
@@ -49,10 +56,17 @@
       "fr": "Transition énergétique et innovation technologique en Chine",
       "de": "Energiewende und technologische Innovation in China"
     },
-    "href": "https://unfccc.int/sb58",
+    "href": "/history.html#path-climate",
     "action": {
-      "zh": "会议主页",
-      "en": "Conference programme",
+      "zh": "徐泓的气候与能源研究经历",
+      "en": "Hong Xu’s climate and energy work",
+      "fr": "Parcours de Hong Xu en climat et énergie",
+      "de": "Hong Xus Arbeit zu Klima und Energie"
+    },
+    "reference": "https://unfccc.int/sb58",
+    "referenceLabel": {
+      "zh": "大会主页",
+      "en": "Conference overview",
       "fr": "Site de la conférence",
       "de": "Konferenzseite"
     }
@@ -74,9 +88,9 @@
     },
     "title": {
       "zh": "孔径分布对运行中气体扩散层液水饱和度的影响",
-      "en": "Influence of Pore Size Distribution on Operando GDL Liquid Saturation",
-      "fr": "Effet de la distribution des pores sur la saturation en eau en fonctionnement",
-      "de": "Einfluss der Porengrößenverteilung auf die Wassersättigung im Betrieb"
+      "en": "Influence of Pore Size Distribution on Operando Gas Diffusion Layer Liquid Saturation",
+      "fr": "Effet de la distribution des tailles de pores sur la saturation en eau de la couche de diffusion des gaz en fonctionnement",
+      "de": "Einfluss der Porengrößenverteilung auf die Wassersättigung der Gasdiffusionsschicht im Betrieb"
     },
     "href": "/publications.html?collection=fuel-cell-water",
     "action": {
@@ -84,6 +98,13 @@
       "en": "Related papers",
       "fr": "Articles associés",
       "de": "Verwandte Artikel"
+    },
+    "reference": "https://doi.org/10.1149/MA2019-02/32/1409",
+    "referenceLabel": {
+      "zh": "会议摘要",
+      "en": "Meeting abstract",
+      "fr": "Résumé de la communication",
+      "de": "Tagungsabstract"
     }
   }
 ]
