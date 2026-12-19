@@ -10,19 +10,32 @@
     <link rel="stylesheet" href="/assets/css/base.css?v=focus-21" />
     <link rel="stylesheet" href="/assets/css/layout.css?v=perf-20260611-01" />
     <link rel="stylesheet" href="/assets/css/components.css?v=focus-21" />
-    <link rel="stylesheet" href="/assets/css/pages.css?v=focus-21" />
+    <link rel="stylesheet" href="/assets/css/pages.css?v=first-21" />
   </head>
   <body data-page="tracks">
     <div class="site-shell">
       <header data-site-header></header>
       <main>
         <section class="page-hero page-hero--reading container">
-          <p class="eyebrow" data-i18n="tracks.hero.eyebrow"></p>
+          <p class="eyebrow" data-i18n="tracks.hero.eyebrow">3H Lab / TRACKS</p>
           <div class="page-hero__split">
-            <h1 data-i18n="tracks.hero.title"></h1>
-            <p class="page-hero__lede" data-i18n="tracks.hero.summary"></p>
+            <h1 data-i18n="tracks.hero.title">Six research tracks</h1>
+            <p class="page-hero__lede" data-i18n="tracks.hero.summary">Six research questions, each paired with methods, case studies or public records.</p>
           </div>
         </section>
+        <script data-first-screen>
+          // 由 scripts/first-screen.mjs 生成。
+          (() => {
+            let lang = new URLSearchParams(location.search).get("lang");
+            if (!lang) {
+              try { lang = localStorage.getItem("hx-lab-lang"); } catch { /* 使用英文正文 */ }
+            }
+            const copy = {"zh":["3H Lab / TRACKS","六个研究方向","从六个具体问题出发，对照实验方法、项目案例和公开记录。"],"fr":["3H Lab / TRACKS","Six axes de recherche","Six questions de recherche à explorer à travers des méthodes, des études de cas ou des documents publics."],"de":["3H Lab / TRACKS","Sechs Forschungsfelder","Sechs Forschungsfragen mit passenden Methoden, Fallstudien oder öffentlichen Dokumenten."]};
+            if (!Object.hasOwn(copy, lang)) return;
+            document.documentElement.lang = lang;
+            document.querySelectorAll("main [data-i18n]").forEach((el, i) => el.textContent = copy[lang][i]);
+          })();
+        </script>
         <section class="section section--compact container">
           <nav class="reading-index" data-render="track-map"></nav>
           <div class="reading-list" data-render="tracks-page"></div>

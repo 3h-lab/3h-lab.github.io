@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="/assets/css/base.css?v=focus-21" />
     <link rel="stylesheet" href="/assets/css/layout.css?v=perf-20260611-01" />
     <link rel="stylesheet" href="/assets/css/components.css?v=focus-21" />
-    <link rel="stylesheet" href="/assets/css/pages.css?v=focus-21" />
+    <link rel="stylesheet" href="/assets/css/pages.css?v=first-21" />
   </head>
   <body data-page="horizon">
     <div class="site-shell">
@@ -23,21 +23,34 @@
             <div class="page-hero--horizon__arc"></div>
           </div>
           <div class="container">
-            <p class="eyebrow" data-i18n="horizon.hero.eyebrow"></p>
+            <p class="eyebrow" data-i18n="horizon.hero.eyebrow">HORIZON</p>
             <div class="page-hero__split">
-              <h1 data-i18n="horizon.hero.title"></h1>
-              <p class="page-hero__lede" data-i18n="horizon.hero.summary"></p>
+              <h1 data-i18n="horizon.hero.title">What could change energy choices?</h1>
+              <p class="page-hero__lede" data-i18n="horizon.hero.summary">Four research scenarios pair a hypothesis with a test and an observation that could overturn it. They are not forecasts.</p>
             </div>
           </div>
         </section>
 
         <section class="section section--compact container">
           <nav class="page-subnav" aria-label="Horizon sections">
-            <a href="#horizon-diplomacy" data-i18n="horizon.nav.diplomacy"></a>
-            <a href="#horizon-thinktank" data-i18n="horizon.nav.thinktank"></a>
-            <a href="#horizon-sustainability" data-i18n="horizon.nav.sustainability"></a>
-            <a href="#horizon-future" data-i18n="horizon.nav.future"></a>
+            <a href="#horizon-diplomacy" data-i18n="horizon.nav.diplomacy">Climate diplomacy</a>
+            <a href="#horizon-thinktank" data-i18n="horizon.nav.thinktank">Policy research</a>
+            <a href="#horizon-sustainability" data-i18n="horizon.nav.sustainability">Resource constraints</a>
+            <a href="#horizon-future" data-i18n="horizon.nav.future">Hybrid systems</a>
           </nav>
+        <script data-first-screen>
+          // 由 scripts/first-screen.mjs 生成。
+          (() => {
+            let lang = new URLSearchParams(location.search).get("lang");
+            if (!lang) {
+              try { lang = localStorage.getItem("hx-lab-lang"); } catch { /* 使用英文正文 */ }
+            }
+            const copy = {"zh":["HORIZON | 鸿图","哪些变化会改写能源选择？","以下四个情景是待检验的研究假设。每个情景都列出观察方法，以及可能推翻判断的证据。","气候外交","政策研究","资源约束","混合系统"],"fr":["HORIZON","Qu’est-ce qui changerait nos choix énergétiques ?","Quatre hypothèses à tester, avec les observations qui pourraient les réfuter. Il ne s’agit pas de prévisions.","Diplomatie climatique","Politiques publiques","Ressources","Systèmes hybrides"],"de":["HORIZON","Was könnte die Energiewahl verändern?","Vier Hypothesen mit Prüfverfahren und möglichen Gegenbeispielen. Die Szenarien sind keine Prognosen.","Klimadiplomatie","Politikforschung","Ressourcen","Hybride Systeme"]};
+            if (!Object.hasOwn(copy, lang)) return;
+            document.documentElement.lang = lang;
+            document.querySelectorAll("main [data-i18n]").forEach((el, i) => el.textContent = copy[lang][i]);
+          })();
+        </script>
         </section>
 
         <section class="section container">

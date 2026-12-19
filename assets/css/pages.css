@@ -859,6 +859,9 @@ body:is([data-page="hedge"], [data-page="horizon"]) .page-subnav a {
 .research-timeline .research-link { margin: 0; font-size: inherit; }
 .research-timeline p { margin: var(--space-1) 0 0; line-height: 1.7; }
 .history-founder > .research-link { justify-self: start; margin: 0; }
+/* 简介异步填充前，避免时间轴短暂进入首屏。 */
+#history-founder:empty { min-height: 36rem; }
+
 #history-founder, #history-path, #history-tech, #history-library, #history-transfer, #history-honors {
   scroll-margin-top: var(--space-5);
 }

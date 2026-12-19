@@ -10,19 +10,32 @@
     <link rel="stylesheet" href="/assets/css/base.css?v=focus-21" />
     <link rel="stylesheet" href="/assets/css/layout.css?v=perf-20260611-01" />
     <link rel="stylesheet" href="/assets/css/components.css?v=focus-21" />
-    <link rel="stylesheet" href="/assets/css/pages.css?v=focus-21" />
+    <link rel="stylesheet" href="/assets/css/pages.css?v=first-21" />
   </head>
   <body data-page="experiments">
     <div class="site-shell">
       <header data-site-header></header>
       <main>
         <section class="page-hero page-hero--reading container">
-          <p class="eyebrow" data-i18n="experiments.hero.eyebrow"></p>
+          <p class="eyebrow" data-i18n="experiments.hero.eyebrow">3H Lab / EXPERIMENTS</p>
           <div class="page-hero__split">
-            <h1 data-i18n="experiments.hero.title"></h1>
-            <p class="page-hero__lede" data-i18n="experiments.hero.summary"></p>
+            <h1 data-i18n="experiments.hero.title">Experiments and methods</h1>
+            <p class="page-hero__lede" data-i18n="experiments.hero.summary">From imaging to cost analysis: published studies, method transfer and proposed tests.</p>
           </div>
         </section>
+        <script data-first-screen>
+          // 由 scripts/first-screen.mjs 生成。
+          (() => {
+            let lang = new URLSearchParams(location.search).get("lang");
+            if (!lang) {
+              try { lang = localStorage.getItem("hx-lab-lang"); } catch { /* 使用英文正文 */ }
+            }
+            const copy = {"zh":["3H Lab / EXPERIMENTS","实验与方法","从成像实验到成本分析，区分已发表研究、方法交接与待验证的研究设计。"],"fr":["3H Lab / EXPERIMENTS","Expériences et méthodes","De l’imagerie aux coûts : publications, transferts et essais proposés."],"de":["3H Lab / EXPERIMENTS","Experimente und Methoden","Von Bildgebung bis Kostenanalyse: Studien, Methodentransfer und geplante Tests."]};
+            if (!Object.hasOwn(copy, lang)) return;
+            document.documentElement.lang = lang;
+            document.querySelectorAll("main [data-i18n]").forEach((el, i) => el.textContent = copy[lang][i]);
+          })();
+        </script>
         <section class="section container">
           <div class="reading-list" data-render="experiments-page"></div>
         </section>

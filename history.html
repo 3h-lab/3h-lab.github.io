@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="/assets/css/base.css?v=focus-21" />
     <link rel="stylesheet" href="/assets/css/layout.css?v=perf-20260611-01" />
     <link rel="stylesheet" href="/assets/css/components.css?v=focus-21" />
-    <link rel="stylesheet" href="/assets/css/pages.css?v=focus-21" />
+    <link rel="stylesheet" href="/assets/css/pages.css?v=first-21" />
   </head>
   <body data-page="history">
     <div class="site-shell">
@@ -22,22 +22,35 @@
             <div class="page-hero--about__grid"></div>
           </div>
           <div class="container">
-            <p class="eyebrow" data-i18n="history.hero.eyebrow"></p>
+            <p class="eyebrow" data-i18n="history.hero.eyebrow">HISTORY</p>
             <div class="page-hero__split">
-              <h1 data-i18n="history.hero.title"></h1>
-              <p class="page-hero__lede" data-i18n="history.hero.summary"></p>
+              <h1 data-i18n="history.hero.title">Research and evidence</h1>
+              <p class="page-hero__lede" data-i18n="history.hero.summary">Trace Hong Xu’s research through fuel cell imaging, publications, patent documents and the transfer of experimental methods between teams.</p>
             </div>
           </div>
         </section>
 
         <section class="section section--compact container">
           <nav class="page-subnav" aria-label="History sections">
-            <a href="#history-founder" data-i18n="history.nav.founder"></a>
-            <a href="#history-tech" data-i18n="history.nav.tech"></a>
-            <a href="#history-library" data-i18n="history.nav.library"></a>
-            <a href="#history-transfer" data-i18n="history.nav.transfer"></a>
-            <a href="#history-honors" data-i18n="history.nav.honors"></a>
+            <a href="#history-founder" data-i18n="history.nav.founder">Bio / Founder</a>
+            <a href="#history-tech" data-i18n="history.nav.tech">Key Tech</a>
+            <a href="#history-library" data-i18n="history.nav.library">Library</a>
+            <a href="#history-transfer" data-i18n="history.nav.transfer">Technology transfer</a>
+            <a href="#history-honors" data-i18n="history.nav.honors">Honors</a>
           </nav>
+        <script data-first-screen>
+          // 由 scripts/first-screen.mjs 生成。
+          (() => {
+            let lang = new URLSearchParams(location.search).get("lang");
+            if (!lang) {
+              try { lang = localStorage.getItem("hx-lab-lang"); } catch { /* 使用英文正文 */ }
+            }
+            const copy = {"zh":["HISTORY | 历史","研究经历与成果","从徐泓的科研路径出发，查看燃料电池成像实验、论文与专利文献，以及研究方法如何在团队之间传递。","创始人与路径","关键技术","论文与专利","技术转移","荣誉墙"],"fr":["HISTORY","Parcours et résultats","Du parcours de Hong Xu à l’imagerie des piles à combustible : articles, documents de brevet et transfert de méthodes expérimentales.","Fondateur et parcours","Technologie clé","Publications et brevets","Transfert de technologie","Distinctions"],"de":["HISTORY","Forschung und Ergebnisse","Hong Xus Werdegang, Bildgebung an Brennstoffzellen, Publikationen, Patentschriften und der Transfer von Versuchsmethoden zwischen Teams.","Gründer und Werdegang","Schlüsseltechnologie","Publikationen und Patente","Technologietransfer","Auszeichnungen"]};
+            if (!Object.hasOwn(copy, lang)) return;
+            document.documentElement.lang = lang;
+            document.querySelectorAll("main [data-i18n]").forEach((el, i) => el.textContent = copy[lang][i]);
+          })();
+        </script>
         </section>
 
         <section class="section container" id="history-founder" data-render="history-founder-profile"></section>
