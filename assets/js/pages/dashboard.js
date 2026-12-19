@@ -1,4 +1,4 @@
-import { clearSession, getSession, hasSession } from "/assets/js/auth.js";
+import { clearSession, hasSession } from "/assets/js/auth.js";
 import { translate } from "/assets/js/i18n.js";
 
 export function renderDashboard(data, locale, currentLang, renderEditorialList) {
@@ -6,14 +6,13 @@ export function renderDashboard(data, locale, currentLang, renderEditorialList) 
   if (!dashboardRoot) return;
 
   const roleNode = document.querySelector("[data-dashboard-role]");
-  const session = getSession();
 
   if (!hasSession()) {
     window.location.href = "/access.html";
     return;
   }
 
-  if (roleNode) roleNode.textContent = session?.role || translate(locale, "dashboard.previewRole");
+  if (roleNode) roleNode.textContent = translate(locale, "dashboard.previewRole");
 
   const lang = currentLang || "en";
   const kpis = data.dashboard.kpis[lang] || data.dashboard.kpis.en || [];
@@ -63,7 +62,7 @@ export function renderDashboard(data, locale, currentLang, renderEditorialList) 
         (item) => `
           <div class="profile-item">
             <small>${item.label}</small>
-            <strong>${item.value === "__USERNAME__" ? session?.username || "guest" : item.value}</strong>
+            <strong>${item.value === "__USERNAME__" ? "lab-guest" : item.value}</strong>
           </div>
         `
       )

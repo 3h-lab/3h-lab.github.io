@@ -5,6 +5,7 @@ import { AGENT_API_CATALOG } from "/assets/js/core/agent-api-catalog.js";
 import { renderSiteFrame } from "/assets/js/core/framework.js";
 import { renderDashboard } from "/assets/js/pages/dashboard.js";
 import { renderHomePage } from "/assets/js/pages/home.js";
+import { renderHistoryRecords } from "/assets/js/pages/history-records.js";
 
 let collaborationLogoInterval = null;
 let collaborationLogoTimeouts = [];
@@ -1922,7 +1923,7 @@ function renderHeroCarousel(locale, currentLang = "en") {
       <aside class="hero-slide__panel">
         <p class="hero__panel-label">${slide.panelLabel}</p>
         <p class="hero-slide__goal-code">${slide.goalCode}</p>
-        <h1 class="hero-slide__panel-title">${slide.panelTitle}</h1>
+        <h2 class="hero-slide__panel-title">${slide.panelTitle}</h2>
         <p class="hero__panel-text">${slide.panelText}</p>
         <div class="hero-slide__meta">
           ${slide.tags.map((tag) => `<span class="chip chip--light">${tag}</span>`).join("")}
@@ -2128,7 +2129,7 @@ function renderFocus(locale) {
   target.innerHTML = items
     .map(
       (item, index) => `
-        <article class="focus-element">
+        <a class="focus-element" href="/${item.route}.html">
           <div class="focus-element__tile">
             <span class="focus-element__index">${item.number || String(index + 1).padStart(2, "0")}</span>
             <span class="focus-element__symbol focus-element__symbol--${String(item.symbol || item.title).toLowerCase()}">
@@ -2137,7 +2138,7 @@ function renderFocus(locale) {
             <span class="focus-element__name">${formatTitleCaseWord(item.title)}</span>
           </div>
           <p class="focus-element__text">${item.text}</p>
-        </article>
+        </a>
       `
     )
     .join("");
@@ -2847,27 +2848,39 @@ function initDeferredHomeCollaboration(orgLogos = DEFAULT_ORG_LOGOS) {
   collaborationSectionObserver.observe(section);
 }
 
-function renderSimpleCards(selector, items) {
-  const target = document.querySelector(selector);
+const researchPaths = {
+  "hedge-hydrogen": "/horizon.html#horizon-future",
+  "hedge-market": "/horizon.html#horizon-sustainability",
+  "hedge-vc": "/publications.html?collection=fuel-cell-water",
+  "hedge-ai": "/team.html",
+  "hedge-transfer": "/history.html#history-transfer",
+  "horizon-diplomacy": "/sdg/17.html",
+  "horizon-thinktank": "/hedge.html#hedge-hydrogen",
+  "horizon-sustainability": "/sdg/6.html",
+  "horizon-future": "/sdg/7.html"
+};
+
+function renderResearchBriefs(page, locale) {
+  const target = document.querySelector(`[data-render="${page}-sections"]`);
   if (!target) return;
-  target.innerHTML = items
-    .map(
-      (item) => `
-        <article class="track-essay-card" id="${item.anchor || ""}">
-          <div class="track-strip__index">${item.code || item.value || ""}</div>
-          <div>
-            <h3>${item.title || item.label}</h3>
-            <p>${item.text || item.summary}</p>
-            ${item.points ? `<ul class="plain-list detail-list">${item.points.map((point) => `<li>${point}</li>`).join("")}</ul>` : ""}
-          </div>
-          <div>
-            <p class="eyebrow">${item.meta || ""}</p>
-            <p>${item.note || item.detail || ""}</p>
-          </div>
-        </article>
-      `
-    )
-    .join("");
+  const { sections, meta, nav } = translate(locale, page);
+  target.innerHTML = sections.map((item, index) => `
+    <article class="research-brief" id="${item.anchor}">
+      <header>
+        <p class="research-brief__topic">${String(index + 1).padStart(2, "0")} / ${nav[item.anchor.split("-")[1]]}</p>
+        <h2>${item.title}</h2>
+      </header>
+      <div>
+        <p>${item.text}</p>
+        <ul>${item.points.map(point => `<li>${point}</li>`).join("")}</ul>
+      </div>
+      <aside>
+        <strong>${meta}</strong>
+        <p>${item.detail}</p>
+        <a class="research-link" href="${researchPaths[item.anchor]}">${item.next}</a>
+      </aside>
+    </article>
+  `).join("");
 }
 
 function renderHeritage(locale, data, currentLang) {
@@ -3063,220 +3076,15 @@ function renderHeritage(locale, data, currentLang) {
       .join("");
   }
 
-  const libraryStats = document.querySelector('[data-render="history-library-stats"]');
-  if (libraryStats) {
-    const items = translate(locale, "history.library.stats", []);
-    libraryStats.innerHTML = items
-      .map(
-        (item) => `
-          <article class="chapter-card">
-            <div class="metric-number">${item.value}</div>
-            <h3>${item.label}</h3>
-            <p>${item.text}</p>
-          </article>
-        `
-      )
-      .join("");
-  }
-
-  const filters = document.querySelector('[data-render="history-library-filters"]');
-  const list = document.querySelector('[data-render="history-library"]');
-  if (filters && list) {
-    const labels = translate(locale, "history.library.filters", {});
-    filters.innerHTML = `
-      <button class="button button--ghost is-filter-active" type="button" data-lib-filter="all">${labels.all}</button>
-      <button class="button button--ghost" type="button" data-lib-filter="publication">${labels.publications}</button>
-      <button class="button button--ghost" type="button" data-lib-filter="patent">${labels.patents}</button>
-    `;
-    const renderItems = (kind) => {
-      const items = data.heritageLibrary.filter((item) => kind === "all" || item.type === kind);
-      list.innerHTML = items
-        .map(
-          (item) => `
-            <article class="editorial-card">
-              <div class="editorial-card__media heritage-abstract" aria-hidden="true"></div>
-              <span class="chip">${textFor(item, currentLang, "tag")}</span>
-              <h3>${textFor(item, currentLang, "title")}</h3>
-              <p>${textFor(item, currentLang, "excerpt")}</p>
-            </article>
-          `
-        )
-        .join("");
-    };
-    renderItems("all");
-    filters.querySelectorAll("[data-lib-filter]").forEach((button) => {
-      button.addEventListener("click", () => {
-        filters.querySelectorAll("[data-lib-filter]").forEach((item) => item.classList.remove("is-filter-active"));
-        button.classList.add("is-filter-active");
-        renderItems(button.dataset.libFilter);
-      });
-    });
-  }
-
-  const honors = document.querySelector('[data-render="history-honors"]');
-  if (honors) {
-    const isZh = document.documentElement.lang === "zh";
-    const stats = isZh
-      ? [
-          { value: "10+", label: "国际项目参与", en: "International Projects", icon: "trophy" },
-          { value: "6+", label: "学术与科研奖项", en: "Academic Awards", icon: "medal" },
-          { value: "20+", label: "技术培训与知识转移", en: "Training & Knowledge Transfer", icon: "people" },
-          { value: "8+", label: "专业认证与荣誉", en: "Professional Honors", icon: "certificate" }
-        ]
-      : [
-          { value: "10+", label: "International Projects", en: "International Projects", icon: "trophy" },
-          { value: "6+", label: "Academic Awards", en: "Academic Awards", icon: "medal" },
-          { value: "20+", label: "Training & Knowledge Transfer", en: "Training & Knowledge Transfer", icon: "people" },
-          { value: "8+", label: "Professional Honors", en: "Professional Honors", icon: "certificate" }
-        ];
-    const cards = isZh
-      ? [
-          {
-            year: "2015 – 2016",
-            title: "中法海河流域水资源综合管理项目",
-            text: "中法政府间环境与可持续发展合作重点项目",
-            tags: ["国际项目", "中法合作"],
-            type: "project"
-          },
-          {
-            year: "2017",
-            title: "PSI 优秀研究奖",
-            text: "表彰在 X-ray 成像研究中的突出贡献",
-            tags: ["学术奖项", "研究成就"],
-            type: "award"
-          },
-          {
-            year: "2018 – 2019",
-            title: "Toyota 技术转移贡献奖",
-            text: "表彰在 Beamline 建设与技术转移中的重要贡献",
-            tags: ["项目荣誉", "校企合作"],
-            type: "appreciation"
-          },
-          {
-            year: "2019 – 2023",
-            title: "多次技术培训证书",
-            text: "为国内外科研机构与企业提供技术培训",
-            tags: ["知识转移", "技术培训"],
-            type: "training"
-          },
-          {
-            year: "2021 – 2024",
-            title: "专业资格认证",
-            text: "在多个专业领域获得资格认证",
-            tags: ["专业认证", "能力认可"],
-            type: "professional"
-          }
-        ]
-      : [
-          {
-            year: "2015 – 2016",
-            title: "Sino-French Water Resources Management",
-            text: "Government-level cooperation on environment and sustainable development.",
-            tags: ["International", "China–France"],
-            type: "project"
-          },
-          {
-            year: "2017",
-            title: "PSI Research Excellence Award",
-            text: "Recognition for contributions to X-ray imaging research.",
-            tags: ["Award", "Research"],
-            type: "award"
-          },
-          {
-            year: "2018 – 2019",
-            title: "Toyota Technology Transfer Recognition",
-            text: "Recognition for Beamline setup and applied knowledge transfer.",
-            tags: ["Transfer", "Industry"],
-            type: "appreciation"
-          },
-          {
-            year: "2019 – 2023",
-            title: "Technical Training Certificates",
-            text: "Training delivered for research institutions and industrial teams.",
-            tags: ["Training", "Knowledge"],
-            type: "training"
-          },
-          {
-            year: "2021 – 2024",
-            title: "Professional Certifications",
-            text: "Professional recognition across applied and technical domains.",
-            tags: ["Certification", "Capability"],
-            type: "professional"
-          }
-        ];
-    const years = ["2015", "2016", "2017", "2018", "2019", "2020", "2021", "2023", "2024"];
-    honors.innerHTML = `
-      <div class="honors-wall">
-        <div class="honors-wall__stats" aria-label="${isZh ? "荣誉指标" : "Honor metrics"}">
-          ${stats
-            .map(
-              (stat) => `
-                <article class="honors-stat">
-                  <span class="honors-icon honors-icon--${stat.icon}" aria-hidden="true"></span>
-                  <strong>${stat.value}</strong>
-                  <span>${stat.label}</span>
-                  <small>${stat.en}</small>
-                </article>
-              `
-            )
-            .join("")}
-        </div>
-
-        <div class="honors-wall__head">
-          <div>
-            <h3>${isZh ? "主要荣誉与认可" : "Key Achievements"} <span>KEY ACHIEVEMENTS</span></h3>
-          </div>
-          <nav class="honors-wall__filters" aria-label="${isZh ? "荣誉分类" : "Honor categories"}">
-            <button class="is-active" type="button">${isZh ? "全部" : "All"}</button>
-            <button type="button">${isZh ? "学术奖项" : "Academic"}</button>
-            <button type="button">${isZh ? "项目荣誉" : "Projects"}</button>
-            <button type="button">${isZh ? "专业认证" : "Professional"}</button>
-          </nav>
-        </div>
-
-        <div class="honors-timeline" aria-hidden="true">
-          ${years.map((year) => `<span>${year}</span>`).join("")}
-          <i></i>
-        </div>
-
-        <div class="honors-cards">
-          ${cards
-            .map(
-              (card, index) => `
-                <article class="honor-card">
-                  <div class="honor-card__certificate honor-card__certificate--${card.type}">
-                    <span class="honor-card__seal"></span>
-                    <strong>${card.type === "professional" ? "CERTIFIED" : card.type === "training" ? "CERTIFICATE" : card.type === "award" ? "RESEARCH EXCELLENCE" : "CERTIFICATE"}</strong>
-                    <small>${card.type === "project" ? "FRANCO-CHINESE COOPERATION" : card.type === "appreciation" ? "Certificate of Appreciation" : "Official Recognition"}</small>
-                  </div>
-                  <div class="honor-card__body">
-                    <time>${card.year}</time>
-                    <h4>${card.title}</h4>
-                    <p>${card.text}</p>
-                    <div class="honor-card__tags">
-                      ${card.tags.map((tag) => `<span>${tag}</span>`).join("")}
-                    </div>
-                  </div>
-                </article>
-              `
-            )
-            .join("")}
-        </div>
-
-        <div class="honors-wall__actions">
-          <a class="button button--ghost" href="/history.html#history-library">${isZh ? "查看全部荣誉" : "View all honors"} <span aria-hidden="true">→</span></a>
-        </div>
-      </div>
-    `;
-  }
+  renderHistoryRecords(data, locale.history, currentLang);
 }
 
 function renderHedge(locale) {
-  renderSimpleCards('[data-render="hedge-sections"]', translate(locale, "hedge.sections", []));
+  renderResearchBriefs("hedge", locale);
 }
 
 function renderHorizon(locale) {
-  renderSimpleCards('[data-render="horizon-sections"]', translate(locale, "horizon.sections", []));
+  renderResearchBriefs("horizon", locale);
 }
 
 function renderEditorialList(selector, items, currentLang, count = items.length) {
@@ -3756,7 +3564,7 @@ function renderAgentFooter(item) {
   `;
 }
 
-function renderTeamOrgBoard() {
+function renderTeamOrgBoard(simulation) {
   const metricItems = {
     china: [
       { label: "Agent 激活数量", value: "10", icon: "users", tone: "indigo" },
@@ -4026,6 +3834,7 @@ function renderTeamOrgBoard() {
   `;
 
   const metricMarkup = (metrics) => `
+    <p class="simulation-note">${simulation}</p>
     <div class="team-org-metrics" aria-label="组织运行指标">
       ${metrics
         .map(
@@ -4504,10 +4313,10 @@ function renderTeam(locale) {
       <section class="team-org-section">
         <div class="section-heading">
           <span class="section-heading__marker section-heading__marker--alt"></span>
-          <h2>团队协作 · 古为今用</h2>
+          <h2>${content.modelsTitle}</h2>
         </div>
-        <p class="team-section-summary">古代治理智慧 x 多智能体协作</p>
-        ${renderTeamOrgBoard()}
+        <p class="team-section-summary">${content.modelsSummary}</p>
+        ${renderTeamOrgBoard(content.simulation)}
       </section>
     </div>
   `;
@@ -4647,8 +4456,13 @@ function renderPublicationsPage(data, locale, currentLang) {
     <div class="publications-shell">
       <section class="publications-main">
         <div class="publications-toolbar">
+          <label class="publications-search publications-search--catalog">
+            <span class="sr-only">${labels.searchLabel ?? "Search"}</span>
+            <span class="publications-search__icon" aria-hidden="true">⌕</span>
+            <input type="search" placeholder="${labels.searchPlaceholder ?? "Search by keywords"}" data-publication-search aria-label="${labels.searchLabel ?? "Search"}" />
+          </label>
           <div class="publications-toolbar__meta">
-            <p class="publications-result-count" data-publication-count></p>
+            <p class="publications-result-count" aria-live="polite" data-publication-count></p>
             <label class="publications-sort">
               <span>${labels.sortLabel ?? "Sort by"}</span>
               <select data-publication-sort>
@@ -4684,11 +4498,6 @@ function renderPublicationsPage(data, locale, currentLang) {
           <div class="publications-filter__head">
             <h3>${labels.policyTitle ?? "Themes"}</h3>
           </div>
-          <label class="publications-search publications-search--sidebar">
-            <span class="sr-only">${labels.searchLabel ?? "Search"}</span>
-            <span class="publications-search__icon" aria-hidden="true">⌕</span>
-            <input type="search" placeholder="${labels.searchPlaceholder ?? "Search by keywords"}" data-publication-search aria-label="${labels.searchLabel ?? "Search"}" />
-          </label>
           <div class="publications-filter__options">
             ${policyOptions
               .map(
@@ -4712,6 +4521,11 @@ function renderPublicationsPage(data, locale, currentLang) {
   const sort = target.querySelector("[data-publication-sort]");
   const policyChecks = Array.from(target.querySelectorAll("[data-publication-policy]"));
   const typeChecks = Array.from(target.querySelectorAll("[data-publication-type]"));
+  const params = new URLSearchParams(location.search);
+  if (search) search.value = params.get("q") || "";
+  const collection = params.get("collection");
+  const collectionLabel = translate(locale, "publications.water", "Water transport in fuel cells");
+  if (collection === "fuel-cell-water" && search) search.value = collectionLabel;
 
   const makeExclusive = (inputs) => {
     inputs.forEach((input) => {
@@ -4743,9 +4557,12 @@ function renderPublicationsPage(data, locale, currentLang) {
       const venue = textFor(item, currentLang, "venue");
       const authors = textFor(item, currentLang, "authors");
       const keywords = splitKeywords(policy);
-      const haystack = [title, summary, policy, type, category, venue, authors, ...keywords].join(" ").toLowerCase();
+      const haystack = [title, item.title.en, item.title.zh, item.collection, summary, policy, type, category, venue, authors, ...keywords].join(" ").toLowerCase();
 
-      if (keyword && !haystack.includes(keyword)) return false;
+      const matches = keyword === collectionLabel.toLowerCase()
+        ? item.collection === "fuel-cell-water"
+        : haystack.includes(keyword);
+      if (!matches) return false;
       if (selectedPolicies.length && !selectedPolicies.some((selected) => keywords.includes(selected))) return false;
       if (selectedTypes.length && !selectedTypes.includes(type)) return false;
       return true;
@@ -4770,10 +4587,8 @@ function renderPublicationsPage(data, locale, currentLang) {
           const authors = textFor(item, currentLang, "authors");
           const keywords = splitKeywords(textFor(item, currentLang, "policy"));
           const summary = textFor(item, currentLang, "summary");
-          const detailHref = item.slug && item.slug !== "#" ? item.slug : item.link || item.pdf || "#";
-          const actionHref = item.link || item.pdf || item.slug || "#";
+          const actionHref = publicationHref(item);
           const actionLabel = textFor(item, currentLang, "linkLabel") || labels.openLink || "链接";
-          const detailAttrs = detailHref !== "#" ? ' target="_blank" rel="noreferrer"' : "";
           const actionAttrs = actionHref !== "#" ? ' target="_blank" rel="noreferrer"' : "";
           const isCompact = !venue && !summary;
           return `
@@ -4796,7 +4611,6 @@ function renderPublicationsPage(data, locale, currentLang) {
               ${summary ? `<p class="publication-row__summary">${summary}</p>` : ""}
             </div>
             <div class="publication-row__actions">
-              <a class="publication-row__read" href="${detailHref}"${detailAttrs}>${labels.readMore ?? "Read more"}</a>
               <a class="publication-row__pdf" href="${actionHref}"${actionAttrs}>${actionLabel}</a>
             </div>
           </article>
@@ -4806,7 +4620,14 @@ function renderPublicationsPage(data, locale, currentLang) {
       .join("");
   };
 
-  search?.addEventListener("input", renderList);
+  search?.addEventListener("input", () => {
+    const url = new URL(location.href);
+    url.searchParams.delete("collection");
+    if (search.value) url.searchParams.set("q", search.value);
+    else url.searchParams.delete("q");
+    history.replaceState(history.state, "", url);
+    renderList();
+  });
   sort?.addEventListener("change", renderList);
   makeExclusive(policyChecks);
   makeExclusive(typeChecks);
@@ -4899,6 +4720,10 @@ function renderNewsPage(data, locale, currentLang) {
   renderList();
 }
 
+function publicationHref(item) {
+  return [item.slug, item.link, item.pdf].find(url => url && url !== "#") || "/publications.html";
+}
+
 function buildSearchIndex(data, locale, currentLang) {
   const items = [];
   const pushEntry = (type, title, summary, href) => {
@@ -4946,7 +4771,9 @@ function buildSearchIndex(data, locale, currentLang) {
     pushEntry("news", textFor(item, currentLang, "title"), textFor(item, currentLang, "summary"), item.slug || "/news.html");
   });
   (data.publications || []).forEach((item) => {
-    pushEntry("publication", textFor(item, currentLang, "title"), textFor(item, currentLang, "summary"), item.slug || "/publications.html");
+    const title = textFor(item, currentLang, "title");
+    const href = item.collection ? publicationHref(item) : `/publications.html?q=${encodeURIComponent(title)}`;
+    pushEntry("publication", title, textFor(item, currentLang, "summary") || textFor(item, currentLang, "venue"), href);
   });
   return items;
 }
@@ -5043,20 +4870,12 @@ function renderSearchPage(data, locale, currentLang) {
 }
 
 function renderAccess(locale) {
-  const listTarget = document.querySelector('[data-render="access-points"]');
-  if (listTarget) {
-    const items = translate(locale, "access.info.items", []);
-    listTarget.innerHTML = items.map((item) => `<li>${item}</li>`).join("");
-  }
-
   const form = document.querySelector("[data-access-form]");
   const status = document.querySelector("[data-access-status]");
   if (form) {
     form.addEventListener("submit", (event) => {
       event.preventDefault();
-      const formData = new FormData(form);
-      const username = String(formData.get("username") || "").trim();
-      createPreviewSession(username || "lab-guest");
+      createPreviewSession("lab-guest");
       if (status) status.textContent = translate(locale, "access.form.success");
       window.setTimeout(() => {
         window.location.href = "/dashboard.html";
@@ -5100,7 +4919,7 @@ function runRenderStep(label, task) {
 
 const PAGE_DATA_DEPENDENCIES = {
   home: ["news"],
-  history: ["heritageLibrary"],
+  history: ["heritageLibrary", "publications"],
   tracks: ["tracks"],
   experiments: ["experiments"],
   notes: ["notes"],
@@ -5143,37 +4962,43 @@ async function main() {
     })
   );
 
-  runRenderStep("home-page", () =>
+  const renderers = {
+    home: () =>
     renderHomePage({
       locale,
       currentLang,
       data,
       orgLogos,
       renderHeroCarousel,
-      renderSdgPost,
       renderFocus,
       renderHomeSpotlight,
       renderPathway,
       renderCollaboration,
       initDeferredHomeCollaboration,
       renderHomeNews
-    })
-  );
-  runRenderStep("about", () => renderAbout(locale));
-  runRenderStep("team", () => renderTeam(locale));
-  runRenderStep("tracks-page", () => renderTracksPage(data, locale, currentLang));
-  runRenderStep("experiments-page", () => renderExperimentsPage(data, currentLang));
-  runRenderStep("notes-page", () => renderEditorialList('[data-render="notes-page"]', data.notes, currentLang, data.notes.length));
-  runRenderStep("library-page", () => renderLibraryPage(data, currentLang));
-  runRenderStep("news-page", () => renderNewsPage(data, locale, currentLang));
-  runRenderStep("publications-page", () => renderPublicationsPage(data, locale, currentLang));
-  runRenderStep("search-page", () => renderSearchPage(data, locale, currentLang));
-  runRenderStep("talks-page", () => renderEventList('[data-render="talks-page"]', data.talks, currentLang, data.talks.length));
-  runRenderStep("access", () => renderAccess(locale));
-  runRenderStep("dashboard", () => renderDashboard(data, locale, currentLang, renderEditorialList));
-  runRenderStep("history", () => renderHeritage(locale, data, currentLang));
-  runRenderStep("hedge", () => renderHedge(locale));
-  runRenderStep("horizon", () => renderHorizon(locale));
+    }),
+    sdg: () => renderSdgPost(locale, currentLang),
+    about: () => renderAbout(locale),
+    team: () => renderTeam(locale),
+    tracks: () => renderTracksPage(data, locale, currentLang),
+    experiments: () => renderExperimentsPage(data, currentLang),
+    notes: () => renderEditorialList('[data-render="notes-page"]', data.notes, currentLang, data.notes.length),
+    library: () => renderLibraryPage(data, currentLang),
+    news: () => renderNewsPage(data, locale, currentLang),
+    publications: () => renderPublicationsPage(data, locale, currentLang),
+    search: () => renderSearchPage(data, locale, currentLang),
+    talks: () => renderEventList('[data-render="talks-page"]', data.talks, currentLang, data.talks.length),
+    access: () => renderAccess(locale),
+    dashboard: () => renderDashboard(data, locale, currentLang, renderEditorialList),
+    history: () => renderHeritage(locale, data, currentLang),
+    hedge: () => renderHedge(locale),
+    horizon: () => renderHorizon(locale),
+  };
+  if (pageKey === "all") {
+    Object.entries(renderers).forEach(([key, render]) => runRenderStep(key, render));
+  } else if (Object.hasOwn(renderers, pageKey)) {
+    runRenderStep(pageKey, renderers[pageKey]);
+  }
   runRenderStep("reveal", () => initReveal());
 }
 

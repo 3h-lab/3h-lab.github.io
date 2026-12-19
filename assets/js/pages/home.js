@@ -4,7 +4,6 @@ export function renderHomePage({
   data,
   orgLogos,
   renderHeroCarousel,
-  renderSdgPost,
   renderFocus,
   renderHomeSpotlight,
   renderPathway,
@@ -13,7 +12,6 @@ export function renderHomePage({
   renderHomeNews
 }) {
   renderHeroCarousel(locale, currentLang);
-  renderSdgPost(locale, currentLang);
   renderFocus(locale);
   renderHomeSpotlight(locale);
   renderPathway(locale);

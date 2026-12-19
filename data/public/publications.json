@@ -1,5 +1,170 @@
 [
   {
+    "id": "pub-062",
+    "date": "2022",
+    "displayDate": {
+      "en": "2022"
+    },
+    "type": {
+      "zh": "学术期刊论文",
+      "en": "Journal Article"
+    },
+    "policy": {
+      "zh": "燃料电池；气体扩散层",
+      "en": "Fuel Cell; Gas Diffusion Layer"
+    },
+    "title": {
+      "zh": "气体扩散层基材对质子交换膜燃料电池水管理的影响II: 原位液态水蒸发研究",
+      "en": "Effects of gas diffusion layer substrates on PEFC water management: Part II. In situ liquid water desaturation via evaporation"
+    },
+    "authors": {
+      "en": "H. Xu, M. Bührer, F. Marone, T. J. Schmidt, F. N. Büchi, J. Eller"
+    },
+    "venue": {
+      "en": "J. Electrochem. Soc."
+    },
+    "link": "https://iopscience.iop.org/article/10.1149/1945-7111/ac94a2",
+    "linkLabel": {
+      "zh": "出版页",
+      "en": "Publisher",
+      "fr": "Éditeur",
+      "de": "Verlag"
+    },
+    "collection": "fuel-cell-water"
+  },
+  {
+    "id": "pub-063",
+    "date": "2022",
+    "displayDate": {
+      "en": "2022"
+    },
+    "type": {
+      "zh": "学术期刊论文",
+      "en": "Journal Article"
+    },
+    "policy": {
+      "zh": "燃料电池；气体扩散层",
+      "en": "Fuel Cell; Gas Diffusion Layer"
+    },
+    "title": {
+      "zh": "自蒸发冷却设计的燃料电池部分饱和气体扩散层中的传导传热研究",
+      "en": "Conductive heat transfer in partially saturated gas diffusion layers with evaporative cooling"
+    },
+    "authors": {
+      "en": "S. van Rooij, M. Magnini, A. Mularczyk, H. Xu, F. N. Büchi, S. Haussener"
+    },
+    "venue": {
+      "en": "J. Electrochem. Soc."
+    },
+    "link": "https://iopscience.iop.org/article/10.1149/1945-7111/ac4e5c",
+    "linkLabel": {
+      "zh": "出版页",
+      "en": "Publisher",
+      "fr": "Éditeur",
+      "de": "Verlag"
+    },
+    "collection": "fuel-cell-water"
+  },
+  {
+    "id": "pub-064",
+    "date": "2021",
+    "displayDate": {
+      "en": "2021"
+    },
+    "type": {
+      "zh": "学术期刊论文",
+      "en": "Journal Article"
+    },
+    "policy": {
+      "zh": "燃料电池；气体扩散层",
+      "en": "Fuel Cell; Gas Diffusion Layer"
+    },
+    "title": {
+      "zh": "亚秒级原位X射线断层摄影技术揭示质子交换膜燃料电池气体扩散层中的温度依赖性水传输机制研究",
+      "en": "Temperature dependent water transport mechanism in PEFC gas diffusion layers revealed by subsecond operando X-ray tomographic microscopy"
+    },
+    "authors": {
+      "en": "H. Xu, S. Nagashima, H. Nguyen, K. Kishita, F. Marone, F. N. Büchi, J. Eller"
+    },
+    "venue": {
+      "en": "J. Power Sources"
+    },
+    "link": "https://www.sciencedirect.com/science/article/pii/S0378775321000422",
+    "linkLabel": {
+      "zh": "出版页",
+      "en": "Publisher",
+      "fr": "Éditeur",
+      "de": "Verlag"
+    },
+    "collection": "fuel-cell-water"
+  },
+  {
+    "id": "pub-065",
+    "date": "2021",
+    "displayDate": {
+      "en": "2021"
+    },
+    "type": {
+      "zh": "学术期刊论文",
+      "en": "Journal Article"
+    },
+    "policy": {
+      "zh": "燃料电池；气体扩散层",
+      "en": "Fuel Cell; Gas Diffusion Layer"
+    },
+    "title": {
+      "zh": "气体扩散层基材对质子交换膜燃料电池水管理的影响I: 原位液态水饱和度和气体扩散特性研究",
+      "en": "Effects of gas diffusion layer substrates on PEFC water management: Part I. Operando liquid water saturation and gas diffusion properties"
+    },
+    "authors": {
+      "en": "H. Xu, M. Bührer, F. Marone, T. J. Schmidt, F. N. Büchi, J. Eller"
+    },
+    "venue": {
+      "en": "J. Electrochem. Soc."
+    },
+    "link": "https://iopscience.iop.org/article/10.1149/1945-7111/ac1035",
+    "linkLabel": {
+      "zh": "出版页",
+      "en": "Publisher",
+      "fr": "Éditeur",
+      "de": "Verlag"
+    },
+    "collection": "fuel-cell-water"
+  },
+  {
+    "id": "pub-066",
+    "date": "2021",
+    "displayDate": {
+      "en": "2021"
+    },
+    "type": {
+      "zh": "学术期刊论文",
+      "en": "Journal Article"
+    },
+    "policy": {
+      "zh": "燃料电池；气体扩散层",
+      "en": "Fuel Cell; Gas Diffusion Layer"
+    },
+    "title": {
+      "zh": "用于改善水传输和燃料电池性能的激光结构化气体扩散层",
+      "en": "Laser Structured Gas Diffusion Layers for Improved Water Transport and Fuel Cell Performance"
+    },
+    "authors": {
+      "en": "C. Csoklich, H. Xu, F. Marone, T. J. Schmidt, F. N. Büchi"
+    },
+    "venue": {
+      "en": "ACS Appl. Energy Mater."
+    },
+    "link": "https://pubs.acs.org/doi/full/10.1021/acsaem.1c02454",
+    "linkLabel": {
+      "zh": "出版页",
+      "en": "Publisher",
+      "fr": "Éditeur",
+      "de": "Verlag"
+    },
+    "collection": "fuel-cell-water"
+  },
+  {
     "id": "pub-001",
     "date": "2025-12-01",
     "displayDate": {

@@ -16,9 +16,12 @@
     "structureTitle": "组织架构",
     "hero": {
       "eyebrow": "团队",
-      "title": "3H Lab Team",
-      "summary": "一个以人类研究者为中心、以 AI 代理协同运作，并以三省六部分工组织起来的实验室团队体系。"
-    }
+      "title": "人与 AI 如何分工？",
+      "summary": "研究者提出问题、核对证据并对最终结论负责。AI 可以协助检索、提出不同解释和检查推理。"
+    },
+    "modelsTitle": "四种协作模型",
+    "modelsSummary": "借用古代治理制度，比较任务分配、意见复核与否决权如何影响研究决策。",
+    "simulation": "模拟演示：岗位状态、决策权重与运行指标均为示例。选择模型不会调用 AI 服务。"
   },
   "common": {
     "actions": {
@@ -69,13 +72,34 @@
       ]
     },
     "focus": {
-      "title": "3H 概念",
-      "summary": "3H Lab 不是传统个人主页，而是一个按方向组织的框架。HISTORY 对应过去的根基，HEDGE 对应当下的战略，HORIZON 对应未来的愿景。",
+      "evidence": "阅读燃料电池水传输研究",
+      "title": "三条研究路径",
+      "summary": "以燃料电池为例：实验能看见什么？这些观察能否解释实际运行中的性能差异？还有哪些判断需要新实验来验证？",
       "items": [
-        { "number": "01", "symbol": "Hs", "title": "History", "text": "过去的科学根基，定义 3H Lab 的可信度起点。" },
-        { "number": "02", "symbol": "Hg", "title": "Hedge", "text": "当下的战略与价值管理，连接技术、资本与产业。" },
-        { "number": "03", "symbol": "Hr", "title": "Horizon", "text": "面向未来的全球影响与系统生态想象。" }
-      ]
+        {
+          "number": "01",
+          "symbol": "Hs",
+          "title": "History",
+          "text": "追溯成像实验、论文与技术转移案例。",
+          "route": "history"
+        },
+        {
+          "number": "02",
+          "symbol": "Hg",
+          "title": "Hedge",
+          "text": "比较技术路线与产业应用条件。",
+          "route": "hedge"
+        },
+        {
+          "number": "03",
+          "symbol": "Hr",
+          "title": "Horizon",
+          "text": "探索能源转型的不同情景与待验证的问题。",
+          "route": "horizon"
+        }
+      ],
+      "question": "能源材料如何影响技术选择？",
+      "method": "3H Lab 从燃料电池的 X 射线成像出发，研究材料结构与性能的关系，探讨实验结果如何用于工程设计和能源政策。"
     },
     "framework": {
       "items": [
@@ -158,12 +182,13 @@
       "founder": "创始人与路径",
       "tech": "关键技术",
       "library": "论文与专利",
-      "honors": "荣誉墙"
+      "honors": "荣誉墙",
+      "transfer": "技术转移"
     },
     "hero": {
       "eyebrow": "HISTORY | 历史",
-      "title": "历史是构建认知的起点",
-      "summary": "这一页集中呈现创始人路径、科学证明、PSI 成像亮点、论文资产、专利成果与荣誉体系。"
+      "title": "研究经历与成果",
+      "summary": "从徐泓的科研路径出发，查看燃料电池成像实验、论文与专利文献，以及研究方法如何在团队之间传递。"
     },
     "founder": {
       "title": "Lab创始人路径",
@@ -172,14 +197,44 @@
         "birth": "1993.04",
         "ageLabel": "岁",
         "legend": [
-          { "key": "family", "label": "家庭" },
-          { "key": "study", "label": "学术界" },
-          { "key": "intlorg", "label": "国际组织" },
-          { "key": "career", "label": "工业界" },
-          { "key": "milestone", "label": "历史事件" }
+          {
+            "key": "family",
+            "label": "家庭"
+          },
+          {
+            "key": "study",
+            "label": "学术界"
+          },
+          {
+            "key": "intlorg",
+            "label": "国际组织"
+          },
+          {
+            "key": "career",
+            "label": "工业界"
+          },
+          {
+            "key": "milestone",
+            "label": "历史事件"
+          }
         ],
-        "ageTicks": [15, 20, 25, 30, 35, 40],
-        "yearTicks": [2008, 2012, 2016, 2020, 2024, 2028, 2032],
+        "ageTicks": [
+          15,
+          20,
+          25,
+          30,
+          35,
+          40
+        ],
+        "yearTicks": [
+          2008,
+          2012,
+          2016,
+          2020,
+          2024,
+          2028,
+          2032
+        ],
         "entries": [
           {
             "start": "2008.04",
@@ -194,7 +249,9 @@
             "end": "2013.06",
             "type": "study",
             "title": "16岁考入北京交通大学修读材料学",
-            "logos": ["/assets/img/org_logo/bjtu2.png"],
+            "logos": [
+              "/assets/img/org_logo/bjtu2.png"
+            ],
             "country": "CN"
           },
           {
@@ -202,7 +259,10 @@
             "end": "2016.10",
             "type": "study",
             "title": "在德国慕尼黑工大以及法国雷恩大学修读材料与物理学双学位",
-            "logos": ["/assets/img/org_logo/tum2.png", "/assets/img/org_logo/ur1.png"],
+            "logos": [
+              "/assets/img/org_logo/tum2.png",
+              "/assets/img/org_logo/ur1.png"
+            ],
             "country": "DE"
           },
           {
@@ -210,7 +270,9 @@
             "end": "2021.06",
             "type": "study",
             "title": "进入苏黎世联邦理工修读新能源博士学位",
-            "logos": ["/assets/img/org_logo/eth.png"],
+            "logos": [
+              "/assets/img/org_logo/eth.png"
+            ],
             "country": "CH"
           },
           {
@@ -218,7 +280,9 @@
             "end": "2015.07",
             "type": "career",
             "title": "在欧盟电子激光器公司进行成像机械设计实习",
-            "logos": ["/assets/img/org_logo/xfel.png"],
+            "logos": [
+              "/assets/img/org_logo/xfel.png"
+            ],
             "country": "DE"
           },
           {
@@ -226,7 +290,9 @@
             "end": "2016.06",
             "type": "career",
             "title": "在德国英飞凌科技从事芯片分析实习",
-            "logos": ["/assets/img/org_logo/inf.png"],
+            "logos": [
+              "/assets/img/org_logo/inf.png"
+            ],
             "country": "DE"
           },
           {
@@ -234,7 +300,9 @@
             "end": "2021.02",
             "type": "career",
             "title": "担任保罗谢尔研究院能源部氢能研究员",
-            "logos": ["/assets/img/org_logo/psi.png"],
+            "logos": [
+              "/assets/img/org_logo/psi.png"
+            ],
             "country": "CH"
           },
           {
@@ -242,7 +310,9 @@
             "end": "2019.02",
             "type": "career",
             "title": "负责丰田欧洲氢能合作项目担任技术转移负责人",
-            "logos": ["/assets/img/org_logo/toyota.png"],
+            "logos": [
+              "/assets/img/org_logo/toyota.png"
+            ],
             "country": "DE"
           },
           {
@@ -250,7 +320,9 @@
             "end": "2025.12",
             "type": "career",
             "title": "进入德国科德宝集团担任专家组研发工程师",
-            "logos": ["/assets/img/org_logo/freudenberg.png"],
+            "logos": [
+              "/assets/img/org_logo/freudenberg.png"
+            ],
             "country": "DE"
           },
           {
@@ -258,15 +330,19 @@
             "end": "2023.12",
             "type": "intlorg",
             "title": "在牛津能源研究所担任访问研究员",
-            "logos": ["/assets/img/org_logo/oies.png"],
+            "logos": [
+              "/assets/img/org_logo/oies.png"
+            ],
             "country": "GB"
           },
-                    {
+          {
             "start": "2026.01",
             "end": "2039.12",
             "type": "intlorg",
             "title": "创立3H实验室：回望历史/对冲现在/展望未来",
-            "logos": [""],
+            "logos": [
+              ""
+            ],
             "country": "GB"
           },
           {
@@ -274,23 +350,29 @@
             "end": "2026.11",
             "type": "study",
             "title": "开启法国工程师商学院MBA课程学习",
-            "logos": ["/assets/img/org_logo/cdi.png"],
+            "logos": [
+              "/assets/img/org_logo/cdi.png"
+            ],
             "country": "FR"
           },
-                              {
+          {
             "start": "2024.05",
             "end": "2025.09",
             "type": "intlorg",
             "title": "担任联合国欧洲经济委员会氢能工作组专家",
-            "logos": ["/assets/img/org_logo/unece2.jpg"],
+            "logos": [
+              "/assets/img/org_logo/unece2.jpg"
+            ],
             "country": "CH"
           },
-                    {
+          {
             "start": "2023.01",
             "end": "2024.05",
             "type": "intlorg",
             "title": "担任瑞士圣加仑论坛学术评审",
-            "logos": ["/assets/img/org_logo/sgs.png"],
+            "logos": [
+              "/assets/img/org_logo/sgs.png"
+            ],
             "country": "CH"
           },
           {
@@ -298,27 +380,77 @@
             "end": "2028.04",
             "type": "career",
             "title": "担任德国贺利氏集团战略咨询顾问",
-            "logos": ["/assets/img/org_logo/heraeus.png"],
+            "logos": [
+              "/assets/img/org_logo/heraeus.png"
+            ],
             "country": "DE"
           }
         ],
         "milestones": [
-          { "year": 2008, "title": "全球金融危机", "text": "对制造业、能源与全球化路径形成早期认知背景" },
-          { "year": 2009, "title": "北京交通大学入学", "text": "本科训练正式开启" },
-          { "year": 2013, "title": "语言强化与欧洲转场", "text": "为法德双学位和跨文化科研切换做准备" },
-          { "year": 2017, "title": "ETH / SNSF / PSI 汇合", "text": "博士阶段与大设施科研主线形成" },
-          { "year": 2020, "title": "COVID-19", "text": "显著改变国际科研协作、产业链与能源议题" },
-          { "year": 2021, "title": "加入科德宝集团", "text": "主线从博士研究转向工业研发与转化" },
-          { "year": 2022, "title": "俄乌战争", "text": "重塑欧洲能源安全、氢能与关键矿物议程" },
-          { "year": 2023, "title": "牛津能源研究所", "text": "访问研究与政策平台拓展" },
-          { "year": 2026, "title": "贺利氏集团", "text": "进入战略咨询与管理协同阶段" }
+          {
+            "year": 2008,
+            "title": "全球金融危机",
+            "text": "对制造业、能源与全球化路径形成早期认知背景"
+          },
+          {
+            "year": 2009,
+            "title": "北京交通大学入学",
+            "text": "本科训练正式开启"
+          },
+          {
+            "year": 2013,
+            "title": "语言强化与欧洲转场",
+            "text": "为法德双学位和跨文化科研切换做准备"
+          },
+          {
+            "year": 2017,
+            "title": "ETH / SNSF / PSI 汇合",
+            "text": "博士阶段与大设施科研主线形成"
+          },
+          {
+            "year": 2020,
+            "title": "COVID-19",
+            "text": "显著改变国际科研协作、产业链与能源议题"
+          },
+          {
+            "year": 2021,
+            "title": "加入科德宝集团",
+            "text": "主线从博士研究转向工业研发与转化"
+          },
+          {
+            "year": 2022,
+            "title": "俄乌战争",
+            "text": "重塑欧洲能源安全、氢能与关键矿物议程"
+          },
+          {
+            "year": 2023,
+            "title": "牛津能源研究所",
+            "text": "访问研究与政策平台拓展"
+          },
+          {
+            "year": 2026,
+            "title": "贺利氏集团",
+            "text": "进入战略咨询与管理协同阶段"
+          }
         ]
       },
       "items": [
-        { "label": "创始人", "value": "Dr. Hong Xu" },
-        { "label": "博士", "value": "ETH Zurich" },
-        { "label": "科研资助", "value": "SNSF 支持研究" },
-        { "label": "路径", "value": "PEK → ZRH" }
+        {
+          "label": "创始人",
+          "value": "Dr. Hong Xu"
+        },
+        {
+          "label": "博士",
+          "value": "ETH Zurich"
+        },
+        {
+          "label": "科研资助",
+          "value": "SNSF 支持研究"
+        },
+        {
+          "label": "路径",
+          "value": "PEK → ZRH"
+        }
       ],
       "highlights": [
         "以 ETH Zurich Renewable Energy 博士训练作为科学方法、问题定义与系统整合能力的起点",
@@ -331,180 +463,188 @@
       "eyebrow": "PSI 研究亮点",
       "headline": "Ultra-fast (0.1s) High-res (0.4μm) X-ray CT Technology",
       "summary": "围绕超高速成像、诊断和科学突破建立这一页的旗舰技术叙事，突出与 Paul Scherrer Institute 相关的研究亮点。",
-      "tags": ["0.1s 时间分辨率", "0.4μm 空间分辨率", "PSI 成像", "研究亮点"],
+      "tags": [
+        "0.1s 时间分辨率",
+        "0.4μm 空间分辨率",
+        "PSI 成像",
+        "研究亮点"
+      ],
       "highlights": [
-        { "value": "0.1s", "title": "Ultra-fast", "text": "适用于动态工况下成像的超高时间分辨率。" },
-        { "value": "0.4μm", "title": "High-res", "text": "适用于结构与材料细节分析的高空间分辨率。" },
-        { "value": "PSI", "title": "Research Link", "text": "围绕 PSI 成像平台、燃料电池水管理诊断与 operando 表征建立技术可信度。" }
+        {
+          "value": "0.1s",
+          "title": "Ultra-fast",
+          "text": "适用于动态工况下成像的超高时间分辨率。"
+        },
+        {
+          "value": "0.4μm",
+          "title": "High-res",
+          "text": "适用于结构与材料细节分析的高空间分辨率。"
+        },
+        {
+          "value": "PSI",
+          "title": "Research Link",
+          "text": "围绕 PSI 成像平台、燃料电池水管理诊断与 operando 表征建立技术可信度。"
+        }
       ]
     },
     "library": {
-      "title": "Library 资产",
+      "title": "论文与专利文献",
       "filters": {
         "all": "全部",
-        "publications": "论文",
-        "patents": "专利"
-      },
-      "stats": [
-        { "value": "15+", "label": "论文", "text": "代表性科研产出和发表基础。" },
-        { "value": "500+", "label": "引用", "text": "体现跨主题的学术可见度。" },
-        { "value": "5", "label": "专利", "text": "体现科学到产业桥梁的知识产权资产。" }
-      ]
+        "publication": "论文",
+        "patent": "专利文献"
+      }
     },
     "honors": {
-      "title": "荣誉墙",
-      "items": [
-        { "code": "EU", "title": "EU EM Scholarship", "text": "体现欧洲学术认可和国际流动能力。" },
-        { "code": "SAN", "title": "Santander Scholarship", "text": "体现国际化发展与管理层面的认可。" },
-        { "code": "ECS", "title": "ECS Invited Talks", "text": "体现科学交流与学术影响力。" }
+      "title": "荣誉与研究亮点",
+      "filters": {
+        "all": "全部",
+        "study": "奖学金",
+        "research": "研究亮点",
+        "award": "奖项"
+      },
+      "entries": [
+        "桑坦德银行奖学金 · 绿色转型项目",
+        "PSI 研究亮点 · 燃料电池中的水传输",
+        "英特尔边缘 AI 奖学金",
+        "JES 编辑亮点",
+        "ECS 会议旅行奖",
+        "ModVal 最佳展报奖",
+        "欧盟伊拉斯谟奖学金",
+        "第八届挑战杯商业计划大赛全国铜奖",
+        "创新奖学金"
       ]
     }
   },
   "hedge": {
     "nav": {
-      "hydrogen": "氢能战略",
+      "hydrogen": "氢能成本",
       "market": "市场研究",
-      "vc": "风险投资",
-      "ai": "AI 效率",
+      "vc": "早期投资",
+      "ai": "AI 调度",
       "transfer": "技术转移"
     },
     "hero": {
       "eyebrow": "HEDGE | 涵通",
-      "title": "战略、价值管理与产业转化",
-      "summary": "这一页围绕氢能战略、关键矿物、市场 intelligence、VC 逻辑、AI 效率和跨国技术转移，组织 3H Lab 面向产业与资本的当前价值层。"
+      "title": "技术何时值得投入？",
+      "summary": "从制氢成本到跨机构交付，判断一项技术能否走出实验室，先要确定比较对象、测量条件和失败标准。"
     },
+    "meta": "判断边界",
     "sections": [
       {
-        "code": "01",
         "anchor": "hedge-hydrogen",
-        "title": "Hydrogen Strategy",
-        "text": "聚焦战略路线图、LCOH 分析和工业转化路径。",
-        "meta": "当前重点",
-        "detail": "作为 3H Lab 当下价值层的中心，连接技术、资本与基础设施部署。",
+        "title": "哪种制氢路线更适合工厂？",
+        "text": "以工厂实际收到的一公斤氢为单位，比较电解水制氢与外购氢。",
         "points": [
-          "围绕氢能采用路径的战略路线图设计",
-          "把 LCOH 分析作为决策和转化工具",
-          "从技术到实施的工业转化路径"
-        ]
+          "统一纯度、压力和交付地点。",
+          "分别改变电价和设备年运行小时数，寻找成本交点。"
+        ],
+        "detail": "出厂成本不含储运，不能直接与到厂报价比较。",
+        "next": "混合能源系统"
       },
       {
-        "code": "02",
         "anchor": "hedge-market",
-        "title": "Market Intelligence",
-        "text": "围绕 A 股和美股能源公司的研究逻辑，以及深科技估值方法。",
-        "meta": "价值分析",
-        "detail": "把技术理解转化为市场判断、公司比较与行业趋势识别。",
+        "title": "订单能否转化为交付？",
+        "text": "把企业披露的订单、产能和实际出货量放在同一时间轴上。",
         "points": [
-          "A 股与美股能源标的研究逻辑",
-          "基于技术和产业信号的深科技估值",
-          "把科研理解转化为市场分析"
-        ]
+          "区分意向协议、签约订单和已确认收入。",
+          "对照投产日期和原材料交期，检查交付节奏。"
+        ],
+        "detail": "扩产计划不能替代实际产量，收入也不能说明现金是否到账。",
+        "next": "资源约束"
       },
       {
-        "code": "03",
         "anchor": "hedge-vc",
-        "title": "Venture Capital",
-        "text": "面向能源与材料领域，从 Seed 到 Series A 的投资研究框架。",
-        "meta": "投资视角",
-        "detail": "识别早期技术从实验室走向产业化时最关键的价值节点。",
+        "title": "从样品到中试，还缺哪项证据？",
+        "text": "用同一性能指标对照实验室样品和中试批次。",
         "points": [
-          "面向能源与材料的项目筛选框架",
-          "从 Seed 到 Series A 的阶段化视角",
-          "连接技术新颖性与可投资性"
-        ]
+          "记录批次差异、良率与测试时长。",
+          "核查客户是否在独立环境中复现结果。"
+        ],
+        "detail": "单次最佳表现不足以证明量产稳定性。",
+        "next": "燃料电池研究"
       },
       {
-        "code": "04",
         "anchor": "hedge-ai",
-        "title": "AI Efficiency",
-        "text": "围绕 Hybrid energy systems 的 AI 驱动优化模型与效率提升。",
-        "meta": "AI 层",
-        "detail": "把 AI 转化为知识压缩、参数优化与决策支持的系统级工具。",
+        "title": "预测模型能否降低运行成本？",
+        "text": "让模型和固定规则在同一段历史负荷上调度制氢设备。",
         "points": [
-          "面向 Hybrid energy systems 的优化模型",
-          "通过 AI 驱动实现系统级效率提升",
-          "连接工程建模与运营管理"
-        ]
+          "按时间划分训练期和测试期，避免使用未来数据。",
+          "同时计算购电成本、启停次数和未满足的需求。"
+        ],
+        "detail": "若节省来自少供氢，方案并未达到同等服务水平。",
+        "next": "协作模型"
       },
       {
-        "code": "05",
         "anchor": "hedge-transfer",
-        "title": "Tech Transfer",
-        "text": "面向 Swiss-Japan 项目管理，以及 Toyota、Infineon、Freudenberg 等合作。",
-        "meta": "技术转移",
-        "detail": "把研究价值转成跨组织协调、培训与交付能力。",
+        "title": "接收团队能否独立复现实验？",
+        "text": "以燃料电池成像为例，交付的关键是另一支团队能否重复测量。",
         "points": [
-          "Swiss-Japan 项目管理经验",
-          "与 Toyota、Infineon、Freudenberg 的合作路径",
-          "把科研证明转成跨组织交付能力"
-        ]
+          "交接样品制备、采集参数与图像处理步骤。",
+          "由接收方独立操作，比较同一样品的测量差异。"
+        ],
+        "detail": "完成培训只说明发生了交接，复测结果才说明方法能否迁移。",
+        "next": "技术转移案例"
       }
     ]
   },
   "horizon": {
     "nav": {
       "diplomacy": "气候外交",
-      "thinktank": "智库平台",
-      "sustainability": "可持续战略",
-      "future": "未来路径"
+      "thinktank": "政策研究",
+      "sustainability": "资源约束",
+      "future": "混合系统"
     },
     "hero": {
       "eyebrow": "HORIZON | 鸿图",
-      "title": "全球影响、气候外交与未来系统",
-      "summary": "这一页承接实验室的未来层：外交、智库、可持续战略，以及从 Hydrogen 走向 Hybrid Systems 的系统性转变。"
+      "title": "哪些变化会改写能源选择？",
+      "summary": "以下四个情景是待检验的研究假设。每个情景都列出观察方法，以及可能推翻判断的证据。"
     },
+    "meta": "反例",
     "sections": [
       {
-        "code": "01",
         "anchor": "horizon-diplomacy",
-        "title": "Climate Diplomacy",
-        "text": "UN Bonn Climate Change Conference 主持经验，以及 UNECE Hydrogen Working Group 相关记录。",
-        "meta": "全球治理",
-        "detail": "在清洁能源与转型议题中连接技术证据、多边治理与外交对话。",
+        "title": "共同标准能否减少重复认证？",
+        "text": "假设两地互认低排放氢的核算方法，出口商可能减少重复核验。",
         "points": [
-          "UN Bonn Climate Change Conference 主持经历",
-          "UNECE Hydrogen Working Group 的参与记录",
-          "把技术证据转成外交语境中的讨论能力"
-        ]
+          "比较互认前后同一路线的审核时长与费用。",
+          "核对双方是否都计入上游电力排放。"
+        ],
+        "detail": "若买方仍要求完整复审，互认未必缩短交付周期。",
+        "next": "国际合作"
       },
       {
-        "code": "02",
         "anchor": "horizon-thinktank",
-        "title": "Think Tank",
-        "text": "Oxford Institute for Energy Studies、St. Gallen Symposium 等平台上的思考与参与。",
-        "meta": "机构影响",
-        "detail": "把技术内容转译为面向机构、政策与全球平台的战略叙事。",
+        "title": "共享模型能否缩小政策分歧？",
+        "text": "假设研究机构公开相同的输入数据，团队之间的成本预测差距可能缩小。",
         "points": [
-          "Oxford Institute for Energy Studies 的访问研究者定位",
-          "St. Gallen Symposium 等平台上的全球对话经验",
-          "把技术内容延伸为机构叙事和影响力"
-        ]
+          "先独立估算，再统一电价与设备寿命。",
+          "比较两轮结果的分布，追踪剩余差异。"
+        ],
+        "detail": "若差距仍在，分歧可能来自模型结构，而非输入数据。",
+        "next": "制氢成本"
       },
       {
-        "code": "03",
         "anchor": "horizon-sustainability",
-        "title": "Sustainability",
-        "text": "围绕 ESG 策略和 Green Transition 管理，融入 Cambridge Judge Business School 的视角。",
-        "meta": "管理视角",
-        "detail": "为可持续转型补上治理、商业与管理层视角。",
+        "title": "低碳路线是否也节水？",
+        "text": "假设电解制氢替代现有工艺，碳排放和当地用水压力可能朝不同方向变化。",
         "points": [
-          "超越合规语言的 ESG 战略框架",
-          "将 Green Transition 视为管理与治理能力",
-          "融入 Cambridge Judge 的管理洞察"
-        ]
+          "按每公斤到厂氢比较排放和耗水量。",
+          "区分取水与耗水，单独观察枯水期。"
+        ],
+        "detail": "若枯水期耗水上升，年度减排不能证明水资源压力下降。",
+        "next": "水与环境"
       },
       {
-        "code": "04",
         "anchor": "horizon-future",
-        "title": "Future Path",
-        "text": "从 Hydrogen 走向更广义的 Hybrid Systems 生态。",
-        "meta": "未来方向",
-        "detail": "从单一能源载体走向混合系统、智能基础设施与跨域协同。",
+        "title": "电池与储氢何时互补？",
+        "text": "假设电池调节日内波动，储氢承担较长的供电缺口。",
         "points": [
-          "从 Hydrogen 单点叙事走向 Hybrid Systems",
-          "从单一技术走向系统整合与生态构建",
-          "以韧性、效率和影响力为未来定位"
-        ]
+          "在相同可靠性要求下比较单一储能与混合方案。",
+          "逐步延长低风低光时段，记录缺电量和总成本。"
+        ],
+        "detail": "若电池单独运行也能以更低成本满足需求，混合方案就没有成本优势。",
+        "next": "清洁能源"
       }
     ]
   },
@@ -594,41 +734,34 @@
   },
   "access": {
     "hero": {
-      "eyebrow": "访问入口",
-      "title": "进入私密资源与 dashboard 的受控入口",
-      "summary": "这一层用于进入合作资料、定向简报和 dashboard 视图，未来会继续接入 Google Sheet 作为轻量后台。"
+      "eyebrow": "公开预览",
+      "title": "研究工作台",
+      "summary": "通过示例数据查看研究进度、资料和活动记录。"
     },
     "info": {
-      "title": "这一层的用途",
-      "summary": "访问层适合承载合作资料、定向简报和 dashboard 界面。",
-      "items": [
-        "私密简报下载",
-        "合作方 dashboard 视图",
-        "定向资料包",
-        "未来 Google Sheet 驱动同步"
-      ]
+      "title": "示例数据",
+      "summary": "数字和文件仅作演示，不代表实验室实际运行情况。",
+      "items": []
     },
     "note": {
-      "eyebrow": "预览模式",
-      "text": "当前登录仅用于演示前端流程。"
+      "eyebrow": "公开预览",
+      "text": "预览状态仅保存在当前标签页。"
     },
     "form": {
-      "username": "用户名",
-      "password": "密码",
-      "submit": "预览登录",
-      "hint": "这一版前端预览中，输入任意非空用户名即可进入。",
-      "success": "预览会话已创建，正在跳转到 dashboard..."
+      "submit": "进入工作台",
+      "hint": "无需账号或密码",
+      "success": "正在打开预览…"
     }
   },
   "dashboard": {
     "hero": {
-      "eyebrow": "Dashboard",
-      "title": "一个克制、清晰的受控工作界面",
-      "summary": "这个页面用于预览如何组织更新、下载资源和访问范围，而不暴露敏感信息。"
+      "eyebrow": "公开预览",
+      "title": "研究工作台",
+      "summary": "通过示例数据查看研究进度、资料和活动记录。"
     },
-    "previewRole": "预览访问",
+    "previewRole": "示例数据",
     "actions": {
-      "signOut": "退出"
+      "signOut": "退出预览"
     },
     "sections": {
       "updates": "最新更新",
@@ -638,6 +771,7 @@
     }
   },
   "publications": {
+    "water": "燃料电池水传输",
     "hero": {
       "eyebrow": "出版物",
       "title": "论文与出版物",

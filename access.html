@@ -36,7 +36,6 @@
                 <h2 data-i18n="access.info.title"></h2>
               </div>
               <p data-i18n="access.info.summary"></p>
-              <ul class="plain-list" data-render="access-points"></ul>
               <div class="access-note">
                 <p class="eyebrow" data-i18n="access.note.eyebrow"></p>
                 <p data-i18n="access.note.text"></p>
@@ -44,17 +43,9 @@
             </article>
             <div class="access-panel">
               <form class="signin-form" data-access-form>
-                <label>
-                  <span data-i18n="access.form.username"></span>
-                  <input type="text" name="username" autocomplete="username" />
-                </label>
-                <label>
-                  <span data-i18n="access.form.password"></span>
-                  <input type="password" name="password" autocomplete="current-password" />
-                </label>
                 <button type="submit" class="button button--light" data-i18n="access.form.submit"></button>
                 <p class="form-hint" data-i18n="access.form.hint"></p>
-                <p class="form-status" data-access-status></p>
+                <p class="form-status" role="status" data-access-status></p>
               </form>
             </div>
           </div>

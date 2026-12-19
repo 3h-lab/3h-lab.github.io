@@ -1,0 +1,11 @@
+# 信息架构
+现有 17 个根页面与 17 个 SDG 文件。路径保持不变，以下为目标阅读关系，不代表链接已全部上线。
+
+- index → history → publications / library：从实验到证据。
+- index → hedge → tracks → experiments → notes：从应用条件到分析方法。
+- index → horizon → sdg/1…17 → 相关研究：从情景到可检验的问题。
+- about → team：平台边界与人的责任；news → talks：事件与演讲材料。
+- search、404 提供找回路径；access → dashboard 为预览路径，不代表安全认证。
+
+## 当前实现
+HTML 的 data-page 交给 assets/js/app.js；公共框架在 core/framework.js，首页与仪表盘分别有 pages 模块。四语内容分散在 locales 和脚本。首页首屏实际由 HOME_SDG_ITEMS 驱动，不能只修改 home.hero。搜索依赖七类集合，未包含全部页面。History 的 heritage-library 与 publications 是不同数据源，需按 DOI/标题核对，避免手工重复。

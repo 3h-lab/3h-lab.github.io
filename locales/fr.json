@@ -15,9 +15,12 @@
   "team": {
     "hero": {
       "eyebrow": "Notre equipe",
-      "title": "Equipe 3H Lab",
-      "summary": "Une structure de laboratoire pilotee par l'humain et soutenue par des agents IA pour la recherche, l'infrastructure et la coordination."
-    }
+      "title": "Qui prend la décision ?",
+      "summary": "Les chercheurs posent les questions, vérifient les sources et répondent des conclusions. L’IA peut proposer des pistes et examiner le raisonnement."
+    },
+    "modelsTitle": "Quatre modèles de coopération",
+    "modelsSummary": "Ces analogies historiques comparent la répartition des tâches, la relecture et le droit de veto.",
+    "simulation": "Simulation : les états, pondérations et indicateurs sont fictifs. Le choix du modèle ne sollicite aucun service d’IA."
   },
   "header": {
     "mega": {
@@ -53,13 +56,28 @@
       ]
     },
     "focus": {
-      "title": "Priorites actuelles",
-      "summary": "Le site ne doit pas ressembler a un CV statique, mais a une interface de travail organisee autour des systemes de transition.",
+      "evidence": "Consulter les études sur le transport de l’eau",
+      "title": "Trois axes de recherche",
+      "summary": "Que voit-on dans une pile à combustible ? Ces observations expliquent-elles les écarts de performance ? Que reste-t-il à vérifier ?",
       "items": [
-        { "title": "Systemes hydrogene", "text": "Diagnostic, efficacite et infrastructures de transition." },
-        { "title": "Systemes de connaissance IA", "text": "Recherche, graphes et aide a la decision." },
-        { "title": "Transition industrielle", "text": "Transformer la recherche en action intersectorielle." }
-      ]
+        {
+          "title": "Systemes hydrogene",
+          "text": "Retrouver les méthodes, articles et transferts.",
+          "route": "history"
+        },
+        {
+          "title": "Systemes de connaissance IA",
+          "text": "Comparer les choix techniques et industriels.",
+          "route": "hedge"
+        },
+        {
+          "title": "Transition industrielle",
+          "text": "Explorer les scénarios énergétiques.",
+          "route": "horizon"
+        }
+      ],
+      "question": "Comment les matériaux orientent-ils nos choix énergétiques ?",
+      "method": "3H Lab étudie les liens entre structure et performance des matériaux, de l’imagerie des piles à combustible par rayons X aux choix techniques et politiques."
     },
     "tracks": { "title": "Axes de recherche" },
     "spotlight": {
@@ -203,12 +221,13 @@
       "founder": "Fondateur et parcours",
       "tech": "Technologie cle",
       "library": "Publications et brevets",
-      "honors": "Distinctions"
+      "honors": "Distinctions",
+      "transfer": "Transfert de technologie"
     },
     "hero": {
       "eyebrow": "HISTORY",
-      "title": "Fondations scientifiques et credibilite technique",
-      "summary": "Cette page rassemble le parcours du fondateur, les preuves scientifiques, les points forts de l'imagerie PSI, les publications, les brevets et les distinctions."
+      "title": "Parcours et résultats",
+      "summary": "Du parcours de Hong Xu à l’imagerie des piles à combustible : articles, documents de brevet et transfert de méthodes expérimentales."
     },
     "founder": {
       "title": "Fondateur et parcours",
@@ -216,13 +235,39 @@
       "gantt": {
         "ageLabel": "Age",
         "legend": [
-          { "key": "family", "label": "Famille et croissance" },
-          { "key": "study", "label": "Etudes et formation" },
-          { "key": "career", "label": "Recherche et industrie" },
-          { "key": "milestone", "label": "Jalons" }
+          {
+            "key": "family",
+            "label": "Famille et croissance"
+          },
+          {
+            "key": "study",
+            "label": "Etudes et formation"
+          },
+          {
+            "key": "career",
+            "label": "Recherche et industrie"
+          },
+          {
+            "key": "milestone",
+            "label": "Jalons"
+          }
         ],
-        "ageTicks": [10, 15, 20, 25, 30, 35],
-        "yearTicks": [2006, 2011, 2016, 2021, 2026, 2031],
+        "ageTicks": [
+          10,
+          15,
+          20,
+          25,
+          30,
+          35
+        ],
+        "yearTicks": [
+          2006,
+          2011,
+          2016,
+          2021,
+          2026,
+          2031
+        ],
         "entries": [
           {
             "start": 10,
@@ -290,18 +335,50 @@
           }
         ],
         "milestones": [
-          { "year": 2009, "title": "Examen du secondaire", "text": "Premier tournant vers une trajectoire scientifique" },
-          { "year": 2013, "title": "Entree en licence a BJTU", "text": "Debut formel de la formation en ingenierie et materiaux" },
-          { "year": 2017, "title": "Bourse d'excellence du gouvernement suisse", "text": "Entree dans la phase doctorale a ETH Zurich" },
-          { "year": 2021, "title": "Entree chez Freudenberg", "text": "Passage de la deep tech au cadre industriel" },
-          { "year": 2026, "title": "CDI MBA et Heraeus", "text": "Nouvelle etape en management et coordination industrielle" }
+          {
+            "year": 2009,
+            "title": "Examen du secondaire",
+            "text": "Premier tournant vers une trajectoire scientifique"
+          },
+          {
+            "year": 2013,
+            "title": "Entree en licence a BJTU",
+            "text": "Debut formel de la formation en ingenierie et materiaux"
+          },
+          {
+            "year": 2017,
+            "title": "Bourse d'excellence du gouvernement suisse",
+            "text": "Entree dans la phase doctorale a ETH Zurich"
+          },
+          {
+            "year": 2021,
+            "title": "Entree chez Freudenberg",
+            "text": "Passage de la deep tech au cadre industriel"
+          },
+          {
+            "year": 2026,
+            "title": "CDI MBA et Heraeus",
+            "text": "Nouvelle etape en management et coordination industrielle"
+          }
         ]
       },
       "items": [
-        { "label": "Fondateur", "value": "Dr. Hong Xu" },
-        { "label": "Doctorat", "value": "ETH Zurich" },
-        { "label": "Financement", "value": "Recherche soutenue par le SNSF" },
-        { "label": "Trajet", "value": "PEK → ZRH" }
+        {
+          "label": "Fondateur",
+          "value": "Dr. Hong Xu"
+        },
+        {
+          "label": "Doctorat",
+          "value": "ETH Zurich"
+        },
+        {
+          "label": "Financement",
+          "value": "Recherche soutenue par le SNSF"
+        },
+        {
+          "label": "Trajet",
+          "value": "PEK → ZRH"
+        }
       ],
       "highlights": [
         "Doctorat ETH Zurich en energie renouvelable",
@@ -314,106 +391,222 @@
       "eyebrow": "Point fort de recherche",
       "headline": "X-ray CT ultra-rapide (0,1s) et haute resolution (0,4 um)",
       "summary": "La couche technique montre comment l'imagerie avancee est devenue un levier de preuve, de diagnostic et de transfert industriel.",
-      "tags": ["PSI", "0.1s", "0.4um", "X-ray CT"],
+      "tags": [
+        "PSI",
+        "0.1s",
+        "0.4um",
+        "X-ray CT"
+      ],
       "highlights": [
-        { "label": "Infrastructure", "value": "Paul Scherrer Institute", "text": "Recherche a l'interface entre imagerie, energie et materiaux." },
-        { "label": "Impact", "value": "Highlights reconnus par PSI", "text": "Des sorties scientifiques construites par des campagnes intensives." },
-        { "label": "Translation", "value": "Vers Toyota", "text": "Le diagnostic devient une interface entre science et industrie." }
+        {
+          "label": "Infrastructure",
+          "value": "Paul Scherrer Institute",
+          "text": "Recherche a l'interface entre imagerie, energie et materiaux."
+        },
+        {
+          "label": "Impact",
+          "value": "Highlights reconnus par PSI",
+          "text": "Des sorties scientifiques construites par des campagnes intensives."
+        },
+        {
+          "label": "Translation",
+          "value": "Vers Toyota",
+          "text": "Le diagnostic devient une interface entre science et industrie."
+        }
       ]
     },
     "library": {
-      "title": "Bibliotheque",
-      "stats": [
-        { "value": "15+", "label": "Publications", "text": "Une base publique de travaux et de resultats." },
-        { "value": "500+", "label": "Citations", "text": "Visibilite academique et pertinence transversale." },
-        { "value": "5", "label": "Brevets", "text": "Preuves de traduction technologique." }
-      ],
+      "title": "Articles et documents de brevet",
       "filters": {
         "all": "Tout",
-        "publication": "Publications",
+        "publication": "Articles",
         "patent": "Brevets"
       }
     },
     "honors": {
-      "title": "Distinctions"
+      "title": "Distinctions et travaux à la une",
+      "filters": {
+        "all": "Tout",
+        "study": "Bourses",
+        "research": "À la une",
+        "award": "Prix"
+      },
+      "entries": [
+        "Bourse Santander · Transition écologique",
+        "Travaux à la une du PSI · Transport de l’eau dans les piles",
+        "Bourse Intel Edge AI",
+        "Sélection de la rédaction du JES",
+        "Bourse de voyage ECS",
+        "Prix du meilleur poster ModVal",
+        "Bourse Erasmus",
+        "Médaille nationale de bronze · 8e Challenge Cup",
+        "Bourse d’innovation"
+      ]
     }
   },
   "hedge": {
     "nav": {
-      "hydrogen": "Strategie hydrogene",
-      "market": "Intelligence de marche",
-      "vc": "Venture capital",
-      "ai": "Efficacite IA",
-      "transfer": "Transfert technologique"
+      "hydrogen": "Coût de l’hydrogène",
+      "market": "Marchés",
+      "vc": "Capital-risque",
+      "ai": "Pilotage par IA",
+      "transfer": "Transfert"
     },
     "hero": {
       "eyebrow": "HEDGE",
-      "title": "Strategie et gestion de la valeur",
-      "summary": "Cette page organise la couche presente: hydrogene, valorisation, logique venture, efficacite IA et transferts entre institutions et industrie."
+      "title": "Quand passer à l’échelle industrielle ?",
+      "summary": "De la production d’hydrogène au transfert de méthodes, chaque décision exige une référence, des conditions comparables et un critère d’échec."
     },
+    "meta": "Limite",
     "sections": [
-      { "code": "01", "anchor": "hedge-hydrogen", "title": "Hydrogen Strategy", "text": "Feuilles de route, LCOH et chemins de traduction industrielle.", "meta": "Focus actuel", "detail": "Relier physique du systeme et logique strategique.", "points": ["Roadmaps hydrogene et systemes hybrides", "Analyse LCOH et arbitrages d'infrastructure", "Passage du laboratoire a l'implementation"] },
-      { "code": "02", "anchor": "hedge-market", "title": "Market Intelligence", "text": "Lecture des actions energie et des logiques de valorisation deep tech.", "meta": "Marche", "detail": "Croiser recherche, industrie et capital.", "points": ["Actions A-share et US energie", "Criteres de valorisation des materiaux avances", "Analyse par chaine de valeur"] },
-      { "code": "03", "anchor": "hedge-vc", "title": "Venture Capital", "text": "Recherche d'investissement pour l'energie et les materiaux du seed a la serie A.", "meta": "Capital", "detail": "Penser le risque avec une profondeur technique.", "points": ["Due diligence technologique", "Logique seed vers serie A", "Lecture des modeles de commercialisation"] },
-      { "code": "04", "anchor": "hedge-ai", "title": "AI Efficiency", "text": "Modeles pilotes par IA pour optimiser les systemes energetiques hybrides.", "meta": "IA appliquee", "detail": "Transformer les graphes et donnees en decisions.", "points": ["Optimisation des systemes hybrides", "Knowledge graphs et aide a la decision", "IA comme couche d'efficacite"] },
-      { "code": "05", "anchor": "hedge-transfer", "title": "Tech Transfer", "text": "Gestion de projets Swiss-Japan et collaborations avec Toyota, Infineon et Freudenberg.", "meta": "Translation", "detail": "Faire passer une preuve technique dans une chaine industrielle.", "points": ["Cooperation Suisse-Japon", "Relations Toyota, Infineon, Freudenberg", "De la science a la formation et a l'usage"] }
+      {
+        "anchor": "hedge-hydrogen",
+        "title": "Produire sur place ou acheter ?",
+        "text": "Comparer l’électrolyse et l’achat par kilogramme livré à l’usine.",
+        "points": [
+          "Fixer la pureté, la pression et le lieu de livraison.",
+          "Faire varier le prix du courant et les heures de marche pour repérer le seuil de rentabilité."
+        ],
+        "detail": "Le coût de production exclut le stockage et le transport, contrairement au prix livré.",
+        "next": "Systèmes hybrides"
+      },
+      {
+        "anchor": "hedge-market",
+        "title": "Les commandes seront-elles livrées ?",
+        "text": "Comparer sur une même période commandes, capacité et expéditions.",
+        "points": [
+          "Distinguer intentions, contrats fermes et chiffre d’affaires comptabilisé.",
+          "Vérifier les délais d’approvisionnement et de mise en service."
+        ],
+        "detail": "Une capacité annoncée ne garantit ni production ni encaissement.",
+        "next": "Ressources"
+      },
+      {
+        "anchor": "hedge-vc",
+        "title": "Que faut-il prouver au stade pilote ?",
+        "text": "Comparer échantillons et lots pilotes avec le même indicateur.",
+        "points": [
+          "Mesurer la dispersion, le rendement et la durée des essais.",
+          "Vérifier la reproductibilité chez le client."
+        ],
+        "detail": "Un record isolé ne démontre pas la régularité de la production.",
+        "next": "Piles à combustible"
+      },
+      {
+        "anchor": "hedge-ai",
+        "title": "La prévision réduit-elle les coûts ?",
+        "text": "Tester un modèle et une règle fixe sur la même courbe de charge.",
+        "points": [
+          "Séparer apprentissage et essai dans le temps.",
+          "Suivre coûts électriques, redémarrages et demande non satisfaite."
+        ],
+        "detail": "Livrer moins d’hydrogène ne constitue pas une économie à service égal.",
+        "next": "Modèles de coopération"
+      },
+      {
+        "anchor": "hedge-transfer",
+        "title": "Une autre équipe peut-elle reproduire la mesure ?",
+        "text": "En imagerie des piles, le transfert exige une mesure indépendante.",
+        "points": [
+          "Documenter préparation, acquisition et traitement des images.",
+          "Comparer les mesures sur le même échantillon."
+        ],
+        "detail": "La formation atteste la transmission, la répétition en vérifie le résultat.",
+        "next": "Cas de transfert"
+      }
     ]
   },
   "horizon": {
     "nav": {
       "diplomacy": "Diplomatie climatique",
-      "thinktank": "Think tank",
-      "sustainability": "Durabilite",
-      "future": "Trajectoire future"
+      "thinktank": "Politiques publiques",
+      "sustainability": "Ressources",
+      "future": "Systèmes hybrides"
     },
     "hero": {
       "eyebrow": "HORIZON",
-      "title": "Influence mondiale et systemes futurs",
-      "summary": "Cette page ouvre la couche globale: diplomatie climatique, institutions, durabilite et passage de l'hydrogene aux ecosystemes hybrides."
+      "title": "Qu’est-ce qui changerait nos choix énergétiques ?",
+      "summary": "Quatre hypothèses à tester, avec les observations qui pourraient les réfuter. Il ne s’agit pas de prévisions."
     },
+    "meta": "Contre-exemple",
     "sections": [
-      { "code": "01", "anchor": "horizon-diplomacy", "title": "Climate Diplomacy", "text": "Experience de moderation au Bonn Climate Change Conference et traces de travail UNECE.", "meta": "Gouvernance", "detail": "Relier preuve technique et dialogue diplomatique.", "points": ["Sessions a Bonn", "Groupes de travail UNECE", "Transition entre technique et politique"] },
-      { "code": "02", "anchor": "horizon-thinktank", "title": "Think Tank", "text": "Oxford Institute for Energy Studies, St. Gallen Symposium et autres plateformes de reflexion.", "meta": "Institutions", "detail": "Transformer la profondeur technique en narration strategique.", "points": ["Positionnement OIES", "Dialogue St. Gallen", "Extension de la voix scientifique"] },
-      { "code": "03", "anchor": "horizon-sustainability", "title": "Sustainability", "text": "Strategies ESG et gestion de la green transition avec l'eclairage de Cambridge Judge.", "meta": "Management", "detail": "Ajouter une couche de gouvernance a la transition.", "points": ["ESG au-dela de la conformite", "Green transition comme capacite de gestion", "Lecture executive de Cambridge"] },
-      { "code": "04", "anchor": "horizon-future", "title": "Future Path", "text": "Passer de l'hydrogene a un ecosysteme plus large de hybrid systems.", "meta": "A venir", "detail": "D'un vecteur unique vers une pensee systemique.", "points": ["Du recit hydrogene aux hybrid systems", "Vers l'integration systemique", "Vision centree sur resilience, efficacite et influence"] }
+      {
+        "anchor": "horizon-diplomacy",
+        "title": "Des normes communes éviteraient-elles un double contrôle ?",
+        "text": "La reconnaissance mutuelle des bilans carbone de l’hydrogène pourrait réduire les audits.",
+        "points": [
+          "Comparer délais et coûts sur un même trajet avant et après l’accord.",
+          "Vérifier le traitement des émissions de l’électricité en amont."
+        ],
+        "detail": "Si l’acheteur exige encore un audit complet, les délais peuvent rester inchangés.",
+        "next": "Coopération"
+      },
+      {
+        "anchor": "horizon-thinktank",
+        "title": "Des données communes réduiraient-elles les écarts ?",
+        "text": "Des hypothèses partagées pourraient rapprocher les estimations de coût.",
+        "points": [
+          "Estimer séparément puis harmoniser tarifs et durées de vie.",
+          "Comparer la dispersion des résultats."
+        ],
+        "detail": "Un écart persistant peut venir de la structure des modèles.",
+        "next": "Coût de l’hydrogène"
+      },
+      {
+        "anchor": "horizon-sustainability",
+        "title": "Décarboner permet-il de préserver l’eau ?",
+        "text": "L’électrolyse pourrait réduire les émissions tout en aggravant le stress hydrique local.",
+        "points": [
+          "Comparer émissions et eau consommée par kilogramme livré.",
+          "Séparer prélèvement et consommation en saison sèche."
+        ],
+        "detail": "Une hausse de la consommation en saison sèche contredit le bénéfice hydrique supposé.",
+        "next": "Eau et assainissement"
+      },
+      {
+        "anchor": "horizon-future",
+        "title": "Quand associer batteries et hydrogène ?",
+        "text": "Les batteries pourraient lisser la journée, l’hydrogène couvrir les pénuries prolongées.",
+        "points": [
+          "Comparer les solutions à fiabilité égale.",
+          "Prolonger les périodes sans vent ni soleil et mesurer déficit et coût total."
+        ],
+        "detail": "Si les batteries seules coûtent moins cher à service égal, l’hybride perd son avantage.",
+        "next": "Énergie propre"
+      }
     ]
   },
   "access": {
     "hero": {
-      "eyebrow": "Acces",
-      "title": "Entree controlee vers les ressources privees et le tableau de bord",
-      "summary": "Cette version utilise un JSON provisoire et une connexion de demonstration tout en gardant la voie Google Sheet ouverte."
+      "eyebrow": "Aperçu public",
+      "title": "Tableau de bord",
+      "summary": "Découvrez les travaux, ressources et activités à partir de données fictives."
     },
     "info": {
-      "title": "A quoi sert cette couche",
-      "summary": "La zone d'acces convient aux ressources partenaires, briefings et vues de tableau de bord. Les donnees sensibles doivent rester hors du depot public.",
-      "items": [
-        "Telechargements prives",
-        "Vues tableau de bord partenaires",
-        "Paquets de ressources choisis",
-        "Future synchronisation Google Sheet"
-      ]
+      "title": "Données fictives",
+      "summary": "Les chiffres et fichiers ne décrivent pas les activités réelles du laboratoire.",
+      "items": []
     },
     "note": {
-      "eyebrow": "Mode aperçu",
-      "text": "La connexion actuelle sert uniquement de demonstration front-end. La vraie verification doit vivre dans un service leger."
+      "eyebrow": "Aperçu public",
+      "text": "La session reste dans cet onglet."
     },
     "form": {
-      "username": "Nom d'utilisateur",
-      "password": "Mot de passe",
-      "submit": "Connexion aperçu",
-      "hint": "N'importe quel nom non vide fonctionne dans cette demonstration.",
-      "success": "Session d'aperçu creee. Redirection..."
+      "submit": "Ouvrir le tableau",
+      "hint": "Aucun compte ni mot de passe requis",
+      "success": "Ouverture…"
     }
   },
   "dashboard": {
     "hero": {
-      "eyebrow": "Dashboard",
-      "title": "Un espace de travail clair pour le contenu controle",
-      "summary": "Cette page montre comment organiser mises a jour, telechargements et perimetres d'acces sans exposer d'information sensible."
+      "eyebrow": "Aperçu public",
+      "title": "Tableau de bord",
+      "summary": "Découvrez les travaux, ressources et activités à partir de données fictives."
     },
-    "previewRole": "Acces aperçu",
-    "actions": { "signOut": "Se deconnecter" },
+    "previewRole": "Données fictives",
+    "actions": {
+      "signOut": "Quitter"
+    },
     "sections": {
       "updates": "Dernieres mises a jour",
       "files": "Fichiers et ressources",
@@ -422,6 +615,7 @@
     }
   },
   "publications": {
+    "water": "Transport de l’eau dans les piles à combustible",
     "hero": {
       "eyebrow": "Publications",
       "title": "Publications",

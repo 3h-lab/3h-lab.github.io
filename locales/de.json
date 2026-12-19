@@ -15,9 +15,12 @@
   "team": {
     "hero": {
       "eyebrow": "Unser Team",
-      "title": "3H Lab Team",
-      "summary": "Eine menschlich gefuehrte und KI-gestuetzte Laborstruktur fuer Forschung, Infrastruktur, Koordination und Review."
-    }
+      "title": "Wer entscheidet?",
+      "summary": "Forschende formulieren Fragen, prüfen Belege und verantworten die Ergebnisse. KI kann Quellen finden, Alternativen vorschlagen und Argumente prüfen."
+    },
+    "modelsTitle": "Vier Modelle der Zusammenarbeit",
+    "modelsSummary": "Historische Beispiele zeigen, wie Teams Aufgaben verteilen, Einwände prüfen und Vetorechte einsetzen.",
+    "simulation": "Simulation: Status, Gewichtung und Kennzahlen sind Beispiele. Die Modellauswahl ruft keinen KI-Dienst auf."
   },
   "header": {
     "mega": {
@@ -53,13 +56,28 @@
       ]
     },
     "focus": {
-      "title": "Aktueller Fokus",
-      "summary": "Die Website soll kein statischer Lebenslauf sein, sondern eine Arbeitsoberfläche für Transformationssysteme.",
+      "evidence": "Studien zum Wassertransport lesen",
+      "title": "Drei Forschungswege",
+      "summary": "Was sehen wir in einer Brennstoffzelle? Erklärt das die Leistungsunterschiede? Welche Annahmen müssen wir noch prüfen?",
       "items": [
-        { "title": "Wasserstoffsysteme", "text": "Diagnostik, Effizienz und Infrastruktur." },
-        { "title": "KI-Wissenssysteme", "text": "Retrieval, Graphen und Entscheidungsunterstützung." },
-        { "title": "Industrielle Transformation", "text": "Forschungswissen in sektorübergreifendes Handeln übersetzen." }
-      ]
+        {
+          "title": "Wasserstoffsysteme",
+          "text": "Bildgebung, Publikationen und Transfer nachvollziehen.",
+          "route": "history"
+        },
+        {
+          "title": "KI-Wissenssysteme",
+          "text": "Technologien und Einsatzbedingungen vergleichen.",
+          "route": "hedge"
+        },
+        {
+          "title": "Industrielle Transformation",
+          "text": "Energieszenarien und offene Fragen erkunden.",
+          "route": "horizon"
+        }
+      ],
+      "question": "Wie prägen Materialien die Energiewende?",
+      "method": "3H Lab untersucht mit Röntgenbildern von Brennstoffzellen, wie die Materialstruktur die Leistung beeinflusst und was das für Technik und Energiepolitik bedeutet."
     },
     "tracks": { "title": "Forschungslinien" },
     "spotlight": {
@@ -203,12 +221,13 @@
       "founder": "Gruender und Weg",
       "tech": "Schluesseltechnologie",
       "library": "Publikationen und Patente",
-      "honors": "Auszeichnungen"
+      "honors": "Auszeichnungen",
+      "transfer": "Technologietransfer"
     },
     "hero": {
       "eyebrow": "HISTORY",
-      "title": "Wissenschaftliche Grundlagen und technische Glaubwuerdigkeit",
-      "summary": "Diese Seite buendelt Gruenderweg, wissenschaftliche Evidenz, PSI-Imaging-Highlights, Publikationen, Patente und Auszeichnungen."
+      "title": "Forschung und Ergebnisse",
+      "summary": "Hong Xus Werdegang, Bildgebung an Brennstoffzellen, Publikationen, Patentschriften und der Transfer von Versuchsmethoden zwischen Teams."
     },
     "founder": {
       "title": "Gruender und Weg",
@@ -216,13 +235,39 @@
       "gantt": {
         "ageLabel": "Alter",
         "legend": [
-          { "key": "family", "label": "Familie und Praegung" },
-          { "key": "study", "label": "Studium und Ausbildung" },
-          { "key": "career", "label": "Forschung und Industrie" },
-          { "key": "milestone", "label": "Meilensteine" }
+          {
+            "key": "family",
+            "label": "Familie und Praegung"
+          },
+          {
+            "key": "study",
+            "label": "Studium und Ausbildung"
+          },
+          {
+            "key": "career",
+            "label": "Forschung und Industrie"
+          },
+          {
+            "key": "milestone",
+            "label": "Meilensteine"
+          }
         ],
-        "ageTicks": [10, 15, 20, 25, 30, 35],
-        "yearTicks": [2006, 2011, 2016, 2021, 2026, 2031],
+        "ageTicks": [
+          10,
+          15,
+          20,
+          25,
+          30,
+          35
+        ],
+        "yearTicks": [
+          2006,
+          2011,
+          2016,
+          2021,
+          2026,
+          2031
+        ],
         "entries": [
           {
             "start": 10,
@@ -290,18 +335,50 @@
           }
         ],
         "milestones": [
-          { "year": 2009, "title": "Schulabschlusspruefung", "text": "Erste entscheidende Weiche in Richtung Technik" },
-          { "year": 2013, "title": "Studienstart an der BJTU", "text": "Formeller Beginn der Ingenieur- und Materialausbildung" },
-          { "year": 2017, "title": "Schweizer Exzellenzstipendium", "text": "Einstieg in die ETH-Zurich-PhD-Phase" },
-          { "year": 2021, "title": "Eintritt bei Freudenberg", "text": "Deep-Tech-Kompetenz im industriellen Umfeld" },
-          { "year": 2026, "title": "CDI MBA und Heraeus", "text": "Neue Phase in Management und industrieller Koordination" }
+          {
+            "year": 2009,
+            "title": "Schulabschlusspruefung",
+            "text": "Erste entscheidende Weiche in Richtung Technik"
+          },
+          {
+            "year": 2013,
+            "title": "Studienstart an der BJTU",
+            "text": "Formeller Beginn der Ingenieur- und Materialausbildung"
+          },
+          {
+            "year": 2017,
+            "title": "Schweizer Exzellenzstipendium",
+            "text": "Einstieg in die ETH-Zurich-PhD-Phase"
+          },
+          {
+            "year": 2021,
+            "title": "Eintritt bei Freudenberg",
+            "text": "Deep-Tech-Kompetenz im industriellen Umfeld"
+          },
+          {
+            "year": 2026,
+            "title": "CDI MBA und Heraeus",
+            "text": "Neue Phase in Management und industrieller Koordination"
+          }
         ]
       },
       "items": [
-        { "label": "Gruender", "value": "Dr. Hong Xu" },
-        { "label": "Promotion", "value": "ETH Zurich" },
-        { "label": "Foerderung", "value": "SNSF-supported research" },
-        { "label": "Route", "value": "PEK → ZRH" }
+        {
+          "label": "Gruender",
+          "value": "Dr. Hong Xu"
+        },
+        {
+          "label": "Promotion",
+          "value": "ETH Zurich"
+        },
+        {
+          "label": "Foerderung",
+          "value": "SNSF-supported research"
+        },
+        {
+          "label": "Route",
+          "value": "PEK → ZRH"
+        }
       ],
       "highlights": [
         "ETH-Zurich-Doktorat in erneuerbarer Energie",
@@ -314,106 +391,222 @@
       "eyebrow": "Forschungsschwerpunkt",
       "headline": "Ultra-schnelle X-ray CT mit 0,1s und 0,4 um Aufloesung",
       "summary": "Die Technikschicht zeigt, wie fortgeschrittene Bildgebung zu einer Schnittstelle fuer Evidenz, Diagnose und industriellen Transfer wurde.",
-      "tags": ["PSI", "0.1s", "0.4um", "X-ray CT"],
+      "tags": [
+        "PSI",
+        "0.1s",
+        "0.4um",
+        "X-ray CT"
+      ],
       "highlights": [
-        { "label": "Infrastruktur", "value": "Paul Scherrer Institute", "text": "Forschung zwischen Bildgebung, Energie und Materialien." },
-        { "label": "Wirkung", "value": "PSI anerkennt Highlights", "text": "Intensive Kampagnen fuehren zu sichtbaren wissenschaftlichen Ergebnissen." },
-        { "label": "Transfer", "value": "Richtung Toyota", "text": "Diagnostik wird zur Schnittstelle zwischen Labor und Industrie." }
+        {
+          "label": "Infrastruktur",
+          "value": "Paul Scherrer Institute",
+          "text": "Forschung zwischen Bildgebung, Energie und Materialien."
+        },
+        {
+          "label": "Wirkung",
+          "value": "PSI anerkennt Highlights",
+          "text": "Intensive Kampagnen fuehren zu sichtbaren wissenschaftlichen Ergebnissen."
+        },
+        {
+          "label": "Transfer",
+          "value": "Richtung Toyota",
+          "text": "Diagnostik wird zur Schnittstelle zwischen Labor und Industrie."
+        }
       ]
     },
     "library": {
-      "title": "Bibliothek",
-      "stats": [
-        { "value": "15+", "label": "Publikationen", "text": "Oeffentliche Arbeiten und Forschungsresultate." },
-        { "value": "500+", "label": "Zitationen", "text": "Sichtbarkeit ueber Disziplinen hinweg." },
-        { "value": "5", "label": "Patente", "text": "Belege fuer technischen Transfer." }
-      ],
+      "title": "Artikel und Patentschriften",
       "filters": {
         "all": "Alle",
-        "publication": "Publikationen",
-        "patent": "Patente"
+        "publication": "Artikel",
+        "patent": "Patentschriften"
       }
     },
     "honors": {
-      "title": "Auszeichnungen"
+      "title": "Auszeichnungen und Forschungsberichte",
+      "filters": {
+        "all": "Alle",
+        "study": "Stipendien",
+        "research": "Forschung",
+        "award": "Preise"
+      },
+      "entries": [
+        "Santander-Stipendium · Grüne Transformation",
+        "PSI-Forschungshighlight · Wassertransport in Brennstoffzellen",
+        "Intel Edge AI Stipendium",
+        "Auswahl der JES-Redaktion",
+        "ECS-Reisestipendium",
+        "ModVal-Preis für das beste Poster",
+        "Erasmus-Stipendium",
+        "Nationale Bronzemedaille · 8. Challenge Cup für Geschäftspläne",
+        "Innovationsstipendium"
+      ]
     }
   },
   "hedge": {
     "nav": {
-      "hydrogen": "Wasserstoffstrategie",
-      "market": "Market Intelligence",
-      "vc": "Venture Capital",
-      "ai": "AI Effizienz",
+      "hydrogen": "Wasserstoffkosten",
+      "market": "Marktanalyse",
+      "vc": "Frühphase",
+      "ai": "KI-Steuerung",
       "transfer": "Technologietransfer"
     },
     "hero": {
       "eyebrow": "HEDGE",
-      "title": "Strategie und Value Management",
-      "summary": "Diese Seite organisiert die gegenwaertige Ebene: Wasserstoff, Bewertung, Venture-Logik, AI-Effizienz und Transfer zwischen Institutionen und Industrie."
+      "title": "Wann lohnt sich der nächste Schritt?",
+      "summary": "Von der Wasserstoffversorgung bis zum Methodentransfer braucht jeder Vergleich einen Bezugspunkt, gleiche Bedingungen und ein Abbruchkriterium."
     },
+    "meta": "Grenze der Aussage",
     "sections": [
-      { "code": "01", "anchor": "hedge-hydrogen", "title": "Hydrogen Strategy", "text": "Roadmaps, LCOH und industrielle Uebersetzungspfade.", "meta": "Current focus", "detail": "Systemphysik und strategische Logik zusammenfuehren.", "points": ["Hydrogen- und Hybrid-Roadmaps", "LCOH und Infrastrukturentscheidungen", "Vom Labor zur Umsetzung"] },
-      { "code": "02", "anchor": "hedge-market", "title": "Market Intelligence", "text": "Aktienanalyse im Energiebereich und Bewertungslogik fuer Deep Tech.", "meta": "Market", "detail": "Forschung, Industrie und Kapital zusammen lesen.", "points": ["A-Share und US-Energy", "Bewertung von Advanced Materials", "Analyse entlang der Wertschoepfungskette"] },
-      { "code": "03", "anchor": "hedge-vc", "title": "Venture Capital", "text": "Investment Research fuer Energie und Materialien von Seed bis Series A.", "meta": "Capital", "detail": "Risiko mit technischer Tiefe verstehen.", "points": ["Technische Due Diligence", "Seed-bis-Series-A-Logik", "Lesart von Kommerzialisierungsmodellen"] },
-      { "code": "04", "anchor": "hedge-ai", "title": "AI Efficiency", "text": "KI-getriebene Optimierung fuer hybride Energiesysteme.", "meta": "Applied AI", "detail": "Daten und Graphen in Entscheidungen ueberfuehren.", "points": ["Optimierung hybrider Systeme", "Knowledge Graphs und Entscheidungshilfe", "AI als Effizienzschicht"] },
-      { "code": "05", "anchor": "hedge-transfer", "title": "Tech Transfer", "text": "Swiss-Japan-Projektmanagement und Kooperationen mit Toyota, Infineon und Freudenberg.", "meta": "Translation", "detail": "Technische Evidenz in industrielle Ketten ueberfuehren.", "points": ["Schweiz-Japan-Zusammenarbeit", "Toyota, Infineon, Freudenberg", "Von Wissenschaft zu Training und Nutzung"] }
+      {
+        "anchor": "hedge-hydrogen",
+        "title": "Selbst produzieren oder zukaufen?",
+        "text": "Elektrolyse und Einkauf je Kilogramm am Werk vergleichen.",
+        "points": [
+          "Reinheit, Druck und Lieferort angleichen.",
+          "Strompreis und Betriebsstunden variieren, bis die Kosten gleich sind."
+        ],
+        "detail": "Produktionskosten ab Werk enthalten weder Lagerung noch Transport.",
+        "next": "Hybride Systeme"
+      },
+      {
+        "anchor": "hedge-market",
+        "title": "Werden Aufträge zu Lieferungen?",
+        "text": "Bestellungen, Kapazität und Lieferungen zeitlich gegenüberstellen.",
+        "points": [
+          "Absichtserklärungen, Verträge und Umsatz trennen.",
+          "Lieferfristen mit der Inbetriebnahme abgleichen."
+        ],
+        "detail": "Geplante Kapazität ist keine Produktion, Umsatz noch kein Zahlungseingang.",
+        "next": "Ressourcen"
+      },
+      {
+        "anchor": "hedge-vc",
+        "title": "Welche Nachweise fehlen im Pilotbetrieb?",
+        "text": "Laborproben und Pilotchargen nach derselben Kennzahl vergleichen.",
+        "points": [
+          "Streuung, Ausbeute und Testdauer erfassen.",
+          "Unabhängige Messungen beim Kunden prüfen."
+        ],
+        "detail": "Ein Spitzenwert belegt keine stabile Serienfertigung.",
+        "next": "Brennstoffzellen"
+      },
+      {
+        "anchor": "hedge-ai",
+        "title": "Senken Prognosen die Betriebskosten?",
+        "text": "Modell und feste Regel am selben Lastprofil testen.",
+        "points": [
+          "Training und Test zeitlich trennen.",
+          "Stromkosten, Neustarts und ungedeckten Bedarf erfassen."
+        ],
+        "detail": "Wer weniger Wasserstoff liefert, erbringt nicht die gleiche Leistung.",
+        "next": "Kooperationsmodelle"
+      },
+      {
+        "anchor": "hedge-transfer",
+        "title": "Kann ein anderes Team die Messung wiederholen?",
+        "text": "Bei der Bildgebung an Brennstoffzellen zählt die unabhängige Messung.",
+        "points": [
+          "Probenvorbereitung, Aufnahme und Auswertung dokumentieren.",
+          "Messungen derselben Probe vergleichen."
+        ],
+        "detail": "Eine Schulung belegt die Übergabe, erst die Wiederholung prüft den Erfolg.",
+        "next": "Transferbeispiele"
+      }
     ]
   },
   "horizon": {
     "nav": {
       "diplomacy": "Klimadiplomatie",
-      "thinktank": "Think Tank",
-      "sustainability": "Nachhaltigkeit",
-      "future": "Zukuenftiger Pfad"
+      "thinktank": "Politikforschung",
+      "sustainability": "Ressourcen",
+      "future": "Hybride Systeme"
     },
     "hero": {
       "eyebrow": "HORIZON",
-      "title": "Globale Wirkung und kuenftige Systeme",
-      "summary": "Diese Seite oeffnet die globale Ebene: Klimadiplomatie, Institutionen, Nachhaltigkeit und der Uebergang von Wasserstoff zu hybriden Oekosystemen."
+      "title": "Was könnte die Energiewahl verändern?",
+      "summary": "Vier Hypothesen mit Prüfverfahren und möglichen Gegenbeispielen. Die Szenarien sind keine Prognosen."
     },
+    "meta": "Gegenbeispiel",
     "sections": [
-      { "code": "01", "anchor": "horizon-diplomacy", "title": "Climate Diplomacy", "text": "Moderationserfahrung in Bonn und Arbeitsspuren bei UNECE.", "meta": "Governance", "detail": "Technische Evidenz mit diplomatischem Dialog verbinden.", "points": ["Sessions in Bonn", "UNECE Arbeitsgruppen", "Bruecke zwischen Technik und Politik"] },
-      { "code": "02", "anchor": "horizon-thinktank", "title": "Think Tank", "text": "Oxford Institute for Energy Studies, St. Gallen Symposium und verwandte Plattformen.", "meta": "Institutionen", "detail": "Technische Tiefe in strategische Erzaehlung ueberfuehren.", "points": ["OIES Positionierung", "St. Gallen Dialoge", "Institutionelle Reichweite"] },
-      { "code": "03", "anchor": "horizon-sustainability", "title": "Sustainability", "text": "ESG-Strategien und Green-Transition-Management mit Cambridge-Judge-Perspektive.", "meta": "Management", "detail": "Eine Governance-Schicht fuer nachhaltige Transformation.", "points": ["ESG jenseits von Compliance", "Green Transition als Managementfaehigkeit", "Executive insight von Cambridge"] },
-      { "code": "04", "anchor": "horizon-future", "title": "Future Path", "text": "Von Wasserstoff hin zu einem breiteren Hybrid-Systems-Oekosystem.", "meta": "Future", "detail": "Vom einzelnen Energievektor zur Systemintegration.", "points": ["Vom Hydrogen-Fokus zu Hybrid Systems", "Hin zu Systemintegration", "Resilienz, Effizienz und Einfluss als Orientierung"] }
+      {
+        "anchor": "horizon-diplomacy",
+        "title": "Vermeiden gemeinsame Standards doppelte Prüfungen?",
+        "text": "Gegenseitig anerkannte Emissionsbilanzen könnten Prüfungen beim Wasserstoffexport reduzieren.",
+        "points": [
+          "Prüfdauer und Kosten derselben Route vor und nach dem Abkommen vergleichen.",
+          "Die Bilanzierung der Stromerzeugung prüfen."
+        ],
+        "detail": "Verlangt der Käufer eine vollständige Prüfung, bleibt die Lieferzeit womöglich gleich.",
+        "next": "Zusammenarbeit"
+      },
+      {
+        "anchor": "horizon-thinktank",
+        "title": "Verringern offene Daten die Unterschiede?",
+        "text": "Gleiche Eingangsdaten könnten Kostenschätzungen verschiedener Teams annähern.",
+        "points": [
+          "Erst unabhängig rechnen, dann Strompreis und Lebensdauer angleichen.",
+          "Die Streuung beider Runden vergleichen."
+        ],
+        "detail": "Bleiben Unterschiede bestehen, kann die Modellstruktur entscheidend sein.",
+        "next": "Wasserstoffkosten"
+      },
+      {
+        "anchor": "horizon-sustainability",
+        "title": "Spart Klimaschutz auch Wasser?",
+        "text": "Elektrolyse könnte Emissionen senken und zugleich den lokalen Wasserbedarf erhöhen.",
+        "points": [
+          "Emissionen und Wasserverbrauch je geliefertem Kilogramm vergleichen.",
+          "Entnahme und Verbrauch in der Trockenzeit trennen."
+        ],
+        "detail": "Steigt der Verbrauch in der Trockenzeit, belegt die CO₂-Einsparung keine Entlastung des Wasserhaushalts.",
+        "next": "Wasser"
+      },
+      {
+        "anchor": "horizon-future",
+        "title": "Wann ergänzen sich Batterien und Wasserstoff?",
+        "text": "Batterien könnten Tagesschwankungen ausgleichen und Wasserstoff längere Lücken schließen.",
+        "points": [
+          "Speicher bei gleicher Versorgungssicherheit vergleichen.",
+          "Längere Dunkelflauten simulieren und Fehlmengen sowie Kosten messen."
+        ],
+        "detail": "Decken Batterien allein den Bedarf günstiger, entfällt der Kostenvorteil des Hybridsystems.",
+        "next": "Saubere Energie"
+      }
     ]
   },
   "access": {
     "hero": {
-      "eyebrow": "Zugang",
-      "title": "Kontrollierter Einstieg zu privaten Ressourcen und Dashboard-Ansichten",
-      "summary": "Diese Version nutzt Platzhalter-JSON und einen Vorschau-Login, während der Google-Sheet-Pfad offen bleibt."
+      "eyebrow": "Öffentliche Vorschau",
+      "title": "Forschungsübersicht",
+      "summary": "Beispieldaten zeigen Forschungsstand, Materialien und Aktivitäten."
     },
     "info": {
-      "title": "Wofür diese Ebene gedacht ist",
-      "summary": "Der Zugangsbereich eignet sich für Partnerressourcen, Briefings und Dashboard-Ansichten. Sensible Daten bleiben außerhalb des öffentlichen Repositories.",
-      "items": [
-        "Private Briefing-Downloads",
-        "Partner-Dashboard-Ansichten",
-        "Kuratiere Materialpakete",
-        "Spätere Google-Sheet-Synchronisierung"
-      ]
+      "title": "Beispieldaten",
+      "summary": "Zahlen und Dateien bilden keinen realen Laborbetrieb ab.",
+      "items": []
     },
     "note": {
-      "eyebrow": "Vorschaumodus",
-      "text": "Der aktuelle Login demonstriert nur den Frontend-Fluss. Die echte Prüfung muss in einem leichten Backend erfolgen."
+      "eyebrow": "Öffentliche Vorschau",
+      "text": "Die Vorschau gilt nur in diesem Tab."
     },
     "form": {
-      "username": "Benutzername",
-      "password": "Passwort",
-      "submit": "Vorschau anmelden",
-      "hint": "In dieser Frontend-Vorschau funktioniert jeder nicht-leere Benutzername.",
-      "success": "Vorschau-Sitzung erstellt. Weiterleitung..."
+      "submit": "Übersicht öffnen",
+      "hint": "Kein Konto oder Passwort nötig",
+      "success": "Vorschau wird geöffnet…"
     }
   },
   "dashboard": {
     "hero": {
-      "eyebrow": "Dashboard",
-      "title": "Eine klare Arbeitsoberfläche für kontrollierte Inhalte",
-      "summary": "Diese Seite zeigt, wie Updates, Downloads und Zugriffsbereiche strukturiert werden können, ohne sensible Daten offenzulegen."
+      "eyebrow": "Öffentliche Vorschau",
+      "title": "Forschungsübersicht",
+      "summary": "Beispieldaten zeigen Forschungsstand, Materialien und Aktivitäten."
     },
-    "previewRole": "Vorschauzugang",
-    "actions": { "signOut": "Abmelden" },
+    "previewRole": "Beispieldaten",
+    "actions": {
+      "signOut": "Vorschau schließen"
+    },
     "sections": {
       "updates": "Aktuelle Updates",
       "files": "Dateien und Ressourcen",
@@ -422,6 +615,7 @@
     }
   },
   "publications": {
+    "water": "Wassertransport in Brennstoffzellen",
     "hero": {
       "eyebrow": "Publications",
       "title": "Publikationen",
