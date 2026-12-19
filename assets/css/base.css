@@ -99,11 +99,15 @@ input {
   color: var(--color-text);
 }
 
-input:focus-visible,
-button:focus-visible,
-a:focus-visible {
-  outline: 2px solid rgba(37, 54, 216, 0.55);
-  outline-offset: 4px;
+/* 为固定页眉和键盘焦点框预留滚动空间。 */
+main :where(a, button, input, select, textarea, summary, [tabindex]) {
+  scroll-margin-block: calc(var(--header-height) + 12px) 10px;
+}
+
+:where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px white;
 }
 
 @media (prefers-reduced-motion: reduce) {

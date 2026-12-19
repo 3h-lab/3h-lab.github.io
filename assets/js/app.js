@@ -1138,30 +1138,6 @@ function renderNewsPage(data, locale, currentLang) {
   window.addEventListener("hashchange", revealEntry);
 }
 
-function initReveal() {
-  const nodes = Array.from(document.querySelectorAll(".reveal"));
-  if (!nodes.length) return;
-
-  const shouldRevealNow = (node) => {
-    const rect = node.getBoundingClientRect();
-    return rect.top < window.innerHeight * 0.96 && rect.bottom > 0;
-  };
-
-  nodes.forEach((node) => {
-    if (shouldRevealNow(node)) node.classList.add("is-visible");
-  });
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) entry.target.classList.add("is-visible");
-      });
-    },
-    { threshold: 0.12 }
-  );
-  nodes.forEach((node) => observer.observe(node));
-}
-
 function runRenderStep(label, task) {
   try {
     return task();
@@ -1267,7 +1243,7 @@ async function main() {
   } else if (Object.hasOwn(renderers, pageKey)) {
     runRenderStep(pageKey, renderers[pageKey]);
   }
-  runRenderStep("reveal", () => initReveal());
+
   const anchor = document.getElementById(location.hash.slice(1));
   if (anchor) {
     anchor.scrollIntoView({ behavior: "instant" });

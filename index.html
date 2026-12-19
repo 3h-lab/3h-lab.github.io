@@ -10,10 +10,10 @@
       {"@context":"https://schema.org","@type":"WebSite","name":"3H Lab","url":"https://3hlab.h-xu.com/","inLanguage":["zh","en","fr","de"]}
     </script>
     <link rel="stylesheet" href="/assets/css/tokens.css?v=research-15" />
-    <link rel="stylesheet" href="/assets/css/base.css?v=perf-20260611-01" />
+    <link rel="stylesheet" href="/assets/css/base.css?v=focus-21" />
     <link rel="stylesheet" href="/assets/css/layout.css?v=perf-20260611-01" />
-    <link rel="stylesheet" href="/assets/css/components.css?v=footer-19" />
-    <link rel="stylesheet" href="/assets/css/pages.css?v=reading-20" />
+    <link rel="stylesheet" href="/assets/css/components.css?v=focus-21" />
+    <link rel="stylesheet" href="/assets/css/pages.css?v=focus-21" />
   </head>
   <body data-page="home">
     <div class="site-shell">
@@ -48,8 +48,37 @@
             </figcaption>
           </figure>
         </section>
+        <script>
+          // 首屏在完整语言包到达前按当前语言排版，英文直接使用静态正文。
+          (() => {
+            let lang = new URLSearchParams(location.search).get("lang");
+            if (!lang) {
+              try { lang = localStorage.getItem("hx-lab-lang"); } catch { /* 使用英文正文 */ }
+            }
+            const translations = {
+              zh: {"question":"能源材料如何影响技术选择？","method":"3H Lab 从燃料电池的 X 射线成像出发，研究材料结构与性能的关系，探讨实验结果如何用于工程设计和能源政策。","label":"研究案例","previous":"上一个案例","next":"下一个案例","slide":{"source":"瑞士光源 · 2019","title":"运行中的燃料电池，水在哪里？","question":"燃料电池发电时，液态水如何穿过多孔材料？用连续的 X 射线断层图像追踪水的位置变化。","action":"查看成像方法","alt":"瑞士光源的燃料电池 X 射线成像装置"}},
+              fr: {"question":"Comment les matériaux orientent-ils nos choix énergétiques ?","method":"3H Lab étudie les liens entre structure et performance des matériaux, de l’imagerie des piles à combustible par rayons X aux choix techniques et politiques.","label":"Études de cas","previous":"Cas précédent","next":"Cas suivant","slide":{"source":"Source de Lumière Suisse · 2019","title":"L’eau dans une pile en fonctionnement","question":"Comment suivre l’eau liquide dans les couches poreuses d’une pile à combustible pendant la production d’électricité ?","action":"Découvrir la méthode d’imagerie","alt":"Dispositif d’imagerie d’une pile à combustible à la Source de Lumière Suisse"}},
+              de: {"question":"Wie prägen Materialien die Energiewende?","method":"3H Lab untersucht mit Röntgenbildern von Brennstoffzellen, wie die Materialstruktur die Leistung beeinflusst und was das für Technik und Energiepolitik bedeutet.","label":"Fallstudien","previous":"Vorheriges Beispiel","next":"Nächstes Beispiel","slide":{"source":"Schweizer Lichtquelle · 2019","title":"Wasser in der Brennstoffzelle","question":"Wie lässt sich flüssiges Wasser in den porösen Schichten verfolgen, während die Brennstoffzelle Strom liefert?","action":"Zur Bildgebung","alt":"Versuchsaufbau zur Bildgebung an der Schweizer Lichtquelle"}}
+            };
+            if (!Object.hasOwn(translations, lang)) return;
+            const copy = translations[lang];
+            document.documentElement.lang = lang;
+            document.querySelector(".research-lead h1").textContent = copy.question;
+            document.querySelector(".research-lead p").textContent = copy.method;
+            document.getElementById("case-label").textContent = copy.label;
+            const root = document.querySelector(".research-feature");
+            root.querySelector("[data-hero-prev]").setAttribute("aria-label", copy.previous);
+            root.querySelector("[data-hero-next]").setAttribute("aria-label", copy.next);
+            root.querySelector("img").alt = copy.slide.alt;
+            const caption = root.querySelector("figcaption");
+            caption.querySelector("span").textContent = copy.slide.source;
+            caption.querySelector("h2").textContent = copy.slide.title;
+            caption.querySelector("p").textContent = copy.slide.question;
+            caption.querySelector("a").textContent = copy.slide.action;
+          })();
+        </script>
 
-        <section class="section section--compact container reveal">
+        <section class="section section--compact container">
           <div class="section-heading">
             <span class="section-heading__marker"></span>
             <h2 data-i18n="home.focus.title"></h2>
@@ -63,7 +92,7 @@
           </div>
         </section>
 
-        <section class="section container reveal" id="home-collaboration">
+        <section class="section container" id="home-collaboration">
           <div class="section-heading">
             <span class="section-heading__marker"></span>
             <h2 data-i18n="home.spotlight.title"></h2>
@@ -71,7 +100,7 @@
           <div class="spotlight-stage" data-render="spotlight"></div>
         </section>
 
-        <section class="section container reveal home-goals" id="home-sdg">
+        <section class="section container home-goals" id="home-sdg">
           <div class="section-heading">
             <span class="section-heading__marker section-heading__marker--alt"></span>
             <h2 data-i18n="home.hero.goals"></h2>
@@ -80,7 +109,7 @@
           <div data-render="goal-index"></div>
         </section>
 
-        <section class="section container reveal">
+        <section class="section container">
           <div class="section-heading">
             <span class="section-heading__marker section-heading__marker--alt"></span>
             <h2 data-i18n="home.news.title"></h2>
@@ -88,7 +117,7 @@
           <div class="home-news" data-render="latest-home-news"></div>
         </section>
 
-        <section class="section container reveal">
+        <section class="section container">
           <div class="section-heading">
             <span class="section-heading__marker"></span>
             <h2 data-i18n="home.collaboration.title"></h2>
@@ -112,7 +141,7 @@
         </section>
 
 
-        <section class="section section--deep container reveal">
+        <section class="section section--deep container">
           <div class="section-heading">
             <span class="section-heading__marker section-heading__marker--alt"></span>
             <h2 data-i18n="home.pathway.title"></h2>
@@ -128,6 +157,6 @@
       </main>
       <footer data-site-footer></footer>
     </div>
-    <script type="module" src="/assets/js/app.js?v=reading-20"></script>
+    <script type="module" src="/assets/js/app.js?v=focus-21"></script>
   </body>
 </html>

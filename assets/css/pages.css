@@ -2612,13 +2612,6 @@ body:is([data-page="hedge"], [data-page="horizon"]) .page-subnav a {
   cursor: pointer;
 }
 
-.team-org-agent select:focus-visible {
-  box-shadow: 0 0 0 3px rgba(49, 69, 244, 0.16);
-  border-color: var(--team-org-blue);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--team-org-blue) 16%, transparent);
-  outline: 0;
-}
-
 .team-org-duty-tags {
   display: flex;
   align-content: flex-start;
@@ -3265,7 +3258,7 @@ body:is([data-page="hedge"], [data-page="horizon"]) .page-subnav a {
 }
 
 .home-news-item__category {
-  color: rgba(125, 132, 146, 0.92);
+  color: var(--color-text-muted);
 }
 
 .home-news-item h3 {
@@ -3761,7 +3754,7 @@ body:is([data-page="hedge"], [data-page="horizon"]) .page-subnav a {
 }
 
 .publications-search input::placeholder {
-  color: rgba(99, 106, 120, 0.66);
+  color: #545d6d;
   font-size: 0.84rem;
 }
 

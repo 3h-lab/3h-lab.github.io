@@ -1,4 +1,5 @@
 # 信息架构
+首页静态英文首屏兼作无脚本回退。index.html 中仅预置另外三种语言的标题、方法、栏目和第一张案例，语言参数优先于本地偏好。更改 locales 的 home.focus 或 home.hero 时同步首屏，运行 tests/home.test.mjs。正文不以脚本观察滚动位置作为显示条件。
 方向的主链接及延伸阅读由 tracks.json 提供，保留原始 id 与顺序。实验条目直接指向 transfer-water 和 transfer-imaging 等案例。研究笔记以 revised 表示修订时间，不能在工作台中当成原始事件日期。
 共用页脚在 core/framework.js，每个入口只保留一个 data-site-footer。山形背景仅在 961px 以上使用。pages/search.js 按需构建检索索引，和出版目录共用 core/search-text.js。全站搜索使用 q 和 type 公开查询参数；工作台独立保留私有检索词，不同步到地址栏。
 活动和演讲复用 renderEditorialList，reference 指向主办方资料或正式摘要，href 指向站内阅读。活动类别用稳定的 group 参数，支持 data、industry、policy；直达条目优先于分类。首页、工作台、研究路径和搜索共用原始标识。

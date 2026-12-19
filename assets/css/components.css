@@ -11,12 +11,6 @@
 .research-link::after { content: " →"; }
 .research-link:hover { color: var(--color-accent-strong); }
 
-:where(a, button, input, select, textarea, summary):focus-visible {
-  outline: 3px solid var(--color-accent);
-  outline-offset: 3px;
-  box-shadow: 0 0 0 3px white;
-}
-
 .skip-main {
   position: absolute;
   left: 1rem;
@@ -110,7 +104,7 @@
 }
 
 .brand__sub {
-  color: var(--color-text-muted);
+  color: #414e61;
   font-size: 1.28rem;
   font-weight: 700;
   letter-spacing: 0.05em;
@@ -1102,7 +1096,7 @@
 
 .site-footer a {
   min-height: 44px;
-  color: inherit;
+  color: #fff;
   scroll-margin-block: calc(var(--header-height) + 10px) 12px;
 }
 
@@ -1289,21 +1283,6 @@
   height: 0.45rem;
   background: rgba(88, 229, 214, 0.9);
   transform: rotate(45deg);
-}
-
-.reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 700ms ease, transform 700ms ease;
-}
-
-.reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.reveal--delay {
-  transition-delay: 120ms;
 }
 
 @media (max-width: 1100px) {
