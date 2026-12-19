@@ -1,4 +1,5 @@
 import { readFileSync, writeFileSync } from "node:fs";
+import { pathToFileURL } from "node:url";
 
 const locales = Object.fromEntries(["en", "zh", "fr", "de"].map(lang =>
   [lang, JSON.parse(readFileSync(new URL("../locales/" + lang + ".json", import.meta.url), "utf8"))]
@@ -23,7 +24,11 @@ export function firstScreen(html) {
     return tag + text("en", key).replaceAll("&", "&amp;").replaceAll("<", "&lt;");
   });
   const translations = Object.fromEntries(["zh", "fr", "de"].map(lang => [lang, keys.map(k => text(lang, k))]));
-  return top + `
+  return top + languageScript(translations, "main [data-i18n]") + clean.slice(offset);
+}
+
+export function languageScript(translations, selector) {
+  return `
         <script data-first-screen>
           // 由 scripts/first-screen.mjs 生成。
           (() => {
@@ -34,12 +39,12 @@ export function firstScreen(html) {
             const copy = ${JSON.stringify(translations).replaceAll("<", "\\u003c")};
             if (!Object.hasOwn(copy, lang)) return;
             document.documentElement.lang = lang;
-            document.querySelectorAll("main [data-i18n]").forEach((el, i) => el.textContent = copy[lang][i]);
+            document.querySelectorAll(${JSON.stringify(selector)}).forEach((el, i) => el.textContent = copy[lang][i]);
           })();
-        </script>` + clean.slice(offset);
+        </script>`;
 }
 
-if (process.argv.includes("--write")) {
+if (process.argv.includes("--write") && import.meta.url === pathToFileURL(process.argv[1]).href) {
   for (const page of pages) {
     const file = new URL("../" + page + ".html", import.meta.url);
     writeFileSync(file, firstScreen(readFileSync(file, "utf8")));

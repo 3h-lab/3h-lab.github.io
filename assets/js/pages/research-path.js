@@ -17,7 +17,11 @@ export function researchPath(founder) {
 export function renderResearchPath(founder) {
   const timeline = document.querySelector('[data-render="research-timeline"]');
   if (!timeline) return;
-  timeline.innerHTML = researchPath(founder).map(({ key, years, logos, href, title, text }) => `
+  timeline.innerHTML = timelineMarkup(founder);
+}
+
+export function timelineMarkup(founder) {
+  return researchPath(founder).map(({ key, years, logos, href, title, text }) => `
     <li id="path-${key}">
       <strong>${years}</strong>
       <div class="research-timeline__logos">

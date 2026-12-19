@@ -1,10 +1,12 @@
 import { bindNavigation } from "./core/navigation.js";
+import { aboutMarkup, briefMarkup, transferCases, transferMarkup } from "./pages/briefs.js";
+import { readingMarkup, textFor, trackIndex } from "./pages/reading.js";
 import { applyLocaleToDom, getSupportedLanguages, loadLocale, resolveInitialLanguage, setLanguage, translate } from "/assets/js/i18n.js";
 import { readPreview } from "/assets/js/auth.js?v=preview-13";
 import { getJson, loadAllData, loadDataKeys } from "/assets/js/core/data.js?v=reading-20";
 import { renderSiteFrame } from "/assets/js/core/framework.js?v=footer-19";
-import { renderHistoryRecords } from "/assets/js/pages/history-records.js?v=goals-18";
-import { renderResearchPath, researchPath } from "/assets/js/pages/research-path.js";
+import { renderHistoryRecords } from "/assets/js/pages/history-records.js?v=static-22";
+import { renderResearchPath, researchPath } from "/assets/js/pages/research-path.js?v=static-22";
 
 const DEFAULT_ORG_LOGOS = [
   { src: "/assets/img/org_logo/bjtu.png", alt: "BJTU", shape: "square" },
@@ -49,9 +51,6 @@ function buildRegionFlag(source) {
 
 
 
-function textFor(item, lang, key) {
-  return item?.[key]?.[lang] ?? item?.[key]?.en ?? "";
-}
 
 function languageFlagMarkup(lang) {
   const flagMap = {
@@ -799,52 +798,15 @@ function initDeferredHomeCollaboration(labels) {
   reduced.addEventListener("change", refresh);
 }
 
-const researchPaths = {
-  "hedge-hydrogen": "/horizon.html#horizon-future",
-  "hedge-market": "/horizon.html#horizon-sustainability",
-  "hedge-vc": "/publications.html?collection=fuel-cell-water",
-  "hedge-ai": "/team.html",
-  "hedge-transfer": "/history.html#history-transfer",
-  "horizon-diplomacy": "/sdg/17.html",
-  "horizon-thinktank": "/hedge.html#hedge-hydrogen",
-  "horizon-sustainability": "/sdg/6.html",
-  "horizon-future": "/sdg/7.html"
-};
-
 function renderResearchBriefs(page, locale) {
   const target = document.querySelector(`[data-render="${page}-sections"]`);
-  if (!target) return;
-  const { sections, meta, nav } = translate(locale, page);
-  target.innerHTML = sections.map((item, index) => `
-    <article class="research-brief" id="${item.anchor}">
-      <header>
-        <p class="research-brief__topic">${String(index + 1).padStart(2, "0")} / ${nav[item.anchor.split("-")[1]]}</p>
-        <h2>${item.title}</h2>
-      </header>
-      <div>
-        <p>${item.text}</p>
-        <ul>${item.points.map(point => `<li>${point}</li>`).join("")}</ul>
-      </div>
-      <aside>
-        <strong>${meta}</strong>
-        <p>${item.detail}</p>
-        <a class="research-link" href="${researchPaths[item.anchor]}">${item.next}</a>
-      </aside>
-      ${item.anchor === "hedge-hydrogen" ? `
-        <figure class="energy-diagram">
-          <a href="/assets/img/research-overview.png">
-            <img src="/assets/img/research-overview.png" width="1137" height="783" alt="${locale.hedge.diagramLabel}" loading="lazy" decoding="async">
-          </a>
-          <figcaption>${locale.hedge.diagram} <a class="research-link" href="/assets/img/research-overview.png">${locale.hedge.diagramLabel}</a></figcaption>
-        </figure>` : ""}
-    </article>
-  `).join("");
+  if (target) target.innerHTML = briefMarkup(page, locale);
 }
 
-function renderHeritage(locale, data, currentLang) {
+function renderHeritage(locale, data, currentLang, profile) {
   const founderProfile = document.querySelector('[data-render="history-founder-profile"]');
   if (founderProfile) {
-    founderProfile.innerHTML = renderFounderProfileMarkup(locale.history.profile);
+    founderProfile.innerHTML = profile.renderFounderProfileMarkup(locale.history.profile);
   }
 
   renderResearchPath(locale.history.founder);
@@ -853,34 +815,9 @@ function renderHeritage(locale, data, currentLang) {
   renderHistoryRecords(data, locale.history, currentLang);
 }
 
-const transferCases = [
-  { key: "water", years: "2015–2016", image: "yuqiao-model.jpg", width: 1053, height: 632 },
-  { key: "imaging", years: "2017–2019", image: "pefc-water.jpg", width: 544, height: 327 }
-];
-
 function renderTransferCases(copy) {
   const root = document.querySelector('[data-render="transfer-cases"]');
-  if (!root) return;
-  root.innerHTML = transferCases.map(({ key, years, image, width, height }) => {
-    const item = copy[key];
-    return `
-      <article class="transfer-case" id="transfer-${key}">
-        <div>
-          <strong>${years}</strong>
-          <h3>${item.title}</h3>
-          <p>${item.text}</p>
-          <div class="transfer-case__sources">
-            <a class="research-link" href="https://dr.h-xu.com/en-about.html">${copy.source} · EN</a>
-            ${key === "imaging" ? `<a class="research-link" href="https://www.sciencedirect.com/science/article/pii/S0378775321000422">${copy.paper}</a>` : ""}
-          </div>
-        </div>
-        <figure>
-          <a href="/assets/img/${image}"><img src="/assets/img/${image}" alt="${item.caption}" width="${width}" height="${height}" loading="lazy"></a>
-          <figcaption>${item.caption}</figcaption>
-        </figure>
-        <ol>${item.steps.map(step => `<li>${step}</li>`).join("")}</ol>
-      </article>`;
-  }).join("");
+  if (root) root.innerHTML = transferMarkup(copy);
 }
 
 function renderHedge(locale) {
@@ -895,33 +832,7 @@ function renderEditorialList(selector, items, currentLang, labels = {}) {
   const target = document.querySelector(selector);
   if (!target) return;
   target.className = "reading-list";
-  target.innerHTML = items.map(item => {
-    const field = key => textFor(item, currentLang, key);
-    const date = item.revised || item.date;
-    const showDate = date && (item.revised || item.group);
-    const heading = item.order ? String(item.order).padStart(2, "0") + " · " + field("title") : field("category") || field("type");
-    return `
-      <article class="reading-entry" id="${item.id}">
-        <header>
-          <strong>${heading}</strong>
-          ${date ? `<time datetime="${date}">${item.revised ? labels.revised + " " : ""}${showDate ? new Date(date).toLocaleDateString(currentLang, { dateStyle: "medium", timeZone: "UTC" }) : date}</time>` : ""}
-        </header>
-        <div>
-          <h2>${field(item.order ? "excerpt" : "title")}</h2>
-          ${item.order ? "" : `<p>${field("excerpt") || field("location") || field("description") || field("summary")}</p>`}
-          ${item.body ? `<p>${field("body")}</p>` : ""}
-          ${item.example ? `<dl class="reading-checks">
-            <dt>${labels.example}</dt><dd>${field("example")}</dd>
-            <dt>${labels.limit}</dt><dd>${field("limit")}</dd>
-          </dl>` : ""}
-          <div class="reading-links">
-            ${item.reference ? `<a class="reading-source" href="${item.reference}">${field("referenceLabel")}</a>` : ""}
-            <a class="research-link" href="${item.href}">${field("action") || field("type")}</a>
-            ${item.relatedHref ? `<a class="research-link" href="${item.relatedHref}">${field("relatedLabel")}</a>` : ""}
-          </div>
-        </div>
-      </article>`;
-  }).join("");
+  target.innerHTML = readingMarkup(items, currentLang, labels);
 }
 
 function renderHomeNews(selector, items, currentLang, count = 3) {
@@ -987,96 +898,17 @@ function renderHomeNews(selector, items, currentLang, count = 3) {
 
 function renderAbout(locale) {
   const target = document.querySelector('[data-render="about-sections"]');
-  if (!target) return;
-  target.innerHTML = locale.about.sections.map((entry, index) => `
-    <article class="reading-entry" id="${["evidence", "application", "team", "contact"][index]}">
-      <header><strong>${entry.label}</strong></header>
-      <div>
-        <h2>${entry.title}</h2>
-        <p>${entry.text}</p>
-        <a class="research-link" href="${entry.href}">${entry.link}</a>
-      </div>
-    </article>`).join("");
+  if (target) target.innerHTML = aboutMarkup(locale);
 }
 
 
-function renderFounderProfileMarkup(profile) {
-  const roleIcons = ["users", "link", "shield", "hammer"];
-
-  return `
-    <div class="team-intro team-intro--history">
-      <div class="section-heading">
-        <span class="section-heading__marker"></span>
-        <h2>${profile.title}</h2>
-      </div>
-      <div class="team-founder team-founder--feature">
-        <div class="team-founder__portrait">
-          <div class="team-founder__portrait-copy">
-            <p>3H Lab</p>
-            <i></i>
-            <strong>${profile.name}</strong>
-            <span>${profile.role}</span>
-          </div>
-          <span class="team-founder__watermark" aria-hidden="true">3H</span>
-          <img src="/assets/img/footer/profile-pic.png" alt="" loading="lazy" decoding="async">
-        </div>
-        <div class="team-founder__body">
-          <div class="team-founder__capabilities">
-            ${profile.fields
-              .map((item, index) => `<span>${teamOrgIcon(index === 0 ? "leaf" : index === 1 ? "group" : "shield")}${item}</span>`)
-              .join("")}
-          </div>
-          <p class="team-founder__summary">${profile.summary}</p>
-          <div class="team-founder__role-grid">
-            ${profile.roles
-              .map(
-                (item, index) => `
-                  <article>
-                    ${teamOrgIcon(roleIcons[index])}
-                    <strong>${item.title}</strong>
-                    <span>${item.text}</span>
-                  </article>
-                `
-              )
-              .join("")}
-          </div>
-        </div>
-      </div>
-    </div>
-  `;
-}
-
-
-function teamOrgIcon(name) {
-  const icons = {
-    palace: '<path d="M5 10h14M7 10V7l5-3 5 3v3M8 10v7M12 10v7M16 10v7M5 17h14" />',
-    column: '<path d="M6 6h12M8 6v2h8V6M9 8v9M15 8v9M6 17h12M5 20h14" />',
-    temple: '<path d="M4 9h16L12 4 4 9ZM6 10v8M10 10v8M14 10v8M18 10v8M4 18h16" />',
-    pyramid: '<path d="M4 18 12 5l8 13H4ZM8 18l4-6 4 6M12 5v13" />',
-    users: '<path d="M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM3.5 19c.6-3 2.3-5 4.5-5s3.9 2 4.5 5M11.5 19c.6-3 2.3-5 4.5-5s3.9 2 4.5 5" />',
-    token: '<path d="m12 3 7 4v10l-7 4-7-4V7l7-4ZM8 9v6l4 2.3 4-2.3V9l-4-2.3L8 9Z" />',
-    link: '<path d="M10 7 8.6 5.6a4 4 0 0 0-5.7 5.7L5 13.4a4 4 0 0 0 5.7 0M14 17l1.4 1.4a4 4 0 0 0 5.7-5.7L19 10.6a4 4 0 0 0-5.7 0M8 16l8-8" />',
-    bolt: '<path d="m13 2-8 12h6l-1 8 9-13h-6l1-7Z" />',
-    clock: '<path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 7v5l3 2" />',
-    person: '<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM5 21c.8-4 3.1-6 7-6s6.2 2 7 6" />',
-    home: '<path d="M4 11 12 4l8 7v9H6v-9ZM9 20v-6h6v6" />',
-    shield: '<path d="M12 3 5 6v5c0 4.4 2.8 8.2 7 10 4.2-1.8 7-5.6 7-10V6l-7-3Z" />',
-    group: '<path d="M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM3.5 19c.6-3 2.3-5 4.5-5s3.9 2 4.5 5M11.5 19c.6-3 2.3-5 4.5-5s3.9 2 4.5 5" />',
-    leaf: '<path d="M19 4c-7 0-12 4.5-12 10.5V20M19 4c0 7-4 12-10.5 12H7M19 4 7 16" />',
-    hammer: '<path d="m14 5 5 5M12 7l2-2 5 5-2 2M4 20l8-8M7 17l-3-3 7-7 3 3-7 7Z" />',
-    scale: '<path d="M12 3v18M5 7h14M6 7l-3 6h6L6 7ZM18 7l-3 6h6l-3-6ZM8 21h8" />'
-  };
-  return `<svg class="team-org-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${icons[name] || icons.person}</svg>`;
-}
 
 
 function renderTracksPage(data, locale, currentLang) {
   const directory = document.querySelector('[data-render="track-map"]');
   if (!directory) return;
   directory.setAttribute("aria-label", locale.tracks.hero.title);
-  directory.innerHTML = data.tracks.map(track =>
-    `<a href="#${track.id}">${textFor(track, currentLang, "title")}</a>`
-  ).join("");
+  directory.innerHTML = trackIndex(data.tracks, currentLang);
   renderEditorialList('[data-render="tracks-page"]', data.tracks, currentLang);
 }
 
@@ -1170,6 +1002,36 @@ function resolveDataDependencies(pageKey) {
   return PAGE_DATA_DEPENDENCIES[pageKey] || [];
 }
 
+function localizeMetadata(page, locale, goals) {
+  const number = Number(document.body.dataset.sdgId);
+  let hero = locale[page]?.hero;
+  if (page === "home") hero = { title: locale.home.focus.question, summary: locale.home.focus.method };
+  if (page === "dashboard") hero = locale.access.hero;
+  if (page === "access") hero = { ...locale.access.hero, title: locale.nav.access };
+  if (page === "not-found") hero = { title: locale.nav.missing, summary: locale.nav.explanation };
+  if (page === "sdg") {
+    const { question, method } = locale.sdg.questions[number];
+    hero = { title: `SDG ${number}: ${goals[number - 1][document.documentElement.lang]}`, summary: question + " " + method };
+  }
+  if (!hero?.title || !hero.summary) return;
+  document.title = hero.title.includes("3H Lab") ? hero.title : hero.title + " | 3H Lab";
+  document.querySelector('meta[name="description"]').content = hero.summary;
+  for (const [key, value] of [["title", document.title], ["description", hero.summary]]) {
+    const tag = document.querySelector(`meta[property="og:${key}"]`);
+    if (tag) tag.content = value;
+  }
+  const structured = document.querySelector('script[type="application/ld+json"]');
+  if (structured) {
+    const schema = JSON.parse(structured.textContent);
+    schema.description = hero.summary;
+    if (page !== "home") {
+      schema.inLanguage = document.documentElement.lang;
+      schema.name = document.title;
+    }
+    structured.textContent = JSON.stringify(schema);
+  }
+}
+
 async function main() {
   const urlLang = new URLSearchParams(window.location.search).get("lang");
   const currentLang = setLanguage(urlLang || resolveInitialLanguage());
@@ -1185,17 +1047,19 @@ async function main() {
     ? import("./pages/team-models.js").then(module => module.loadTeamModels(currentLang))
     : null;
   const showGoal = pageKey === "sdg" || pageKey === "all";
-  const [locale, data, team, teamPage, preview, home, publications, catalog, sdg, context, search] = await Promise.all([
+  const [locale, data, team, teamPage, preview, home, publications, catalog, sdg, context, search, profile] = await Promise.all([
     loadLocale(currentLang), dataPromise, teamData, showTeam ? import("./pages/team.js") : null,
     ["access", "dashboard", "all"].includes(pageKey) ? import("./pages/dashboard.js?v=preview-13") : null,
     ["home", "all"].includes(pageKey) ? import("./pages/home.js?v=research-15") : null,
-    ["publications", "all"].includes(pageKey) ? import("./pages/publications.js?v=footer-19") : null,
+    ["publications", "all"].includes(pageKey) ? import("./pages/publications.js?v=static-22") : null,
     showGoal || ["home", "search"].includes(pageKey) ? import("./pages/goals.js") : null,
-    showGoal ? import("./pages/sdg.js") : null,
+    showGoal ? import("./pages/sdg.js?v=static-22") : null,
     showGoal ? getJson(`/locales/sdg/${currentLang}.json?v=goals-18`).catch(() => null) : null,
-    ["search", "all"].includes(pageKey) ? import("./pages/search.js?v=reading-20") : null
+    ["search", "all"].includes(pageKey) ? import("./pages/search.js?v=reading-20") : null,
+    showTeam || pageKey === "history" ? import("./pages/profile.js") : null
   ]);
 
+  if (currentLang !== "en") localizeMetadata(pageKey, locale, catalog?.goals);
   runRenderStep("site-frame", () =>
     renderSiteFrame({
       locale,
@@ -1223,7 +1087,7 @@ async function main() {
     }),
     sdg: () => sdg.renderSdgPost(locale, currentLang, catalog.goals, context),
     about: () => renderAbout(locale),
-    team: () => teamPage.renderTeam(locale.team, team, teamOrgIcon),
+    team: () => teamPage.renderTeam(locale.team, team, profile.teamOrgIcon),
     tracks: () => renderTracksPage(data, locale, currentLang),
     experiments: () => renderEditorialList('[data-render="experiments-page"]', data.experiments, currentLang),
     notes: () => renderEditorialList('[data-render="notes-page"]', data.notes, currentLang, locale.notes),
@@ -1234,7 +1098,7 @@ async function main() {
     talks: () => renderEditorialList('[data-render="talks-page"]', data.talks, currentLang),
     access: () => preview.renderAccess(locale),
     dashboard: () => preview.renderDashboard(data, locale, currentLang),
-    history: () => renderHeritage(locale, data, currentLang),
+    history: () => renderHeritage(locale, data, currentLang, profile),
     hedge: () => renderHedge(locale),
     horizon: () => renderHorizon(locale),
   };

@@ -6,6 +6,12 @@
     <title>Research notes | 3H Lab</title>
     <meta name="description" content="Three worked examples on bus charging, hydrogen costs and imaging. References explain the methods. The numbers are illustrative, not measurements." />
     <link rel="canonical" href="https://3hlab.h-xu.com/notes.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="3H Lab" />
+    <meta property="og:title" content="Research notes | 3H Lab" />
+    <meta property="og:description" content="Three worked examples on bus charging, hydrogen costs and imaging. References explain the methods. The numbers are illustrative, not measurements." />
+    <meta property="og:url" content="https://3hlab.h-xu.com/notes.html" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","url":"https://3hlab.h-xu.com/notes.html","name":"Research notes | 3H Lab","description":"Three worked examples on bus charging, hydrogen costs and imaging. References explain the methods. The numbers are illustrative, not measurements.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"3H Lab","url":"https://3hlab.h-xu.com/"}}</script>
     <link rel="stylesheet" href="/assets/css/tokens.css?v=research-15" />
     <link rel="stylesheet" href="/assets/css/base.css?v=focus-21" />
     <link rel="stylesheet" href="/assets/css/layout.css?v=perf-20260611-01" />
@@ -37,11 +43,74 @@
           })();
         </script>
         <section class="section container">
-          <div class="reading-list" data-render="notes-page"></div>
+          <div class="reading-list" data-render="notes-page">
+      <article class="reading-entry" id="note-1">
+        <header>
+          <strong>Infrastructure</strong>
+          <time datetime="2026-12-19">Revised Dec 19, 2026</time>
+        </header>
+        <div>
+          <h2>How does charger location affect the cost of running a bus?</h2>
+          <p>Two identical buses can travel very different distances empty simply because their chargers are in different places.</p>
+          <p>Log empty trips, charging queues and winter heating. Compare energy per 100 passenger-kilometres; distance alone hides occupancy.</p>
+          <dl class="reading-checks">
+            <dt>Worked example</dt><dd>Suppose a new charger cuts empty travel by 12 km a day. At 1.2 kWh/km and CNY 0.80/kWh, the bus saves 14.4 kWh, or CNY 11.52 per day.</dd>
+            <dt>Limits of the comparison</dt><dd>This counts electricity alone. Higher site rent, grid fees or driver waiting costs can outweigh the saving.</dd>
+          </dl>
+          <div class="reading-links">
+            <a class="reading-source" href="https://docs.nlr.gov/docs/fy21osti/76932.pdf">NREL electric bus guide (PDF)</a>
+            <a class="research-link" href="/sdg/11.html">Transport metric</a>
+
+          </div>
+        </div>
+      </article>
+      <article class="reading-entry" id="note-2">
+        <header>
+          <strong>Supply chains</strong>
+          <time datetime="2026-12-19">Revised Dec 19, 2026</time>
+        </header>
+        <div>
+          <h2>How does a materials delay affect hydrogen production costs?</h2>
+          <p>A minor component can set the start date for an entire line.</p>
+          <p>Model timely delivery and delayed commissioning separately. Track idle fixed costs, replacement purchases and missed output without double counting.</p>
+          <dl class="reading-checks">
+            <dt>Worked example</dt><dd>Assume annual fixed costs of CNY 1.2 million and planned output of 120,000 kg. If a month’s delay cuts output to 110,000 kg, fixed cost per kilogram rises from CNY 10 to about CNY 10.91.</dd>
+            <dt>Limits of the comparison</dt><dd>Catching up by year-end removes that difference. This is neither total production cost nor a prediction of the contract price.</dd>
+          </dl>
+          <div class="reading-links">
+            <a class="reading-source" href="https://www.hydrogen.energy.gov/program-areas/systems-analysis/h2a-analysis/h2a-production/h2a-prod-rules">US DOE H2A cost assumptions</a>
+            <a class="research-link" href="/hedge.html#hedge-market">Delivery analysis</a>
+
+          </div>
+        </div>
+      </article>
+      <article class="reading-entry" id="note-3">
+        <header>
+          <strong>Imaging methods</strong>
+          <time datetime="2026-12-19">Revised Dec 19, 2026</time>
+        </header>
+        <div>
+          <h2>Rescan or change samples when beamtime is scarce?</h2>
+          <p>A new bright spot could reflect a sample change or instrument drift.</p>
+          <p>Check drift with a reference first. Record raw filenames, exposure and stopping rules at handover so the next team knows which scans are comparable.</p>
+          <dl class="reading-checks">
+            <dt>Worked example</dt><dd>Suppose mean intensity in one region rises from 100 to 105, while a reference rises from 200 to 210. Both increase by 5%; their ratio remains 0.5.</dd>
+            <dt>Limits of the comparison</dt><dd>A stable ratio suggests a shared change. Inspect the raw projections: regional averages cannot rule out a local change in the sample.</dd>
+          </dl>
+          <div class="reading-links">
+            <a class="reading-source" href="https://www.psi.ch/en/sls/tomcat/imaging-techniques">PSI TOMCAT imaging techniques</a>
+            <a class="research-link" href="/experiments.html#psi-fuel-cell-imaging">Imaging methods</a>
+
+          </div>
+        </div>
+      </article><!-- /notes-page --></div>
         </section>
       </main>
+      <noscript><nav class="container reading-index" aria-label="Research navigation">
+        <a href="/">3H Lab</a><a href="/tracks.html">Research tracks</a><a href="/library.html">Research library</a><a href="/sdg/1.html#goal-index">SDG index</a>
+      </nav></noscript>
       <footer data-site-footer></footer>
     </div>
-    <script type="module" src="/assets/js/app.js?v=focus-21"></script>
+    <script type="module" src="/assets/js/app.js?v=static-22"></script>
   </body>
 </html>

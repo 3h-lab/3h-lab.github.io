@@ -1,6 +1,10 @@
 export function renderSdgPost(locale, lang, goals, context) {
   const target = document.querySelector('[data-render="sdg-post"]');
   const number = Number(document.body.dataset.sdgId);
+  target.innerHTML = goalMarkup(number, locale, lang, goals, context);
+}
+
+export function goalMarkup(number, locale, lang, goals, context) {
   const item = goals[number - 1];
   const ui = locale.sdg;
   const { question, metric, method } = ui.questions[number];
@@ -8,9 +12,7 @@ export function renderSdgPost(locale, lang, goals, context) {
   const detail = context?.entries[number];
   const steps = [[ui.measure, metric], [ui.limits, method]];
   if (detail) steps.splice(1, 0, [context.scope, detail.scope]);
-  document.title = `SDG ${number}: ${item[lang]} | 3H Lab`;
-
-  target.innerHTML = `
+  return `
     <section class="sdg-post__hero">
       <div class="container sdg-post__hero-copy">
         <div class="sdg-post__goal">
@@ -49,7 +51,7 @@ export function renderSdgPost(locale, lang, goals, context) {
           </div>
         </aside>
       </div>
-      <nav aria-label="${ui.all}">
+      <nav id="goal-index" aria-label="${ui.all}">
         <h2>${ui.all}</h2>
         <div class="sdg-index">${goals.map(goal => `
           <a href="${goal.href}" ${goal === item ? 'aria-current="page"' : ""}>

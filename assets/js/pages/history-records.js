@@ -48,25 +48,31 @@ export function renderHistoryRecords(data, copy, lang) {
   const library = document.querySelector("#history-library");
   const honors = document.querySelector('[data-render="history-honors"]');
   if (!library || !honors) return;
+  const { libraryRows, honorRows } = historyRows(data, copy, lang);
+  filterRecords(library, copy.library.filters, ...libraryRows);
+  honors.innerHTML = '<div class="library-filterbar"></div><div class="record-list"></div>';
+  filterRecords(honors, copy.honors.filters, ...honorRows);
+}
+
+export function historyRows(data, copy, lang) {
   const { filters } = copy.library;
   const papers = data.publications.filter(item => item.collection === "fuel-cell-water")
     .map(item => ({ ...item, kind: "publication", meta: item.date + " · " + item.venue.en }));
   const patents = data.heritageLibrary.map(item => ({ ...item, kind: "patent", meta: item.id }));
-  filterRecords(library, filters, [...papers, ...patents], item => `
+  const libraryRows = [[...papers, ...patents], item => `
     <article class="record-row" id="${item.id}">
       <span>${filters[item.kind]}</span>
       <h3><a href="${item.kind === "patent" && lang === "zh" ? item.link.replace(/\/en$/, "/zh") : item.link}">${item.title[lang] || item.title.en}</a></h3>
       <small>${item.meta}</small>
-    </article>`);
-
-  honors.innerHTML = '<div class="library-filterbar"></div><div class="record-list"></div>';
+    </article>`];
   const entries = distinctions.map(([year, kind, issuer, url], index) => ({
     year, kind, issuer, url, title: copy.honors.entries[index]
   }));
-  filterRecords(honors, copy.honors.filters, entries, item => `
+  const honorRows = [entries, item => `
     <article class="record-row">
       <time>${item.year}</time>
       <h3>${item.url ? `<a href="${item.url}">${item.title}</a>` : item.title}</h3>
       <small>${item.issuer}</small>
-    </article>`);
+    </article>`];
+  return { libraryRows, honorRows };
 }

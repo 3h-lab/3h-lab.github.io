@@ -22,6 +22,25 @@ export function filterPublications(items, labels, filters) {
   });
 }
 
+export function publicationRows(filtered, labels, lang, interactive = false) {
+  return filtered.map(item => `
+      <article id="${item.id}" class="publication-row">
+        <header><time datetime="${item.date}">${item.date}</time><span>${labels.kinds[item.kind]}</span></header>
+        <div>
+          <h2 lang="en"><a href="${item.link}">${item.title.en}</a></h2>
+          ${lang === "zh" ? `<p>${item.title.zh}</p>` : ""}
+          <p class="catalog-authors">${item.authors.en}</p>
+          <p><cite>${item.venue.en}</cite> · ${item.volume}, ${item.pages}</p>
+          <div class="catalog-topics">${item.topics.map(key => `<span>${labels.topics[key]}</span>`).join("")}</div>
+          <div class="catalog-actions">
+            <a href="${item.link}">DOI: ${item.doi}</a>
+            ${interactive ? `<button type="button" data-copy="${item.id}">${labels.copy}</button>
+            <span role="status"></span>` : ""}
+          </div>
+        </div>
+      </article>`).join("");
+}
+
 export function renderPublicationsPage(items, labels, lang, icon) {
   const root = document.querySelector('[data-render="publications-page"]');
   if (!root) return;
@@ -80,22 +99,7 @@ export function renderPublicationsPage(items, labels, lang, icon) {
       history.replaceState(history.state, "", url);
     }
     count.textContent = `${labels.results} · ${filtered.length} / ${items.length}`;
-    list.innerHTML = filtered.map(item => `
-      <article id="${item.id}" class="publication-row">
-        <header><time datetime="${item.date}">${item.date}</time><span>${labels.kinds[item.kind]}</span></header>
-        <div>
-          <h2 lang="en"><a href="${item.link}">${item.title.en}</a></h2>
-          ${lang === "zh" ? `<p>${item.title.zh}</p>` : ""}
-          <p class="catalog-authors">${item.authors.en}</p>
-          <p><cite>${item.venue.en}</cite> · ${item.volume}, ${item.pages}</p>
-          <div class="catalog-topics">${item.topics.map(key => `<span>${labels.topics[key]}</span>`).join("")}</div>
-          <div class="catalog-actions">
-            <a href="${item.link}">DOI: ${item.doi}</a>
-            <button type="button" data-copy="${item.id}">${labels.copy}</button>
-            <span role="status"></span>
-          </div>
-        </div>
-      </article>`).join("") || `<p class="catalog-empty">${labels.empty}</p>`;
+    list.innerHTML = publicationRows(filtered, labels, lang, true) || `<p class="catalog-empty">${labels.empty}</p>`;
   }
   form.addEventListener("input", () => render());
   form.addEventListener("submit", event => event.preventDefault());

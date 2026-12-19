@@ -6,6 +6,12 @@
     <title>Six research tracks | 3H Lab</title>
     <meta name="description" content="Six research questions, each paired with methods, case studies or public records." />
     <link rel="canonical" href="https://3hlab.h-xu.com/tracks.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="3H Lab" />
+    <meta property="og:title" content="Six research tracks | 3H Lab" />
+    <meta property="og:description" content="Six research questions, each paired with methods, case studies or public records." />
+    <meta property="og:url" content="https://3hlab.h-xu.com/tracks.html" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","url":"https://3hlab.h-xu.com/tracks.html","name":"Six research tracks | 3H Lab","description":"Six research questions, each paired with methods, case studies or public records.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"3H Lab","url":"https://3hlab.h-xu.com/"}}</script>
     <link rel="stylesheet" href="/assets/css/tokens.css?v=research-15" />
     <link rel="stylesheet" href="/assets/css/base.css?v=focus-21" />
     <link rel="stylesheet" href="/assets/css/layout.css?v=perf-20260611-01" />
@@ -37,12 +43,130 @@
           })();
         </script>
         <section class="section section--compact container">
-          <nav class="reading-index" data-render="track-map"></nav>
-          <div class="reading-list" data-render="tracks-page"></div>
+          <nav class="reading-index" data-render="track-map"><a href="#clean-energy-systems">Clean Energy Systems</a><a href="#materials-to-industry">Materials to Industry</a><a href="#science-industry-policy">Science-Industry-Policy</a><a href="#digital-sustainability">Digital Sustainability</a><a href="#ai-for-energy-knowledge">AI for Energy Knowledge</a><a href="#global-transition-dialogues">Global Transition Dialogues</a>
+        <script data-first-screen>
+          // 由 scripts/first-screen.mjs 生成。
+          (() => {
+            let lang = new URLSearchParams(location.search).get("lang");
+            if (!lang) {
+              try { lang = localStorage.getItem("hx-lab-lang"); } catch { /* 使用英文正文 */ }
+            }
+            const copy = {"zh":["清洁能源系统","从材料到产业","科学、产业与政策","数字可持续性","AI 能源知识系统","全球转型对话"],"fr":["Systèmes d’énergie propre","Des matériaux à l’industrie","Science, industrie et politiques publiques","Durabilité numérique","IA et connaissances sur l’énergie","Dialogues sur la transition mondiale"],"de":["Saubere Energiesysteme","Vom Material zur Industrie","Wissenschaft, Industrie und Politik","Digitale Nachhaltigkeit","KI für Energiewissen","Globale Transformationsdialoge"]};
+            if (!Object.hasOwn(copy, lang)) return;
+            document.documentElement.lang = lang;
+            document.querySelectorAll(".reading-index a").forEach((el, i) => el.textContent = copy[lang][i]);
+          })();
+        </script><!-- /track-map --></nav>
+          <div class="reading-list" data-render="tracks-page">
+      <article class="reading-entry" id="clean-energy-systems">
+        <header>
+          <strong>01 · Clean Energy Systems</strong>
+
+        </header>
+        <div>
+          <h2>Where does water go inside a fuel cell?</h2>
+
+          <p>Compare scans at different temperatures to distinguish liquid pathways from phase change. Check scan intervals and segmentation thresholds before interpreting local flooding.</p>
+
+          <div class="reading-links">
+
+            <a class="research-link" href="/experiments.html#psi-fuel-cell-imaging">Imaging methods</a>
+            <a class="research-link" href="/notes.html#note-3">Rescan or change samples?</a>
+          </div>
+        </div>
+      </article>
+      <article class="reading-entry" id="materials-to-industry">
+        <header>
+          <strong>02 · Materials to Industry</strong>
+
+        </header>
+        <div>
+          <h2>What must transfer from a sample to a production line?</h2>
+
+          <p>Ask another team to repeat the measurement, then compare batch variation and lead times. Two materials that perform alike in the lab may call for different acceptance tests and stock levels.</p>
+
+          <div class="reading-links">
+
+            <a class="research-link" href="/hedge.html#hedge-transfer">Replication criteria</a>
+            <a class="research-link" href="/notes.html#note-2">Cost of a delay</a>
+          </div>
+        </div>
+      </article>
+      <article class="reading-entry" id="science-industry-policy">
+        <header>
+          <strong>03 · Science-Industry-Policy</strong>
+
+        </header>
+        <div>
+          <h2>Why can the same evidence lead to different policies?</h2>
+
+          <p>Separate vehicle purchases, charging infrastructure and running costs. Identify who pays for each: changing the accounting boundary can change which option ranks first.</p>
+
+          <div class="reading-links">
+
+            <a class="research-link" href="/horizon.html#horizon-thinktank">Models and policy choices</a>
+            <a class="research-link" href="/notes.html#note-1">Bus charging costs</a>
+          </div>
+        </div>
+      </article>
+      <article class="reading-entry" id="digital-sustainability">
+        <header>
+          <strong>04 · Digital Sustainability</strong>
+
+        </header>
+        <div>
+          <h2>Can someone reproduce a published chart?</h2>
+
+          <p>Trace one indicator back to its source data, version and unit conversions. Report missing inputs separately from differences in calculation.</p>
+
+          <div class="reading-links">
+
+            <a class="research-link" href="/sdg/16.html">Reproducibility measure</a>
+            <a class="research-link" href="/library.html#resource-7">Indicator sources</a>
+          </div>
+        </div>
+      </article>
+      <article class="reading-entry" id="ai-for-energy-knowledge">
+        <header>
+          <strong>05 · AI for Energy Knowledge</strong>
+
+        </header>
+        <div>
+          <h2>Can AI link a material property to its test conditions?</h2>
+
+          <p>Extract the material, temperature and measurement method together, then verify them against the paper. Equal values need not imply equal test conditions.</p>
+
+          <div class="reading-links">
+
+            <a class="research-link" href="/experiments.html#energy-knowledge-graph">Testing a knowledge graph</a>
+            <a class="research-link" href="/publications.html?collection=fuel-cell-water">Water transport papers</a>
+          </div>
+        </div>
+      </article>
+      <article class="reading-entry" id="global-transition-dialogues">
+        <header>
+          <strong>06 · Global Transition Dialogues</strong>
+
+        </header>
+        <div>
+          <h2>How can a proposal travel from a conference to local practice?</h2>
+
+          <p>Choose an issue on an energy, transport or climate agenda and check local data and implementation conditions. Distinguish discussions, individual contributions and adopted policies.</p>
+
+          <div class="reading-links">
+
+            <a class="research-link" href="/talks.html">Talks and moderation</a>
+            <a class="research-link" href="/news.html?group=policy">Policy events</a>
+          </div>
+        </div>
+      </article><!-- /tracks-page --></div>
         </section>
       </main>
+      <noscript><nav class="container reading-index" aria-label="Research navigation">
+        <a href="/">3H Lab</a><a href="/tracks.html">Research tracks</a><a href="/library.html">Research library</a><a href="/sdg/1.html#goal-index">SDG index</a>
+      </nav></noscript>
       <footer data-site-footer></footer>
     </div>
-    <script type="module" src="/assets/js/app.js?v=focus-21"></script>
+    <script type="module" src="/assets/js/app.js?v=static-22"></script>
   </body>
 </html>
