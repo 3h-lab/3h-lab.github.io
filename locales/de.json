@@ -274,9 +274,9 @@
   },
   "tracks": {
     "hero": {
-      "eyebrow": "Tracks",
-      "title": "Sechs Linien, die das Wissen des Labs strukturieren",
-      "summary": "Diese Linien definieren, wie Projekte, Notizen, Ressourcen und Kooperationen verbunden werden."
+      "eyebrow": "3H Lab / TRACKS",
+      "title": "Sechs Forschungsfelder",
+      "summary": "Von der Struktur der Brennstoffzelle bis zur internationalen Energiepolitik."
     },
     "relatedLabel": "Arbeitslinse",
     "map": {
@@ -286,30 +286,30 @@
   },
   "experiments": {
     "hero": {
-      "eyebrow": "Experimente",
-      "title": "Projekte, Prototypen und Arbeitssysteme",
-      "summary": "Eine erste editoriale Ebene für Fallstudien, technischen Transfer und KI-gestützte Werkzeuge."
+      "eyebrow": "3H Lab / EXPERIMENTS",
+      "title": "Experimente und Methoden",
+      "summary": "Von Bildgebung bis Kostenanalyse: Studien, Methodentransfer und geplante Tests."
     }
   },
   "notes": {
     "hero": {
-      "eyebrow": "Notizen",
-      "title": "Beobachtungen, Memos und Forschungsreflexionen",
-      "summary": "Ein öffentlicher Schreibraum für Forschungsdetails und operative Einsichten."
+      "eyebrow": "3H Lab / NOTES",
+      "title": "Forschungsnotizen",
+      "summary": "Was vergleichen wir, was fehlt und was prüfen wir als Nächstes?"
     }
   },
   "library": {
     "hero": {
-      "eyebrow": "Bibliothek",
-      "title": "Jetzt öffentlich, später kontrolliert",
-      "summary": "Die Bibliothek bleibt für öffentliche Ressourcen einfach und offen, mit reserviertem Pfad für geschützte Inhalte."
+      "eyebrow": "3H Lab / LIBRARY",
+      "title": "Forschungsmaterialien",
+      "summary": "Artikel, Patentschriften, Werdegang, Vorträge und Methoden."
     }
   },
   "talks": {
     "hero": {
-      "eyebrow": "Talks",
-      "title": "Sessions, Foren und Transformationsdialoge",
-      "summary": "Ein Bereich für Vorträge, Moderation und zukünftige Veranstaltungsarchive."
+      "eyebrow": "3H Lab / TALKS",
+      "title": "Vorträge und Moderation",
+      "summary": "Vorträge und Sitzungen mit Hong Xu zu Elektrochemie und Klima."
     }
   },
   "history": {
@@ -731,9 +731,9 @@
   },
   "news": {
     "hero": {
-      "eyebrow": "News",
-      "title": "Aktuelles",
-      "summary": "Eine strukturierte Seite fuer Meldungen, Beobachtungen und thematische Updates, ebenfalls mit reserviertem Google-Sheet-Datenpfad."
+      "eyebrow": "3H Lab / NEWS",
+      "title": "Veranstaltungen und Austausch",
+      "summary": "Veranstaltungen mit Hong Xu und passende Forschungsfragen."
     },
     "allTab": "Alle",
     "resultsLabel": "Meldungen",

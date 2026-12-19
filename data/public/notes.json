@@ -3,48 +3,105 @@
     "id": "note-1",
     "date": "2026-03-28",
     "category": {
-      "en": "Energy Reflection",
-      "zh": "能源随笔"
+      "zh": "基础设施",
+      "en": "Infrastructure",
+      "fr": "Infrastructures",
+      "de": "Infrastruktur"
     },
     "title": {
-      "en": "From fire to EVs: why every energy revolution is also an infrastructure revolution",
-      "zh": "从钻木取火到电动汽车：为什么每一次能源革命也都是基础设施革命"
+      "zh": "电动公交的成本，为什么不能只看车价？",
+      "en": "Why the price of an electric bus is not its operating cost",
+      "fr": "Au-delà du prix du bus électrique",
+      "de": "Was der Kaufpreis eines Elektrobusses nicht zeigt"
     },
     "excerpt": {
-      "en": "A reflective note tracing how energy transitions are never only about fuels, but about standards, networks, equipment, and institutions.",
-      "zh": "一篇回到能源史视角的笔记：能源转型从来不只是燃料替代，而是标准、网络、设备与制度共同重组的过程。"
+      "zh": "两辆同价公交车，可能因为充电站位置不同而产生截然不同的空驶里程。",
+      "en": "Two identical buses can travel very different distances empty simply because their chargers are in different places.",
+      "fr": "La position des bornes peut modifier le kilométrage à vide de deux bus identiques.",
+      "de": "Der Standort der Ladestation verändert die Leerfahrten baugleicher Busse."
+    },
+    "body": {
+      "zh": "按线路记录空驶、充电等待和冬季供暖，再按百人公里比较能耗。若载客率不同，单看每公里用电量会误判。",
+      "en": "Log empty trips, charging queues and winter heating. Compare energy per 100 passenger-kilometres; distance alone hides occupancy.",
+      "fr": "Relever trajets à vide, attente et chauffage. Comparer par 100 voyageurs-kilomètres pour tenir compte du remplissage.",
+      "de": "Leerfahrten, Wartezeiten und Heizung erfassen. Der Verbrauch je 100 Personenkilometer berücksichtigt die Auslastung."
+    },
+    "href": "/sdg/11.html",
+    "action": {
+      "zh": "交通能耗指标",
+      "en": "Transport metric",
+      "fr": "Indicateur de transport",
+      "de": "Verkehrskennzahl"
     }
   },
   {
     "id": "note-2",
     "date": "2026-03-14",
     "category": {
-      "en": "Policy Memo",
-      "zh": "政策备忘"
+      "zh": "供应链",
+      "en": "Supply chains",
+      "fr": "Approvisionnement",
+      "de": "Lieferketten"
     },
     "title": {
-      "en": "Hydrogen, critical minerals, and the political economy of clean industrial scaling",
-      "zh": "氢能、关键矿物与清洁工业放大的政治经济学"
+      "zh": "关键材料延迟交付，氢价会变吗？",
+      "en": "What does a materials delay cost a hydrogen project?",
+      "fr": "Quel est le coût d’un retard de livraison ?",
+      "de": "Was kostet eine verspätete Materiallieferung?"
     },
     "excerpt": {
-      "en": "A note on why hydrogen strategy cannot be separated from materials security, industrial policy, and regional value-chain design.",
-      "zh": "一则围绕氢能战略的备忘：如果不把材料安全、产业政策与区域价值链设计放在一起，氢能部署就很难成立。"
+      "zh": "材料在设备成本中占比很小，也可能决定整条生产线何时投产。",
+      "en": "A minor component can set the start date for an entire line.",
+      "fr": "Une pièce peu coûteuse peut fixer la date de démarrage de toute la ligne.",
+      "de": "Ein günstiges Bauteil kann den Starttermin einer ganzen Anlage bestimmen."
+    },
+    "body": {
+      "zh": "把准时到货和延期投产分开测算。需要记录闲置期间的固定支出、替代采购费用与少交付的氢量，避免重复计入损失。",
+      "en": "Model timely delivery and delayed commissioning separately. Track idle fixed costs, replacement purchases and missed output without double counting.",
+      "fr": "Comparer livraison ponctuelle et retard. Distinguer coûts fixes, achats de remplacement et production perdue sans double comptage.",
+      "de": "Pünktliche und verspätete Lieferung vergleichen. Fixkosten, Ersatzbeschaffung und Fehlmengen ohne Doppelzählung erfassen."
+    },
+    "href": "/hedge.html#hedge-market",
+    "action": {
+      "zh": "交付判断",
+      "en": "Delivery analysis",
+      "fr": "Analyse des livraisons",
+      "de": "Lieferanalyse"
     }
   },
   {
     "id": "note-3",
     "date": "2026-02-20",
     "category": {
-      "en": "Field Reflection",
-      "zh": "现场反思"
+      "zh": "实验记录",
+      "en": "Lab practice",
+      "fr": "Pratique expérimentale",
+      "de": "Laborpraxis"
     },
     "title": {
-      "en": "What 48-hour research campaigns taught me about decision velocity",
-      "zh": "48 小时连续研究任务教会我的，不只是拼命，而是决策速度"
+      "zh": "机时有限，先重扫还是换样？",
+      "en": "Rescan or change samples when beamtime is scarce?",
+      "fr": "Refaire le scan ou changer d’échantillon ?",
+      "de": "Erneut scannen oder die Probe wechseln?"
     },
     "excerpt": {
-      "en": "A field reflection on how pressure-tested experiments changed the way I sequence decisions, coordinate teams, and define what matters next.",
-      "zh": "一篇关于高压实验现场的反思：连续攻关真正训练出来的，不只是执行力，而是如何排序问题、协调团队与快速定义下一步。"
+      "zh": "图像里突然出现的亮点可能来自样品变化，也可能来自仪器漂移。",
+      "en": "A new bright spot could reflect a sample change or instrument drift.",
+      "fr": "Un point lumineux peut signaler une évolution de l’échantillon ou une dérive instrumentale.",
+      "de": "Ein heller Punkt kann eine Probenänderung oder Gerätedrift anzeigen."
+    },
+    "body": {
+      "zh": "先用参考样检查漂移，再决定是否重扫。交班时记录原始文件名、曝光和停止条件，后续复核才知道哪些测量可以比较。",
+      "en": "Check drift with a reference first. Record raw filenames, exposure and stopping rules at handover so the next team knows which scans are comparable.",
+      "fr": "Contrôler la dérive sur une référence. Noter fichiers bruts, exposition et critères d’arrêt pour comparer les acquisitions.",
+      "de": "Drift zuerst an einer Referenz prüfen. Dateinamen, Belichtung und Abbruchkriterien für die Übergabe festhalten."
+    },
+    "href": "/experiments.html#psi-fuel-cell-imaging",
+    "action": {
+      "zh": "成像方法",
+      "en": "Imaging methods",
+      "fr": "Méthodes d’imagerie",
+      "de": "Bildgebung"
     }
   }
 ]

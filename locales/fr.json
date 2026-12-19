@@ -274,9 +274,9 @@
   },
   "tracks": {
     "hero": {
-      "eyebrow": "Axes de recherche",
-      "title": "Six axes pour organiser la connaissance du labo",
-      "summary": "Ces axes definissent la maniere dont projets, notes, ressources et collaborations se connectent."
+      "eyebrow": "3H Lab / TRACKS",
+      "title": "Six axes de recherche",
+      "summary": "Des structures internes des piles à combustible aux politiques énergétiques internationales."
     },
     "relatedLabel": "Angle de travail",
     "map": {
@@ -286,30 +286,30 @@
   },
   "experiments": {
     "hero": {
-      "eyebrow": "Experiences",
-      "title": "Projets, prototypes et systemes de travail",
-      "summary": "Une premiere couche editoriale pour cas d'usage, traduction technique et outils de connaissance."
+      "eyebrow": "3H Lab / EXPERIMENTS",
+      "title": "Expériences et méthodes",
+      "summary": "De l’imagerie aux coûts : publications, transferts et essais proposés."
     }
   },
   "notes": {
     "hero": {
-      "eyebrow": "Notes",
-      "title": "Observations, memos et reflexions",
-      "summary": "Un espace public reliant detail de recherche et perspective operationnelle."
+      "eyebrow": "3H Lab / NOTES",
+      "title": "Carnet de recherche",
+      "summary": "Que comparer, quelles lacunes repérer et que vérifier ensuite ?"
     }
   },
   "library": {
     "hero": {
-      "eyebrow": "Bibliotheque",
-      "title": "Public maintenant, controle plus tard",
-      "summary": "La bibliotheque gardera les ressources publiques simples tout en reservant un flux controle."
+      "eyebrow": "3H Lab / LIBRARY",
+      "title": "Ressources scientifiques",
+      "summary": "Articles, brevets, parcours, conférences et méthodes expérimentales."
     }
   },
   "talks": {
     "hero": {
-      "eyebrow": "Interventions",
-      "title": "Sessions, forums et dialogues",
-      "summary": "Un espace pour conferences invitees, moderation et archives d'evenements."
+      "eyebrow": "3H Lab / TALKS",
+      "title": "Conférences et débats",
+      "summary": "Interventions et séances animées par Hong Xu en électrochimie et sur le climat."
     }
   },
   "history": {
@@ -731,9 +731,9 @@
   },
   "news": {
     "hero": {
-      "eyebrow": "News",
-      "title": "Actualites",
-      "summary": "Une page structuree pour consulter les actualites, observations et mises a jour par categorie, avec un futur chemin Google Sheet reserve."
+      "eyebrow": "3H Lab / NEWS",
+      "title": "Rencontres et actualités",
+      "summary": "Rencontres auxquelles Hong Xu a participé et pistes de recherche associées."
     },
     "allTab": "Tout",
     "resultsLabel": "articles",

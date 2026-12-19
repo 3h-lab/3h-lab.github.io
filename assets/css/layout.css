@@ -81,7 +81,24 @@
   gap: var(--space-5);
 }
 
+.page-hero--reading + .section {
+  padding-top: 0;
+}
+
+.page-hero--reading .page-hero__lede {
+  margin: 0;
+  line-height: 1.7;
+}
+
 @media (max-width: 1024px) {
+  .page-hero--reading .page-hero__split {
+    gap: var(--space-3);
+  }
+
+  .page-hero--reading {
+    padding-bottom: var(--space-5);
+  }
+
   .page-hero__split,
   .news-grid,
   .focus-grid,

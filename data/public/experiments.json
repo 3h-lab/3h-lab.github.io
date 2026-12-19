@@ -2,96 +2,171 @@
   {
     "id": "psi-fuel-cell-imaging",
     "category": {
-      "en": "Flagship Project",
-      "zh": "旗舰项目"
+      "zh": "已发表研究",
+      "en": "Published research",
+      "fr": "Étude publiée",
+      "de": "Publizierte Studie"
     },
     "title": {
-      "en": "Operando Fuel Cell Imaging at PSI",
-      "zh": "PSI 原位燃料电池成像"
+      "zh": "运行中的燃料电池，水在哪里？",
+      "en": "Where does water collect in a working fuel cell?",
+      "fr": "Où se trouve l’eau dans une pile en marche ?",
+      "de": "Wo sammelt sich Wasser in einer laufenden Brennstoffzelle?"
     },
     "excerpt": {
-      "en": "A flagship imaging program built around ultra-fast X-ray CT to resolve water transport, local flooding, and transient transport paths inside PEM fuel cells.",
-      "zh": "围绕超高速 X-ray CT 建立的旗舰成像项目，用于解析 PEM 燃料电池中的水传输、局部淹没与瞬态传输路径。"
+      "zh": "用亚秒级 X 射线断层成像观察气体扩散层中的液水，比较不同温度下的水传输。",
+      "en": "Subsecond X-ray tomography tracks liquid water in the gas diffusion layer at different temperatures.",
+      "fr": "La tomographie X à intervalles inférieurs à la seconde suit l’eau dans la couche de diffusion à différentes températures.",
+      "de": "Röntgentomografie im Subsekundenbereich zeigt Wasser in der Gasdiffusionsschicht bei verschiedenen Temperaturen."
     },
-    "tags": {
-      "en": ["PSI", "Operando CT", "Fuel Cells"],
-      "zh": ["PSI", "原位 CT", "燃料电池"]
+    "body": {
+      "zh": "复核时应区分扫描时间间隔与空间分辨率，并检查图像分割阈值如何影响液水体积估计。",
+      "en": "Distinguish time resolution from spatial resolution. Test how segmentation thresholds change estimated water volume.",
+      "fr": "Distinguer résolutions temporelle et spatiale et tester l’effet du seuil de segmentation sur le volume estimé.",
+      "de": "Zeitliche und räumliche Auflösung trennen und den Einfluss der Segmentierung auf das Wasservolumen prüfen."
+    },
+    "href": "https://www.sciencedirect.com/science/article/pii/S0378775321000422",
+    "action": {
+      "zh": "原始论文",
+      "en": "Original paper",
+      "fr": "Article original",
+      "de": "Originalarbeit"
     }
   },
   {
     "id": "toyota-tech-transfer",
     "category": {
-      "en": "Industrial Translation",
-      "zh": "产业转化"
+      "zh": "技术转移",
+      "en": "Technology transfer",
+      "fr": "Transfert",
+      "de": "Transfer"
     },
     "title": {
-      "en": "Fuel Cell Imaging Transfer to Toyota",
-      "zh": "燃料电池成像向 Toyota 的技术转移"
+      "zh": "从 PSI 成像到工业复测",
+      "en": "From PSI imaging to industrial replication",
+      "fr": "De l’imagerie au PSI aux essais industriels",
+      "de": "Von der PSI-Bildgebung zum Industrietest"
     },
     "excerpt": {
-      "en": "A cross-border translation path turning advanced imaging know-how into industrial diagnostics, project coordination, and engineering communication with Toyota Japan.",
-      "zh": "一条跨国技术转移路径，把先进成像能力转化为面向 Toyota Japan 的工业诊断、项目协同与工程沟通能力。"
+      "zh": "以 PSI 与丰田研究人员共同署名的燃料电池研究为例，如何把实验条件交给另一支团队？",
+      "en": "How could another team reproduce a fuel cell study co-authored by PSI and Toyota researchers?",
+      "fr": "Comment reproduire une étude signée par des chercheurs du PSI et de Toyota ?",
+      "de": "Wie lässt sich eine gemeinsame Studie von PSI und Toyota wiederholen?"
     },
-    "tags": {
-      "en": ["Toyota", "Tech Transfer", "Diagnostics"],
-      "zh": ["Toyota", "技术转移", "诊断"]
+    "body": {
+      "zh": "建议用同一试样对照采集参数、重建流程与误差。共同署名本身并不证明设备已经移交。",
+      "en": "Compare acquisition, reconstruction and error on one sample. Co-authorship does not establish equipment transfer.",
+      "fr": "Comparer acquisition, reconstruction et erreur sur un échantillon. La cosignature ne prouve pas un transfert de matériel.",
+      "de": "Aufnahme, Rekonstruktion und Fehler an einer Probe vergleichen. Koautorschaft belegt keine Geräteübergabe."
+    },
+    "href": "/hedge.html#hedge-transfer",
+    "action": {
+      "zh": "复测标准",
+      "en": "Replication criteria",
+      "fr": "Critères de reproduction",
+      "de": "Prüfkriterien"
     }
   },
   {
     "id": "sino-french-water-program",
     "category": {
-      "en": "Training Program",
-      "zh": "培训项目"
+      "zh": "方法培训",
+      "en": "Methods training",
+      "fr": "Formation",
+      "de": "Schulung"
     },
     "title": {
-      "en": "Sino-French Water Conservancy Training Bridge",
-      "zh": "中法水利技术培训桥接项目"
+      "zh": "流域模型如何交接？",
+      "en": "How can teams share a watershed model?",
+      "fr": "Comment transmettre un modèle de bassin ?",
+      "de": "Wie lässt sich ein Gewässermodell übergeben?"
     },
     "excerpt": {
-      "en": "A practice-oriented program linking ENPC Paris and HRWC Tianjin, focused on technical training, engineering communication, and institutional coordination.",
-      "zh": "一个连接 ENPC Paris 与 HRWC Tianjin 的实践型项目，聚焦技术培训、工程沟通与机构协作。"
+      "zh": "以中法水资源培训为例，先区分模型算法与本地监测条件。",
+      "en": "In a Franco-Chinese water training case, separate the algorithm from local monitoring conditions.",
+      "fr": "Pour la formation franco-chinoise sur l’eau, distinguer algorithme et mesures locales.",
+      "de": "Im französisch-chinesischen Fall Modell und lokale Messbedingungen trennen."
     },
-    "tags": {
-      "en": ["ENPC", "HRWC", "Training"],
-      "zh": ["ENPC", "HRWC", "培训"]
+    "body": {
+      "zh": "建议用同一时期的输入数据重跑模型，记录缺测值处理和单位换算，再比较输出。",
+      "en": "Rerun the same period, recording missing values and unit conversions before comparing outputs.",
+      "fr": "Rejouer la même période en documentant lacunes et conversions avant comparaison.",
+      "de": "Denselben Zeitraum simulieren und vor dem Vergleich Datenlücken und Einheiten dokumentieren."
+    },
+    "href": "/history.html#history-transfer",
+    "action": {
+      "zh": "案例背景",
+      "en": "Case background",
+      "fr": "Contexte",
+      "de": "Fallbeschreibung"
     }
   },
   {
     "id": "hydrogen-intelligence-engine",
     "category": {
-      "en": "Strategy System",
-      "zh": "战略系统"
+      "zh": "研究设计",
+      "en": "Proposed study",
+      "fr": "Étude proposée",
+      "de": "Studienentwurf"
     },
     "title": {
-      "en": "Hydrogen & Critical Minerals Intelligence Engine",
-      "zh": "氢能与关键矿物情报引擎"
+      "zh": "氢价对哪些输入最敏感？",
+      "en": "What drives hydrogen costs?",
+      "fr": "Quels paramètres font varier le coût ?",
+      "de": "Was beeinflusst die Wasserstoffkosten?"
     },
     "excerpt": {
-      "en": "A strategy-facing workstream that connects LCOH, hydrogen deployment logic, critical minerals, and industrial competitiveness into a common decision framework.",
-      "zh": "一个面向战略判断的工作系统，把 LCOH、氢能部署逻辑、关键矿物与产业竞争力组织进统一的决策框架。"
+      "zh": "固定交付压力，分别调整电价、设备寿命与利用率。",
+      "en": "Fix delivery pressure and vary power prices, lifetime and utilisation separately.",
+      "fr": "Fixer la pression et faire varier prix, durée de vie et utilisation séparément.",
+      "de": "Lieferdruck festlegen und Strompreis, Lebensdauer und Auslastung einzeln ändern."
     },
-    "tags": {
-      "en": ["Hydrogen", "Critical Minerals", "Strategy"],
-      "zh": ["氢能", "关键矿物", "战略"]
+    "body": {
+      "zh": "按每公斤到厂氢报告成本区间，公开运输假设和未计入的费用。",
+      "en": "Report a range per kilogram delivered, including transport assumptions and excluded costs.",
+      "fr": "Publier une fourchette par kilogramme livré, les hypothèses de transport et les exclusions.",
+      "de": "Eine Spanne je geliefertem Kilogramm mit Transportannahmen und ausgeschlossenen Kosten ausweisen."
+    },
+    "href": "/hedge.html#hedge-hydrogen",
+    "action": {
+      "zh": "路线比较",
+      "en": "Compare routes",
+      "fr": "Comparer les filières",
+      "de": "Wege vergleichen"
     }
   },
   {
     "id": "energy-knowledge-graph",
     "category": {
-      "en": "AI Prototype",
-      "zh": "AI 原型"
+      "zh": "研究设计",
+      "en": "Proposed study",
+      "fr": "Étude proposée",
+      "de": "Studienentwurf"
     },
     "title": {
-      "en": "Energy Knowledge Graph Interface",
-      "zh": "能源知识图谱界面"
+      "zh": "知识图谱能否追溯原始证据？",
+      "en": "Can a knowledge graph trace claims to evidence?",
+      "fr": "Un graphe peut-il retrouver les sources ?",
+      "de": "Kann ein Wissensgraph Aussagen belegen?"
     },
     "excerpt": {
-      "en": "A digital layer for joining materials, policy, market intelligence, and transition evidence into an AI-native interface for synthesis and retrieval.",
-      "zh": "一个把材料、政策、市场 intelligence 与转型证据连接起来的数字界面，用于构建 AI 原生的综合与检索能力。"
+      "zh": "从公开论文抽取材料、工况与观测结果，为每条关系保留出处。",
+      "en": "Extract materials, operating conditions and observations from papers, retaining a source for each relation.",
+      "fr": "Extraire matériaux, conditions et observations en gardant la source de chaque relation.",
+      "de": "Materialien, Betriebsbedingungen und Beobachtungen mit Quelle je Beziehung erfassen."
     },
-    "tags": {
-      "en": ["Knowledge Graph", "AI", "Interface"],
-      "zh": ["知识图谱", "AI", "界面"]
+    "body": {
+      "zh": "随机抽取关系，由两名复核者独立核查，分别记录找不到出处和理解错误的比例。",
+      "en": "Have two reviewers check a sample independently. Count missing citations separately from misinterpretations.",
+      "fr": "Faire examiner un échantillon par deux personnes et distinguer sources absentes et erreurs de lecture.",
+      "de": "Zwei Personen prüfen eine Stichprobe unabhängig. Fehlende Belege und Fehlinterpretationen getrennt zählen."
+    },
+    "href": "/sdg/16.html",
+    "action": {
+      "zh": "可复核性",
+      "en": "Reproducibility",
+      "fr": "Reproductibilité",
+      "de": "Reproduzierbarkeit"
     }
   }
 ]

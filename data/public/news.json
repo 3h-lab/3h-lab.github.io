@@ -1,110 +1,254 @@
 [
   {
-    "id": "news-001",
-    "date": "2025-11-18",
+    "id": "news-2026-03-23-fr-1",
+    "date": "2026-03-23",
+    "source": "FR",
+    "category": {
+      "zh": "数据与技术",
+      "en": "Data and technology",
+      "fr": "Données et techniques",
+      "de": "Daten und Technik"
+    },
+    "title": {
+      "zh": "国际能源署能源统计工作坊",
+      "en": "IEA workshop on energy statistics",
+      "fr": "Atelier de l’AIE sur les statistiques de l’énergie",
+      "de": "IEA-Workshop zur Energiestatistik"
+    },
+    "summary": {
+      "zh": "IEA · 巴黎",
+      "en": "IEA · Paris",
+      "fr": "IEA · Paris",
+      "de": "IEA · Paris"
+    },
+    "slug": "/horizon.html#horizon-thinktank",
+    "action": {
+      "zh": "模型输入与政策分歧",
+      "en": "Model inputs and policy disagreements",
+      "fr": "Données et divergences politiques",
+      "de": "Modellannahmen und politische Differenzen"
+    },
+    "topic": {
+      "zh": "能源数据统计方法",
+      "en": "Energy data statistics",
+      "fr": "Statistiques de l’énergie",
+      "de": "Energiestatistik"
+    },
+    "details": {
+      "zh": "活动主题",
+      "en": "Event theme",
+      "fr": "Thème",
+      "de": "Veranstaltungsthema"
+    }
+  },
+  {
+    "id": "news-2025-10-01-un-3",
+    "date": "2025-10-01",
     "source": "UN",
     "category": {
-      "en": "Climate Diplomacy",
-      "zh": "气候外交"
+      "zh": "政策交流",
+      "en": "Policy dialogue",
+      "fr": "Politiques publiques",
+      "de": "Politikdialog"
     },
     "title": {
-      "en": "Chairing a session at the UNFCCC Bonn Climate Conference",
-      "zh": "在 UNFCCC 波恩气候大会主持专题环节"
+      "zh": "联合国欧经委可持续能源周",
+      "en": "UNECE Sustainable Energy Week",
+      "fr": "Semaine de l’énergie durable de la CEE-ONU",
+      "de": "UNECE-Woche für nachhaltige Energie"
     },
     "summary": {
-      "en": "The session brought together science, industry, and policy perspectives on hydrogen, resilience, and the clean energy transition.",
-      "zh": "围绕氢能、产业韧性与清洁能源转型，组织了一场连接科学、产业与政策视角的专题讨论。"
+      "zh": "UNECE · 日内瓦 · 万国宫",
+      "en": "UNECE · Geneva · Palais des Nations",
+      "fr": "UNECE · Genève · Palais des Nations",
+      "de": "UNECE · Genf · Palais des Nations"
     },
-    "slug": "#"
+    "slug": "/sdg/7.html",
+    "action": {
+      "zh": "能源系统韧性",
+      "en": "Energy system resilience",
+      "fr": "Résilience énergétique",
+      "de": "Resiliente Energiesysteme"
+    },
+    "topic": {
+      "zh": "建设有韧性的能源系统与公正转型",
+      "en": "Just transition for resilient energy systems",
+      "fr": "Transition juste et résilience énergétique",
+      "de": "Gerechter Wandel und resiliente Energiesysteme"
+    },
+    "details": {
+      "zh": "活动主题",
+      "en": "Event theme",
+      "fr": "Thème",
+      "de": "Veranstaltungsthema"
+    }
   },
   {
-    "id": "news-002",
-    "date": "2025-10-04",
-    "source": "CH",
+    "id": "news-2025-09-24-un-4",
+    "date": "2025-09-24",
+    "source": "UN",
     "category": {
-      "en": "Global Forum",
-      "zh": "全球论坛"
+      "zh": "政策交流",
+      "en": "Policy dialogue",
+      "fr": "Politiques publiques",
+      "de": "Politikdialog"
     },
     "title": {
-      "en": "Joining Salzburg Global and next-generation leadership dialogue",
-      "zh": "参与 Salzburg Global 与下一代全球领导力对话"
+      "zh": "交通趋势与经济工作组第 38 届会议",
+      "en": "38th session on transport trends and economics",
+      "fr": "38e session sur les tendances et l’économie des transports",
+      "de": "38. Sitzung zu Verkehrstrends und Verkehrswirtschaft"
     },
     "summary": {
-      "en": "The dialogue expanded the lab's international network around energy transition, institutional resilience, and cross-sector collaboration.",
-      "zh": "这一平台进一步拓展了围绕能源转型、制度韧性与跨界协作的国际网络。"
+      "zh": "UNECE · 日内瓦 · 万国宫",
+      "en": "UNECE · Geneva · Palais des Nations",
+      "fr": "UNECE · Genève · Palais des Nations",
+      "de": "UNECE · Genf · Palais des Nations"
     },
-    "slug": "#"
+    "slug": "/sdg/11.html",
+    "action": {
+      "zh": "城市交通能耗",
+      "en": "Urban transport energy use",
+      "fr": "Énergie et transports urbains",
+      "de": "Energie im Stadtverkehr"
+    },
+    "topic": {
+      "zh": "交通趋势与经济分析",
+      "en": "Transport trends and economics",
+      "fr": "Tendances et économie des transports",
+      "de": "Verkehrstrends und Ökonomie"
+    },
+    "details": {
+      "zh": "活动主题",
+      "en": "Event theme",
+      "fr": "Thème",
+      "de": "Veranstaltungsthema"
+    }
   },
   {
-    "id": "news-003",
-    "date": "2025-06-21",
+    "id": "news-2025-08-23-at-5",
+    "date": "2025-08-23",
+    "source": "AT",
+    "category": {
+      "zh": "政策交流",
+      "en": "Policy dialogue",
+      "fr": "Politiques publiques",
+      "de": "Politikdialog"
+    },
+    "title": {
+      "zh": "萨尔茨堡全球未来论坛",
+      "en": "Salzburg Global Future Forum",
+      "fr": "Salzburg Global Future Forum",
+      "de": "Salzburg Global Future Forum"
+    },
+    "summary": {
+      "zh": "Salzburg Global · 萨尔茨堡",
+      "en": "Salzburg Global · Salzburg",
+      "fr": "Salzburg Global · Salzbourg",
+      "de": "Salzburg Global · Salzburg"
+    },
+    "slug": "/horizon.html",
+    "action": {
+      "zh": "能源情景研究",
+      "en": "Energy scenarios",
+      "fr": "Scénarios énergétiques",
+      "de": "Energieszenarien"
+    },
+    "topic": {
+      "zh": "今天如何描绘未来",
+      "en": "Mapping the future today",
+      "fr": "Cartographier l’avenir aujourd’hui",
+      "de": "Zukunft heute gestalten"
+    },
+    "details": {
+      "zh": "活动主题",
+      "en": "Event theme",
+      "fr": "Thème",
+      "de": "Veranstaltungsthema"
+    }
+  },
+  {
+    "id": "news-2025-05-08-de-9",
+    "date": "2025-05-08",
     "source": "DE",
     "category": {
-      "en": "Academic Event",
-      "zh": "学术活动"
+      "zh": "产业观察",
+      "en": "Industry",
+      "fr": "Industrie",
+      "de": "Industrie"
     },
     "title": {
-      "en": "Speaking at TUM ENTRA Spring Symposium on energy materials frontiers",
-      "zh": "在 TUM ENTRA Spring Symposium 分享能源材料前沿"
+      "zh": "欧洲智慧能源展",
+      "en": "The smarter E Europe 2025",
+      "fr": "The smarter E Europe 2025",
+      "de": "The smarter E Europe 2025"
     },
     "summary": {
-      "en": "The talk connected operando diagnostics, materials science, and clean energy deployment into a single research narrative.",
-      "zh": "演讲把 operando 诊断、材料科学与清洁能源部署组织进同一条研究叙事。"
+      "zh": "Messe München · 慕尼黑",
+      "en": "Messe München · Munich",
+      "fr": "Messe München · Munich",
+      "de": "Messe München · München"
     },
-    "slug": "#"
+    "slug": "/horizon.html#horizon-future",
+    "action": {
+      "zh": "混合储能",
+      "en": "Hybrid storage",
+      "fr": "Stockage hybride",
+      "de": "Hybridspeicher"
+    },
+    "topic": {
+      "zh": "The smarter E Europe 2025",
+      "en": "The smarter E Europe 2025",
+      "fr": "The smarter E Europe 2025",
+      "de": "The smarter E Europe 2025"
+    },
+    "details": {
+      "zh": "活动主题",
+      "en": "Event theme",
+      "fr": "Thème",
+      "de": "Veranstaltungsthema"
+    }
   },
   {
-    "id": "news-004",
-    "date": "2025-05-22",
-    "source": "US",
-    "category": {
-      "en": "Invited Talk",
-      "zh": "邀请报告"
-    },
-    "title": {
-      "en": "Delivering invited talks at ECS in Atlanta",
-      "zh": "在美国亚特兰大 ECS 会议进行邀请报告"
-    },
-    "summary": {
-      "en": "The presentation focused on high-speed imaging, electrochemical systems, and how diagnostic evidence changes engineering decisions.",
-      "zh": "报告聚焦高速成像、电化学系统以及诊断证据如何改变工程判断。"
-    },
-    "slug": "#"
-  },
-  {
-    "id": "news-005",
-    "date": "2025-03-12",
+    "id": "news-2025-03-24-un-15",
+    "date": "2025-03-24",
     "source": "UN",
     "category": {
-      "en": "Policy Platform",
-      "zh": "政策平台"
+      "zh": "政策交流",
+      "en": "Policy dialogue",
+      "fr": "Politiques publiques",
+      "de": "Politikdialog"
     },
     "title": {
-      "en": "Participating in UNECE hydrogen working-group dialogue",
-      "zh": "参与 UNECE 氢能工作组相关对话"
+      "zh": "可持续氢能市场研讨会",
+      "en": "Workshop on sustainable hydrogen markets",
+      "fr": "Atelier sur les marchés de l’hydrogène durable",
+      "de": "Workshop zu nachhaltigen Wasserstoffmärkten"
     },
     "summary": {
-      "en": "The work extended from technical systems into standards, governance, and multilateral policy coordination.",
-      "zh": "工作重心从技术系统进一步延伸到标准、治理与多边政策协同。"
+      "zh": "UNECE Sustainable Energy · 日内瓦及线上",
+      "en": "UNECE Sustainable Energy · Geneva and online",
+      "fr": "UNECE Sustainable Energy · Genève et en ligne",
+      "de": "UNECE Sustainable Energy · Genf und online"
     },
-    "slug": "#"
-  },
-  {
-    "id": "news-006",
-    "date": "2024-11-08",
-    "source": "UK",
-    "category": {
-      "en": "Think Tank",
-      "zh": "智库平台"
+    "slug": "/hedge.html#hedge-hydrogen",
+    "action": {
+      "zh": "制氢成本比较",
+      "en": "Hydrogen cost comparison",
+      "fr": "Comparaison des coûts",
+      "de": "Wasserstoffkosten"
     },
-    "title": {
-      "en": "Expanding research links with OIES and European policy circles",
-      "zh": "与 OIES 及欧洲政策圈拓展研究联系"
+    "topic": {
+      "zh": "推动氢能市场可持续增长",
+      "en": "Sustainable growth of hydrogen markets",
+      "fr": "Croissance durable des marchés de l’hydrogène",
+      "de": "Nachhaltiges Wachstum der Wasserstoffmärkte"
     },
-    "summary": {
-      "en": "The effort strengthened the bridge between energy research, industrial transition, and long-horizon policy thinking.",
-      "zh": "这一合作进一步强化了能源研究、产业转型与长期政策思考之间的桥梁。"
-    },
-    "slug": "#"
+    "details": {
+      "zh": "活动主题",
+      "en": "Event theme",
+      "fr": "Thème",
+      "de": "Veranstaltungsthema"
+    }
   }
 ]

@@ -2615,20 +2615,25 @@ function renderHorizon(locale) {
 function renderEditorialList(selector, items, currentLang, count = items.length) {
   const target = document.querySelector(selector);
   if (!target) return;
-  target.innerHTML = items
-    .slice(0, count)
-    .map(
-      (item) => `
-        <article class="editorial-item">
-          <div class="editorial-item__media" aria-hidden="true"></div>
-          <span class="chip">${textFor(item, currentLang, "category")}</span>
-          <h3>${textFor(item, currentLang, "title")}</h3>
-          <p>${textFor(item, currentLang, "excerpt")}</p>
-          <small>${item.date}</small>
-        </article>
-      `
-    )
-    .join("");
+  const compact = selector === '[data-render="dashboard-updates"]';
+  target.className = "reading-list";
+  target.innerHTML = items.slice(0, count).map(item => {
+    const field = key => textFor(item, currentLang, key);
+    const heading = compact ? "h3" : "h2";
+    return `
+      <article class="reading-entry" id="${item.id}">
+        <header>
+          <strong>${field("category") || field("type")}</strong>
+          ${item.date ? `<time datetime="${item.date}">${item.date}</time>` : ""}
+        </header>
+        <div>
+          <${heading}>${field("title")}</${heading}>
+          <p>${field("excerpt") || field("location") || field("description")}</p>
+          ${!compact && item.body ? `<p>${field("body")}</p>` : ""}
+          <a class="research-link" href="${compact ? "/notes.html#" + item.id : item.href}">${compact ? field("title") : field("action") || field("type")}</a>
+        </div>
+      </article>`;
+  }).join("");
 }
 
 function renderHomeNews(selector, items, currentLang, count = 3) {
@@ -2639,9 +2644,9 @@ function renderHomeNews(selector, items, currentLang, count = 3) {
     const date = new Date(value);
     if (Number.isNaN(date.getTime())) return { day: "--", month: "---", year: "" };
     return {
-      day: String(date.getDate()).padStart(2, "0"),
-      month: date.toLocaleString("en-GB", { month: "short" }).toUpperCase(),
-      year: String(date.getFullYear())
+      day: String(date.getUTCDate()).padStart(2, "0"),
+      month: date.toLocaleString(currentLang, { month: "short", timeZone: "UTC" }).toUpperCase(),
+      year: String(date.getUTCFullYear())
     };
   };
 
@@ -2666,7 +2671,7 @@ function renderHomeNews(selector, items, currentLang, count = 3) {
             <span class="home-news-item__type">NEWS</span>
             <span class="home-news-item__category">${textFor(item, currentLang, "category")}</span>
           </div>
-          <h3>${textFor(item, currentLang, "title")}</h3>
+          <h3><a href="/news.html#${item.id}">${textFor(item, currentLang, "title")}</a></h3>
           ${featured ? `<p>${textFor(item, currentLang, "summary")}</p>` : ""}
         </div>
       </article>
@@ -2691,26 +2696,6 @@ function renderHomeNews(selector, items, currentLang, count = 3) {
   `;
 }
 
-function renderEventList(selector, items, currentLang, count = items.length) {
-  const target = document.querySelector(selector);
-  if (!target) return;
-  target.innerHTML = items
-    .slice(0, count)
-    .map(
-      (item) => `
-        <article class="event-item">
-          <div class="event-item__media" aria-hidden="true"></div>
-          <div class="event-item__content">
-            <span class="event-item__date">${item.date}</span>
-            <span class="chip">${textFor(item, currentLang, "category")}</span>
-            <h3>${textFor(item, currentLang, "title")}</h3>
-            <p>${textFor(item, currentLang, "location")}</p>
-          </div>
-        </article>
-      `
-    )
-    .join("");
-}
 
 function renderAbout(locale) {
   const chaptersTarget = document.querySelector('[data-render="about-chapters"]');
@@ -3851,89 +3836,30 @@ function renderTeam(locale) {
 }
 
 function renderTracksPage(data, locale, currentLang) {
-  const target = document.querySelector('[data-render="tracks-page"]');
-  if (target) {
-    target.innerHTML = data.tracks
-      .map(
-        (track) => `
-          <article class="track-essay-card">
-            <div class="track-strip__index">${String(track.order).padStart(2, "0")}</div>
-            <div>
-              <h3>${textFor(track, currentLang, "title")}</h3>
-              <p>${textFor(track, currentLang, "summary")}</p>
-              <div class="track-strip__meta">
-                ${listFor(track, currentLang, "keywords").map((word) => `<span class="chip">${word}</span>`).join("")}
-              </div>
-            </div>
-            <div>
-              <p class="eyebrow">${translate(locale, "tracks.relatedLabel")}</p>
-              <p>${textFor(track, currentLang, "subtitle")}</p>
-            </div>
-          </article>
-        `
-      )
-      .join("");
-  }
-
-  const mapTarget = document.querySelector('[data-render="track-map"]');
-  if (mapTarget) {
-    const points = [
-      { title: textFor(data.tracks[0], currentLang, "title"), top: "16%", left: "16%" },
-      { title: textFor(data.tracks[1], currentLang, "title"), top: "26%", right: "14%" },
-      { title: textFor(data.tracks[2], currentLang, "title"), top: "48%", left: "10%" },
-      { title: textFor(data.tracks[3], currentLang, "title"), top: "58%", right: "18%" },
-      { title: textFor(data.tracks[4], currentLang, "title"), bottom: "18%", left: "24%" },
-      { title: textFor(data.tracks[5], currentLang, "title"), bottom: "14%", right: "10%" }
-    ];
-    mapTarget.innerHTML = points
-      .map((point) => {
-        const style = Object.entries(point)
-          .filter(([key]) => ["top", "left", "right", "bottom"].includes(key))
-          .map(([key, value]) => `${key}:${value}`)
-          .join(";");
-        return `<span class="track-map-node" style="${style}">${point.title}</span>`;
-      })
-      .join("");
-  }
-}
-
-function renderExperimentsPage(data, currentLang) {
-  const target = document.querySelector('[data-render="experiments-page"]');
-  if (!target) return;
-  target.innerHTML = data.experiments
-    .map(
-      (item) => `
-        <article class="editorial-card">
-          <div class="editorial-card__media" aria-hidden="true"></div>
-          <span class="chip">${textFor(item, currentLang, "category")}</span>
-          <h3>${textFor(item, currentLang, "title")}</h3>
-          <p>${textFor(item, currentLang, "excerpt")}</p>
-          <div class="track-strip__meta">
-            ${listFor(item, currentLang, "tags").map((tag) => `<span class="chip">${tag}</span>`).join("")}
-          </div>
-        </article>
-      `
-    )
-    .join("");
-}
-
-function renderLibraryPage(data, currentLang) {
-  const target = document.querySelector('[data-render="library-page"]');
-  if (!target) return;
-  target.innerHTML = data.resources
-    .map(
-      (item) => `
-        <article class="resource-row">
-          <div class="resource-row__meta">
-            <h3>${textFor(item, currentLang, "title")}</h3>
-            <p>${textFor(item, currentLang, "description")}</p>
-          </div>
-          <span class="chip">${textFor(item, currentLang, "type")}</span>
-          <a class="button button--ghost" href="/access.html">${textFor(item, currentLang, "action")}</a>
-        </article>
-      `
-    )
-    .join("");
+  const directory = document.querySelector('[data-render="track-map"]');
+  const list = document.querySelector('[data-render="tracks-page"]');
+  const routes = {
+    "clean-energy-systems": "/experiments.html#psi-fuel-cell-imaging",
+    "materials-to-industry": "/hedge.html#hedge-transfer",
+    "science-industry-policy": "/horizon.html#horizon-thinktank",
+    "digital-sustainability": "/sdg/16.html",
+    "ai-for-energy-knowledge": "/experiments.html#energy-knowledge-graph",
+    "global-transition-dialogues": "/talks.html"
+  };
+  if (!directory || !list) return;
+  directory.innerHTML = data.tracks.map(track =>
+    `<a href="#${track.id}">${textFor(track, currentLang, "title")}</a>`
+  ).join("");
+  list.innerHTML = data.tracks.map(track => `
+    <article class="reading-entry" id="${track.id}">
+      <header><strong>${String(track.order).padStart(2, "0")}</strong></header>
+      <div>
+        <h2>${textFor(track, currentLang, "title")}</h2>
+        <p>${textFor(track, currentLang, "summary")}</p>
+        <a class="research-link" href="${routes[track.id]}">${textFor(track, currentLang, "subtitle")}</a>
+      </div>
+    </article>
+  `).join("");
 }
 
 function formatPublicationDate(value) {
@@ -4212,17 +4138,21 @@ function renderNewsPage(data, locale, currentLang) {
     list.innerHTML = filtered
       .map(
         (item) => `
-          <article class="news-row">
+          <article class="news-row" id="${item.id}">
             <div class="news-row__main">
               <div class="news-row__meta">
-                <span>${formatPublicationDate(item.date)}</span>
+                <time datetime="${item.date}">${new Date(item.date).toLocaleDateString(currentLang, { dateStyle: "medium", timeZone: "UTC" })}</time>
                 <span class="news-row__category">${textFor(item, currentLang, "category")}</span>
               </div>
               <h3>${textFor(item, currentLang, "title")}</h3>
               <p class="news-row__summary">${textFor(item, currentLang, "summary")}</p>
+              <details class="news-topic">
+                <summary>${textFor(item, currentLang, "details")}</summary>
+                <p>${textFor(item, currentLang, "topic")}</p>
+              </details>
             </div>
             <div class="news-row__actions">
-              <a class="news-row__read" href="${item.slug || "#"}">${labels.readMore ?? "Read more"}</a>
+              <a class="news-row__read" href="${item.slug}">${textFor(item, currentLang, "action")}</a>
             </div>
           </article>
         `
@@ -4288,22 +4218,22 @@ function buildSearchIndex(data, locale, currentLang) {
   });
 
   (data.tracks || []).forEach((item) => {
-    pushEntry("track", textFor(item, currentLang, "title"), textFor(item, currentLang, "summary"), "/tracks.html");
+    pushEntry("track", textFor(item, currentLang, "title"), textFor(item, currentLang, "summary"), `/tracks.html#${item.id}`);
   });
   (data.experiments || []).forEach((item) => {
-    pushEntry("experiment", textFor(item, currentLang, "title"), textFor(item, currentLang, "excerpt"), "/experiments.html");
+    pushEntry("experiment", textFor(item, currentLang, "title"), textFor(item, currentLang, "excerpt"), `/experiments.html#${item.id}`);
   });
   (data.notes || []).forEach((item) => {
-    pushEntry("note", textFor(item, currentLang, "title"), textFor(item, currentLang, "excerpt"), "/notes.html");
+    pushEntry("note", textFor(item, currentLang, "title"), textFor(item, currentLang, "excerpt"), `/notes.html#${item.id}`);
   });
   (data.resources || []).forEach((item) => {
-    pushEntry("library", textFor(item, currentLang, "title"), textFor(item, currentLang, "description"), "/library.html");
+    pushEntry("library", textFor(item, currentLang, "title"), textFor(item, currentLang, "description"), `/library.html#${item.id}`);
   });
   (data.talks || []).forEach((item) => {
-    pushEntry("talk", textFor(item, currentLang, "title"), textFor(item, currentLang, "location"), "/talks.html");
+    pushEntry("talk", textFor(item, currentLang, "title"), textFor(item, currentLang, "location"), `/talks.html#${item.id}`);
   });
   (data.news || []).forEach((item) => {
-    pushEntry("news", textFor(item, currentLang, "title"), textFor(item, currentLang, "summary"), item.slug || "/news.html");
+    pushEntry("news", textFor(item, currentLang, "title"), textFor(item, currentLang, "summary"), `/news.html#${item.id}`);
   });
   (data.publications || []).forEach((item) => {
     const title = textFor(item, currentLang, "title");
@@ -4517,13 +4447,13 @@ async function main() {
     about: () => renderAbout(locale),
     team: () => renderTeam(locale),
     tracks: () => renderTracksPage(data, locale, currentLang),
-    experiments: () => renderExperimentsPage(data, currentLang),
+    experiments: () => renderEditorialList('[data-render="experiments-page"]', data.experiments, currentLang),
     notes: () => renderEditorialList('[data-render="notes-page"]', data.notes, currentLang, data.notes.length),
-    library: () => renderLibraryPage(data, currentLang),
+    library: () => renderEditorialList('[data-render="library-page"]', data.resources, currentLang),
     news: () => renderNewsPage(data, locale, currentLang),
     publications: () => renderPublicationsPage(data, locale, currentLang),
     search: () => renderSearchPage(data, locale, currentLang),
-    talks: () => renderEventList('[data-render="talks-page"]', data.talks, currentLang, data.talks.length),
+    talks: () => renderEditorialList('[data-render="talks-page"]', data.talks, currentLang),
     access: () => renderAccess(locale),
     dashboard: () => renderDashboard(data, locale, currentLang, renderEditorialList),
     history: () => renderHeritage(locale, data, currentLang),
@@ -4536,6 +4466,12 @@ async function main() {
     runRenderStep(pageKey, renderers[pageKey]);
   }
   runRenderStep("reveal", () => initReveal());
+  const anchor = document.getElementById(location.hash.slice(1));
+  if (anchor) {
+    const topic = anchor.querySelector(".news-topic");
+    if (topic) topic.open = true;
+    anchor.scrollIntoView({ behavior: "instant" });
+  }
 }
 
 main().catch((error) => {

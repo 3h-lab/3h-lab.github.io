@@ -790,9 +790,9 @@
   },
   "tracks": {
     "hero": {
-      "eyebrow": "研究方向",
-      "title": "六条主线组织 3H Lab 的知识结构",
-      "summary": "这些方向把项目、笔记、资源与合作关系连接成一个可以持续扩展的知识网络。"
+      "eyebrow": "3H Lab / TRACKS",
+      "title": "六个研究方向",
+      "summary": "从燃料电池的内部结构，到跨国能源政策，沿着不同尺度寻找证据。"
     },
     "relatedLabel": "关联视角",
     "map": {
@@ -802,30 +802,30 @@
   },
   "experiments": {
     "hero": {
-      "eyebrow": "实验与项目",
-      "title": "项目、原型与工作系统",
-      "summary": "这里承载案例、实验、技术转化路径，以及未来可以逐步公开的工作方法。"
+      "eyebrow": "3H Lab / EXPERIMENTS",
+      "title": "实验与方法",
+      "summary": "从成像实验到成本分析，区分已发表研究、方法交接与待验证的研究设计。"
     }
   },
   "notes": {
     "hero": {
-      "eyebrow": "研究笔记",
-      "title": "观察、备忘与阶段性思考",
-      "summary": "一个把研究细节、产业判断与方法反思连接起来的公开写作层。"
+      "eyebrow": "3H Lab / NOTES",
+      "title": "研究笔记",
+      "summary": "记录实验和产业分析中的选择：比较什么，遗漏什么，下一步怎样验证。"
     }
   },
   "library": {
     "hero": {
-      "eyebrow": "资源库",
-      "title": "现在公开，未来分层",
-      "summary": "这里汇集代表性论文、简介资料、合作简报与方法材料，公开层与受控层将逐步分开管理。"
+      "eyebrow": "3H Lab / LIBRARY",
+      "title": "研究资料库",
+      "summary": "查阅论文、专利文献、研究经历、会议报告与实验方法。"
     }
   },
   "talks": {
     "hero": {
-      "eyebrow": "论坛与演讲",
-      "title": "论坛、主持与全球对话",
-      "summary": "这一页用于组织公开演讲、主持环节、论坛参与与未来活动档案。"
+      "eyebrow": "3H Lab / TALKS",
+      "title": "演讲与主持",
+      "summary": "徐泓在电化学与气候会议上的报告及主持记录。"
     }
   },
   "access": {
@@ -888,9 +888,9 @@
   },
   "news": {
     "hero": {
-      "eyebrow": "新闻动态",
-      "title": "新闻与动态",
-      "summary": "这一页用于按类别查看研究动态、行业观察、机构参与与阶段性更新。"
+      "eyebrow": "3H Lab / NEWS",
+      "title": "交流与动态",
+      "summary": "徐泓参与的能源、交通与政策活动。每条记录附有相关研究问题。"
     },
     "allTab": "全部",
     "resultsLabel": "条新闻",

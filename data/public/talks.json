@@ -1,50 +1,89 @@
 [
   {
-    "id": "talk-1",
-    "date": "MAY 2025",
+    "id": "talk-3",
+    "date": "2024",
+    "location": {
+      "zh": "UNFCCC · Bonn",
+      "en": "UNFCCC · Bonn",
+      "fr": "UNFCCC · Bonn",
+      "de": "UNFCCC · Bonn"
+    },
     "category": {
-      "en": "Invited Talk",
-      "zh": "邀请报告"
+      "zh": "演讲",
+      "en": "Talk",
+      "fr": "Intervention",
+      "de": "Vortrag"
     },
     "title": {
-      "en": "Advanced imaging for electrochemical energy systems",
-      "zh": "电化学能源系统的先进成像与机理诊断"
+      "zh": "科学和技术咨询附属机构第六十届会议",
+      "en": "Sixtieth session of the Subsidiary Body for Scientific and Technological Advice",
+      "fr": "60e session de l’Organe subsidiaire de conseil scientifique et technologique",
+      "de": "60. Sitzung des Nebenorgans für wissenschaftliche und technologische Beratung"
     },
-    "location": {
-      "en": "ECS Meeting, Atlanta",
-      "zh": "美国亚特兰大 ECS 会议"
+    "href": "/horizon.html#horizon-diplomacy",
+    "action": {
+      "zh": "气候外交研究问题",
+      "en": "Climate diplomacy questions",
+      "fr": "Diplomatie climatique",
+      "de": "Klimadiplomatie"
     }
   },
   {
     "id": "talk-2",
-    "date": "JUN 2025",
+    "date": "2023",
+    "location": {
+      "zh": "UNFCCC · Bonn",
+      "en": "UNFCCC · Bonn",
+      "fr": "UNFCCC · Bonn",
+      "de": "UNFCCC · Bonn"
+    },
     "category": {
-      "en": "Symposium Talk",
-      "zh": "学术论坛"
+      "zh": "主持与演讲",
+      "en": "Chair and speaker",
+      "fr": "Animation et intervention",
+      "de": "Moderation und Vortrag"
     },
     "title": {
-      "en": "Frontiers of energy materials and operando diagnostics",
-      "zh": "能源材料前沿与 operando 诊断方法"
+      "zh": "中国能源转型与技术创新",
+      "en": "Chinese Energy Transition and Technology Innovation",
+      "fr": "Transition énergétique et innovation technologique en Chine",
+      "de": "Energiewende und technologische Innovation in China"
     },
-    "location": {
-      "en": "ENTRA Spring Symposium, TUM Munich",
-      "zh": "TUM Munich ENTRA Spring Symposium"
+    "href": "https://unfccc.int/sb58",
+    "action": {
+      "zh": "会议主页",
+      "en": "Conference programme",
+      "fr": "Site de la conférence",
+      "de": "Konferenzseite"
     }
   },
   {
-    "id": "talk-3",
-    "date": "NOV 2025",
+    "id": "talk-1",
+    "date": "2019",
+    "location": {
+      "zh": "236th ECS Meeting · Atlanta",
+      "en": "236th ECS Meeting · Atlanta",
+      "fr": "236th ECS Meeting · Atlanta",
+      "de": "236th ECS Meeting · Atlanta"
+    },
     "category": {
-      "en": "Chair Session",
-      "zh": "主持环节"
+      "zh": "演讲",
+      "en": "Talk",
+      "fr": "Intervention",
+      "de": "Vortrag"
     },
     "title": {
-      "en": "Science, industry and policy in the clean energy transition",
-      "zh": "清洁能源转型中的科学、产业与政策"
+      "zh": "孔径分布对运行中气体扩散层液水饱和度的影响",
+      "en": "Influence of Pore Size Distribution on Operando GDL Liquid Saturation",
+      "fr": "Effet de la distribution des pores sur la saturation en eau en fonctionnement",
+      "de": "Einfluss der Porengrößenverteilung auf die Wassersättigung im Betrieb"
     },
-    "location": {
-      "en": "UNFCCC Climate Conference, Bonn",
-      "zh": "UNFCCC 波恩气候大会"
+    "href": "/publications.html?collection=fuel-cell-water",
+    "action": {
+      "zh": "相关论文",
+      "en": "Related papers",
+      "fr": "Articles associés",
+      "de": "Verwandte Artikel"
     }
   }
 ]

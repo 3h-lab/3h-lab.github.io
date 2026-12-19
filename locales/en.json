@@ -678,9 +678,9 @@
   },
   "tracks": {
     "hero": {
-      "eyebrow": "Research Tracks",
-      "title": "Six lines that organize the lab's knowledge structure",
-      "summary": "These tracks connect projects, notes, resources, and collaborations into a structured working map."
+      "eyebrow": "3H Lab / TRACKS",
+      "title": "Six research tracks",
+      "summary": "Follow the evidence from the internal structure of fuel cells to international energy policy."
     },
     "relatedLabel": "Working lens",
     "map": {
@@ -690,30 +690,30 @@
   },
   "experiments": {
     "hero": {
-      "eyebrow": "Experiments",
-      "title": "Projects, prototypes, and working systems",
-      "summary": "A public layer for case studies, technical translation, and evolving methods of work."
+      "eyebrow": "3H Lab / EXPERIMENTS",
+      "title": "Experiments and methods",
+      "summary": "From imaging to cost analysis: published studies, method transfer and proposed tests."
     }
   },
   "notes": {
     "hero": {
-      "eyebrow": "Notes",
-      "title": "Observations, memos, and staged reflections",
-      "summary": "A writing layer that connects research detail, industrial judgment, and methodological thinking."
+      "eyebrow": "3H Lab / NOTES",
+      "title": "Research notes",
+      "summary": "Working notes on what to compare, what might be missing and what to test next."
     }
   },
   "library": {
     "hero": {
-      "eyebrow": "Library",
-      "title": "Public now, layered later",
-      "summary": "The library stays simple in public view while leaving room for controlled resources, downloads, and Google Sheet-backed expansion."
+      "eyebrow": "3H Lab / LIBRARY",
+      "title": "Research library",
+      "summary": "Find papers, patents, research profiles, talks and experimental methods."
     }
   },
   "talks": {
     "hero": {
-      "eyebrow": "Talks",
-      "title": "Sessions, moderation, and global dialogue",
-      "summary": "A page for invited talks, chaired sessions, forum participation, and future event archives."
+      "eyebrow": "3H Lab / TALKS",
+      "title": "Talks and panels",
+      "summary": "Selected talks and sessions chaired by Hong Xu at electrochemistry and climate conferences."
     }
   },
   "access": {
@@ -775,9 +775,9 @@
   },
   "news": {
     "hero": {
-      "eyebrow": "News",
-      "title": "News",
-      "summary": "A categorized page for updates, observations, and staged commentary, with the same future Google Sheet data path reserved."
+      "eyebrow": "3H Lab / NEWS",
+      "title": "Events and exchanges",
+      "summary": "Selected events attended by Hong Xu, paired with related research questions."
     },
     "allTab": "All",
     "resultsLabel": "articles",

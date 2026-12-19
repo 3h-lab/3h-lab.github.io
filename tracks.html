@@ -20,29 +20,16 @@
     <div class="site-shell">
       <header data-site-header></header>
       <main>
-        <section class="page-hero container reveal">
+        <section class="page-hero page-hero--reading container">
           <p class="eyebrow" data-i18n="tracks.hero.eyebrow"></p>
           <div class="page-hero__split">
             <h1 data-i18n="tracks.hero.title"></h1>
             <p class="page-hero__lede" data-i18n="tracks.hero.summary"></p>
           </div>
         </section>
-
-        <section class="section container reveal">
-          <div class="track-essay" data-render="tracks-page"></div>
-        </section>
-
-        <section class="section container reveal">
-          <div class="section-heading">
-            <span class="section-heading__marker section-heading__marker--alt"></span>
-            <h2 data-i18n="tracks.map.title"></h2>
-          </div>
-          <div class="track-map">
-            <article class="track-map__copy">
-              <p data-i18n="tracks.map.summary"></p>
-            </article>
-            <div class="track-map__diagram" data-render="track-map"></div>
-          </div>
+        <section class="section section--compact container">
+          <nav class="reading-index" data-render="track-map"></nav>
+          <div class="reading-list" data-render="tracks-page"></div>
         </section>
       </main>
       <footer data-site-footer></footer>
