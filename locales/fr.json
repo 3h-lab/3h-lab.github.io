@@ -1,4 +1,100 @@
 {
+  "sdg": {
+    "topic": "Question de recherche",
+    "measure": "Mesure proposée",
+    "limits": "Méthode et limites",
+    "note": "Il s’agit d’une piste de recherche, non d’un résultat établi ni d’un indicateur officiel de l’ONU.",
+    "source": "Cibles et progrès de l’ONU",
+    "related": "Recherche associée",
+    "all": "Tous les objectifs",
+    "questions": {
+      "1": {
+        "question": "Quels ménages subissent le plus les hausses de prix ?",
+        "metric": "Part du revenu disponible consacrée à l’énergie sur un an",
+        "method": "Croiser factures et enquêtes par revenu dans une même région. Une faible dépense peut traduire un chauffage insuffisant."
+      },
+      "2": {
+        "question": "Économiser sur l’irrigation change-t-il les récoltes ?",
+        "metric": "Électricité de pompage par tonne récoltée (kWh)",
+        "method": "Relier compteurs et récoltes par saison, culture et pluviométrie. Une année humide peut masquer le rôle des équipements."
+      },
+      "3": {
+        "question": "Comment évolue l’air après électrification du parc ?",
+        "metric": "Concentration annuelle moyenne de dioxyde d’azote en bord de route (µg/m³)",
+        "method": "Comparer stations routières et stations de fond avant et après, à trafic et vent comparables. Une station ne mesure pas l’exposition individuelle."
+      },
+      "4": {
+        "question": "Les stagiaires peuvent-ils reproduire une expérience ?",
+        "metric": "Part des mesures individuelles dans la tolérance fixée",
+        "method": "Tester le même échantillon à l’aveugle avant et après formation. Un petit groupe ne représente pas les autres laboratoires."
+      },
+      "5": {
+        "question": "Qui accède aux projets de recherche ?",
+        "metric": "Taux de sélection par genre parmi les candidatures",
+        "method": "Regrouper les dossiers anonymisés par poste et session. Masquer les petits effectifs. Un écart ne suffit pas à en expliquer la cause."
+      },
+      "6": {
+        "question": "Quel est l’effet de l’électrolyse en saison sèche ?",
+        "metric": "Litres d’eau consommés localement par kilogramme d’hydrogène",
+        "method": "Comparer prélèvements et rejets mensuels. Isoler la production électrique en amont. Une moyenne annuelle masque les pénuries saisonnières."
+      },
+      "7": {
+        "question": "Quel stockage réduit les pénuries ?",
+        "metric": "Énergie annuelle non distribuée dans une zone (MWh)",
+        "method": "Simuler batteries et stockage hybride à demande et météo identiques. Une seule année peut exclure les longues périodes sans vent."
+      },
+      "8": {
+        "question": "L’emploi dure-t-il après la reconversion ?",
+        "metric": "Part des stagiaires en emploi dans le secteur à six mois",
+        "method": "Croiser registres et suivi volontaire, en signalant les absences de réponse. Sans groupe témoin, la causalité reste incertaine."
+      },
+      "9": {
+        "question": "Partager les instruments réduit-il les délais ?",
+        "metric": "Délai médian entre validation et premier scan, en jours",
+        "method": "Comparer réservations et journaux de mesure par expérience. Compter aussi les dossiers sans créneau pour limiter le biais de sélection."
+      },
+      "10": {
+        "question": "Qui bénéficie des aides au chauffage propre ?",
+        "metric": "Part des ménages éligibles aidés par tranche de revenu",
+        "method": "Comparer paiements et population éligible estimée. Les demandes excluent les ménages qui ne déposent pas de dossier."
+      },
+      "11": {
+        "question": "Que consomment les bus électriques en service ?",
+        "metric": "Électricité pour 100 voyageurs-kilomètres (kWh)",
+        "method": "Croiser charges, fréquentation et distance par ligne et saison. Inclure chauffage et trajets à vide."
+      },
+      "12": {
+        "question": "Les matières recyclées remplacent-elles les matières vierges ?",
+        "metric": "Kilogrammes conformes par tonne de déchets traités",
+        "method": "Comparer bilan matière et essais de qualité. Le volume collecté ne garantit pas la conformité au procédé initial."
+      },
+      "13": {
+        "question": "Pourquoi les émissions de l’hydrogène varient-elles ?",
+        "metric": "Kilogrammes de CO₂ équivalent par kilogramme livré",
+        "method": "Comparer électricité, transport et compression à pression identique. Distinguer facteur électrique annuel et appariement horaire."
+      },
+      "14": {
+        "question": "Les actions côtières réduisent-elles les rejets de plastique ?",
+        "metric": "Objets en plastique visibles par heure à l’estuaire",
+        "method": "Répéter les comptages à marée comparable et relever le débit. Ils ne mesurent ni les microplastiques ni la masse totale."
+      },
+      "15": {
+        "question": "La végétation persiste-t-elle après réhabilitation minière ?",
+        "metric": "Part des terrains restaurés couverts de végétation après trois ans",
+        "method": "Comparer images satellites de même saison et relevés de terrain. Le couvert ne prouve pas le retour des espèces locales."
+      },
+      "16": {
+        "question": "Une équipe externe peut-elle refaire les calculs ?",
+        "metric": "Part des indicateurs reproductibles à partir de données ouvertes",
+        "method": "Vérifier versions, tableaux et scripts avec une tolérance fixée. La reproductibilité ne garantit pas l’absence de biais."
+      },
+      "17": {
+        "question": "Quand le transfert est-il achevé ?",
+        "metric": "Part des équipes reproduisant seules un essai dans les six mois",
+        "method": "Comparer liste de remise et essais cosignés. Les accords et formations ne prouvent pas l’autonomie."
+      }
+    }
+  },
   "nav": {
     "history": "HISTORY",
     "hedge": "HEDGE",

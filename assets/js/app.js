@@ -240,421 +240,6 @@ HOME_SDG_ITEMS.forEach((item) => {
   item.href = `/sdg/${Number(item.id)}.html`;
 });
 
-const SDG_POST_UI_COPY = {
-  zh: {
-    eyebrow: "3H Lab SDG Case Study",
-    photoLabel: "对应 Hero 图像",
-    storyLabel: "案例故事",
-    returnHome: "返回首页",
-    returnPillar: "回到关联主轴",
-    impactTitle: "为什么这张图重要",
-    galleryTitle: "图像切片",
-    takeawayTitle: "本页要点",
-    sourceLabel: "图像来源"
-  },
-  en: {
-    eyebrow: "3H Lab SDG Case Study",
-    photoLabel: "Hero image reference",
-    storyLabel: "Case story",
-    returnHome: "Back to home",
-    returnPillar: "Back to related pillar",
-    impactTitle: "Why this image matters",
-    galleryTitle: "Image slices",
-    takeawayTitle: "Key takeaways",
-    sourceLabel: "Image source"
-  },
-  fr: {
-    eyebrow: "Étude de cas SDG · 3H Lab",
-    photoLabel: "Image liée au hero",
-    storyLabel: "Étude de cas",
-    returnHome: "Retour à l’accueil",
-    returnPillar: "Retour à l’axe lié",
-    impactTitle: "Pourquoi cette image compte",
-    galleryTitle: "Découpes visuelles",
-    takeawayTitle: "Points clés",
-    sourceLabel: "Source visuelle"
-  },
-  de: {
-    eyebrow: "3H Lab SDG Fallstudie",
-    photoLabel: "Zugehöriges Hero-Bild",
-    storyLabel: "Fallgeschichte",
-    returnHome: "Zurück zur Startseite",
-    returnPillar: "Zurück zur Achse",
-    impactTitle: "Warum dieses Bild zählt",
-    galleryTitle: "Bildausschnitte",
-    takeawayTitle: "Kernaussagen",
-    sourceLabel: "Bildquelle"
-  }
-};
-
-const SDG_SOURCE_LABELS = {
-  zh: {
-    UN: "联合国多边场景",
-    AT: "奥地利现场",
-    CN: "中国现场",
-    CH: "瑞士现场",
-    DE: "德国现场",
-    TR: "土耳其现场",
-    FR: "法国现场",
-    GB: "英国现场"
-  },
-  en: {
-    UN: "UN multilateral setting",
-    AT: "Austria",
-    CN: "China",
-    CH: "Switzerland",
-    DE: "Germany",
-    TR: "Türkiye",
-    FR: "France",
-    GB: "United Kingdom"
-  },
-  fr: {
-    UN: "Scène multilatérale des Nations unies",
-    AT: "Autriche",
-    CN: "Chine",
-    CH: "Suisse",
-    DE: "Allemagne",
-    TR: "Turquie",
-    FR: "France",
-    GB: "Royaume-Uni"
-  },
-  de: {
-    UN: "Multilateraler UN-Kontext",
-    AT: "Österreich",
-    CN: "China",
-    CH: "Schweiz",
-    DE: "Deutschland",
-    TR: "Türkei",
-    FR: "Frankreich",
-    GB: "Vereinigtes Königreich"
-  }
-};
-
-const SDG_POST_DETAILS = {
-  "01": {
-    imageOrder: 1,
-    zh: {
-      subtitle: "把减贫问题重新放回能源转型的第一现场",
-      dek: "这张会场照片提醒我们，任何宏大转型叙事如果不能回答成本、获得性与脆弱群体保护，就很难真正进入现实。",
-      storyTitle: "从会场到发展底线：减贫从来不是抽象指标",
-      intro: "在多边政策场景里，贫困往往被讨论成统计口径；但当 3H Lab 把能源、材料与产业逻辑放回真实社会系统中，SDG 1 更像是一条底线：技术路线是否真的降低了脆弱性。",
-      sections: [
-        { title: "照片中的问题意识", text: "图像记录的是一场关于全球治理与转型议题的现场。真正重要的不只是台上的结论，而是台下那些尚未被充分代表的地区、行业与家庭。" },
-        { title: "案例中的系统矛盾", text: "清洁能源、关键矿物与工业升级都需要资本与制度配合；如果成本传导机制设计不当，最先承压的通常是收入较低、议价能力较弱的人群。" },
-        { title: "3H Lab 的方法", text: "在讨论能源战略时，把 affordability、accessibility 与 resilience 同时放进一个决策框架，避免把社会保障问题晚一步才补救。" }
-      ],
-      takeaways: [
-        "减贫要与能源可得性一起建模，而不是事后修补。",
-        "任何技术路线都需要同时回答公平性与执行性。",
-        "多边会场的价值，在于把底线问题重新带回核心议程。"
-      ]
-    }
-  },
-  "02": {
-    imageOrder: 2,
-    zh: {
-      subtitle: "粮食系统、能源系统与地缘脆弱性常常是同一个问题",
-      dek: "维也纳类能源论坛的现场感，恰好适合讲 SDG 2：粮食安全并不只发生在农田里，它也发生在能源价格、物流稳定性与公共财政能力里。",
-      storyTitle: "从维也纳到全球南方：零饥饿背后的系统安全",
-      intro: "这张照片对应的是一个高度国际化的政策与产业讨论空间。对 3H Lab 而言，零饥饿不是单一农业议题，而是由肥料、能源、运输与消费端共同决定的复合系统。",
-      sections: [
-        { title: "为什么图片与 SDG 2 有关", text: "当国际会议谈论能源与安全时，粮食往往作为次级议题出现；但实际上，能源价格波动会通过化肥、冷链、运输与储存迅速传导到餐桌端。" },
-        { title: "一个可执行的视角", text: "如果把粮食系统拆成生产、流通、储备和可支付性四层，就能更清楚看见哪些节点在危机中最脆弱，哪些政策工具最有杠杆。" },
-        { title: "实验室的转换价值", text: "3H Lab 在这里强调的是跨系统耦合：粮食安全必须与能源基础设施、供应链安全和区域协同一起讨论。" }
-      ],
-      takeaways: [
-        "零饥饿的真正难点在系统耦合，而非单点产量。",
-        "能源价格是粮食安全的重要前置变量。",
-        "政策讨论要从部门语言转向系统语言。"
-      ]
-    }
-  },
-  "03": {
-    imageOrder: 3,
-    zh: {
-      subtitle: "健康不是医疗末端，而是产业与环境系统的长期结果",
-      dek: "中国现场的照片更适合呈现一种近距离的现实感：健康与福祉往往首先体现在基础设施、污染控制、诊断技术与工作环境里。",
-      storyTitle: "把健康从终端服务拉回系统设计",
-      intro: "3H Lab 对 SDG 3 的理解并不局限于临床医疗。很多健康结果，早在材料选择、工业流程、环境暴露和诊断能力布局阶段就已经被决定。",
-      sections: [
-        { title: "图像中的近场感", text: "照片让人更容易想到人与环境、人与基础设施的真实关系。健康不是抽象口号，而是每天都在发生的暴露与防护。" },
-        { title: "研究与健康的连接", text: "从成像技术到能源材料，再到工业流程优化，实验室真正关心的是：哪些技术能把风险前移识别，而不是等问题积累后再处理。" },
-        { title: "为什么要讲福祉", text: "福祉意味着不仅活着，更意味着在更少污染、更可负担、更可预测的系统里生活与工作。" }
-      ],
-      takeaways: [
-        "健康结果很多来自上游系统设计。",
-        "诊断能力和环境治理同样属于公共健康。",
-        "福祉要靠可持续基础设施去支撑。"
-      ]
-    }
-  },
-  "04": {
-    imageOrder: 4,
-    zh: {
-      subtitle: "优质教育真正改变的是认知迁移与方法能力",
-      dek: "瑞士场景让这条故事更自然：教育不只是拿到学位，而是获得把材料、能源、产业与政策放进同一张图里的训练能力。",
-      storyTitle: "从双学位到博士训练：教育如何塑造方法论",
-      intro: "3H Lab 的知识结构，本质上建立在长期跨文化、跨学科训练之上。优质教育并不是某一个头衔，而是不断切换语言、系统与问题尺度的能力。",
-      sections: [
-        { title: "照片与教育的关系", text: "当一张图像来自科研平台、大学或学术环境时，它所记录的并不只是地点，而是某种训练系统：如何定义问题、怎样验证假设、如何与世界对话。" },
-        { title: "为什么是跨学科训练", text: "能源问题无法被单一学科解决。真正有效的教育，是让人能在工程、科学、政策与组织之间来回切换。" },
-        { title: "3H Lab 的启发", text: "教育的质量最终体现在能否生成新框架，而不是只复述旧答案。" }
-      ],
-      takeaways: [
-        "优质教育的核心是方法，不只是文凭。",
-        "跨学科和跨语言是长期能力复利的关键。",
-        "教育最终要服务于复杂问题的重组。"
-      ]
-    }
-  },
-  "05": {
-    imageOrder: 5,
-    zh: {
-      subtitle: "性别平等不是附属议题，而是创新系统效率的一部分",
-      dek: "德国场景让这个话题更具体：当产业与科研平台在招聘、晋升、代表性上存在偏差，系统会直接损失最好的思考与执行能力。",
-      storyTitle: "让代表性成为创新体系的一部分",
-      intro: "SDG 5 对 3H Lab 的意义，不在于抽象宣言，而在于组织系统是否真正为不同背景的人提供长期、稳定且有上升空间的位置。",
-      sections: [
-        { title: "为什么这张图能讲性别平等", text: "产业与技术现场通常被认为是中性的，但实际上，谁进入、谁发言、谁被看见，从来都不是自动公平的。" },
-        { title: "平等与效率并不冲突", text: "更广泛的人才进入、更稳定的制度支持、更合理的评估机制，最终会让创新系统本身更强。" },
-        { title: "实验室的视角", text: "对 3H Lab 而言，性别平等是组织设计问题，要通过规则、流程与文化来落实。" }
-      ],
-      takeaways: [
-        "代表性会直接影响系统创新质量。",
-        "平等不是装饰性口号，而是制度设计。",
-        "技术现场同样需要组织层面的修正。"
-      ]
-    }
-  },
-  "06": {
-    imageOrder: 6,
-    zh: {
-      subtitle: "水与卫生往往是被低估的工业底层条件",
-      dek: "这张多边照片帮助我们把 SDG 6 讲得更完整：水问题不是单独的环保话题，它与工业基础设施、城市系统和公共健康同时发生。",
-      storyTitle: "从基础设施重新理解水问题",
-      intro: "在很多能源与材料讨论里，水只作为配套资源出现。但 3H Lab 更愿意把它看作硬基础设施：没有稳定的水系统，产业与社会都缺少真正的韧性。",
-      sections: [
-        { title: "为什么是底层条件", text: "洁净饮水、污水处理、循环利用和监测系统，构成了工业和城市运行的基本面。它们一旦失衡，代价会迅速放大。" },
-        { title: "技术与政策如何相遇", text: "从膜材料到水管理治理，很多突破都不在单一技术，而在跨部门协作和长期投资机制。" },
-        { title: "图像的启发", text: "会场让人看到共识形成，但真正难的是把共识落到城市、园区和设施层级。" }
-      ],
-      takeaways: [
-        "水系统是产业韧性的底座。",
-        "卫生与环境治理必须被放进同一框架。",
-        "水议题需要长期投资与制度协同。"
-      ]
-    }
-  },
-  "07": {
-    imageOrder: 7,
-    zh: {
-      subtitle: "清洁能源不是单点技术，而是一整套可执行系统",
-      dek: "瑞士的科研与产业环境很适合承载 SDG 7：真正的挑战不只是发出更多绿电，而是让储能、氢能、材料与工业应用同时成立。",
-      storyTitle: "从实验室到工业界：清洁能源如何落地",
-      intro: "这是 3H Lab 最核心的主题之一。无论是成像、氢能、关键材料还是系统效率，最终都汇入同一个问题：如何让清洁能源真正变成可部署、可融资、可维护的现实方案。",
-      sections: [
-        { title: "照片里的转型气质", text: "图像所代表的不是单一项目，而是一种典型情境：研究、设施、资本和政策都必须对准同一条执行链。" },
-        { title: "为什么氢能重要", text: "氢能不是万能答案，但在重工业、长周期储能和某些化工链条里，它依然是关键选项。" },
-        { title: "系统视角", text: "3H Lab 更看重的是全链路：材料、工艺、基础设施、成本模型、政策窗口和区域协同必须一起出现。" }
-      ],
-      takeaways: [
-        "清洁能源要从技术问题升级为系统问题。",
-        "氢能价值要在具体工业场景中判断。",
-        "执行链完整性比单点突破更重要。"
-      ]
-    }
-  },
-  "08": {
-    imageOrder: 8,
-    zh: {
-      subtitle: "高质量增长来自生产率、组织效率与技术扩散",
-      dek: "这张照片强调的是更宏观的结构感：体面工作和经济增长并不是自然同步的，它需要产业升级路径、技能提升与公平分配机制共同支撑。",
-      storyTitle: "增长的质量，决定了就业的质量",
-      intro: "SDG 8 对 3H Lab 的意义，在于把创新与生产率提升真正连到就业结构和组织升级上，而不是停留在一组漂亮指标里。",
-      sections: [
-        { title: "为什么增长需要被重新定义", text: "如果增长完全依赖短期套利或高资源消耗，它很难创造稳定、可持续且体面的岗位。" },
-        { title: "体面工作的核心", text: "它不只是收入，更包括技能升级、工作安全、职业流动性与长期成长路径。" },
-        { title: "照片背后的启示", text: "国际会议讨论增长时，最值得追问的是：这套增长模式是否真的能变成更好的工作与更稳的产业结构。" }
-      ],
-      takeaways: [
-        "增长质量决定就业质量。",
-        "生产率提升必须与技能升级同步。",
-        "体面工作需要制度与产业共同托举。"
-      ]
-    }
-  },
-  "09": {
-    imageOrder: 9,
-    zh: {
-      subtitle: "产业、创新与基础设施是竞争力最硬的骨架",
-      dek: "中国现场非常适合承载 SDG 9 的叙事：当制造、物流、能源与研发平台真正协同，创新才能从概念变成产业能力。",
-      storyTitle: "把创新从论文和路演拉回基础设施",
-      intro: "3H Lab 一直把硬科技与产业基础设施放在一起看。没有足够好的制造平台、测试条件和部署能力，再好的创新也难以穿越实验室边界。",
-      sections: [
-        { title: "照片里的工业现实", text: "这类图像更容易让人意识到，产业能力从来不是一项技术，而是一整套基础设施、人才、资本和标准的组合。" },
-        { title: "为什么创新要回到工厂", text: "很多深科技项目的真正门槛不在 idea，而在 scale-up、稳定性、质量控制和跨环节配合。" },
-        { title: "3H Lab 的判断", text: "未来竞争力的核心，不是单个神话项目，而是能否持续把创新沉淀到基础设施里。" }
-      ],
-      takeaways: [
-        "产业基础设施决定创新能否放大。",
-        "深科技真正难在规模化与稳定性。",
-        "竞争力来自长期沉淀，而不是短期热点。"
-      ]
-    }
-  },
-  "10": {
-    imageOrder: 10,
-    zh: {
-      subtitle: "减少不平等，首先要看见全球系统里不对称的位置",
-      dek: "土耳其场景提供了一个很好的中间地带：它既连接区域市场，也承受全球体系的不对称压力，这正是 SDG 10 的现实语境。",
-      storyTitle: "在中间地带理解全球不平等",
-      intro: "不平等并不总是最贫与最富之间的二元对立。很多时候，它体现在节点位置、规则话语权、资本成本和技术获取门槛上。",
-      sections: [
-        { title: "为什么图像重要", text: "照片中的区域性场景提醒我们，全球体系里有大量处在连接带的国家与组织，它们既受益于开放，也更容易承压。" },
-        { title: "结构性差距如何形成", text: "资本成本、制度稳定性、标准话语权和物流位置，会共同决定一个地区能否真正参与下一轮增长。" },
-        { title: "实验室的回应", text: "减少不平等，不只是福利再分配，也包括让更多地区有能力进入价值链更高的位置。" }
-      ],
-      takeaways: [
-        "不平等首先是结构位置问题。",
-        "连接带地区最能反映全球体系的不对称。",
-        "真正的缩差需要提高参与高价值链的能力。"
-      ]
-    }
-  },
-  "11": {
-    imageOrder: 11,
-    zh: {
-      subtitle: "城市韧性最终要靠能源、交通与空间治理协同",
-      dek: "这张中国现场的图像适合讲城市问题，因为可持续城市并不只关乎建筑与景观，更关乎系统是否能在压力下继续运行。",
-      storyTitle: "城市不是容器，而是一套耦合系统",
-      intro: "对 3H Lab 来说，城市问题本质上是系统设计问题：空间、能源、交通、基础设施和治理必须共同优化，才能支撑真正的可持续社区。",
-      sections: [
-        { title: "城市为什么脆弱", text: "越密集、越复杂的系统，一旦出现能源、交通或水务瓶颈，就越容易快速放大冲击。" },
-        { title: "什么叫可持续社区", text: "它不只是绿色标签，而是能让居民、产业与公共服务在长期内更有弹性地共存。" },
-        { title: "图像背后的判断", text: "如果城市建设只看单体项目，而不看系统韧性，很多问题只会被推迟，而不会被解决。" }
-      ],
-      takeaways: [
-        "城市韧性必须从系统层面设计。",
-        "可持续城市不等于单点绿色项目。",
-        "治理与基础设施协同是关键。"
-      ]
-    }
-  },
-  "12": {
-    imageOrder: 12,
-    zh: {
-      subtitle: "循环经济真正考验的是生产体系有没有被重新设计",
-      dek: "联合国场景适合讲 SDG 12，因为负责任消费和生产最终需要跨国标准、供应链透明度与企业执行机制共同支撑。",
-      storyTitle: "从材料效率到循环设计：生产方式要被重写",
-      intro: "3H Lab 关注的不是口号式循环经济，而是材料流、废弃物流和供应链透明度能否被真正量化、管理和优化。",
-      sections: [
-        { title: "为什么消费和生产要一起讲", text: "如果上游设计没有改变，下游再努力分类回收也只能做局部优化。" },
-        { title: "企业为什么是关键节点", text: "供应链透明、可追踪的材料信息和负责任的采购机制，是把理念变成执行的关键。" },
-        { title: "图像的意义", text: "多边平台能把标准、披露和协调框架推向更大范围，而不是让循环停留在单个项目。 " }
-      ],
-      takeaways: [
-        "循环经济首先是设计问题。",
-        "企业和供应链透明度是执行核心。",
-        "标准化协同能把局部实践推向系统级。"
-      ]
-    }
-  },
-  "13": {
-    imageOrder: 13,
-    zh: {
-      subtitle: "气候行动的难点在于把共识转成连续执行",
-      dek: "法国相关现场适合呈现 SDG 13 的另一面：真正困难的不是大家都说要转型，而是长期的减排、适应和融资能否同时推进。",
-      storyTitle: "气候行动：从口号走向连续执行",
-      intro: "气候议题是 3H Lab 连接科学、产业与政策的核心接口。图像中的场景往往代表着高层对话，但真正决定结果的是会后持续多年的执行链。",
-      sections: [
-        { title: "为什么会场并不等于行动", text: "承诺很重要，但没有资金安排、技术路径和责任分配，行动就容易停留在文本里。" },
-        { title: "减排与适应为什么要一起做", text: "很多地区已经进入气候冲击现实期，只有同时做 mitigation 与 adaptation，系统才更有韧性。" },
-        { title: "3H Lab 的位置", text: "实验室更关心可执行性：如何让技术、资本和治理工具在同一时间窗口里形成合力。" }
-      ],
-      takeaways: [
-        "气候行动需要连续执行链，而非单次共识。",
-        "减排与适应必须同时推进。",
-        "技术、资本和治理要同步设计。"
-      ]
-    }
-  },
-  "14": {
-    imageOrder: 14,
-    zh: {
-      subtitle: "海洋议题越来越像资源治理与全球供应链议题",
-      dek: "法国语境很适合讲 SDG 14，因为海洋治理往往站在生态、贸易、港口与地缘安全的交叉点上。",
-      storyTitle: "水下生物：把海洋从背景变成战略前台",
-      intro: "对 3H Lab 来说，海洋不是遥远的生态外部性。它与能源运输、港口基础设施、关键资源、渔业和环境治理同时相连。",
-      sections: [
-        { title: "为什么海洋议题正在升级", text: "一方面是生态压力，一方面是海上物流、能源航道与资源开发的重要性上升，海洋已成为战略前台。" },
-        { title: "蓝色经济的边界", text: "如果没有治理和保护，所谓蓝色经济很容易滑向过度开发和新的风险转移。" },
-        { title: "图像的启发", text: "国际会议和沿海地区的场景都在提醒我们：海洋是生态资产，也是基础设施资产。" }
-      ],
-      takeaways: [
-        "海洋既是生态议题，也是供应链议题。",
-        "蓝色经济必须和治理约束一起设计。",
-        "长期资源安全离不开海洋保护。"
-      ]
-    }
-  },
-  "15": {
-    imageOrder: 15,
-    zh: {
-      subtitle: "土地、森林与生态修复决定了自然资本的长期质量",
-      dek: "法国现场对应 SDG 15 很自然，因为土地利用、农业、生态修复与工业转型其实一直互相牵动。",
-      storyTitle: "陆地生物：把自然资本拉回长期价值框架",
-      intro: "3H Lab 关注陆地生态时，并不把它当成和工业发展对立的议题，而是当作一种长期资本：退化的土地、脆弱的生态和失衡的资源利用，最终都会回到经济系统里结算。",
-      sections: [
-        { title: "为什么土地议题值得重新看", text: "土地利用不仅影响生物多样性，还影响农业产能、基础设施安全和区域发展的可持续性。" },
-        { title: "生态修复不只是保护", text: "它同时意味着风险降低、自然资本恢复，以及更健康的长期生产条件。" },
-        { title: "实验室的视角", text: "如果把材料、能源与土地完全割裂，很多政策会在不同目标之间相互抵消。" }
-      ],
-      takeaways: [
-        "生态修复也是长期经济价值修复。",
-        "土地利用与产业转型不能分开看。",
-        "自然资本需要进入决策模型。"
-      ]
-    }
-  },
-  "16": {
-    imageOrder: 16,
-    zh: {
-      subtitle: "强机构的价值，在于让复杂系统能够稳定执行",
-      dek: "法国场景很适合给 SDG 16 收束：不论是能源、产业还是气候，最后都要靠可信机构、清晰规则和长期协同来保证执行。",
-      storyTitle: "制度可信度，决定转型能走多远",
-      intro: "3H Lab 对 SDG 16 的理解，是把制度、规则与执行力放进同一条主线。强机构不是抽象赞美，而是让复杂系统避免失序的关键条件。",
-      sections: [
-        { title: "为什么制度是硬基础设施", text: "在很多转型议题里，规则透明度、合同执行、国际合作机制，和技术基础设施一样关键。" },
-        { title: "图像与治理的关系", text: "会场中的每一场对话，最终都要变成规则、流程和责任结构，否则复杂系统无法持续推进。" },
-        { title: "实验室的判断", text: "如果没有强机构兜底，再先进的技术也很容易陷入碎片化和短期化。" }
-      ],
-      takeaways: [
-        "制度是复杂系统的执行基础设施。",
-        "规则透明度直接影响长期投资与合作。",
-        "强机构让技术和政策真正可持续。"
-      ]
-    }
-  },
-  "17": {
-    imageOrder: 16,
-    zh: {
-      subtitle: "伙伴关系不是补充项，而是所有目标真正落地的接口",
-      dek: "SDG 17 适合作为整组专题的收束：没有跨学科、跨部门、跨地区的长期协同，前面 16 个目标都难以从单点项目走向系统执行。",
-      storyTitle: "从单个项目到协作网络：目标需要伙伴关系来兑现",
-      intro: "3H Lab 的核心方法之一，就是把科学、工业与政策放进同一个协作网络。SDG 17 不是额外目标，而是把所有目标串起来的运行机制。",
-      sections: [
-        { title: "为什么要讲伙伴关系", text: "现实世界的问题从来不按学科或部门边界出现。没有伙伴网络，再好的方案也容易停留在局部试点。" },
-        { title: "伙伴关系的真正难点", text: "难点不在找人站台，而在建立共同语言、数据接口、责任边界和长期信任。" },
-        { title: "3H Lab 的实践含义", text: "实验室既是知识平台，也是协同平台：把科研训练、产业协作与国际对话组织成连续的行动链。" }
-      ],
-      takeaways: [
-        "伙伴关系是前 16 个目标的执行接口。",
-        "跨界协同需要共同语言和清晰责任。",
-        "长期信任比单次合作更有价值。"
-      ]
-    }
-  }
-};
 
 function buildRegionFlag(source) {
   const countryCodeMap = {
@@ -683,15 +268,6 @@ function buildRegionFlag(source) {
   };
 }
 
-function getSdgPostDetail(id, currentLang = "zh") {
-  const detail = SDG_POST_DETAILS[String(id).padStart(2, "0")] || {};
-  return detail[currentLang] || detail.zh || detail.en || {};
-}
-
-function getSdgSourceLabel(source, currentLang = "zh") {
-  const labels = SDG_SOURCE_LABELS[currentLang] || SDG_SOURCE_LABELS.zh;
-  return labels[source] || source;
-}
 
 const TEAM_FALLBACK = {
   hero: {
@@ -1811,8 +1387,8 @@ function renderHeroCarousel(locale, currentLang = "en") {
 
   const localeKey = ["zh", "en", "fr", "de"].includes(currentLang) ? currentLang : "en";
   const heroCopy = HOME_HERO_COPY[localeKey] || HOME_HERO_COPY.en;
-  const slides = HOME_BANNER_IMAGES.map((image, imageIndex) => {
-    const sdg = HOME_SDG_ITEMS[imageIndex % HOME_SDG_ITEMS.length];
+  const slides = HOME_SDG_ITEMS.map((sdg, imageIndex) => {
+    const image = HOME_BANNER_IMAGES[imageIndex % HOME_BANNER_IMAGES.length];
     const localizedSdg = sdg[localeKey] || sdg.en;
     return {
       imageSrc: image.src,
@@ -1827,7 +1403,7 @@ function renderHeroCarousel(locale, currentLang = "en") {
       panelButtonLabel: heroCopy.buttonLabel,
       tags: localizedSdg.tags || [],
       goalCode: `SDG ${sdg.id}`,
-      goalCount: `${String(imageIndex + 1).padStart(2, "0")} / ${String(HOME_BANNER_IMAGES.length).padStart(2, "0")}`
+      goalCount: `${sdg.id} / ${HOME_SDG_ITEMS.length}`
     };
   });
   if (!slides.length) return;
@@ -2019,104 +1595,53 @@ function renderSdgPost(locale, currentLang = "en") {
   if (!target) return;
 
   const localeKey = ["zh", "en", "fr", "de"].includes(currentLang) ? currentLang : "zh";
-  const ui = SDG_POST_UI_COPY[localeKey] || SDG_POST_UI_COPY.zh;
-  const sdgId = String(document.body.dataset.sdgId || "1").padStart(2, "0");
-  const item = HOME_SDG_ITEMS.find((entry) => entry.id === sdgId) || HOME_SDG_ITEMS[0];
-  const localizedSdg = item[localeKey] || item.zh || item.en;
-  const story = getSdgPostDetail(sdgId, localeKey);
-  const detailIndex = Math.min(Math.max((SDG_POST_DETAILS[sdgId]?.imageOrder || Number(item.id)) - 1, 0), HOME_BANNER_IMAGES.length - 1);
-  const image = HOME_BANNER_IMAGES[detailIndex] || HOME_BANNER_IMAGES[0];
-  const flag = buildRegionFlag(image.source || "UN");
-  const sourceLabel = getSdgSourceLabel(image.source || "UN", localeKey);
-  const sections = Array.isArray(story.sections) ? story.sections : [];
-  const takeaways = Array.isArray(story.takeaways) ? story.takeaways : [];
+  const ui = locale.sdg;
+  const number = Number(document.body.dataset.sdgId);
+  const item = HOME_SDG_ITEMS[number - 1];
+  const localizedSdg = item[localeKey];
+  const { question, metric, method } = ui.questions[number];
+  const links = HOME_SDG_ITEMS.map(goal => `
+    <a href="${goal.href}" aria-label="${goal.id} · ${goal[localeKey].title}"
+       ${goal === item ? 'aria-current="page"' : ""}>${goal.id}</a>`).join("");
 
   document.title = `${localizedSdg.title} | 3H Lab`;
 
   target.innerHTML = `
-    <section class="sdg-post__hero reveal">
+    <section class="sdg-post__hero">
       <div class="container">
         <div class="sdg-post__hero-grid">
-          <figure class="sdg-post__hero-media">
-            <img src="${image.src}" alt="${image.alt}" loading="eager" decoding="async" />
-          </figure>
         <div class="sdg-post__hero-copy">
           <div class="sdg-post__goal">
             <span class="sdg-post__goal-code">SDG ${item.id}</span>
-            <img class="sdg-post__goal-logo" src="/assets/img/sdg_logo/sdg${Number(item.id)}.png" alt="SDG ${item.id}" loading="eager" decoding="async" />
+            <img class="sdg-post__goal-logo" src="/assets/img/sdg_logo/sdg${number}.png" alt="" width="80" height="80" />
           </div>
           <h1 class="sdg-post__title">${localizedSdg.title}</h1>
-          <p class="sdg-post__subtitle">${story.subtitle || localizedSdg.summary}</p>
-          <div class="sdg-post__meta">
-            <span class="sdg-post__source">
-              <img class="sdg-post__source-flag${flag.shape === "square" ? " is-square" : ""}" src="${flag.src}" alt="${sourceLabel}" loading="lazy" decoding="async" />
-              <span>${ui.sourceLabel} · ${sourceLabel}</span>
-            </span>
-            ${(localizedSdg.tags || []).map((tag) => `<span class="chip chip--light">${tag}</span>`).join("")}
-          </div>
-          <div class="hero__actions">
-            <a class="button button--light" href="/index.html">${ui.returnHome}</a>
-            <a class="button button--ghost-light" href="${item.pillarHref || "/index.html"}">${ui.returnPillar}</a>
-          </div>
+          <p class="sdg-post__subtitle">${question}</p>
           </div>
         </div>
       </div>
     </section>
-
-    <section class="section container reveal">
+    <section class="section section--compact container sdg-research">
       <div class="sdg-post__body">
         <article class="sdg-post__story">
-          <div class="section-heading section-heading--line-title">
-            <span class="section-heading__marker section-heading__marker--line"></span>
-            <h2>${story.storyTitle || localizedSdg.title}</h2>
-          </div>
-          <p class="eyebrow">${ui.storyLabel}</p>
-          <p class="sdg-post__lead">${story.intro || localizedSdg.summary}</p>
+          <h2>${ui.topic}</h2>
+          <p class="sdg-post__lead">${ui.note}</p>
           <div class="sdg-post__sections">
-            ${sections
-              .map(
-                (section, index) => `
-                  <div class="sdg-post__section-row">
-                    <span class="sdg-post__section-index">${String(index + 1).padStart(2, "0")}</span>
-                    <div>
-                      <h3>${section.title}</h3>
-                      <p>${section.text}</p>
-                    </div>
-                  </div>
-                `
-              )
-              .join("")}
+            ${[[ui.measure, metric], [ui.limits, method]].map(([label, text], index) => `
+              <div class="sdg-post__section-row">
+                <span class="sdg-post__section-index">0${index + 1}</span>
+                <div><h3>${label}</h3><p>${text}</p></div>
+              </div>`).join("")}
           </div>
         </article>
         <aside class="sdg-post__aside">
-          <div class="sdg-post__impact">
-            <p class="eyebrow">${ui.impactTitle}</p>
-            <p>${localizedSdg.summary}</p>
-          </div>
-          <div class="sdg-post__takeaways">
-            <h3>${ui.takeawayTitle}</h3>
-            <ul class="plain-list">
-              ${takeaways.map((line) => `<li>${line}</li>`).join("")}
-            </ul>
-          </div>
+          <a class="research-link" href="https://sdgs.un.org/goals/goal${number}">${ui.source} · SDG ${number}</a>
+          <a class="research-link" href="${item.pillarHref}">${ui.related} · ${item.pillarHref.slice(1,-5).toUpperCase()}</a>
+          <nav aria-label="${ui.all}">
+            <h2>${ui.all}</h2>
+            <div class="sdg-index">${links}</div>
+          </nav>
         </aside>
-      </div>
-    </section>
-
-    <section class="section container reveal">
-      <div class="sdg-post__gallery-heading">
-        <p class="eyebrow">${ui.galleryTitle}</p>
-      </div>
-      <div class="sdg-post__gallery">
-        <figure class="sdg-post__gallery-frame sdg-post__gallery-frame--top">
-          <img src="${image.src}" alt="${image.alt}" loading="lazy" decoding="async" />
-        </figure>
-        <figure class="sdg-post__gallery-frame sdg-post__gallery-frame--center">
-          <img src="${image.src}" alt="${image.alt}" loading="lazy" decoding="async" />
-        </figure>
-        <figure class="sdg-post__gallery-frame sdg-post__gallery-frame--bottom">
-          <img src="${image.src}" alt="${image.alt}" loading="lazy" decoding="async" />
-        </figure>
       </div>
     </section>
   `;
@@ -4744,6 +4269,16 @@ function buildSearchIndex(data, locale, currentLang) {
   pushEntry("news", translate(locale, "news.hero.title"), translate(locale, "news.hero.summary"), "/news.html");
   pushEntry("publication", translate(locale, "publications.hero.title"), translate(locale, "publications.hero.summary"), "/publications.html");
 
+  for (const goal of HOME_SDG_ITEMS) {
+    const { question, metric } = locale.sdg.questions[Number(goal.id)];
+    pushEntry("sdg", `SDG ${goal.id} · ${goal[currentLang].title}`, `${question} ${metric}`, goal.href);
+  }
+  for (const page of ["hedge", "horizon"]) {
+    for (const brief of locale[page].sections) {
+      pushEntry(page, brief.title, brief.text, `/${page}.html#${brief.anchor}`);
+    }
+  }
+
   const teamContent = getTeamData(locale);
   [ ...(teamContent.provinces || []), ...(teamContent.ministries || []) ].forEach((group) => {
     pushEntry("team", group.title, group.summary, "/team.html");
@@ -4783,7 +4318,7 @@ function renderSearchPage(data, locale, currentLang) {
   if (!target) return;
 
   const labels = translate(locale, "search", {});
-  const typeLabels = labels.types || {};
+  const typeLabels = { ...labels.types, sdg: "SDG" };
   const index = buildSearchIndex(data, locale, currentLang);
   const types = [...new Set(index.map((item) => item.type))];
   const params = new URLSearchParams(window.location.search);
@@ -4827,8 +4362,9 @@ function renderSearchPage(data, locale, currentLang) {
   };
 
   const renderList = () => {
-    const keyword = String(input?.value || "").trim().toLowerCase();
-    updateQueryString(keyword);
+    const query = String(input?.value || "").trim();
+    const keyword = query.toLowerCase().replace(/^sdg\s*0?([1-9]|1[0-7])$/, (_, n) => "sdg " + n.padStart(2, "0"));
+    updateQueryString(query);
     let filtered = index.filter((item) => {
       const haystack = `${item.title} ${item.summary} ${typeLabels[item.type] || item.type}`.toLowerCase();
       if (activeType !== "all" && item.type !== activeType) return false;

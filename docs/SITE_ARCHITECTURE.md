@@ -7,5 +7,8 @@
 - about → team：平台边界与人的责任；news → talks：事件与演讲材料。
 - search、404 提供找回路径；access → dashboard 为预览路径，不代表安全认证。
 
+## 专题
+四份 locales 中的 sdg.questions 按目标编号维护研究设计；HOME_SDG_ITEMS 定义目标标题、主题和站内去向，供首页、专题与搜索共用。17 个目标独立于 16 张首页照片，照片不代表项目经历。专题的机构链接用于说明目标背景，并非本平台建议指标的数据出处。
+
 ## 当前实现
 HTML 的 data-page 交给 assets/js/app.js；公共框架在 core/framework.js，首页与仪表盘分别有 pages 模块。四语内容分散在 locales 和脚本。首页首屏实际由 HOME_SDG_ITEMS 驱动，不能只修改 home.hero。搜索依赖七类集合，未包含全部页面。History 的 heritage-library 与 publications 是不同数据源，需按 DOI/标题核对，避免手工重复。

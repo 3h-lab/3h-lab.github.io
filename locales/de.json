@@ -1,4 +1,100 @@
 {
+  "sdg": {
+    "topic": "Forschungsfrage",
+    "measure": "Vorgeschlagene Messgröße",
+    "limits": "Vergleich und Grenzen",
+    "note": "Dies ist ein Forschungsentwurf, kein Ergebnis und kein offizieller UN-Indikator.",
+    "source": "UN-Ziele und Fortschritt",
+    "related": "Verwandte Forschung",
+    "all": "Alle Ziele",
+    "questions": {
+      "1": {
+        "question": "Welche Haushalte treffen Preisänderungen am stärksten?",
+        "metric": "Jährliche Energieausgaben als Anteil am verfügbaren Einkommen",
+        "method": "Rechnungen und Befragungen nach Einkommen in einer Region vergleichen. Niedrige Ausgaben können auf unzureichendes Heizen hinweisen."
+      },
+      "2": {
+        "question": "Verändert sparsames Bewässern die Ernte?",
+        "metric": "Pumpstrom pro Tonne Ernte (kWh)",
+        "method": "Zählerstände mit Erträgen derselben Saison verbinden. Nach Niederschlag und Kultur trennen, um nasse Jahre nicht als Effizienzgewinn zu werten."
+      },
+      "3": {
+        "question": "Wie verändert sich die Luft nach der Flottenumstellung?",
+        "metric": "Mittlere jährliche Stickstoffdioxidkonzentration an Straßen (µg/m³)",
+        "method": "Straßen- und Hintergrundstationen vor und nach der Umstellung bei ähnlichem Verkehr und Wind vergleichen. Messstationen erfassen keine individuelle Belastung."
+      },
+      "4": {
+        "question": "Können Teilnehmende Versuche selbst wiederholen?",
+        "metric": "Anteil der Teilnehmenden mit Messwerten innerhalb der Toleranz",
+        "method": "Dieselbe Blindprobe vor und nach der Schulung messen. Kleine Gruppen sind nicht repräsentativ für andere Labore."
+      },
+      "5": {
+        "question": "Wer erhält Zugang zu Forschungsprojekten?",
+        "metric": "Auswahlquote unter Bewerbungen nach Geschlecht",
+        "method": "Anonyme Daten nach Stelle und Runde bündeln. Kleine Gruppen ausblenden. Unterschiede allein erklären keine Ursachen."
+      },
+      "6": {
+        "question": "Was bedeutet Elektrolyse in Trockenzeiten?",
+        "metric": "Lokaler Wasserverbrauch in Litern pro Kilogramm Wasserstoff",
+        "method": "Entnahme und Rückfluss monatlich vergleichen. Stromerzeugung getrennt ausweisen. Jahresmittel verdecken saisonale Engpässe."
+      },
+      "7": {
+        "question": "Welche Speicher vermeiden Versorgungslücken?",
+        "metric": "Jährlich nicht gelieferte Energie im Versorgungsgebiet (MWh)",
+        "method": "Batterien und Hybridspeicher mit gleichen Last- und Wetterdaten simulieren. Ein einzelnes Jahr erfasst seltene Windflauten nicht unbedingt."
+      },
+      "8": {
+        "question": "Bleibt die Beschäftigung nach der Umschulung bestehen?",
+        "metric": "Anteil mit einschlägiger Beschäftigung nach sechs Monaten",
+        "method": "Kurslisten mit freiwilligen Rückmeldungen abgleichen und Ausfälle ausweisen. Ohne Vergleichsgruppe ist keine kausale Aussage möglich."
+      },
+      "9": {
+        "question": "Verkürzt gemeinsame Bildgebung die Wartezeit?",
+        "metric": "Median der Tage zwischen Freigabe und erstem Scan",
+        "method": "Buchungen und Messzeiten nach Versuchstyp vergleichen. Proben ohne Termin getrennt ausweisen, um Auswahlverzerrungen zu vermeiden."
+      },
+      "10": {
+        "question": "Wer erhält Heizungsförderung?",
+        "metric": "Anteil geförderter Haushalte unter den Berechtigten nach Einkommen",
+        "method": "Zahlungen mit der geschätzten Zahl Berechtigter vergleichen. Anträge erfassen keine Haushalte, die keinen Antrag stellen konnten."
+      },
+      "11": {
+        "question": "Wie viel Strom brauchen Elektrobusse im Betrieb?",
+        "metric": "Strom je 100 Personenkilometer (kWh)",
+        "method": "Ladevorgänge, Fahrgastzahl und Strecke je Linie und Saison vergleichen. Leerfahrten und Heizung berücksichtigen."
+      },
+      "12": {
+        "question": "Ersetzt Recyclingmaterial neue Rohstoffe?",
+        "metric": "Kilogramm spezifikationsgerechtes Material je Tonne Abfall",
+        "method": "Massenbilanz mit Qualitätsprüfungen abgleichen. Gesammeltes Material erfüllt nicht immer die ursprünglichen Anforderungen."
+      },
+      "13": {
+        "question": "Warum unterscheiden sich Wasserstoffemissionen?",
+        "metric": "Kilogramm CO₂-Äquivalent pro geliefertem Kilogramm Wasserstoff",
+        "method": "Strom, Transport und Verdichtung bei gleichem Lieferdruck vergleichen. Jahresmittel von stündlicher Stromzuordnung unterscheiden."
+      },
+      "14": {
+        "question": "Gelangt weniger Plastik ins Meer?",
+        "metric": "Sichtbare Kunststoffteile pro Stunde an der Flussmündung",
+        "method": "Bei gleichem Gezeitenstand zählen und Durchfluss erfassen. Stückzahlen messen weder Mikroplastik noch Gesamtmasse."
+      },
+      "15": {
+        "question": "Bleibt die Vegetation nach dem Bergbau erhalten?",
+        "metric": "Bewachsener Anteil der renaturierten Fläche nach drei Jahren",
+        "method": "Satellitenbilder derselben Jahreszeit mit Feldaufnahmen vergleichen. Bewuchs belegt keine Rückkehr heimischer Arten."
+      },
+      "16": {
+        "question": "Können externe Teams Berechnungen wiederholen?",
+        "metric": "Anteil mit offenen Daten und Methoden reproduzierbarer Kennzahlen",
+        "method": "Berichtsversionen, Tabellen und Skripte mit fester Rundungstoleranz prüfen. Reproduzierbarkeit schließt Verzerrungen nicht aus."
+      },
+      "17": {
+        "question": "Wann ist der Transfer abgeschlossen?",
+        "metric": "Anteil der Teams mit eigenständiger Wiederholungsprüfung binnen sechs Monaten",
+        "method": "Übergabelisten und gemeinsam bestätigte Prüfberichte vergleichen. Verträge und Schulungen belegen keinen unabhängigen Betrieb."
+      }
+    }
+  },
   "nav": {
     "history": "HISTORY",
     "hedge": "HEDGE",

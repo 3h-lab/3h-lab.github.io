@@ -1,4 +1,100 @@
 {
+  "sdg": {
+    "topic": "Research question",
+    "measure": "Proposed measure",
+    "limits": "Comparison and limits",
+    "note": "This is a research design, not a reported result or an official UN indicator.",
+    "source": "UN targets and progress",
+    "related": "Related research",
+    "all": "All goals",
+    "questions": {
+      "1": {
+        "question": "Which households are most exposed to price changes?",
+        "metric": "Annual household energy spending as a share of disposable income",
+        "method": "Match bills to household surveys within one region by income group. Low spending can also mean inadequate heating."
+      },
+      "2": {
+        "question": "Does efficient irrigation affect harvests?",
+        "metric": "Electricity for pumping per tonne harvested (kWh)",
+        "method": "Pair farm meters with yields from the same season. Group by rainfall and crop so wet years do not look like equipment gains."
+      },
+      "3": {
+        "question": "How does fleet electrification change roadside air?",
+        "metric": "Annual mean roadside nitrogen dioxide concentration (µg/m³)",
+        "method": "Compare roadside and background monitors before and after the switch, accounting for traffic and wind. A station cannot measure personal exposure."
+      },
+      "4": {
+        "question": "Can trainees reproduce an experiment independently?",
+        "metric": "Share of trainees whose measurements fall within a preset tolerance",
+        "method": "Use the same blinded sample before and after training and retain instrument logs. A small cohort cannot represent other laboratories."
+      },
+      "5": {
+        "question": "Who advances from application to research placement?",
+        "metric": "Selection rate among applicants by gender",
+        "method": "Aggregate anonymous applications by role and intake. Suppress small groups. Differences alone cannot establish causes."
+      },
+      "6": {
+        "question": "How does electrolysis affect water demand in dry months?",
+        "metric": "Local water consumption in litres per kilogram of hydrogen",
+        "method": "Compare monthly intake and return flows. Report upstream power generation separately. Annual averages mask seasonal shortages."
+      },
+      "7": {
+        "question": "Which storage mix reduces power shortages?",
+        "metric": "Annual unserved energy in one supply area (MWh)",
+        "method": "Run battery and hybrid scenarios on identical demand and weather records. One year may miss rare periods of low wind."
+      },
+      "8": {
+        "question": "Does employment last after retraining?",
+        "metric": "Share of trainees in relevant work after six months",
+        "method": "Match training records to voluntary follow-ups and report nonresponses. Without a comparison group, employment changes cannot be attributed to training."
+      },
+      "9": {
+        "question": "Does shared imaging reduce waiting time?",
+        "metric": "Median days from sample approval to first scan",
+        "method": "Compare booking and beamtime logs by experiment type. Report unscheduled samples separately to avoid counting only successful users."
+      },
+      "10": {
+        "question": "Who receives clean heating subsidies?",
+        "metric": "Share of eligible households receiving support by income group",
+        "method": "Compare payments with estimates of eligible households. Applicant records miss people unable to submit paperwork."
+      },
+      "11": {
+        "question": "How much power do electric buses use in service?",
+        "metric": "Electricity per 100 passenger-kilometres (kWh)",
+        "method": "Match charging, passenger counts and distance on the same route by season. Include empty runs and heating."
+      },
+      "12": {
+        "question": "Can recycled inputs replace virgin material?",
+        "metric": "Kilograms of recovered material meeting specifications per tonne of waste",
+        "method": "Compare mass balances with quality tests. Material collected is not necessarily fit for its original process."
+      },
+      "13": {
+        "question": "What drives differences in hydrogen emissions?",
+        "metric": "Kilograms of CO₂ equivalent per kilogram of delivered hydrogen",
+        "method": "Compare electricity, transport and compression at equal delivery pressure. Distinguish annual grid factors from hourly power matching."
+      },
+      "14": {
+        "question": "Does less plastic reach the sea after coastal action?",
+        "metric": "Visible plastic items passing an estuary per hour",
+        "method": "Repeat counts at comparable tides and record flow. Item counts measure neither microplastic concentration nor total mass."
+      },
+      "15": {
+        "question": "Does vegetation persist on restored mining land?",
+        "metric": "Share of restored land with vegetation after three years",
+        "method": "Compare satellite images from the same season with field plots. Cover alone does not demonstrate recovery of native species."
+      },
+      "16": {
+        "question": "Can outside teams reproduce a published calculation?",
+        "metric": "Share of indicators reproducible from open inputs and methods",
+        "method": "Match report versions, source tables and scripts with a preset rounding tolerance. Reproducibility does not rule out bias."
+      },
+      "17": {
+        "question": "When is technology transfer complete?",
+        "metric": "Share of receiving teams repeating a test independently within six months",
+        "method": "Compare handover lists with test records signed by both teams. Agreements and training counts do not prove independent operation."
+      }
+    }
+  },
   "nav": {
     "history": "HISTORY",
     "hedge": "HEDGE",
