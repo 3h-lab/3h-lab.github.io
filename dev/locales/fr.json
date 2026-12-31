@@ -1,0 +1,818 @@
+{
+  "sdg": {
+    "topic": "Question de recherche",
+    "measure": "Mesure proposée",
+    "limits": "Méthode et limites",
+    "note": "Il s’agit d’une piste de recherche, non d’un résultat établi ni d’un indicateur officiel de l’ONU.",
+    "source": "Cibles et progrès de l’ONU",
+    "related": "Recherche associée",
+    "all": "Tous les objectifs",
+    "questions": {
+      "1": {
+        "question": "Quels ménages subissent le plus les hausses de prix ?",
+        "metric": "Part du revenu disponible consacrée à l’énergie sur un an",
+        "method": "Croiser factures et enquêtes par revenu dans une même région. Une faible dépense peut traduire un chauffage insuffisant."
+      },
+      "2": {
+        "question": "Économiser sur l’irrigation change-t-il les récoltes ?",
+        "metric": "Électricité de pompage par tonne récoltée (kWh)",
+        "method": "Relier compteurs et récoltes par saison, culture et pluviométrie. Une année humide peut masquer le rôle des équipements."
+      },
+      "3": {
+        "question": "Comment évolue l’air après électrification du parc ?",
+        "metric": "Concentration annuelle moyenne de dioxyde d’azote en bord de route (µg/m³)",
+        "method": "Comparer stations routières et stations de fond avant et après, à trafic et vent comparables. Une station ne mesure pas l’exposition individuelle."
+      },
+      "4": {
+        "question": "Les stagiaires peuvent-ils reproduire une expérience ?",
+        "metric": "Part des mesures individuelles dans la tolérance fixée",
+        "method": "Tester le même échantillon à l’aveugle avant et après formation. Un petit groupe ne représente pas les autres laboratoires."
+      },
+      "5": {
+        "question": "Qui accède aux projets de recherche ?",
+        "metric": "Taux de sélection par genre parmi les candidatures",
+        "method": "Regrouper les dossiers anonymisés par poste et session. Masquer les petits effectifs. Un écart ne suffit pas à en expliquer la cause."
+      },
+      "6": {
+        "question": "Quel est l’effet de l’électrolyse en saison sèche ?",
+        "metric": "Litres d’eau consommés localement par kilogramme d’hydrogène",
+        "method": "Comparer prélèvements et rejets mensuels. Isoler la production électrique en amont. Une moyenne annuelle masque les pénuries saisonnières."
+      },
+      "7": {
+        "question": "Quel stockage réduit les pénuries ?",
+        "metric": "Énergie annuelle non distribuée dans une zone (MWh)",
+        "method": "Simuler batteries et stockage hybride à demande et météo identiques. Une seule année peut exclure les longues périodes sans vent."
+      },
+      "8": {
+        "question": "L’emploi dure-t-il après la reconversion ?",
+        "metric": "Part des stagiaires en emploi dans le secteur à six mois",
+        "method": "Croiser registres et suivi volontaire, en signalant les absences de réponse. Sans groupe témoin, la causalité reste incertaine."
+      },
+      "9": {
+        "question": "Partager les instruments réduit-il les délais ?",
+        "metric": "Délai médian entre validation et premier scan, en jours",
+        "method": "Comparer réservations et journaux de mesure par expérience. Compter aussi les dossiers sans créneau pour limiter le biais de sélection."
+      },
+      "10": {
+        "question": "Qui bénéficie des aides au chauffage propre ?",
+        "metric": "Part des ménages éligibles aidés par tranche de revenu",
+        "method": "Comparer paiements et population éligible estimée. Les demandes excluent les ménages qui ne déposent pas de dossier."
+      },
+      "11": {
+        "question": "Que consomment les bus électriques en service ?",
+        "metric": "Électricité pour 100 voyageurs-kilomètres (kWh)",
+        "method": "Croiser charges, fréquentation et distance par ligne et saison. Inclure chauffage et trajets à vide."
+      },
+      "12": {
+        "question": "Les matières recyclées remplacent-elles les matières vierges ?",
+        "metric": "Kilogrammes conformes par tonne de déchets traités",
+        "method": "Comparer bilan matière et essais de qualité. Le volume collecté ne garantit pas la conformité au procédé initial."
+      },
+      "13": {
+        "question": "Pourquoi les émissions de l’hydrogène varient-elles ?",
+        "metric": "Kilogrammes de CO₂ équivalent par kilogramme livré",
+        "method": "Comparer électricité, transport et compression à pression identique. Distinguer facteur électrique annuel et appariement horaire."
+      },
+      "14": {
+        "question": "Les actions côtières réduisent-elles les rejets de plastique ?",
+        "metric": "Objets en plastique visibles par heure à l’estuaire",
+        "method": "Répéter les comptages à marée comparable et relever le débit. Ils ne mesurent ni les microplastiques ni la masse totale."
+      },
+      "15": {
+        "question": "La végétation persiste-t-elle après réhabilitation minière ?",
+        "metric": "Part des terrains restaurés couverts de végétation après trois ans",
+        "method": "Comparer images satellites de même saison et relevés de terrain. Le couvert ne prouve pas le retour des espèces locales."
+      },
+      "16": {
+        "question": "Une équipe externe peut-elle refaire les calculs ?",
+        "metric": "Part des indicateurs reproductibles à partir de données ouvertes",
+        "method": "Vérifier versions, tableaux et scripts avec une tolérance fixée. La reproductibilité ne garantit pas l’absence de biais."
+      },
+      "17": {
+        "question": "Quand le transfert est-il achevé ?",
+        "metric": "Part des équipes reproduisant seules un essai dans les six mois",
+        "method": "Comparer liste de remise et essais cosignés. Les accords et formations ne prouvent pas l’autonomie."
+      }
+    }
+  },
+  "nav": {
+    "history": "HISTORY",
+    "hedge": "HEDGE",
+    "horizon": "HORIZON",
+    "about": "À propos",
+    "team": "Équipe",
+    "library": "Bibliothèque",
+    "talks": "Interventions",
+    "news": "Actualités",
+    "publications": "Publications",
+    "search": "Recherche",
+    "access": "Aperçu du tableau de bord",
+    "home": "Accueil",
+    "menu": "Menu",
+    "skip": "Aller au contenu",
+    "language": "Langue",
+    "tracks": "Axes de recherche",
+    "notes": "Carnet de recherche",
+    "experiments": "Expériences",
+    "missing": "Page introuvable",
+    "explanation": "Cette adresse a peut-être changé. Recherchez un thème ou revenez à l’accueil."
+  },
+  "team": {
+    "hero": {
+      "eyebrow": "Notre equipe",
+      "title": "Qui prend la décision ?",
+      "summary": "Les chercheurs posent les questions, vérifient les sources et répondent des conclusions. L’IA peut proposer des pistes et examiner le raisonnement."
+    },
+    "modelsTitle": "Quatre modèles de coopération",
+    "modelsSummary": "Ces analogies historiques comparent la répartition des tâches, la relecture et le droit de veto.",
+    "simulation": "Simulation : les états, pondérations et indicateurs sont fictifs. Le choix du modèle ne sollicite aucun service d’IA."
+  },
+  "header": {
+    "mega": {
+      "tracksTitle": "Axes de recherche",
+      "featuredTitle": "Experiences choisies"
+    }
+  },
+  "figures": {
+    "open": "Agrandir l’image",
+    "zoomIn": "Zoom avant",
+    "zoomOut": "Zoom arrière",
+    "fit": "Ajuster à la fenêtre",
+    "close": "Fermer",
+    "original": "Voir l’original",
+    "setupTitle": "Imagerie de pile à combustible à la Source de Lumière Suisse",
+    "setup": "Des tuyaux rejoignent le porte-échantillon au centre. Le dispositif d’imagerie se trouve à gauche. La photo montre le montage, pas la vitesse d’acquisition.",
+    "imaging": "À gauche, l’eau liquide en bleu forme des chemins continus dans les pores. À droite, les pointillés indiquent le transport par évaporation et condensation. Les fibres sont en noir et le liant en gris.",
+    "water": "En bas à gauche figure le bassin versant de Yuqiao. Les paramètres et les séries hydrologiques et météorologiques alimentent les modules GLM, FABM et AED. En bas à droite figurent les séries par profondeur et les propriétés du lac.",
+    "energy": "La courbe verte montre les fluctuations de la production éolienne et solaire. Le courant rejoint le réseau ou sert à produire par électrolyse de l’hydrogène stocké pour alimenter une pile à combustible. En bas, les images de l’eau et de la chaleur alimentent les modèles de matériaux et de systèmes, puis les essais de validation."
+  },
+  "common": {
+    "actions": {
+      "exploreTracks": "Explorer les axes",
+      "viewExperiments": "Voir les experiences",
+      "requestAccess": "Aperçu du tableau de bord",
+      "learnMore": "En savoir plus",
+      "openLibrary": "Ouvrir la bibliotheque"
+    }
+  },
+  "home": {
+    "hero": {
+      "label": "Études de cas",
+      "previous": "Cas précédent",
+      "next": "Cas suivant",
+      "goals": "Objectifs de développement durable : 17 questions de recherche",
+      "slides": [
+        {
+          "source": "Source de Lumière Suisse · 2019",
+          "title": "L’eau dans une pile en fonctionnement",
+          "question": "Comment suivre l’eau liquide dans les couches poreuses d’une pile à combustible pendant la production d’électricité ?",
+          "action": "Découvrir la méthode d’imagerie",
+          "alt": "Dispositif d’imagerie d’une pile à combustible à la Source de Lumière Suisse"
+        },
+        {
+          "source": "H. Xu et al. · Journal of Power Sources · 2021",
+          "title": "Comment l’eau traverse-t-elle la couche de diffusion des gaz ?",
+          "question": "L’eau peut circuler dans les pores ou s’évaporer puis se condenser. Comment distinguer ces mécanismes sur les images ?",
+          "action": "Consulter les publications",
+          "alt": "Transport capillaire et changement de phase dans la couche de diffusion"
+        },
+        {
+          "source": "H. Xu · École des Ponts · 2015",
+          "title": "Les cyanobactéries du réservoir de Yuqiao",
+          "question": "Quelles données du bassin versant et quels paramètres du modèle faut-il valider avec les équipes locales ?",
+          "action": "Voir les transferts de technologie",
+          "alt": "Bassin versant de Yuqiao et échanges entre les modèles hydrodynamique et écologique"
+        }
+      ]
+    },
+    "focus": {
+      "evidence": "Consulter les études sur le transport de l’eau",
+      "title": "Trois axes de recherche",
+      "summary": "Que voit-on dans une pile à combustible ? Ces observations expliquent-elles les écarts de performance ? Que reste-t-il à vérifier ?",
+      "items": [
+        {
+          "title": "Systemes hydrogene",
+          "text": "Retrouver les méthodes, articles et transferts.",
+          "route": "history"
+        },
+        {
+          "title": "Systemes de connaissance IA",
+          "text": "Comparer les choix techniques et industriels.",
+          "route": "hedge"
+        },
+        {
+          "title": "Transition industrielle",
+          "text": "Explorer les scénarios énergétiques.",
+          "route": "horizon"
+        }
+      ],
+      "question": "Comment les matériaux orientent-ils nos choix énergétiques ?",
+      "method": "3H Lab étudie les liens entre structure et performance des matériaux, de l’imagerie des piles à combustible par rayons X aux choix techniques et politiques."
+    },
+    "tracks": { "title": "Axes de recherche" },
+    "spotlight": {
+      "title": "Six questions sur les choix techniques",
+      "eyebrow": "Thèmes de recherche",
+      "summary": "Des matières premières à l’automatisation, quels paramètres faut-il fixer pour comparer deux solutions ?",
+      "detailLabel": "Question ouverte",
+      "items": [
+        {
+          "key": "renewable",
+          "title": "Énergies renouvelables",
+          "detail": "À fiabilité égale, comment les variations de production éolienne et solaire influencent-elles le choix entre batteries et stockage d’hydrogène ?"
+        },
+        {
+          "key": "critical",
+          "title": "Minéraux critiques",
+          "detail": "Remplacer un minéral critique réduit-il le risque d’approvisionnement au prix d’une durée de vie plus courte ?"
+        },
+        {
+          "key": "circular",
+          "title": "Économie circulaire",
+          "detail": "Sur une tonne de déchets, quelle masse de matière recyclée répond aux exigences du procédé initial ?"
+        },
+        {
+          "key": "embodied",
+          "title": "IA incarnée",
+          "detail": "Pour cent manipulations robotisées d’échantillons de formes différentes, combien nécessitent une intervention humaine ?"
+        },
+        {
+          "key": "genai",
+          "title": "IA générative",
+          "detail": "Lors d’une revue de littérature assistée par IA, le temps gagné compense-t-il celui consacré à vérifier les sources et les données ?"
+        },
+        {
+          "key": "lowalt",
+          "title": "Vol à basse altitude",
+          "detail": "À distance de vol et masse au décollage constantes, comment une réserve de batterie accrue modifie-t-elle la charge utile maximale ?"
+        }
+      ]
+    },
+    "pathway": {
+      "title": "Parcours scientifique",
+      "summary": "Des matériaux aux systèmes énergétiques, suivez l’évolution des questions de recherche."
+    },
+    "collaboration": {
+      "study": "Études",
+      "work": "Travail",
+      "travel": "Voyages",
+      "collab": "Coopération",
+      "title": "Collaboration scientifique",
+      "eyebrow": "Réseau scientifique",
+      "subtitle": "De la recherche à l’industrie et aux politiques publiques",
+      "summary": "Ces chiffres sont historiques. Les lieux et logos illustrent un parcours personnel, sans caution institutionnelle.",
+      "stats": [
+        {
+          "href": "/dev/publications.html",
+          "value": "15+",
+          "label": "Articles",
+          "text": "6 en premier auteur"
+        },
+        {
+          "href": "/dev/publications.html",
+          "value": "500+",
+          "label": "Citations",
+          "text": "H-index 12"
+        },
+        {
+          "href": "/dev/history.html#history-library",
+          "value": "5",
+          "label": "Brevets",
+          "text": "Chine ×3 / UE ×2"
+        }
+      ]
+    },
+    "news": { "title": "Actualites recentes" },
+    "cta": {
+      "eyebrow": "Collaborer avec le labo",
+      "title": "Une plateforme personnelle pour la recherche, les partenariats et l'echange strategique",
+      "summary": "La couche publique reste ouverte. Les couches controlees pourront ensuite relier ressources privees et tableaux de bord."
+    }
+  },
+  "about": {
+    "hero": {
+      "eyebrow": "À propos de 3H Lab",
+      "title": "Matériaux, ingénierie et politiques énergétiques",
+      "summary": "Créé par Hong Xu, 3H Lab étudie le passage de l’expérience à la pratique industrielle. À partir de sujets comme le transport de l’eau dans les piles à combustible, nous examinons les contraintes de ressources et de politique publique."
+    },
+    "sections": [
+      {
+        "label": "Preuves",
+        "title": "Que démontre une expérience ?",
+        "text": "L’imagerie X suit l’eau liquide dans les piles. Avant de transposer une observation à un autre matériau, il faut comparer structure, température et méthode de mesure.",
+        "link": "Lire les études d’imagerie",
+        "href": "/dev/publications.html?collection=fuel-cell-water"
+      },
+      {
+        "label": "Application",
+        "title": "Comment passer à l’échelle industrielle ?",
+        "text": "Au-delà du laboratoire, il faut évaluer l’alimentation électrique, le transport, la fiabilité et les coûts. Nous précisons les hypothèses qui pourraient modifier les conclusions.",
+        "link": "Comparer les filières de l’hydrogène",
+        "href": "/dev/hedge.html#hedge-hydrogen"
+      },
+      {
+        "label": "Coopération",
+        "title": "Qui répond des conclusions ?",
+        "text": "L’IA peut repérer des sources et des désaccords. Les chercheurs vérifient les données et tranchent. Les quatre modèles de coopération utilisent des indicateurs simulés.",
+        "link": "Voir les modèles",
+        "href": "/dev/team.html"
+      },
+      {
+        "label": "Contact",
+        "title": "Échanges et conférences",
+        "text": "Pour contacter Hong Xu au sujet des matériaux, de l’imagerie ou du transfert de technologie, précisez votre question, les documents disponibles et le calendrier.",
+        "link": "Contacter Hong Xu sur LinkedIn",
+        "href": "https://www.linkedin.com/in/xuhong/"
+      }
+    ]
+  },
+  "tracks": {
+    "hero": {
+      "eyebrow": "3H Lab / TRACKS",
+      "title": "Six axes de recherche",
+      "summary": "Six questions de recherche à explorer à travers des méthodes, des études de cas ou des documents publics."
+    }
+  },
+  "experiments": {
+    "hero": {
+      "eyebrow": "3H Lab / EXPERIMENTS",
+      "title": "Expériences et méthodes",
+      "summary": "De l’imagerie aux coûts : publications, transferts et essais proposés."
+    }
+  },
+  "notes": {
+    "hero": {
+      "eyebrow": "3H Lab / NOTES",
+      "title": "Carnet de recherche",
+      "summary": "Trois exemples sur la recharge des bus, le coût de l’hydrogène et l’imagerie. Les sources expliquent les méthodes. Les chiffres sont fictifs, non mesurés."
+    },
+    "example": "Exemple fictif",
+    "limit": "Limites de l’interprétation",
+    "revised": "Révision :"
+  },
+  "library": {
+    "hero": {
+      "eyebrow": "3H Lab / LIBRARY",
+      "title": "Ressources scientifiques",
+      "summary": "Articles, brevets, parcours, conférences et méthodes expérimentales."
+    }
+  },
+  "talks": {
+    "hero": {
+      "eyebrow": "3H Lab / TALKS",
+      "title": "Conférences et débats",
+      "summary": "Interventions et séances animées par Hong Xu en électrochimie et sur le climat."
+    }
+  },
+  "history": {
+    "profile": {
+      "title": "Le fondateur",
+      "name": "Hong Xu",
+      "role": "Fondateur",
+      "fields": [
+        "Matériaux pour l’énergie",
+        "Imagerie X",
+        "Transfert de technologie"
+      ],
+      "summary": "À l’Institut Paul Scherrer en Suisse, Hong Xu a suivi par rayons X le déplacement de l’eau dans des piles à combustible en fonctionnement. Chez 3H Lab, il étudie comment ces observations peuvent améliorer les essais et vérifie les conclusions des travaux menés avec l’aide de l’IA.",
+      "roles": [
+        {
+          "title": "Recherche",
+          "text": "Poser la question"
+        },
+        {
+          "title": "Essais",
+          "text": "Choisir la méthode"
+        },
+        {
+          "title": "Appui de l’IA",
+          "text": "Vérifier les sources"
+        },
+        {
+          "title": "Bilan",
+          "text": "Évaluer les résultats"
+        }
+      ]
+    },
+    "cases": {
+      "title": "Transfert de technologie",
+      "intro": "De quoi une autre équipe a-t-elle besoin pour utiliser un modèle ou reproduire une expérience ?",
+      "source": "Contexte du projet",
+      "paper": "Article associé",
+      "water": {
+        "title": "Chine et France : modéliser les cyanobactéries du réservoir de Yuqiao",
+        "text": "À l’École des Ponts ParisTech (ENPC), Hong Xu a étudié la dynamique des cyanobactéries. Il a animé une formation pour la commission du bassin du Haihe à Tianjin. Le cas de Yuqiao permet de distinguer les données qui évoluent dans le temps des paramètres à calibrer sur place, puis de lire les résultats à différentes profondeurs.",
+        "caption": "Hong Xu, rapport de stage à l’ENPC (2015). Entrées, modules et sorties du modèle de Yuqiao.",
+        "steps": [
+          "Préparer les débits et les données météo",
+          "Configurer les modèles du réservoir et de son écosystème",
+          "Lire les séries par profondeur",
+          "Présenter la méthode à la commission"
+        ]
+      },
+      "imaging": {
+        "title": "Suisse et Japon : imagerie aux rayons X de piles en fonctionnement",
+        "text": "À l’Institut Paul Scherrer (PSI), Hong Xu a conçu et mené des expériences sur les piles à combustible. Il a formé des ingénieurs de Toyota au Japon et a aidé à installer le dispositif sur une ligne de lumière. Pour reproduire un essai, il faut relier chaque image aux conditions de fonctionnement de la pile au même instant.",
+        "caption": "H. Xu et al., Journal of Power Sources (2021). Deux mécanismes de transport de l’eau dans la couche de diffusion des gaz.",
+        "steps": [
+          "Définir les conditions de fonctionnement",
+          "Acquérir les images aux rayons X",
+          "Comparer les trajets de l’eau",
+          "Former les ingénieurs et aider au montage"
+        ]
+      }
+    },
+    "nav": {
+      "founder": "Fondateur et parcours",
+      "tech": "Technologie clé",
+      "library": "Publications et brevets",
+      "transfer": "Transfert de technologie",
+      "honors": "Distinctions"
+    },
+    "hero": {
+      "eyebrow": "HISTORY",
+      "title": "Parcours et résultats",
+      "summary": "Du parcours de Hong Xu à l’imagerie des piles à combustible : articles, documents de brevet et transfert de méthodes expérimentales."
+    },
+    "founder": {
+      "title": "Parcours de recherche",
+      "summary": "Une sélection de travaux retrace le passage de la chimie des matériaux à l’imagerie des piles à combustible puis aux politiques énergétiques.",
+      "source": "Biographie du fondateur",
+      "entries": {
+        "chemistry": {
+          "title": "Chimie des matériaux",
+          "text": "Licence en chimie des matériaux à l’Université Jiaotong de Pékin."
+        },
+        "physics": {
+          "title": "Matériaux et physique",
+          "text": "Études de master à l’Université technique de Munich et à l’Université de Rennes."
+        },
+        "water": {
+          "title": "Modélisation des réservoirs",
+          "text": "Modélisation de la dynamique des cyanobactéries du réservoir de Yuqiao à l’École des Ponts ParisTech."
+        },
+        "doctorate": {
+          "title": "Doctorat en énergies renouvelables",
+          "text": "Doctorat à l’ETH Zurich et observation de l’eau liquide dans les piles à combustible par rayons X au PSI."
+        },
+        "industry": {
+          "title": "Essais industriels",
+          "text": "Transmission des méthodes d’imagerie à l’équipe de Toyota au Japon et aide au montage du dispositif."
+        },
+        "climate": {
+          "title": "Climat et énergie",
+          "text": "Animation d’une discussion et intervention à la conférence des Nations unies sur le climat à Bonn."
+        },
+        "hydrogen": {
+          "title": "Politique de l’hydrogène",
+          "text": "Intervention sur le cadre réglementaire de l’économie de l’hydrogène lors d’une rencontre de l’Oxford Institute for Energy Studies."
+        },
+        "energy": {
+          "title": "Énergie durable",
+          "text": "Participation à la Semaine de l’énergie durable de la CEE-ONU."
+        }
+      }
+    },
+    "tech": {
+      "title": "Méthodes d’imagerie",
+      "headline": "Comment la durée du balayage influe-t-elle sur la détection de l’eau ?",
+      "summary": "Dans une pile en fonctionnement, l’eau liquide se déplace dans les pores de la couche de diffusion des gaz. Pour suivre ce mouvement, il faut trouver un compromis entre vitesse et bruit de l’image.",
+      "method": "Sur la ligne TOMCAT de la Source de Lumière Suisse, Hong Xu et ses collègues ont comparé les effets de la durée du balayage et du débruitage sur la détection de l’eau liquide.",
+      "duration": "50 ms à 12,8 s",
+      "limit": "Plage des durées de balayage étudiées. Elle ne décrit ni la résolution spatiale ni la cadence des images.",
+      "caption": "Dispositif d’imagerie aux rayons X des piles à combustible à la Source de Lumière Suisse, 2019.",
+      "paper": "Lire l’étude",
+      "collection": "Travaux sur le transport de l’eau"
+    },
+    "library": {
+      "title": "Articles et documents de brevet",
+      "filters": {
+        "all": "Tout",
+        "publication": "Articles",
+        "patent": "Brevets"
+      }
+    },
+    "honors": {
+      "title": "Distinctions et travaux à la une",
+      "filters": {
+        "all": "Tout",
+        "study": "Bourses",
+        "research": "À la une",
+        "award": "Prix"
+      },
+      "entries": [
+        "Bourse Santander · Transition écologique",
+        "Travaux à la une du PSI · Transport de l’eau dans les piles",
+        "Bourse Intel Edge AI",
+        "Sélection de la rédaction du JES",
+        "Bourse de voyage ECS",
+        "Prix du meilleur poster ModVal",
+        "Bourse Erasmus",
+        "Médaille nationale de bronze · 8e Challenge Cup",
+        "Bourse d’innovation"
+      ]
+    }
+  },
+  "hedge": {
+    "diagram": "Électrolyse, stockage et piles à combustible : imagerie et modélisation.",
+    "diagramLabel": "Schéma en chinois",
+    "nav": {
+      "hydrogen": "Coût de l’hydrogène",
+      "market": "Marchés",
+      "vc": "Capital-risque",
+      "ai": "Pilotage par IA",
+      "transfer": "Transfert"
+    },
+    "hero": {
+      "eyebrow": "HEDGE",
+      "title": "Quand passer à l’échelle industrielle ?",
+      "summary": "De la production d’hydrogène au transfert de méthodes, chaque décision exige une référence, des conditions comparables et un critère d’échec."
+    },
+    "exampleLabel": "Exemple fictif",
+    "meta": "Limite",
+    "sections": [
+      {
+        "anchor": "hedge-hydrogen",
+        "title": "Produire sur place ou acheter ?",
+        "text": "Comparer l’électrolyse et l’achat par kilogramme livré à l’usine.",
+        "points": [
+          "Fixer la pureté, la pression et le lieu de livraison.",
+          "Faire varier le prix du courant et les heures de marche pour repérer le seuil de rentabilité."
+        ],
+        "detail": "Le coût de production exclut le stockage et le transport, contrairement au prix livré.",
+        "example": {
+          "title": "À quel tarif les coûts sont-ils égaux ?",
+          "body": "Supposons un prix livré de 30 CNY/kg. Sur place, il faut 50 kWh/kg et 10 CNY/kg de frais hors électricité, livraison comprise. Le seuil est de (30 − 10) ÷ 50 = 0,40 CNY/kWh. En dessous, produire sur place revient moins cher à conditions égales.",
+          "link": "Tester les hypothèses de coût"
+        },
+        "next": "Systèmes hybrides"
+      },
+      {
+        "anchor": "hedge-market",
+        "title": "Les commandes seront-elles livrées ?",
+        "text": "Comparer sur une même période commandes, capacité et expéditions.",
+        "points": [
+          "Distinguer intentions, contrats fermes et chiffre d’affaires comptabilisé.",
+          "Vérifier les délais d’approvisionnement et de mise en service."
+        ],
+        "detail": "Une capacité annoncée ne garantit ni production ni encaissement.",
+        "example": {
+          "title": "Quelle part a été livrée à temps ?",
+          "body": "Sur 100 unités commandées ce trimestre, 80 étaient exigibles ce trimestre. Si le client en accepte 60 à temps, le taux est de 60 ÷ 80 = 75 %. Les 20 unités prévues plus tard ne sont pas en retard.",
+          "link": "Coût d’un démarrage retardé"
+        },
+        "next": "Ressources"
+      },
+      {
+        "anchor": "hedge-vc",
+        "title": "Que faut-il prouver au stade pilote ?",
+        "text": "Comparer échantillons et lots pilotes avec le même indicateur.",
+        "points": [
+          "Mesurer la dispersion, le rendement et la durée des essais.",
+          "Vérifier la reproductibilité chez le client."
+        ],
+        "detail": "Un record isolé ne démontre pas la régularité de la production.",
+        "example": {
+          "title": "Les lots sont-ils comparables ?",
+          "body": "Avec le même test, 96 pièces sur 100 sont conformes dans le premier lot et 84 sur 100 dans le second. Le taux global atteint 90 %, mais les lots diffèrent de 12 points. Il faut expliquer cet écart avant de prévoir le rendement industriel.",
+          "link": "Conditions de mesure en imagerie"
+        },
+        "next": "Piles à combustible"
+      },
+      {
+        "anchor": "hedge-ai",
+        "title": "La prévision réduit-elle les coûts ?",
+        "text": "Tester un modèle et une règle fixe sur la même courbe de charge.",
+        "points": [
+          "Séparer apprentissage et essai dans le temps.",
+          "Suivre coûts électriques, redémarrages et demande non satisfaite."
+        ],
+        "detail": "Livrer moins d’hydrogène ne constitue pas une économie à service égal.",
+        "example": {
+          "title": "D’où vient l’économie ?",
+          "body": "Les règles fixes coûtent 1 000 CNY pour 100 kg livrés, le modèle 950 CNY pour 95 kg. Le coût reste de 10 CNY/kg et le modèle livre 5 kg de moins. La baisse de la dépense ne prouve pas une meilleure gestion.",
+          "link": "Comparer à demande identique"
+        },
+        "next": "Modèles de coopération"
+      },
+      {
+        "anchor": "hedge-transfer",
+        "title": "Une autre équipe peut-elle reproduire la mesure ?",
+        "text": "En imagerie des piles, le transfert exige une mesure indépendante.",
+        "points": [
+          "Documenter préparation, acquisition et traitement des images.",
+          "Comparer les mesures sur le même échantillon."
+        ],
+        "detail": "La formation atteste la transmission, la répétition en vérifie le résultat.",
+        "example": {
+          "title": "Quel écart peut-on accepter ?",
+          "body": "Deux équipes fixent une tolérance de 2 points pour la fraction d’eau liquide du même échantillon. Les mesures de 18 % et 21 % diffèrent de 3 points. Vérifier la zone analysée et le seuil de segmentation.",
+          "link": "Répéter la mesure en industrie"
+        },
+        "next": "Cas de transfert"
+      }
+    ]
+  },
+  "horizon": {
+    "nav": {
+      "diplomacy": "Diplomatie climatique",
+      "thinktank": "Politiques publiques",
+      "sustainability": "Ressources",
+      "future": "Systèmes hybrides"
+    },
+    "hero": {
+      "eyebrow": "HORIZON",
+      "title": "Qu’est-ce qui changerait nos choix énergétiques ?",
+      "summary": "Quatre hypothèses à tester, avec les observations qui pourraient les réfuter. Il ne s’agit pas de prévisions."
+    },
+    "exampleLabel": "Exemple fictif",
+    "meta": "Contre-exemple",
+    "sections": [
+      {
+        "anchor": "horizon-diplomacy",
+        "title": "Des normes communes éviteraient-elles un double contrôle ?",
+        "text": "La reconnaissance mutuelle des bilans carbone de l’hydrogène pourrait réduire les audits.",
+        "points": [
+          "Comparer délais et coûts sur un même trajet avant et après l’accord.",
+          "Vérifier le traitement des émissions de l’électricité en amont."
+        ],
+        "detail": "Si l’acheteur exige encore un audit complet, les délais peuvent rester inchangés.",
+        "example": {
+          "title": "Combien de jours a-t-on gagnés ?",
+          "body": "Le contrôle passe de 12 à 8 jours sur le trajet pilote et de 10 à 7 sur le trajet témoin. Le gain supplémentaire est de (12 − 8) − (10 − 7) = 1 jour. Une variation des effectifs pourrait aussi expliquer cet écart.",
+          "link": "Périmètre du bilan des émissions"
+        },
+        "next": "Coopération"
+      },
+      {
+        "anchor": "horizon-thinktank",
+        "title": "Des données communes réduiraient-elles les écarts ?",
+        "text": "Des hypothèses partagées pourraient rapprocher les estimations de coût.",
+        "points": [
+          "Estimer séparément puis harmoniser tarifs et durées de vie.",
+          "Comparer la dispersion des résultats."
+        ],
+        "detail": "Un écart persistant peut venir de la structure des modèles.",
+        "example": {
+          "title": "Quel écart subsiste ?",
+          "body": "Deux estimations de 24 et 32 CNY/kg passent à 26 et 29 avec les mêmes données. L’écart tombe de 8 à 3 CNY/kg. Comparer les formules pour savoir si les méthodes d’amortissement expliquent le reste.",
+          "link": "Reproduire le calcul ailleurs"
+        },
+        "next": "Coût de l’hydrogène"
+      },
+      {
+        "anchor": "horizon-sustainability",
+        "title": "Décarboner permet-il de préserver l’eau ?",
+        "text": "L’électrolyse pourrait réduire les émissions tout en aggravant le stress hydrique local.",
+        "points": [
+          "Comparer émissions et eau consommée par kilogramme livré.",
+          "Séparer prélèvement et consommation en saison sèche."
+        ],
+        "detail": "Une hausse de la consommation en saison sèche contredit le bénéfice hydrique supposé.",
+        "example": {
+          "title": "Que cache le bilan annuel ?",
+          "body": "À production annuelle d’hydrogène constante, la consommation d’eau passe de 1 000 à 900 m³ par an mais de 200 à 240 m³ en saison sèche. Elle baisse de 10 % sur l’année et augmente de 20 % en saison sèche. Vérifier aussi les ressources locales.",
+          "link": "Émissions par kilogramme"
+        },
+        "next": "Eau et assainissement"
+      },
+      {
+        "anchor": "horizon-future",
+        "title": "Quand associer batteries et hydrogène ?",
+        "text": "Les batteries pourraient lisser la journée, l’hydrogène couvrir les pénuries prolongées.",
+        "points": [
+          "Comparer les solutions à fiabilité égale.",
+          "Prolonger les périodes sans vent ni soleil et mesurer déficit et coût total."
+        ],
+        "detail": "Si les batteries seules coûtent moins cher à service égal, l’hybride perd son avantage.",
+        "example": {
+          "title": "Le stockage couvre-t-il le déficit ?",
+          "body": "Un déficit de 2 MW pendant 6 heures représente 12 MWh. Si la batterie fournit d’abord 8 MWh, il manque 4 MWh. La production à partir de l’hydrogène stocké doit maintenir 2 MW pendant les 2 dernières heures.",
+          "link": "Recherche sur les systèmes énergétiques"
+        },
+        "next": "Énergie propre"
+      }
+    ]
+  },
+  "access": {
+    "hero": {
+      "eyebrow": "Aperçu public",
+      "title": "Tableau de recherche",
+      "summary": "Retrouvez les ressources publiques, les notes de recherche, les interventions et les événements de 3H Lab."
+    },
+    "submit": "Ouvrir le tableau",
+    "hint": "Aucun compte ni mot de passe requis. Toutes les ressources sont publiques.",
+    "privacy": "Cet onglet conserve un indicateur de session et les identifiants des éléments sélectionnés. Quitter l’aperçu les efface sans modifier votre langue.",
+    "error": "Le navigateur ne peut pas conserver la session. La bibliothèque publique reste accessible.",
+    "library": "Consulter la bibliothèque publique"
+  },
+  "dashboard": {
+    "saved": "Sélection de la session",
+    "exit": "Quitter l’aperçu",
+    "method": "Les totaux comptent les entrées publiques par catégorie. Une étude peut figurer dans plusieurs catégories. Seules les entrées datées déterminent la période, sans suivi en temps réel.",
+    "all": "Tout",
+    "resources": "Ressources",
+    "notes": "Notes",
+    "talks": "Interventions",
+    "news": "Événements",
+    "search": "Titre, thème ou année",
+    "clear": "Effacer la recherche",
+    "save": "Ajouter",
+    "remove": "Retirer de la sélection",
+    "empty": "Aucun résultat dans cette catégorie.",
+    "noSaved": "Votre sélection est vide.",
+    "reset": "Tout afficher",
+    "period": "Période couverte",
+    "count": "entrées"
+  },
+  "publications": {
+    "hero": {
+      "eyebrow": "Publications",
+      "title": "Articles choisis",
+      "summary": "Articles de revues et de conférences signés par Hong Xu et ses coauteurs sur les piles à combustible, l’imagerie par rayons X et les matériaux pour l’énergie."
+    },
+    "water": "Sélection : transport de l’eau dans les piles",
+    "search": "Titre, auteur, revue ou DOI",
+    "kind": "Type",
+    "topic": "Thème",
+    "year": "Année",
+    "sort": "Trier par",
+    "all": "Tous",
+    "results": "Résultats",
+    "reset": "Réinitialiser",
+    "empty": "Aucun article ne correspond à ces critères. Modifiez la recherche ou les filtres.",
+    "copy": "Copier la référence",
+    "copied": "Copiée",
+    "kinds": {
+      "journal": "Article de revue",
+      "proceedings": "Communication publiée"
+    },
+    "orders": {
+      "date-desc": "Plus récents",
+      "date-asc": "Plus anciens",
+      "title-asc": "Titre A–Z"
+    },
+    "topics": {
+      "diffusion": "Couches de diffusion des gaz",
+      "water": "Transport de l’eau",
+      "heat": "Transfert thermique",
+      "imaging": "Imagerie par rayons X",
+      "data": "Analyse d’images",
+      "diagnostics": "Diagnostic électrochimique",
+      "solar": "Cellules solaires"
+    }
+  },
+  "news": {
+    "hero": {
+      "eyebrow": "3H Lab / NEWS",
+      "title": "Rencontres et actualités",
+      "summary": "Rencontres consignées par Hong Xu, classées par date de suivi. Chaque entrée associe une question de recherche à une source de l’organisateur."
+    },
+    "allTab": "Tout",
+    "resultsLabel": "Événements",
+    "readMore": "Lire plus",
+    "empty": "Aucun contenu n'est encore disponible dans cette categorie."
+  },
+  "search": {
+    "hero": {
+      "eyebrow": "3H Lab",
+      "title": "Recherche dans 3H Lab",
+      "summary": "Rechercher une question, un auteur, un titre ou un numéro d’ODD."
+    },
+    "searchLabel": "Recherche du site",
+    "searchPlaceholder": "Auteur, mot-clé ou identifiant",
+    "allTab": "Tout",
+    "resultsLabel": "Résultats",
+    "empty": "Aucun résultat. Essayez un autre terme ou une autre catégorie.",
+    "types": {
+      "about": "À propos",
+      "team": "Équipe",
+      "history": "History",
+      "hedge": "Hedge",
+      "horizon": "Horizon",
+      "track": "Axe",
+      "experiment": "Expérience",
+      "note": "Note",
+      "library": "Bibliothèque",
+      "talk": "Intervention",
+      "news": "Actualité",
+      "publication": "Publication"
+    },
+    "clear": "Effacer les filtres",
+    "category": "Catégorie",
+    "showAll": "Voir toutes les catégories"
+  },
+  "footer": {
+    "label": "Navigation de pied de page",
+    "contact": "Contact",
+    "cta": {
+      "title": "Ressources de recherche",
+      "summary": "Parcourez les méthodes, les publications et les exemples de transfert par sujet.",
+      "axes": [
+        "Preuves",
+        "Pratique",
+        "Scénarios"
+      ]
+    }
+  }
+}

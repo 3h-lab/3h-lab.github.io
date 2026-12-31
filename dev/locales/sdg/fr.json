@@ -1,0 +1,76 @@
+{
+  "scope": "Périmètre de l’étude",
+  "comparison": "Indicateur de l’ONU à comparer",
+  "definition": "Définition de l’indicateur",
+  "next": "Pour aller plus loin",
+  "entries": {
+    "1": {
+      "scope": "Ménages d’une même zone tarifaire, par revenu sur un an.",
+      "indicator": "Part de la population sous le seuil national de pauvreté"
+    },
+    "2": {
+      "scope": "Une culture sur une saison complète dans un même périmètre irrigué.",
+      "indicator": "Part des terres en agriculture productive et durable"
+    },
+    "3": {
+      "scope": "Un axe de bus urbain et des stations de fond proches, un an avant et après conversion.",
+      "indicator": "Mortalité liée à la pollution de l’air intérieur et extérieur"
+    },
+    "4": {
+      "scope": "Une promotion dans un laboratoire, sur le même modèle d’appareil.",
+      "indicator": "Participation à des études ou formations sur douze mois"
+    },
+    "5": {
+      "scope": "Postes de recherche comparables dans une campagne d’un même établissement.",
+      "indicator": "Part des femmes parmi les cadres"
+    },
+    "6": {
+      "scope": "Électrolyseurs d’un bassin versant, en distinguant étiage et hautes eaux.",
+      "indicator": "Prélèvements d’eau douce rapportés aux ressources disponibles"
+    },
+    "7": {
+      "scope": "Une zone de réseau sur plusieurs années météo, à capacité d’interconnexion fixe.",
+      "indicator": "Part de la population ayant accès à l’électricité"
+    },
+    "8": {
+      "scope": "Diplômés de formations de reconversion comparables sur un bassin d’emploi.",
+      "indicator": "Taux de chômage"
+    },
+    "9": {
+      "scope": "Un appel à demandes de temps de mesure sur une plateforme d’imagerie.",
+      "indicator": "Dépenses de recherche et développement rapportées au PIB"
+    },
+    "10": {
+      "scope": "Un territoire et une saison de chauffage à critères d’éligibilité constants.",
+      "indicator": "Part de la population sous la moitié du revenu médian"
+    },
+    "11": {
+      "scope": "Une ligne urbaine, en séparant semaine et week-end.",
+      "indicator": "Part de la population ayant facilement accès aux transports publics"
+    },
+    "12": {
+      "scope": "Un site de recyclage, un flux de déchets et une spécification produit.",
+      "indicator": "Taux national et tonnage de recyclage"
+    },
+    "13": {
+      "scope": "Filières livrant une même usine sur une année commune.",
+      "indicator": "Émissions annuelles totales de gaz à effet de serre"
+    },
+    "14": {
+      "scope": "Une section fixe d’estuaire, à marée montante et descendante séparément.",
+      "indicator": "Indice d’eutrophisation côtière et densité de déchets plastiques"
+    },
+    "15": {
+      "scope": "Parcelles restaurées la même année sur un site minier et terrains voisins non exploités.",
+      "indicator": "Part des terres dégradées dans la superficie totale"
+    },
+    "16": {
+      "scope": "Une édition d’un rapport public, vérifiée par des équipes indépendantes.",
+      "indicator": "Pays appliquant des garanties d’accès public à l’information"
+    },
+    "17": {
+      "scope": "Premier transfert d’une même méthode expérimentale dans chaque établissement destinataire.",
+      "indicator": "Financements du développement et du transfert de technologies écologiquement rationnelles"
+    }
+  }
+}

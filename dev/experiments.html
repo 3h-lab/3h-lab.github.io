@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta name="robots" content="noindex,nofollow">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Experiments and methods | 3H Lab</title>
+    <meta name="description" content="From imaging to cost analysis: published studies, method transfer and proposed tests." />
+    <link rel="canonical" href="https://3hlab.h-xu.com/dev/experiments.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="3H Lab" />
+    <meta property="og:title" content="Experiments and methods | 3H Lab" />
+    <meta property="og:description" content="From imaging to cost analysis: published studies, method transfer and proposed tests." />
+    <meta property="og:url" content="https://3hlab.h-xu.com/dev/experiments.html" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","url":"https://3hlab.h-xu.com/dev/experiments.html","name":"Experiments and methods | 3H Lab","description":"From imaging to cost analysis: published studies, method transfer and proposed tests.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"3H Lab","url":"https://3hlab.h-xu.com/dev/"}}</script>
+    <link rel="stylesheet" href="/dev/assets/css/tokens.css?v=research-15" />
+    <link rel="stylesheet" href="/dev/assets/css/base.css?v=focus-21" />
+    <link rel="stylesheet" href="/dev/assets/css/layout.css?v=perf-20260611-01" />
+    <link rel="stylesheet" href="/dev/assets/css/components.css?v=focus-21" />
+    <link rel="stylesheet" href="/dev/assets/css/pages.css?v=examples-26" />
+  </head>
+  <body data-page="experiments">
+    <div class="site-shell">
+      <header data-site-header></header>
+      <main>
+        <section class="page-hero page-hero--reading container">
+          <p class="eyebrow" data-i18n="experiments.hero.eyebrow">3H Lab / EXPERIMENTS</p>
+          <div class="page-hero__split">
+            <h1 data-i18n="experiments.hero.title">Experiments and methods</h1>
+            <p class="page-hero__lede" data-i18n="experiments.hero.summary">From imaging to cost analysis: published studies, method transfer and proposed tests.</p>
+          </div>
+        </section>
+        <script data-first-screen>
+          // 由 scripts/first-screen.mjs 生成。
+          (() => {
+            let lang = new URLSearchParams(location.search).get("lang");
+            if (!lang) {
+              try { lang = localStorage.getItem("hx-lab-lang"); } catch { /* 使用英文正文 */ }
+            }
+            const copy = {"zh":["3H Lab / EXPERIMENTS","实验与方法","从成像实验到成本分析，区分已发表研究、方法交接与待验证的研究设计。"],"fr":["3H Lab / EXPERIMENTS","Expériences et méthodes","De l’imagerie aux coûts : publications, transferts et essais proposés."],"de":["3H Lab / EXPERIMENTS","Experimente und Methoden","Von Bildgebung bis Kostenanalyse: Studien, Methodentransfer und geplante Tests."]};
+            if (!Object.hasOwn(copy, lang)) return;
+            document.documentElement.lang = lang;
+            document.querySelectorAll("main [data-i18n]").forEach((el, i) => el.textContent = copy[lang][i]);
+          })();
+        </script>
+        <section class="section container">
+          <div class="reading-list" data-render="experiments-page">
+      <article class="reading-entry" id="psi-fuel-cell-imaging">
+        <header>
+          <strong>Published research</strong>
+
+        </header>
+        <div>
+          <h2>Where does water collect in a working fuel cell?</h2>
+          <p>Subsecond X-ray tomography tracks liquid water in the gas diffusion layer at different temperatures.</p>
+          <p>Distinguish time resolution from spatial resolution. Test how segmentation thresholds change estimated water volume.</p>
+
+          <div class="reading-links">
+            <a class="reading-source" href="https://doi.org/10.1016/j.jpowsour.2021.229492">Original paper</a>
+            <a class="research-link" href="/dev/notes.html#note-3">Rescan or change samples?</a>
+
+          </div>
+        </div>
+      </article>
+      <article class="reading-entry" id="toyota-tech-transfer">
+        <header>
+          <strong>Technology transfer</strong>
+
+        </header>
+        <div>
+          <h2>From PSI imaging to industrial replication</h2>
+          <p>How could another team reproduce a fuel cell study co-authored by PSI and Toyota researchers?</p>
+          <p>Compare acquisition, reconstruction and error on one sample. Co-authorship does not establish equipment transfer.</p>
+
+          <div class="reading-links">
+
+            <a class="research-link" href="/dev/hedge.html#hedge-transfer">Replication criteria</a>
+            <a class="research-link" href="/dev/history.html#transfer-imaging">Imaging transfer case</a>
+          </div>
+        </div>
+      </article>
+      <article class="reading-entry" id="sino-french-water-program">
+        <header>
+          <strong>Methods training</strong>
+
+        </header>
+        <div>
+          <h2>How can teams share a watershed model?</h2>
+          <p>In a Franco-Chinese water training case, separate the algorithm from local monitoring conditions.</p>
+          <p>Rerun the same period, recording missing values and unit conversions before comparing outputs.</p>
+
+          <div class="reading-links">
+
+            <a class="research-link" href="/dev/history.html#transfer-water">Case background</a>
+
+          </div>
+        </div>
+      </article>
+      <article class="reading-entry" id="hydrogen-intelligence-engine">
+        <header>
+          <strong>Proposed study</strong>
+
+        </header>
+        <div>
+          <h2>What drives hydrogen costs?</h2>
+          <p>Fix delivery pressure and vary power prices, lifetime and utilisation separately.</p>
+          <p>Report a range per kilogram delivered, including transport assumptions and excluded costs.</p>
+
+          <div class="reading-links">
+
+            <a class="research-link" href="/dev/hedge.html#hedge-hydrogen">Compare routes</a>
+            <a class="research-link" href="/dev/notes.html#note-2">Delayed start-up example</a>
+          </div>
+        </div>
+      </article>
+      <article class="reading-entry" id="energy-knowledge-graph">
+        <header>
+          <strong>Proposed study</strong>
+
+        </header>
+        <div>
+          <h2>Can a knowledge graph trace claims to evidence?</h2>
+          <p>Extract materials, operating conditions and observations from papers, retaining a source for each relation.</p>
+          <p>Have two reviewers check a sample independently. Count missing citations separately from misinterpretations.</p>
+
+          <div class="reading-links">
+
+            <a class="research-link" href="/dev/sdg/16.html">Reproducibility</a>
+            <a class="research-link" href="/dev/publications.html">Check publication records</a>
+          </div>
+        </div>
+      </article><!-- /experiments-page --></div>
+        </section>
+      </main>
+      <noscript><nav class="container reading-index" aria-label="Research navigation">
+        <a href="/">3H Lab</a><a href="/dev/tracks.html">Research tracks</a><a href="/dev/library.html">Research library</a><a href="/dev/sdg/1.html#goal-index">SDG index</a>
+      </nav></noscript>
+      <footer data-site-footer></footer>
+    </div>
+    <script type="module" src="/dev/assets/js/app.js?v=examples-26"></script>
+  </body>
+</html>

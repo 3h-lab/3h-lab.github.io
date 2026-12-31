@@ -1,0 +1,266 @@
+[
+  {
+    "id": "news-2026-03-23-fr-1",
+    "date": "2026-03-23",
+    "source": null,
+    "category": {
+      "zh": "数据与技术",
+      "en": "Data and technology",
+      "fr": "Données et techniques",
+      "de": "Daten und Technik"
+    },
+    "title": {
+      "zh": "国际能源署第 31 期能源统计课程",
+      "en": "31st IEA Energy Statistics Course",
+      "fr": "31e cours de l’AIE sur les statistiques de l’énergie",
+      "de": "31. IEA-Kurs zur Energiestatistik"
+    },
+    "summary": {
+      "zh": "国际能源署 · 线上",
+      "en": "IEA · Online",
+      "fr": "AIE · En ligne",
+      "de": "IEA · Online"
+    },
+    "action": {
+      "zh": "模型输入与政策分歧",
+      "en": "Model inputs and policy disagreements",
+      "fr": "Données et divergences politiques",
+      "de": "Modellannahmen und politische Differenzen"
+    },
+    "group": "data",
+    "body": {
+      "zh": "各国如何按统一口径编制能源平衡表？",
+      "en": "How can countries compile comparable energy balances?",
+      "fr": "Comment établir des bilans énergétiques comparables entre pays ?",
+      "de": "Wie lassen sich vergleichbare nationale Energiebilanzen erstellen?"
+    },
+    "href": "/dev/horizon.html#horizon-thinktank",
+    "reference": "https://www.iea.org/events/31st-energy-statistics-course",
+    "referenceLabel": {
+      "zh": "课程介绍",
+      "en": "Course details",
+      "fr": "Programme du cours",
+      "de": "Kursbeschreibung"
+    }
+  },
+  {
+    "id": "news-2025-10-01-un-3",
+    "date": "2025-10-01",
+    "source": "UN",
+    "category": {
+      "zh": "政策交流",
+      "en": "Policy dialogue",
+      "fr": "Politiques publiques",
+      "de": "Politikdialog"
+    },
+    "title": {
+      "zh": "联合国欧经委可持续能源周",
+      "en": "UNECE Sustainable Energy Week",
+      "fr": "Semaine de l’énergie durable de la CEE-ONU",
+      "de": "UNECE-Woche für nachhaltige Energie"
+    },
+    "summary": {
+      "zh": "UNECE · 日内瓦 · 万国宫",
+      "en": "UNECE · Geneva · Palais des Nations",
+      "fr": "UNECE · Genève · Palais des Nations",
+      "de": "UNECE · Genf · Palais des Nations"
+    },
+    "action": {
+      "zh": "能源系统韧性",
+      "en": "Energy system resilience",
+      "fr": "Résilience énergétique",
+      "de": "Resiliente Energiesysteme"
+    },
+    "group": "policy",
+    "body": {
+      "zh": "能源系统应对冲击时，转型成本如何公平分担？",
+      "en": "How can the costs of making energy systems more resilient be shared fairly?",
+      "fr": "Comment répartir équitablement le coût de la résilience énergétique ?",
+      "de": "Wie lassen sich die Kosten für robustere Energiesysteme gerecht verteilen?"
+    },
+    "href": "/dev/sdg/7.html",
+    "reference": "https://unece.org/info/Sustainable-Energy/Renewable-Energy/events/398955",
+    "referenceLabel": {
+      "zh": "主办方资料",
+      "en": "Event information",
+      "fr": "Page de l’événement",
+      "de": "Veranstaltungsseite"
+    }
+  },
+  {
+    "id": "news-2025-09-24-un-4",
+    "date": "2025-09-24",
+    "source": "UN",
+    "category": {
+      "zh": "政策交流",
+      "en": "Policy dialogue",
+      "fr": "Politiques publiques",
+      "de": "Politikdialog"
+    },
+    "title": {
+      "zh": "交通趋势与经济工作组第 38 届会议",
+      "en": "38th session on transport trends and economics",
+      "fr": "38e session sur les tendances et l’économie des transports",
+      "de": "38. Sitzung zu Verkehrstrends und Verkehrswirtschaft"
+    },
+    "summary": {
+      "zh": "UNECE · 日内瓦 · 万国宫",
+      "en": "UNECE · Geneva · Palais des Nations",
+      "fr": "UNECE · Genève · Palais des Nations",
+      "de": "UNECE · Genf · Palais des Nations"
+    },
+    "action": {
+      "zh": "城市交通能耗",
+      "en": "Urban transport energy use",
+      "fr": "Énergie et transports urbains",
+      "de": "Energie im Stadtverkehr"
+    },
+    "group": "policy",
+    "body": {
+      "zh": "各国如何把内陆运输的减排措施写进气候行动计划？",
+      "en": "How can countries include inland transport in their climate plans?",
+      "fr": "Comment intégrer les transports intérieurs aux plans climatiques nationaux ?",
+      "de": "Wie lässt sich der Binnenverkehr in nationale Klimapläne einbeziehen?"
+    },
+    "href": "/dev/sdg/11.html",
+    "reference": "https://unece.org/info/Transport/events/404682",
+    "referenceLabel": {
+      "zh": "会议议程",
+      "en": "Conference agenda",
+      "fr": "Ordre du jour",
+      "de": "Tagesordnung"
+    }
+  },
+  {
+    "id": "news-2025-08-23-at-5",
+    "date": "2025-08-23",
+    "source": "AT",
+    "category": {
+      "zh": "政策交流",
+      "en": "Policy dialogue",
+      "fr": "Politiques publiques",
+      "de": "Politikdialog"
+    },
+    "title": {
+      "zh": "萨尔茨堡全球未来论坛",
+      "en": "Salzburg Global Future Forum",
+      "fr": "Salzburg Global Future Forum",
+      "de": "Salzburg Global Future Forum"
+    },
+    "summary": {
+      "zh": "Salzburg Global · 萨尔茨堡",
+      "en": "Salzburg Global · Salzburg",
+      "fr": "Salzburg Global · Salzbourg",
+      "de": "Salzburg Global · Salzburg"
+    },
+    "action": {
+      "zh": "能源情景研究",
+      "en": "Energy scenarios",
+      "fr": "Scénarios énergétiques",
+      "de": "Energieszenarien"
+    },
+    "group": "policy",
+    "body": {
+      "zh": "面对不确定性，今天的决策需要考虑哪些不同的未来？",
+      "en": "Which alternative futures should inform decisions today?",
+      "fr": "Quels futurs possibles faut-il envisager pour décider aujourd’hui ?",
+      "de": "Welche Zukunftsszenarien sollten heutige Entscheidungen prägen?"
+    },
+    "href": "/dev/horizon.html",
+    "reference": "https://www.salzburgglobal.org/newsroom/latest-news/decoding-whats-next-the-inaugural-salzburg-global-future-forum",
+    "referenceLabel": {
+      "zh": "论坛回顾",
+      "en": "Forum recap",
+      "fr": "Retour sur le forum",
+      "de": "Rückblick zum Forum"
+    }
+  },
+  {
+    "id": "news-2025-05-08-de-9",
+    "date": "2025-05-08",
+    "source": "DE",
+    "category": {
+      "zh": "产业观察",
+      "en": "Industry",
+      "fr": "Industrie",
+      "de": "Industrie"
+    },
+    "title": {
+      "zh": "欧洲智慧能源展",
+      "en": "The smarter E Europe 2025",
+      "fr": "The smarter E Europe 2025",
+      "de": "The smarter E Europe 2025"
+    },
+    "summary": {
+      "zh": "Messe München · 慕尼黑",
+      "en": "Messe München · Munich",
+      "fr": "Messe München · Munich",
+      "de": "Messe München · München"
+    },
+    "action": {
+      "zh": "混合储能",
+      "en": "Hybrid storage",
+      "fr": "Stockage hybride",
+      "de": "Hybridspeicher"
+    },
+    "group": "industry",
+    "body": {
+      "zh": "双向充电如何让电动汽车为电网提供储能？",
+      "en": "How can bidirectional charging turn electric vehicles into storage for the grid?",
+      "fr": "Comment la recharge bidirectionnelle peut-elle mettre les batteries des véhicules au service du réseau ?",
+      "de": "Wie können Elektroautos dank bidirektionalem Laden Strom für das Netz speichern?"
+    },
+    "href": "/dev/horizon.html#horizon-future",
+    "reference": "https://www.thesmartere.de/press-release/special-exhibit-bidirectional-charging",
+    "referenceLabel": {
+      "zh": "双向充电专题展",
+      "en": "Bidirectional charging exhibit",
+      "fr": "Exposition sur la recharge bidirectionnelle",
+      "de": "Sonderschau zum bidirektionalen Laden"
+    }
+  },
+  {
+    "id": "news-2025-03-24-un-15",
+    "date": "2025-03-24",
+    "source": "UN",
+    "category": {
+      "zh": "政策交流",
+      "en": "Policy dialogue",
+      "fr": "Politiques publiques",
+      "de": "Politikdialog"
+    },
+    "title": {
+      "zh": "可持续氢能市场研讨会",
+      "en": "Workshop on sustainable hydrogen markets",
+      "fr": "Atelier sur les marchés de l’hydrogène durable",
+      "de": "Workshop zu nachhaltigen Wasserstoffmärkten"
+    },
+    "summary": {
+      "zh": "UNECE Sustainable Energy · 日内瓦及线上",
+      "en": "UNECE Sustainable Energy · Geneva and online",
+      "fr": "UNECE Sustainable Energy · Genève et en ligne",
+      "de": "UNECE Sustainable Energy · Genf und online"
+    },
+    "action": {
+      "zh": "制氢成本比较",
+      "en": "Hydrogen cost comparison",
+      "fr": "Comparaison des coûts",
+      "de": "Wasserstoffkosten"
+    },
+    "group": "policy",
+    "body": {
+      "zh": "氢能市场扩张需要哪些储运设施和跨境认证规则？",
+      "en": "What storage, transport and certification systems would support cross-border hydrogen trade?",
+      "fr": "Quels moyens de stockage, de transport et de certification faut-il pour le commerce international de l’hydrogène ?",
+      "de": "Welche Speicher, Transportwege und Zertifikate braucht der grenzüberschreitende Wasserstoffhandel?"
+    },
+    "href": "/dev/hedge.html#hedge-hydrogen",
+    "reference": "https://unece.org/info/Sustainable-Energy/Task-Force-on-Hydrogen/events/397079",
+    "referenceLabel": {
+      "zh": "主办方资料",
+      "en": "Event information",
+      "fr": "Page de l’événement",
+      "de": "Veranstaltungsseite"
+    }
+  }
+]

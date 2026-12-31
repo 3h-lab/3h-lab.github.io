@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta name="robots" content="noindex,nofollow">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Research dashboard | 3H Lab</title>
+    <meta name="description" content="Browse 3H Lab’s public resources, notes, talks and events. Save selected entries for this session." />
+    
+    <link rel="stylesheet" href="/dev/assets/css/tokens.css?v=research-15" />
+    <link rel="stylesheet" href="/dev/assets/css/base.css?v=focus-21" />
+    <link rel="stylesheet" href="/dev/assets/css/layout.css?v=perf-20260611-01" />
+    <link rel="stylesheet" href="/dev/assets/css/components.css?v=focus-21" />
+    <link rel="stylesheet" href="/dev/assets/css/pages.css?v=examples-26" />
+    <link rel="stylesheet" href="/dev/assets/css/catalog.css?v=routes-24" />
+  </head>
+  <body data-page="dashboard">
+    <div class="site-shell site-shell--dashboard">
+      <header data-site-header></header>
+      <main class="workspace container">
+        <div class="workspace-head">
+          <div>
+            <p class="eyebrow" data-i18n="access.hero.eyebrow"></p>
+            <h1 id="workspace-title" data-i18n="access.hero.title"></h1>
+          </div>
+          <button type="button" class="button button--ghost" data-signout data-i18n="dashboard.exit"></button>
+        </div>
+        <nav class="workspace-filters" data-render="dashboard-kpis" aria-labelledby="workspace-title"></nav>
+        <div class="workspace-tools">
+          <input type="search" data-preview-search autocomplete="off">
+          <p role="status" data-preview-count></p>
+        </div>
+        <div data-render="dashboard-files"></div>
+        <div class="workspace-source">
+          <p data-preview-period></p>
+          <p data-i18n="dashboard.method"></p>
+          <p data-i18n="access.privacy"></p>
+        </div>
+      </main>
+      <footer data-site-footer></footer>
+    </div>
+    <script type="module" src="/dev/assets/js/app.js?v=examples-26"></script>
+  </body>
+</html>

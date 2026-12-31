@@ -1,0 +1,76 @@
+{
+  "scope": "Untersuchungsrahmen",
+  "comparison": "UN-Vergleichsindikator",
+  "definition": "Indikatordefinition",
+  "next": "Weiterlesen",
+  "entries": {
+    "1": {
+      "scope": "Haushalte eines Tarifgebiets nach Einkommen über ein Jahr.",
+      "indicator": "Bevölkerungsanteil unter der nationalen Armutsgrenze"
+    },
+    "2": {
+      "scope": "Eine Kultur über eine Saison im gleichen Bewässerungsgebiet.",
+      "indicator": "Flächenanteil produktiver und nachhaltiger Landwirtschaft"
+    },
+    "3": {
+      "scope": "Eine städtische Busachse und nahe Hintergrundstationen, je ein Jahr vor und nach der Umstellung.",
+      "indicator": "Sterblichkeit durch Luftverschmutzung in Haushalten und im Freien"
+    },
+    "4": {
+      "scope": "Eine Kursgruppe mit demselben Gerätetyp in einem Labor.",
+      "indicator": "Bildungs- und Weiterbildungsteilnahme in zwölf Monaten"
+    },
+    "5": {
+      "scope": "Vergleichbare Forschungsstellen einer Ausschreibungsrunde an einer Einrichtung.",
+      "indicator": "Frauenanteil in Führungspositionen"
+    },
+    "6": {
+      "scope": "Elektrolyseanlagen eines Einzugsgebiets, getrennt nach Niedrig- und Hochwasserzeiten.",
+      "indicator": "Süßwasserentnahmen im Verhältnis zum verfügbaren Süßwasser"
+    },
+    "7": {
+      "scope": "Ein Netzgebiet über mehrere Wetterjahre bei gleicher Übertragungskapazität.",
+      "indicator": "Bevölkerungsanteil mit Stromzugang"
+    },
+    "8": {
+      "scope": "Absolventen vergleichbarer Umschulungen in einem Arbeitsmarkt.",
+      "indicator": "Arbeitslosenquote"
+    },
+    "9": {
+      "scope": "Eine Vergaberunde für Messzeit an derselben Bildgebungsanlage.",
+      "indicator": "Anteil der Forschungs- und Entwicklungsausgaben am BIP"
+    },
+    "10": {
+      "scope": "Ein Fördergebiet und eine Heizperiode mit einheitlichen Anspruchskriterien.",
+      "indicator": "Bevölkerungsanteil unter der Hälfte des Medianeinkommens"
+    },
+    "11": {
+      "scope": "Eine Stadtlinie, getrennt nach Werktagen und Wochenenden.",
+      "indicator": "Bevölkerungsanteil mit gutem Zugang zum öffentlichen Verkehr"
+    },
+    "12": {
+      "scope": "Eine Recyclinganlage, ein Abfallstrom und eine Produktspezifikation.",
+      "indicator": "Nationale Recyclingquote und Recyclingmenge"
+    },
+    "13": {
+      "scope": "Lieferwege zu einem Werk im selben Jahr.",
+      "indicator": "Jährliche Treibhausgasemissionen insgesamt"
+    },
+    "14": {
+      "scope": "Ein fester Querschnitt im Mündungsgebiet, getrennt nach Ebbe und Flut.",
+      "indicator": "Küsteneutrophierungsindex und Dichte von Plastikabfällen"
+    },
+    "15": {
+      "scope": "Im selben Jahr rekultivierte Flächen eines Bergwerks und benachbarte unberührte Flächen.",
+      "indicator": "Anteil degradierter Flächen an der Landfläche"
+    },
+    "16": {
+      "scope": "Eine Ausgabe eines öffentlichen Berichts, geprüft durch unabhängige Teams.",
+      "indicator": "Länder mit eingeführten und umgesetzten Garantien für Informationszugang"
+    },
+    "17": {
+      "scope": "Erste Übergabe derselben Versuchsmethode an jede Partnereinrichtung.",
+      "indicator": "Mittel für Entwicklung und Transfer umweltverträglicher Technologien"
+    }
+  }
+}

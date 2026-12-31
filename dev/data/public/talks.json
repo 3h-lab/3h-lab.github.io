@@ -1,0 +1,110 @@
+[
+  {
+    "id": "talk-3",
+    "date": "2024",
+    "location": {
+      "zh": "UNFCCC · Bonn",
+      "en": "UNFCCC · Bonn",
+      "fr": "UNFCCC · Bonn",
+      "de": "UNFCCC · Bonn"
+    },
+    "category": {
+      "zh": "演讲",
+      "en": "Talk",
+      "fr": "Intervention",
+      "de": "Vortrag"
+    },
+    "title": {
+      "zh": "科学和技术咨询附属机构第六十届会议",
+      "en": "Sixtieth session of the Subsidiary Body for Scientific and Technological Advice",
+      "fr": "60e session de l’Organe subsidiaire de conseil scientifique et technologique",
+      "de": "60. Sitzung des Nebenorgans für wissenschaftliche und technologische Beratung"
+    },
+    "href": "/dev/horizon.html#horizon-diplomacy",
+    "action": {
+      "zh": "气候外交研究问题",
+      "en": "Climate diplomacy questions",
+      "fr": "Diplomatie climatique",
+      "de": "Klimadiplomatie"
+    },
+    "reference": "https://unfccc.int/event/sbsta-60",
+    "referenceLabel": {
+      "zh": "会议议程",
+      "en": "Conference agenda",
+      "fr": "Ordre du jour",
+      "de": "Tagesordnung"
+    }
+  },
+  {
+    "id": "talk-2",
+    "date": "2023",
+    "location": {
+      "zh": "UNFCCC · Bonn",
+      "en": "UNFCCC · Bonn",
+      "fr": "UNFCCC · Bonn",
+      "de": "UNFCCC · Bonn"
+    },
+    "category": {
+      "zh": "分会场主持与演讲",
+      "en": "Session moderator and speaker",
+      "fr": "Animation et intervention en session parallèle",
+      "de": "Moderation und Vortrag in einer Teilsitzung"
+    },
+    "title": {
+      "zh": "中国能源转型与技术创新",
+      "en": "Chinese Energy Transition and Technology Innovation",
+      "fr": "Transition énergétique et innovation technologique en Chine",
+      "de": "Energiewende und technologische Innovation in China"
+    },
+    "href": "/dev/history.html#path-climate",
+    "action": {
+      "zh": "徐泓的气候与能源研究经历",
+      "en": "Hong Xu’s climate and energy work",
+      "fr": "Parcours de Hong Xu en climat et énergie",
+      "de": "Hong Xus Arbeit zu Klima und Energie"
+    },
+    "reference": "https://unfccc.int/sb58",
+    "referenceLabel": {
+      "zh": "大会主页",
+      "en": "Conference overview",
+      "fr": "Site de la conférence",
+      "de": "Konferenzseite"
+    }
+  },
+  {
+    "id": "talk-1",
+    "date": "2019",
+    "location": {
+      "zh": "236th ECS Meeting · Atlanta",
+      "en": "236th ECS Meeting · Atlanta",
+      "fr": "236th ECS Meeting · Atlanta",
+      "de": "236th ECS Meeting · Atlanta"
+    },
+    "category": {
+      "zh": "演讲",
+      "en": "Talk",
+      "fr": "Intervention",
+      "de": "Vortrag"
+    },
+    "title": {
+      "zh": "孔径分布对运行中气体扩散层液水饱和度的影响",
+      "en": "Influence of Pore Size Distribution on Operando Gas Diffusion Layer Liquid Saturation",
+      "fr": "Effet de la distribution des tailles de pores sur la saturation en eau de la couche de diffusion des gaz en fonctionnement",
+      "de": "Einfluss der Porengrößenverteilung auf die Wassersättigung der Gasdiffusionsschicht im Betrieb"
+    },
+    "href": "/dev/publications.html?collection=fuel-cell-water",
+    "action": {
+      "zh": "相关论文",
+      "en": "Related papers",
+      "fr": "Articles associés",
+      "de": "Verwandte Artikel"
+    },
+    "reference": "https://doi.org/10.1149/MA2019-02/32/1409",
+    "referenceLabel": {
+      "zh": "会议摘要",
+      "en": "Meeting abstract",
+      "fr": "Résumé de la communication",
+      "de": "Tagungsabstract"
+    }
+  }
+]

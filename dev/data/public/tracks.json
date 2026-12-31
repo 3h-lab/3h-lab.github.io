@@ -1,0 +1,218 @@
+[
+  {
+    "id": "clean-energy-systems",
+    "order": 1,
+    "title": {
+      "en": "Clean Energy Systems",
+      "zh": "清洁能源系统",
+      "fr": "Systèmes d’énergie propre",
+      "de": "Saubere Energiesysteme"
+    },
+    "excerpt": {
+      "zh": "燃料电池里的水会流向哪里？",
+      "en": "Where does water go inside a fuel cell?",
+      "fr": "Où va l’eau dans une pile à combustible ?",
+      "de": "Wohin fließt das Wasser in einer Brennstoffzelle?"
+    },
+    "body": {
+      "zh": "对照不同温度下的断层图像，区分液水通道与相变传输。解释局部积水之前，先检查扫描间隔和分割阈值。",
+      "en": "Compare scans at different temperatures to distinguish liquid pathways from phase change. Check scan intervals and segmentation thresholds before interpreting local flooding.",
+      "fr": "Comparer les images à différentes températures pour distinguer écoulement et changement de phase. Vérifier l’intervalle entre acquisitions et le seuil de segmentation.",
+      "de": "Aufnahmen bei verschiedenen Temperaturen unterscheiden Flüssigkeitspfade und Phasenwechsel. Vor der Deutung lokaler Wasseransammlungen sind Zeitabstände und Segmentierungsschwellen zu prüfen."
+    },
+    "href": "/dev/experiments.html#psi-fuel-cell-imaging",
+    "action": {
+      "zh": "成像方法",
+      "en": "Imaging methods",
+      "fr": "Méthode d’imagerie",
+      "de": "Bildgebungsverfahren"
+    },
+    "relatedHref": "/dev/notes.html#note-3",
+    "relatedLabel": {
+      "zh": "重扫还是换样？",
+      "en": "Rescan or change samples?",
+      "fr": "Refaire le scan ou changer d’échantillon ?",
+      "de": "Erneut scannen oder die Probe wechseln?"
+    }
+  },
+  {
+    "id": "materials-to-industry",
+    "order": 2,
+    "title": {
+      "en": "Materials to Industry",
+      "zh": "从材料到产业",
+      "fr": "Des matériaux à l’industrie",
+      "de": "Vom Material zur Industrie"
+    },
+    "excerpt": {
+      "zh": "从样品到产线，哪些条件必须复现？",
+      "en": "What must transfer from a sample to a production line?",
+      "fr": "Que faut-il reproduire en passant à la production ?",
+      "de": "Was muss beim Übergang zur Fertigung reproduzierbar bleiben?"
+    },
+    "body": {
+      "zh": "先让另一支团队独立复测，再看批次波动和供货周期。实验室表现相同的材料，可能需要不同的验收标准和备货计划。",
+      "en": "Ask another team to repeat the measurement, then compare batch variation and lead times. Two materials that perform alike in the lab may call for different acceptance tests and stock levels.",
+      "fr": "Faire répéter la mesure par une autre équipe, puis comparer les lots et les délais. À performances égales, deux matériaux peuvent exiger des contrôles et des stocks différents.",
+      "de": "Ein zweites Team wiederholt die Messung. Danach folgen Chargenvergleich und Lieferzeiten. Bei gleicher Laborleistung können andere Prüfverfahren und Lagerbestände nötig sein."
+    },
+    "href": "/dev/hedge.html#hedge-transfer",
+    "action": {
+      "zh": "独立复测标准",
+      "en": "Replication criteria",
+      "fr": "Critères de reproduction",
+      "de": "Kriterien für Wiederholungsmessungen"
+    },
+    "relatedHref": "/dev/notes.html#note-2",
+    "relatedLabel": {
+      "zh": "材料延期的成本",
+      "en": "Cost of a delay",
+      "fr": "Coût d’un retard",
+      "de": "Kosten einer Verzögerung"
+    }
+  },
+  {
+    "id": "science-industry-policy",
+    "order": 3,
+    "title": {
+      "en": "Science-Industry-Policy",
+      "zh": "科学、产业与政策",
+      "fr": "Science, industrie et politiques publiques",
+      "de": "Wissenschaft, Industrie und Politik"
+    },
+    "excerpt": {
+      "zh": "相同的证据为何导向不同的政策选择？",
+      "en": "Why can the same evidence lead to different policies?",
+      "fr": "Pourquoi les mêmes données mènent-elles à des politiques différentes ?",
+      "de": "Warum führen dieselben Daten zu anderen politischen Entscheidungen?"
+    },
+    "body": {
+      "zh": "以公交充电为例，先区分车辆购置费、场站投资和运营支出，再看费用由谁承担。改变核算边界可能改变方案排序。",
+      "en": "Separate vehicle purchases, charging infrastructure and running costs. Identify who pays for each: changing the accounting boundary can change which option ranks first.",
+      "fr": "Distinguer achat des bus, investissement dans les bornes et exploitation. Selon le périmètre et la répartition des coûts, le classement des options peut changer.",
+      "de": "Fahrzeugkauf, Ladeinfrastruktur und Betrieb getrennt betrachten. Wer welche Kosten trägt und wo die Bilanzgrenze liegt, kann die Rangfolge verändern."
+    },
+    "href": "/dev/horizon.html#horizon-thinktank",
+    "action": {
+      "zh": "模型与政策分歧",
+      "en": "Models and policy choices",
+      "fr": "Modèles et arbitrages",
+      "de": "Modelle und politische Entscheidungen"
+    },
+    "relatedHref": "/dev/notes.html#note-1",
+    "relatedLabel": {
+      "zh": "公交充电成本",
+      "en": "Bus charging costs",
+      "fr": "Coût de recharge des bus",
+      "de": "Ladekosten von Bussen"
+    }
+  },
+  {
+    "id": "digital-sustainability",
+    "order": 4,
+    "title": {
+      "en": "Digital Sustainability",
+      "zh": "数字可持续性",
+      "fr": "Durabilité numérique",
+      "de": "Digitale Nachhaltigkeit"
+    },
+    "excerpt": {
+      "zh": "公开一张图表，别人就能复算吗？",
+      "en": "Can someone reproduce a published chart?",
+      "fr": "Peut-on retrouver les chiffres d’un graphique publié ?",
+      "de": "Lässt sich eine veröffentlichte Grafik nachrechnen?"
+    },
+    "body": {
+      "zh": "选择一个指标，从图表追到原始数据、版本和换算步骤。把找不到输入与计算不一致分开记录。",
+      "en": "Trace one indicator back to its source data, version and unit conversions. Report missing inputs separately from differences in calculation.",
+      "fr": "Remonter d’un indicateur aux données, à leur version et aux conversions. Distinguer une source manquante d’un écart de calcul.",
+      "de": "Eine Kennzahl bis zu Quelldaten, Version und Umrechnungen zurückverfolgen. Fehlende Eingaben und Rechenabweichungen getrennt dokumentieren."
+    },
+    "href": "/dev/sdg/16.html",
+    "action": {
+      "zh": "复算指标",
+      "en": "Reproducibility measure",
+      "fr": "Indicateur de reproductibilité",
+      "de": "Kennzahl zur Nachprüfbarkeit"
+    },
+    "relatedHref": "/dev/library.html#resource-7",
+    "relatedLabel": {
+      "zh": "指标资料",
+      "en": "Indicator sources",
+      "fr": "Sources des indicateurs",
+      "de": "Quellen zu Indikatoren"
+    }
+  },
+  {
+    "id": "ai-for-energy-knowledge",
+    "order": 5,
+    "title": {
+      "en": "AI for Energy Knowledge",
+      "zh": "AI 能源知识系统",
+      "fr": "IA et connaissances sur l’énergie",
+      "de": "KI für Energiewissen"
+    },
+    "excerpt": {
+      "zh": "AI 提取的材料性能能否追溯到实验条件？",
+      "en": "Can AI link a material property to its test conditions?",
+      "fr": "L’IA peut-elle relier une propriété aux conditions d’essai ?",
+      "de": "Kann KI Materialwerte ihren Prüfbedingungen zuordnen?"
+    },
+    "body": {
+      "zh": "把材料、温度和测量方法作为一组信息抽取，再回到论文核对。数值相同，不代表工况相同。",
+      "en": "Extract the material, temperature and measurement method together, then verify them against the paper. Equal values need not imply equal test conditions.",
+      "fr": "Extraire ensemble matériau, température et méthode, puis vérifier dans l’article. Deux valeurs identiques peuvent correspondre à des conditions différentes.",
+      "de": "Material, Temperatur und Messmethode gemeinsam erfassen und am Original prüfen. Gleiche Werte bedeuten nicht automatisch gleiche Versuchsbedingungen."
+    },
+    "href": "/dev/experiments.html#energy-knowledge-graph",
+    "action": {
+      "zh": "知识图谱验证",
+      "en": "Testing a knowledge graph",
+      "fr": "Vérification du graphe",
+      "de": "Wissensgraph prüfen"
+    },
+    "relatedHref": "/dev/publications.html?collection=fuel-cell-water",
+    "relatedLabel": {
+      "zh": "水传输文献",
+      "en": "Water transport papers",
+      "fr": "Articles sur le transport de l’eau",
+      "de": "Publikationen zum Wassertransport"
+    }
+  },
+  {
+    "id": "global-transition-dialogues",
+    "order": 6,
+    "title": {
+      "en": "Global Transition Dialogues",
+      "zh": "全球转型对话",
+      "fr": "Dialogues sur la transition mondiale",
+      "de": "Globale Transformationsdialoge"
+    },
+    "excerpt": {
+      "zh": "国际会议中的方案如何落到本地？",
+      "en": "How can a proposal travel from a conference to local practice?",
+      "fr": "Comment adapter une proposition internationale au terrain ?",
+      "de": "Wie wird aus einem Konferenzvorschlag lokale Praxis?"
+    },
+    "body": {
+      "zh": "从能源、交通与气候议程中选一个问题，核对当地数据和执行条件。区分会议讨论、个人发言与已实施的政策。",
+      "en": "Choose an issue on an energy, transport or climate agenda and check local data and implementation conditions. Distinguish discussions, individual contributions and adopted policies.",
+      "fr": "Partir d’une question d’énergie, de transport ou de climat et vérifier les données locales. Distinguer débats, interventions individuelles et mesures appliquées.",
+      "de": "Für eine Energie-, Verkehrs- oder Klimafrage lokale Daten und Voraussetzungen prüfen. Diskussionen, persönliche Beiträge und umgesetzte Politik getrennt betrachten."
+    },
+    "href": "/dev/talks.html",
+    "action": {
+      "zh": "演讲与主持",
+      "en": "Talks and moderation",
+      "fr": "Interventions et animation",
+      "de": "Vorträge und Moderation"
+    },
+    "relatedHref": "/dev/news.html?group=policy",
+    "relatedLabel": {
+      "zh": "政策交流记录",
+      "en": "Policy events",
+      "fr": "Rencontres sur les politiques publiques",
+      "de": "Politikdialoge"
+    }
+  }
+]

@@ -1,0 +1,818 @@
+{
+  "sdg": {
+    "topic": "Forschungsfrage",
+    "measure": "Vorgeschlagene Messgröße",
+    "limits": "Vergleich und Grenzen",
+    "note": "Dies ist ein Forschungsentwurf, kein Ergebnis und kein offizieller UN-Indikator.",
+    "source": "UN-Ziele und Fortschritt",
+    "related": "Verwandte Forschung",
+    "all": "Alle Ziele",
+    "questions": {
+      "1": {
+        "question": "Welche Haushalte treffen Preisänderungen am stärksten?",
+        "metric": "Jährliche Energieausgaben als Anteil am verfügbaren Einkommen",
+        "method": "Rechnungen und Befragungen nach Einkommen in einer Region vergleichen. Niedrige Ausgaben können auf unzureichendes Heizen hinweisen."
+      },
+      "2": {
+        "question": "Verändert sparsames Bewässern die Ernte?",
+        "metric": "Pumpstrom pro Tonne Ernte (kWh)",
+        "method": "Zählerstände mit Erträgen derselben Saison verbinden. Nach Niederschlag und Kultur trennen, um nasse Jahre nicht als Effizienzgewinn zu werten."
+      },
+      "3": {
+        "question": "Wie verändert sich die Luft nach der Flottenumstellung?",
+        "metric": "Mittlere jährliche Stickstoffdioxidkonzentration an Straßen (µg/m³)",
+        "method": "Straßen- und Hintergrundstationen vor und nach der Umstellung bei ähnlichem Verkehr und Wind vergleichen. Messstationen erfassen keine individuelle Belastung."
+      },
+      "4": {
+        "question": "Können Teilnehmende Versuche selbst wiederholen?",
+        "metric": "Anteil der Teilnehmenden mit Messwerten innerhalb der Toleranz",
+        "method": "Dieselbe Blindprobe vor und nach der Schulung messen. Kleine Gruppen sind nicht repräsentativ für andere Labore."
+      },
+      "5": {
+        "question": "Wer erhält Zugang zu Forschungsprojekten?",
+        "metric": "Auswahlquote unter Bewerbungen nach Geschlecht",
+        "method": "Anonyme Daten nach Stelle und Runde bündeln. Kleine Gruppen ausblenden. Unterschiede allein erklären keine Ursachen."
+      },
+      "6": {
+        "question": "Was bedeutet Elektrolyse in Trockenzeiten?",
+        "metric": "Lokaler Wasserverbrauch in Litern pro Kilogramm Wasserstoff",
+        "method": "Entnahme und Rückfluss monatlich vergleichen. Stromerzeugung getrennt ausweisen. Jahresmittel verdecken saisonale Engpässe."
+      },
+      "7": {
+        "question": "Welche Speicher vermeiden Versorgungslücken?",
+        "metric": "Jährlich nicht gelieferte Energie im Versorgungsgebiet (MWh)",
+        "method": "Batterien und Hybridspeicher mit gleichen Last- und Wetterdaten simulieren. Ein einzelnes Jahr erfasst seltene Windflauten nicht unbedingt."
+      },
+      "8": {
+        "question": "Bleibt die Beschäftigung nach der Umschulung bestehen?",
+        "metric": "Anteil mit einschlägiger Beschäftigung nach sechs Monaten",
+        "method": "Kurslisten mit freiwilligen Rückmeldungen abgleichen und Ausfälle ausweisen. Ohne Vergleichsgruppe ist keine kausale Aussage möglich."
+      },
+      "9": {
+        "question": "Verkürzt gemeinsame Bildgebung die Wartezeit?",
+        "metric": "Median der Tage zwischen Freigabe und erstem Scan",
+        "method": "Buchungen und Messzeiten nach Versuchstyp vergleichen. Proben ohne Termin getrennt ausweisen, um Auswahlverzerrungen zu vermeiden."
+      },
+      "10": {
+        "question": "Wer erhält Heizungsförderung?",
+        "metric": "Anteil geförderter Haushalte unter den Berechtigten nach Einkommen",
+        "method": "Zahlungen mit der geschätzten Zahl Berechtigter vergleichen. Anträge erfassen keine Haushalte, die keinen Antrag stellen konnten."
+      },
+      "11": {
+        "question": "Wie viel Strom brauchen Elektrobusse im Betrieb?",
+        "metric": "Strom je 100 Personenkilometer (kWh)",
+        "method": "Ladevorgänge, Fahrgastzahl und Strecke je Linie und Saison vergleichen. Leerfahrten und Heizung berücksichtigen."
+      },
+      "12": {
+        "question": "Ersetzt Recyclingmaterial neue Rohstoffe?",
+        "metric": "Kilogramm spezifikationsgerechtes Material je Tonne Abfall",
+        "method": "Massenbilanz mit Qualitätsprüfungen abgleichen. Gesammeltes Material erfüllt nicht immer die ursprünglichen Anforderungen."
+      },
+      "13": {
+        "question": "Warum unterscheiden sich Wasserstoffemissionen?",
+        "metric": "Kilogramm CO₂-Äquivalent pro geliefertem Kilogramm Wasserstoff",
+        "method": "Strom, Transport und Verdichtung bei gleichem Lieferdruck vergleichen. Jahresmittel von stündlicher Stromzuordnung unterscheiden."
+      },
+      "14": {
+        "question": "Gelangt weniger Plastik ins Meer?",
+        "metric": "Sichtbare Kunststoffteile pro Stunde an der Flussmündung",
+        "method": "Bei gleichem Gezeitenstand zählen und Durchfluss erfassen. Stückzahlen messen weder Mikroplastik noch Gesamtmasse."
+      },
+      "15": {
+        "question": "Bleibt die Vegetation nach dem Bergbau erhalten?",
+        "metric": "Bewachsener Anteil der renaturierten Fläche nach drei Jahren",
+        "method": "Satellitenbilder derselben Jahreszeit mit Feldaufnahmen vergleichen. Bewuchs belegt keine Rückkehr heimischer Arten."
+      },
+      "16": {
+        "question": "Können externe Teams Berechnungen wiederholen?",
+        "metric": "Anteil mit offenen Daten und Methoden reproduzierbarer Kennzahlen",
+        "method": "Berichtsversionen, Tabellen und Skripte mit fester Rundungstoleranz prüfen. Reproduzierbarkeit schließt Verzerrungen nicht aus."
+      },
+      "17": {
+        "question": "Wann ist der Transfer abgeschlossen?",
+        "metric": "Anteil der Teams mit eigenständiger Wiederholungsprüfung binnen sechs Monaten",
+        "method": "Übergabelisten und gemeinsam bestätigte Prüfberichte vergleichen. Verträge und Schulungen belegen keinen unabhängigen Betrieb."
+      }
+    }
+  },
+  "nav": {
+    "history": "HISTORY",
+    "hedge": "HEDGE",
+    "horizon": "HORIZON",
+    "about": "Über uns",
+    "team": "Team",
+    "library": "Bibliothek",
+    "talks": "Talks",
+    "news": "Aktuelles",
+    "publications": "Publikationen",
+    "search": "Suche",
+    "access": "Vorschau",
+    "home": "Startseite",
+    "menu": "Menü",
+    "skip": "Zum Inhalt",
+    "language": "Sprache",
+    "tracks": "Forschungsfelder",
+    "notes": "Forschungsnotizen",
+    "experiments": "Experimente",
+    "missing": "Seite nicht gefunden",
+    "explanation": "Die Adresse hat sich möglicherweise geändert. Suchen Sie nach einem Thema oder öffnen Sie die Startseite."
+  },
+  "team": {
+    "hero": {
+      "eyebrow": "Unser Team",
+      "title": "Wer entscheidet?",
+      "summary": "Forschende formulieren Fragen, prüfen Belege und verantworten die Ergebnisse. KI kann Quellen finden, Alternativen vorschlagen und Argumente prüfen."
+    },
+    "modelsTitle": "Vier Modelle der Zusammenarbeit",
+    "modelsSummary": "Historische Beispiele zeigen, wie Teams Aufgaben verteilen, Einwände prüfen und Vetorechte einsetzen.",
+    "simulation": "Simulation: Status, Gewichtung und Kennzahlen sind Beispiele. Die Modellauswahl ruft keinen KI-Dienst auf."
+  },
+  "header": {
+    "mega": {
+      "tracksTitle": "Forschungslinien",
+      "featuredTitle": "Ausgewählte Experimente"
+    }
+  },
+  "figures": {
+    "open": "Bild vergrößern",
+    "zoomIn": "Vergrößern",
+    "zoomOut": "Verkleinern",
+    "fit": "An Fenster anpassen",
+    "close": "Schließen",
+    "original": "Original öffnen",
+    "setupTitle": "Brennstoffzellenbildgebung an der Synchrotron Lichtquelle Schweiz",
+    "setup": "Leitungen führen zum Probentisch in der Mitte. Links steht das Bildgebungssystem. Das Foto zeigt den Aufbau, nicht die Aufnahmegeschwindigkeit.",
+    "imaging": "Links bildet blau dargestelltes flüssiges Wasser zusammenhängende Wege durch die Poren. Rechts zeigen gestrichelte Linien den Transport durch Verdampfung und Kondensation. Fasern sind schwarz, Bindemittel grau.",
+    "water": "Unten links liegt das Einzugsgebiet des Yuqiao-Stausees. Parameter und Zeitreihen zu Wasserflüssen und Wetter gehen in die Module GLM, FABM und AED ein. Unten rechts stehen die Ergebnisse: Zeitreihen nach Tiefe und Eigenschaften des Sees.",
+    "energy": "Die grüne Kurve zeigt Schwankungen der Wind- und Solarstromerzeugung. Strom fließt direkt ins Netz oder erzeugt durch Elektrolyse Wasserstoff, der gespeichert und später in einer Brennstoffzelle genutzt wird. Unten führt der Weg von Wasser- und Wärmebildern über Material- und Systemmodelle zur experimentellen Prüfung."
+  },
+  "common": {
+    "actions": {
+      "exploreTracks": "Tracks ansehen",
+      "viewExperiments": "Experimente ansehen",
+      "requestAccess": "Vorschau",
+      "learnMore": "Mehr erfahren",
+      "openLibrary": "Bibliothek öffnen"
+    }
+  },
+  "home": {
+    "hero": {
+      "label": "Fallstudien",
+      "previous": "Vorheriges Beispiel",
+      "next": "Nächstes Beispiel",
+      "goals": "Nachhaltigkeitsziele: 17 Forschungsfragen",
+      "slides": [
+        {
+          "source": "Schweizer Lichtquelle · 2019",
+          "title": "Wasser in der Brennstoffzelle",
+          "question": "Wie lässt sich flüssiges Wasser in den porösen Schichten verfolgen, während die Brennstoffzelle Strom liefert?",
+          "action": "Zur Bildgebung",
+          "alt": "Versuchsaufbau zur Bildgebung an der Schweizer Lichtquelle"
+        },
+        {
+          "source": "H. Xu et al. · Journal of Power Sources · 2021",
+          "title": "Wasser in der Gasdiffusionsschicht",
+          "question": "Wasser strömt durch Poren oder verdampft und kondensiert wieder. Wie lassen sich diese Wege im Bild unterscheiden?",
+          "action": "Zu den Publikationen",
+          "alt": "Kapillartransport und Phasenwechsel in der Gasdiffusionsschicht"
+        },
+        {
+          "source": "H. Xu · École des Ponts · 2015",
+          "title": "Cyanobakterien im Yuqiao-Stausee",
+          "question": "Welche Messdaten aus dem Einzugsgebiet und welche Modellparameter müssen gemeinsam mit dem Team vor Ort geprüft werden?",
+          "action": "Zum Technologietransfer",
+          "alt": "Einzugsgebiet des Yuqiao-Stausees und Datenaustausch zwischen Hydrodynamik und Ökologie"
+        }
+      ]
+    },
+    "focus": {
+      "evidence": "Studien zum Wassertransport lesen",
+      "title": "Drei Forschungswege",
+      "summary": "Was sehen wir in einer Brennstoffzelle? Erklärt das die Leistungsunterschiede? Welche Annahmen müssen wir noch prüfen?",
+      "items": [
+        {
+          "title": "Wasserstoffsysteme",
+          "text": "Bildgebung, Publikationen und Transfer nachvollziehen.",
+          "route": "history"
+        },
+        {
+          "title": "KI-Wissenssysteme",
+          "text": "Technologien und Einsatzbedingungen vergleichen.",
+          "route": "hedge"
+        },
+        {
+          "title": "Industrielle Transformation",
+          "text": "Energieszenarien und offene Fragen erkunden.",
+          "route": "horizon"
+        }
+      ],
+      "question": "Wie prägen Materialien die Energiewende?",
+      "method": "3H Lab untersucht mit Röntgenbildern von Brennstoffzellen, wie die Materialstruktur die Leistung beeinflusst und was das für Technik und Energiepolitik bedeutet."
+    },
+    "tracks": { "title": "Forschungslinien" },
+    "spotlight": {
+      "title": "Sechs Fragen zur Technologiewahl",
+      "eyebrow": "Forschungsthemen",
+      "summary": "Vom Rohstoff bis zur Automatisierung: Welche Bedingungen müssen für einen fairen Vergleich gleich bleiben?",
+      "detailLabel": "Offene Frage",
+      "items": [
+        {
+          "key": "renewable",
+          "title": "Erneuerbare Energien",
+          "detail": "Wie beeinflusst die schwankende Wind- und Solarstromerzeugung bei gleicher Versorgungssicherheit den Bedarf an Batterie- und Wasserstoffspeichern?"
+        },
+        {
+          "key": "critical",
+          "title": "Kritische Mineralien",
+          "detail": "Wie stark sinkt das Lieferrisiko durch den Ersatz eines kritischen Rohstoffs? Verkürzt sich dabei die Lebensdauer des Geräts?"
+        },
+        {
+          "key": "circular",
+          "title": "Kreislaufwirtschaft",
+          "detail": "Wie viel Material aus einer Tonne Abfall erfüllt die Qualitätsvorgaben des ursprünglichen Verfahrens?"
+        },
+        {
+          "key": "embodied",
+          "title": "Verkörperte KI",
+          "detail": "Wie oft müssen Menschen bei hundert Robotergriffen eingreifen, wenn die Proben unterschiedliche Formen haben?"
+        },
+        {
+          "key": "genai",
+          "title": "Generative KI",
+          "detail": "Spart eine KI-gestützte Literaturauswertung mehr Zeit, als die Prüfung der Quellen und Daten erfordert?"
+        },
+        {
+          "key": "lowalt",
+          "title": "Flüge in geringer Höhe",
+          "detail": "Wie verändert eine größere Batteriereserve bei gleicher Reichweite und Startmasse die maximale Nutzlast?"
+        }
+      ]
+    },
+    "pathway": {
+      "title": "Forschungsweg",
+      "summary": "Von der Materialforschung zu Energiesystemen: Wie haben sich die Fragen verändert?"
+    },
+    "collaboration": {
+      "study": "Studium",
+      "work": "Arbeit",
+      "travel": "Reisen",
+      "collab": "Kooperation",
+      "title": "Forschungskooperation",
+      "eyebrow": "Forschungsnetzwerk",
+      "subtitle": "Von der Forschung zu Industrie und Politik",
+      "summary": "Die Zahlen sind eine Momentaufnahme. Orte und Logos zeigen persönliche Stationen, keine institutionelle Unterstützung.",
+      "stats": [
+        {
+          "href": "/dev/publications.html",
+          "value": "15+",
+          "label": "Papers",
+          "text": "6 als Erstautor"
+        },
+        {
+          "href": "/dev/publications.html",
+          "value": "500+",
+          "label": "Zitationen",
+          "text": "H-index 12"
+        },
+        {
+          "href": "/dev/history.html#history-library",
+          "value": "5",
+          "label": "Patente",
+          "text": "China ×3 / EU ×2"
+        }
+      ]
+    },
+    "news": { "title": "Aktuelle Meldungen" },
+    "cta": {
+      "eyebrow": "Mit dem Lab zusammenarbeiten",
+      "title": "Eine persönliche Plattform für Forschung, Partnerschaften und strategischen Wissensaustausch",
+      "summary": "Die öffentliche Ebene bleibt offen. Kontrollierte Ebenen können später Ressourcen und Dashboards anbinden."
+    }
+  },
+  "about": {
+    "hero": {
+      "eyebrow": "Über 3H Lab",
+      "title": "Materialien, Technik und Energiepolitik",
+      "summary": "Die von Hong Xu gegründete Forschungsplattform 3H Lab untersucht, wie Experimente technische Entscheidungen beeinflussen. Ausgangspunkt sind konkrete Fragen wie der Wassertransport in Brennstoffzellen und die Grenzen durch Ressourcen und Politik."
+    },
+    "sections": [
+      {
+        "label": "Belege",
+        "title": "Was zeigt ein Experiment?",
+        "text": "Röntgenaufnahmen zeigen flüssiges Wasser in Brennstoffzellen. Vor einer Übertragung auf andere Materialien sind Probenstruktur, Temperatur und Messverfahren zu vergleichen.",
+        "link": "Studien zur Bildgebung",
+        "href": "/dev/publications.html?collection=fuel-cell-water"
+      },
+      {
+        "label": "Praxis",
+        "title": "Wann ist ein Verfahren industriell einsetzbar?",
+        "text": "Nach dem Laborversuch bleiben Fragen zu Stromversorgung, Transport, Zuverlässigkeit und Kosten. Wir benennen Annahmen und Bedingungen, die das Ergebnis verändern würden.",
+        "link": "Wasserstoffversorgung vergleichen",
+        "href": "/dev/hedge.html#hedge-hydrogen"
+      },
+      {
+        "label": "Team",
+        "title": "Wer verantwortet die Ergebnisse?",
+        "text": "KI kann Quellen finden und Widersprüche aufzeigen. Forschende prüfen die Belege und entscheiden. Vier Organisationsmodelle vergleichen Abläufe mit simulierten Kennzahlen.",
+        "link": "Modelle ansehen",
+        "href": "/dev/team.html"
+      },
+      {
+        "label": "Kontakt",
+        "title": "Fachaustausch und Vorträge",
+        "text": "Kontaktieren Sie Hong Xu zu Materialien, Bildgebung oder Technologietransfer. Nennen Sie Fragestellung, verfügbare Unterlagen und Zeitrahmen.",
+        "link": "Hong Xu auf LinkedIn kontaktieren",
+        "href": "https://www.linkedin.com/in/xuhong/"
+      }
+    ]
+  },
+  "tracks": {
+    "hero": {
+      "eyebrow": "3H Lab / TRACKS",
+      "title": "Sechs Forschungsfelder",
+      "summary": "Sechs Forschungsfragen mit passenden Methoden, Fallstudien oder öffentlichen Dokumenten."
+    }
+  },
+  "experiments": {
+    "hero": {
+      "eyebrow": "3H Lab / EXPERIMENTS",
+      "title": "Experimente und Methoden",
+      "summary": "Von Bildgebung bis Kostenanalyse: Studien, Methodentransfer und geplante Tests."
+    }
+  },
+  "notes": {
+    "hero": {
+      "eyebrow": "3H Lab / NOTES",
+      "title": "Forschungsnotizen",
+      "summary": "Drei Beispiele zu Busladestationen, Wasserstoffkosten und Bildgebung. Die Quellen erläutern die Methoden. Die Zahlen sind Annahmen, keine Messwerte."
+    },
+    "example": "Rechenbeispiel",
+    "limit": "Grenzen der Aussage",
+    "revised": "Überarbeitet am"
+  },
+  "library": {
+    "hero": {
+      "eyebrow": "3H Lab / LIBRARY",
+      "title": "Materialien zur Forschung",
+      "summary": "Artikel, Patentschriften, Werdegang, Vorträge und Methoden."
+    }
+  },
+  "talks": {
+    "hero": {
+      "eyebrow": "3H Lab / TALKS",
+      "title": "Vorträge und Moderation",
+      "summary": "Vorträge und Sitzungen mit Hong Xu zu Elektrochemie und Klima."
+    }
+  },
+  "history": {
+    "profile": {
+      "title": "Der Gründer",
+      "name": "Hong Xu",
+      "role": "Gründer",
+      "fields": [
+        "Energiematerialien",
+        "Röntgenbildgebung",
+        "Technologietransfer"
+      ],
+      "summary": "Am Paul Scherrer Institut in der Schweiz verfolgte Hong Xu mit Röntgenstrahlen, wie sich Wasser in laufenden Brennstoffzellen bewegt. Bei 3H Lab untersucht er, wie sich damit Prüfverfahren verbessern lassen, und bewertet Ergebnisse aus KI-gestützten Arbeiten.",
+      "roles": [
+        {
+          "title": "Forschung",
+          "text": "Fragen stellen"
+        },
+        {
+          "title": "Versuche",
+          "text": "Methoden wählen"
+        },
+        {
+          "title": "KI-Einsatz",
+          "text": "Quellen prüfen"
+        },
+        {
+          "title": "Bewertung",
+          "text": "Befunde prüfen"
+        }
+      ]
+    },
+    "cases": {
+      "title": "Technologietransfer",
+      "intro": "Was braucht ein anderes Team, um ein Modell einzusetzen oder einen Versuch zu wiederholen?",
+      "source": "Zum Projekt",
+      "paper": "Fachartikel",
+      "water": {
+        "title": "China und Frankreich: Cyanobakterien im Yuqiao-Stausee modellieren",
+        "text": "Hong Xu untersuchte an der École des Ponts ParisTech (ENPC) die Dynamik von Cyanobakterien und leitete eine Schulung für die Wasserkommission des Haihe in Tianjin. Am Beispiel von Yuqiao lässt sich zeigen, welche Eingaben zeitlich variieren, welche Parameter vor Ort zu kalibrieren sind und wie sich Ergebnisse nach Tiefe auswerten lassen.",
+        "caption": "Hong Xu, Praktikumsbericht der ENPC (2015). Eingaben, Module und Ausgaben des Yuqiao-Modells.",
+        "steps": [
+          "Abfluss-, Zufluss- und Wetterdaten aufbereiten",
+          "See- und Ökosystemmodell konfigurieren",
+          "Zeitreihen nach Tiefe auswerten",
+          "Der Kommission den Ablauf zeigen"
+        ]
+      },
+      "imaging": {
+        "title": "Schweiz und Japan: Röntgenbilder von Brennstoffzellen im Betrieb",
+        "text": "Am Paul Scherrer Institut (PSI) plante und leitete Hong Xu Versuche zur Bildgebung an Brennstoffzellen. Er schulte das technische Team von Toyota in Japan und unterstützte den Aufbau an der Strahllinie. Für eine Wiederholung muss jedes Bild den Betriebsbedingungen der Zelle zum Aufnahmezeitpunkt zugeordnet sein.",
+        "caption": "H. Xu et al., Journal of Power Sources (2021). Zwei Mechanismen des Wassertransports in der Gasdiffusionsschicht.",
+        "steps": [
+          "Betriebsbedingungen festlegen",
+          "Röntgenbilder aufnehmen",
+          "Wassertransportwege vergleichen",
+          "Team schulen und Aufbau begleiten"
+        ]
+      }
+    },
+    "nav": {
+      "founder": "Gründer und Werdegang",
+      "tech": "Schlüsseltechnologie",
+      "library": "Publikationen und Patente",
+      "transfer": "Technologietransfer",
+      "honors": "Auszeichnungen"
+    },
+    "hero": {
+      "eyebrow": "HISTORY",
+      "title": "Forschung und Ergebnisse",
+      "summary": "Hong Xus Werdegang, Bildgebung an Brennstoffzellen, Publikationen, Patentschriften und der Transfer von Versuchsmethoden zwischen Teams."
+    },
+    "founder": {
+      "title": "Forschungsweg",
+      "summary": "Ausgewählte Stationen führen von der Materialchemie über die Bildgebung an Brennstoffzellen bis zur Energiepolitik.",
+      "source": "Biografie des Gründers",
+      "entries": {
+        "chemistry": {
+          "title": "Materialchemie",
+          "text": "Bachelorabschluss in Materialchemie an der Jiaotong-Universität Peking."
+        },
+        "physics": {
+          "title": "Materialien und Physik",
+          "text": "Masterstudium an der Technischen Universität München und der Universität Rennes."
+        },
+        "water": {
+          "title": "Modellierung von Stauseen",
+          "text": "Modellierung der Cyanobakterien im Yuqiao-Stausee an der École des Ponts ParisTech."
+        },
+        "doctorate": {
+          "title": "Promotion zu erneuerbaren Energien",
+          "text": "Promotion an der ETH Zürich und Untersuchung von flüssigem Wasser in Brennstoffzellen mit Röntgenstrahlen am PSI."
+        },
+        "industry": {
+          "title": "Industrielle Prüfverfahren",
+          "text": "Vermittlung der Bildgebungsmethoden an das Toyota-Team in Japan und Unterstützung beim Versuchsaufbau."
+        },
+        "climate": {
+          "title": "Klima und Energie",
+          "text": "Moderation und Vortrag bei der UN-Klimakonferenz in Bonn."
+        },
+        "hydrogen": {
+          "title": "Wasserstoffpolitik",
+          "text": "Vortrag über politische und rechtliche Rahmenbedingungen der Wasserstoffwirtschaft beim Oxford Institute for Energy Studies."
+        },
+        "energy": {
+          "title": "Nachhaltige Energie",
+          "text": "Teilnahme an der UNECE-Woche für nachhaltige Energie."
+        }
+      }
+    },
+    "tech": {
+      "title": "Bildgebungsverfahren",
+      "headline": "Wie beeinflusst die Scandauer den Nachweis von Wasser?",
+      "summary": "Im Betrieb bewegt sich flüssiges Wasser durch die Poren der Gasdiffusionsschicht einer Brennstoffzelle. Um diese Bewegung zu verfolgen, muss man zwischen kurzen Messzeiten und geringem Bildrauschen abwägen.",
+      "method": "An der TOMCAT-Strahllinie der Synchrotron Lichtquelle Schweiz verglichen Hong Xu und sein Team, wie sich Scandauer und Rauschunterdrückung auf den Wassernachweis auswirken.",
+      "duration": "50 ms bis 12,8 s",
+      "limit": "Untersuchte Dauer eines einzelnen Scans. Die Spanne beschreibt weder die räumliche Auflösung noch die Bildrate.",
+      "caption": "Versuchsaufbau zur Röntgenbildgebung an Brennstoffzellen an der Synchrotron Lichtquelle Schweiz, 2019.",
+      "paper": "Zur Studie",
+      "collection": "Arbeiten zum Wassertransport"
+    },
+    "library": {
+      "title": "Artikel und Patentschriften",
+      "filters": {
+        "all": "Alle",
+        "publication": "Artikel",
+        "patent": "Patentschriften"
+      }
+    },
+    "honors": {
+      "title": "Auszeichnungen und Forschungsberichte",
+      "filters": {
+        "all": "Alle",
+        "study": "Stipendien",
+        "research": "Forschung",
+        "award": "Preise"
+      },
+      "entries": [
+        "Santander-Stipendium · Grüne Transformation",
+        "PSI-Forschungshighlight · Wassertransport in Brennstoffzellen",
+        "Intel Edge AI Stipendium",
+        "Auswahl der JES-Redaktion",
+        "ECS-Reisestipendium",
+        "ModVal-Preis für das beste Poster",
+        "Erasmus-Stipendium",
+        "Nationale Bronzemedaille · 8. Challenge Cup für Geschäftspläne",
+        "Innovationsstipendium"
+      ]
+    }
+  },
+  "hedge": {
+    "diagram": "Elektrolyse, Wasserstoffspeicherung und Brennstoffzellen mit Bildgebung und Modellierung.",
+    "diagramLabel": "Systemskizze auf Chinesisch",
+    "nav": {
+      "hydrogen": "Wasserstoffkosten",
+      "market": "Marktanalyse",
+      "vc": "Frühphase",
+      "ai": "KI-Steuerung",
+      "transfer": "Technologietransfer"
+    },
+    "hero": {
+      "eyebrow": "HEDGE",
+      "title": "Wann lohnt sich der nächste Schritt?",
+      "summary": "Von der Wasserstoffversorgung bis zum Methodentransfer braucht jeder Vergleich einen Bezugspunkt, gleiche Bedingungen und ein Abbruchkriterium."
+    },
+    "exampleLabel": "Rechenbeispiel mit fiktiven Daten",
+    "meta": "Grenze der Aussage",
+    "sections": [
+      {
+        "anchor": "hedge-hydrogen",
+        "title": "Selbst produzieren oder zukaufen?",
+        "text": "Elektrolyse und Einkauf je Kilogramm am Werk vergleichen.",
+        "points": [
+          "Reinheit, Druck und Lieferort angleichen.",
+          "Strompreis und Betriebsstunden variieren, bis die Kosten gleich sind."
+        ],
+        "detail": "Produktionskosten ab Werk enthalten weder Lagerung noch Transport.",
+        "example": {
+          "title": "Bei welchem Strompreis sind die Kosten gleich?",
+          "body": "Die Lieferung kostet 30 CNY/kg. Die Eigenproduktion erfordert 50 kWh/kg und weitere 10 CNY/kg frei Werk. Die Schwelle liegt bei (30 − 10) ÷ 50 = 0,40 CNY/kWh. Darunter ist die Eigenproduktion bei sonst gleichen Bedingungen günstiger.",
+          "link": "Kostenannahmen prüfen"
+        },
+        "next": "Hybride Systeme"
+      },
+      {
+        "anchor": "hedge-market",
+        "title": "Werden Aufträge zu Lieferungen?",
+        "text": "Bestellungen, Kapazität und Lieferungen zeitlich gegenüberstellen.",
+        "points": [
+          "Absichtserklärungen, Verträge und Umsatz trennen.",
+          "Lieferfristen mit der Inbetriebnahme abgleichen."
+        ],
+        "detail": "Geplante Kapazität ist keine Produktion, Umsatz noch kein Zahlungseingang.",
+        "example": {
+          "title": "Wie viel kam pünktlich an?",
+          "body": "Von 100 bestellten Einheiten waren 80 in diesem Quartal fällig. Bei 60 fristgerechten Abnahmen beträgt die Quote 60 ÷ 80 = 75 %. Die übrigen 20 mit späterem Liefertermin sind nicht überfällig.",
+          "link": "Kosten eines verzögerten Starts"
+        },
+        "next": "Ressourcen"
+      },
+      {
+        "anchor": "hedge-vc",
+        "title": "Welche Nachweise fehlen im Pilotbetrieb?",
+        "text": "Laborproben und Pilotchargen nach derselben Kennzahl vergleichen.",
+        "points": [
+          "Streuung, Ausbeute und Testdauer erfassen.",
+          "Unabhängige Messungen beim Kunden prüfen."
+        ],
+        "detail": "Ein Spitzenwert belegt keine stabile Serienfertigung.",
+        "example": {
+          "title": "Wie stark schwanken die Chargen?",
+          "body": "Bei gleicher Prüfung bestehen in der ersten Charge 96 von 100 Teilen, in der zweiten 84 von 100. Insgesamt sind es 90 %, doch die Chargen liegen 12 Prozentpunkte auseinander. Vor einer Hochrechnung ist die Ursache zu klären.",
+          "link": "Messbedingungen der Bildgebung"
+        },
+        "next": "Brennstoffzellen"
+      },
+      {
+        "anchor": "hedge-ai",
+        "title": "Senken Prognosen die Betriebskosten?",
+        "text": "Modell und feste Regel am selben Lastprofil testen.",
+        "points": [
+          "Training und Test zeitlich trennen.",
+          "Stromkosten, Neustarts und ungedeckten Bedarf erfassen."
+        ],
+        "detail": "Wer weniger Wasserstoff liefert, erbringt nicht die gleiche Leistung.",
+        "example": {
+          "title": "Woher kommt die Ersparnis?",
+          "body": "Feste Regeln kosten 1.000 CNY für 100 kg, das Modell 950 CNY für 95 kg. Beide kosten 10 CNY/kg. Das Modell liefert aber 5 kg weniger. Niedrigere Ausgaben allein belegen keine bessere Steuerung.",
+          "link": "Gleichen Bedarf vergleichen"
+        },
+        "next": "Kooperationsmodelle"
+      },
+      {
+        "anchor": "hedge-transfer",
+        "title": "Kann ein anderes Team die Messung wiederholen?",
+        "text": "Bei der Bildgebung an Brennstoffzellen zählt die unabhängige Messung.",
+        "points": [
+          "Probenvorbereitung, Aufnahme und Auswertung dokumentieren.",
+          "Messungen derselben Probe vergleichen."
+        ],
+        "detail": "Eine Schulung belegt die Übergabe, erst die Wiederholung prüft den Erfolg.",
+        "example": {
+          "title": "Welche Abweichung ist zulässig?",
+          "body": "Zwei Teams vereinbaren für den Flüssigwasseranteil derselben Probe eine Toleranz von 2 Prozentpunkten. Die Messwerte 18 % und 21 % liegen 3 Punkte auseinander. Zuerst Bildausschnitt und Segmentierungsschwelle prüfen.",
+          "link": "Messung im Betrieb wiederholen"
+        },
+        "next": "Transferbeispiele"
+      }
+    ]
+  },
+  "horizon": {
+    "nav": {
+      "diplomacy": "Klimadiplomatie",
+      "thinktank": "Politikforschung",
+      "sustainability": "Ressourcen",
+      "future": "Hybride Systeme"
+    },
+    "hero": {
+      "eyebrow": "HORIZON",
+      "title": "Was könnte die Energiewahl verändern?",
+      "summary": "Vier Hypothesen mit Prüfverfahren und möglichen Gegenbeispielen. Die Szenarien sind keine Prognosen."
+    },
+    "exampleLabel": "Rechenbeispiel mit fiktiven Daten",
+    "meta": "Gegenbeispiel",
+    "sections": [
+      {
+        "anchor": "horizon-diplomacy",
+        "title": "Vermeiden gemeinsame Standards doppelte Prüfungen?",
+        "text": "Gegenseitig anerkannte Emissionsbilanzen könnten Prüfungen beim Wasserstoffexport reduzieren.",
+        "points": [
+          "Prüfdauer und Kosten derselben Route vor und nach dem Abkommen vergleichen.",
+          "Die Bilanzierung der Stromerzeugung prüfen."
+        ],
+        "detail": "Verlangt der Käufer eine vollständige Prüfung, bleibt die Lieferzeit womöglich gleich.",
+        "example": {
+          "title": "Wie viele Tage spart die Anerkennung?",
+          "body": "Die Prüfung verkürzt sich auf der Pilotroute von 12 auf 8 Tage, auf der Vergleichsroute von 10 auf 7. Der zusätzliche Rückgang beträgt (12 − 8) − (10 − 7) = 1 Tag. Auch ein Personalwechsel könnte die Differenz erklären.",
+          "link": "Bilanzgrenzen der Emissionen"
+        },
+        "next": "Zusammenarbeit"
+      },
+      {
+        "anchor": "horizon-thinktank",
+        "title": "Verringern offene Daten die Unterschiede?",
+        "text": "Gleiche Eingangsdaten könnten Kostenschätzungen verschiedener Teams annähern.",
+        "points": [
+          "Erst unabhängig rechnen, dann Strompreis und Lebensdauer angleichen.",
+          "Die Streuung beider Runden vergleichen."
+        ],
+        "detail": "Bleiben Unterschiede bestehen, kann die Modellstruktur entscheidend sein.",
+        "example": {
+          "title": "Wie groß bleibt die Differenz?",
+          "body": "Zwei Schätzungen von 24 und 32 CNY/kg ergeben mit gleichen Eingaben 26 und 29. Der Abstand sinkt von 8 auf 3 CNY/kg. Ein Formelvergleich zeigt, ob die Abschreibung den Rest erklärt.",
+          "link": "Externe Nachrechnung"
+        },
+        "next": "Wasserstoffkosten"
+      },
+      {
+        "anchor": "horizon-sustainability",
+        "title": "Spart Klimaschutz auch Wasser?",
+        "text": "Elektrolyse könnte Emissionen senken und zugleich den lokalen Wasserbedarf erhöhen.",
+        "points": [
+          "Emissionen und Wasserverbrauch je geliefertem Kilogramm vergleichen.",
+          "Entnahme und Verbrauch in der Trockenzeit trennen."
+        ],
+        "detail": "Steigt der Verbrauch in der Trockenzeit, belegt die CO₂-Einsparung keine Entlastung des Wasserhaushalts.",
+        "example": {
+          "title": "Was verbirgt die Jahresbilanz?",
+          "body": "Bei gleicher jährlicher Wasserstoffmenge sinkt der Wasserverbrauch von 1.000 auf 900 m³ im Jahr, steigt aber in der Trockenzeit von 200 auf 240 m³. Das sind jährlich 10 % weniger und in der Trockenzeit 20 % mehr. Auch die lokale Wasserverfügbarkeit prüfen.",
+          "link": "Emissionen pro Kilogramm"
+        },
+        "next": "Wasser"
+      },
+      {
+        "anchor": "horizon-future",
+        "title": "Wann ergänzen sich Batterien und Wasserstoff?",
+        "text": "Batterien könnten Tagesschwankungen ausgleichen und Wasserstoff längere Lücken schließen.",
+        "points": [
+          "Speicher bei gleicher Versorgungssicherheit vergleichen.",
+          "Längere Dunkelflauten simulieren und Fehlmengen sowie Kosten messen."
+        ],
+        "detail": "Decken Batterien allein den Bedarf günstiger, entfällt der Kostenvorteil des Hybridsystems.",
+        "example": {
+          "title": "Reicht der Speicher aus?",
+          "body": "Eine Lücke von 2 MW über 6 Stunden entspricht 12 MWh. Liefert die Batterie zuerst 8 MWh, fehlen 4 MWh. Die Rückverstromung des Wasserstoffs muss in den letzten 2 Stunden durchgehend 2 MW liefern.",
+          "link": "Forschung zu sauberen Energiesystemen"
+        },
+        "next": "Saubere Energie"
+      }
+    ]
+  },
+  "access": {
+    "hero": {
+      "eyebrow": "Öffentliche Vorschau",
+      "title": "Forschungsübersicht",
+      "summary": "Öffentliche Materialien, Forschungsnotizen, Vorträge und Veranstaltungen von 3H Lab an einem Ort."
+    },
+    "submit": "Übersicht öffnen",
+    "hint": "Kein Konto oder Passwort erforderlich. Alle Materialien sind öffentlich zugänglich.",
+    "privacy": "Dieser Tab speichert die Vorschau und die Kennungen der gemerkten Einträge im Sitzungsspeicher. Beim Beenden werden beide gelöscht. Ihre Spracheinstellung bleibt erhalten.",
+    "error": "Der Browser kann die Sitzung nicht speichern. Die öffentliche Bibliothek bleibt zugänglich.",
+    "library": "Öffentliche Bibliothek öffnen"
+  },
+  "dashboard": {
+    "saved": "Merkliste",
+    "exit": "Vorschau beenden",
+    "method": "Gezählt werden öffentliche Einträge je Kategorie. Eine Studie kann mehrfach vertreten sein. Der Zeitraum umfasst nur datierte Einträge und zeigt keinen Live-Fortschritt.",
+    "all": "Alle",
+    "resources": "Materialien",
+    "notes": "Notizen",
+    "talks": "Vorträge",
+    "news": "Termine",
+    "search": "Titel, Thema oder Jahr",
+    "clear": "Suche löschen",
+    "save": "Merken",
+    "remove": "Von Merkliste entfernen",
+    "empty": "Keine Treffer in dieser Kategorie.",
+    "noSaved": "Die Merkliste ist leer.",
+    "reset": "Alle anzeigen",
+    "period": "Zeitraum",
+    "count": "Einträge"
+  },
+  "publications": {
+    "hero": {
+      "eyebrow": "Publikationen",
+      "title": "Ausgewählte Arbeiten",
+      "summary": "Zeitschriftenartikel und Konferenzbeiträge von Hong Xu und seinem Forschungsteam zu Brennstoffzellen, Röntgenbildgebung und Energiematerialien."
+    },
+    "water": "Auswahl: Wassertransport in Brennstoffzellen",
+    "search": "Titel, Autor, Zeitschrift oder DOI",
+    "kind": "Typ",
+    "topic": "Thema",
+    "year": "Jahr",
+    "sort": "Sortierung",
+    "all": "Alle",
+    "results": "Ergebnisse",
+    "reset": "Zurücksetzen",
+    "empty": "Keine Treffer. Ändern Sie den Suchbegriff oder entfernen Sie einen Filter.",
+    "copy": "Quellenangabe kopieren",
+    "copied": "Kopiert",
+    "kinds": {
+      "journal": "Zeitschriftenartikel",
+      "proceedings": "Konferenzbeitrag"
+    },
+    "orders": {
+      "date-desc": "Neueste zuerst",
+      "date-asc": "Älteste zuerst",
+      "title-asc": "Titel A–Z"
+    },
+    "topics": {
+      "diffusion": "Gasdiffusionsschichten",
+      "water": "Wassertransport",
+      "heat": "Wärmetransport",
+      "imaging": "Röntgenbildgebung",
+      "data": "Bildanalyse",
+      "diagnostics": "Elektrochemische Diagnostik",
+      "solar": "Solarzellen"
+    }
+  },
+  "news": {
+    "hero": {
+      "eyebrow": "3H Lab / NEWS",
+      "title": "Veranstaltungen und Austausch",
+      "summary": "Veranstaltungen aus Hong Xus Archiv nach Eintragsdatum. Jeder Eintrag verbindet eine Forschungsfrage mit Unterlagen des Veranstalters."
+    },
+    "allTab": "Alle",
+    "resultsLabel": "Veranstaltungen",
+    "readMore": "Mehr lesen",
+    "empty": "In dieser Kategorie gibt es noch keine Inhalte."
+  },
+  "search": {
+    "hero": {
+      "eyebrow": "3H Lab",
+      "title": "3H Lab durchsuchen",
+      "summary": "Nach Forschungsfrage, Autor, Titel oder SDG-Nummer suchen."
+    },
+    "searchLabel": "Seitensuche",
+    "searchPlaceholder": "Name, Suchwort oder Kennung",
+    "allTab": "Alle",
+    "resultsLabel": "Treffer",
+    "empty": "Keine Treffer. Ändern Sie den Suchbegriff oder die Kategorie.",
+    "types": {
+      "about": "Über uns",
+      "team": "Team",
+      "history": "History",
+      "hedge": "Hedge",
+      "horizon": "Horizon",
+      "track": "Forschungsfeld",
+      "experiment": "Experiment",
+      "note": "Notiz",
+      "library": "Bibliothek",
+      "talk": "Talk",
+      "news": "Aktuelles",
+      "publication": "Publikation"
+    },
+    "clear": "Filter löschen",
+    "category": "Kategorie",
+    "showAll": "Alle Kategorien anzeigen"
+  },
+  "footer": {
+    "label": "Fußnavigation",
+    "contact": "Kontakt",
+    "cta": {
+      "title": "Materialien zur Forschung",
+      "summary": "Finden Sie Methoden, Publikationen und Transferbeispiele nach Forschungsgebiet.",
+      "axes": [
+        "Belege",
+        "Praxis",
+        "Szenarien"
+      ]
+    }
+  }
+}

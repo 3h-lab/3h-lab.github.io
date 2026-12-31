@@ -1,0 +1,307 @@
+[
+  {
+    "id": "pub-062",
+    "date": "2022",
+    "kind": "journal",
+    "topics": [
+      "diffusion",
+      "water"
+    ],
+    "title": {
+      "en": "Effects of Gas Diffusion Layer Substrates on PEFC Water Management: Part II. In Situ Liquid Water Removal via Evaporation",
+      "zh": "气体扩散层基材对燃料电池水管理的影响（二）：原位蒸发排水"
+    },
+    "authors": {
+      "en": "Hong Xu, Minna Bührer, Federica Marone, Thomas J. Schmidt, Felix N. Büchi, Jens Eller"
+    },
+    "venue": {
+      "en": "Journal of The Electrochemical Society"
+    },
+    "volume": "169",
+    "pages": "104503",
+    "doi": "10.1149/1945-7111/ac94a2",
+    "link": "https://doi.org/10.1149/1945-7111/ac94a2",
+    "collection": "fuel-cell-water"
+  },
+  {
+    "id": "pub-063",
+    "date": "2022",
+    "kind": "journal",
+    "topics": [
+      "diffusion",
+      "heat"
+    ],
+    "title": {
+      "en": "Conductive Heat Transfer in Partially Saturated Gas Diffusion Layers with Evaporative Cooling",
+      "zh": "蒸发冷却条件下部分饱和气体扩散层的导热"
+    },
+    "authors": {
+      "en": "Sarah van Rooij, Mirco Magnini, Adrian Mularczyk, Hong Xu, Felix N. Büchi, Sophia Haussener"
+    },
+    "venue": {
+      "en": "Journal of The Electrochemical Society"
+    },
+    "volume": "169",
+    "pages": "034515",
+    "doi": "10.1149/1945-7111/ac4e5c",
+    "link": "https://doi.org/10.1149/1945-7111/ac4e5c",
+    "collection": "fuel-cell-water"
+  },
+  {
+    "id": "pub-064",
+    "date": "2021",
+    "kind": "journal",
+    "topics": [
+      "imaging",
+      "water",
+      "heat"
+    ],
+    "title": {
+      "en": "Temperature dependent water transport mechanism in gas diffusion layers revealed by subsecond operando X-ray tomographic microscopy",
+      "zh": "亚秒级原位 X 射线断层显微成像揭示气体扩散层中水传输的温度依赖性"
+    },
+    "authors": {
+      "en": "Hong Xu, Shinya Nagashima, Hai P. Nguyen, Keisuke Kishita, Federica Marone, Felix N. Büchi, Jens Eller"
+    },
+    "venue": {
+      "en": "Journal of Power Sources"
+    },
+    "volume": "490",
+    "pages": "229492",
+    "doi": "10.1016/j.jpowsour.2021.229492",
+    "link": "https://doi.org/10.1016/j.jpowsour.2021.229492",
+    "collection": "fuel-cell-water"
+  },
+  {
+    "id": "pub-065",
+    "date": "2021",
+    "kind": "journal",
+    "topics": [
+      "diffusion",
+      "water"
+    ],
+    "title": {
+      "en": "Effects of Gas Diffusion Layer Substrates on PEFC Water Management: Part I. Operando Liquid Water Saturation and Gas Diffusion Properties",
+      "zh": "气体扩散层基材对燃料电池水管理的影响（一）：运行时的液态水饱和度与气体扩散特性"
+    },
+    "authors": {
+      "en": "Hong Xu, Minna Bührer, Federica Marone, Thomas J. Schmidt, Felix N. Büchi, Jens Eller"
+    },
+    "venue": {
+      "en": "Journal of The Electrochemical Society"
+    },
+    "volume": "168",
+    "pages": "074505",
+    "doi": "10.1149/1945-7111/ac1035",
+    "link": "https://doi.org/10.1149/1945-7111/ac1035",
+    "collection": "fuel-cell-water"
+  },
+  {
+    "id": "pub-066",
+    "date": "2021",
+    "kind": "journal",
+    "topics": [
+      "diffusion",
+      "water"
+    ],
+    "title": {
+      "en": "Laser Structured Gas Diffusion Layers for Improved Water Transport and Fuel Cell Performance",
+      "zh": "利用激光结构化气体扩散层改善水传输与燃料电池性能"
+    },
+    "authors": {
+      "en": "Christoph Csoklich, Hong Xu, Federica Marone, Thomas J. Schmidt, Felix N. Büchi"
+    },
+    "venue": {
+      "en": "ACS Applied Energy Materials"
+    },
+    "volume": "4",
+    "pages": "12808-12818",
+    "doi": "10.1021/acsaem.1c02454",
+    "link": "https://doi.org/10.1021/acsaem.1c02454",
+    "collection": "fuel-cell-water"
+  },
+  {
+    "id": "pub-067",
+    "date": "2021",
+    "kind": "journal",
+    "topics": [
+      "imaging",
+      "data"
+    ],
+    "title": {
+      "en": "Deep learning based classification of dynamic processes in time-resolved X-ray tomographic microscopy",
+      "zh": "用深度学习对时间分辨 X 射线断层显微图像中的动态过程进行分类"
+    },
+    "authors": {
+      "en": "Minna Bührer, Hong Xu, Allard A. Hendriksen, Felix N. Büchi, Jens Eller, Marco Stampanoni, Federica Marone"
+    },
+    "venue": {
+      "en": "Scientific Reports"
+    },
+    "volume": "11",
+    "pages": "24174",
+    "doi": "10.1038/s41598-021-03546-8",
+    "link": "https://doi.org/10.1038/s41598-021-03546-8"
+  },
+  {
+    "id": "pub-068",
+    "date": "2020",
+    "kind": "journal",
+    "topics": [
+      "imaging",
+      "data",
+      "water"
+    ],
+    "title": {
+      "en": "Unveiling water dynamics in fuel cells from time-resolved tomographic microscopy data",
+      "zh": "从时间分辨断层显微数据揭示燃料电池中的水动态"
+    },
+    "authors": {
+      "en": "Minna Bührer, Hong Xu, Jens Eller, Jan Sijbers, Marco Stampanoni, Federica Marone"
+    },
+    "venue": {
+      "en": "Scientific Reports"
+    },
+    "volume": "10",
+    "pages": "16388",
+    "doi": "10.1038/s41598-020-73036-w",
+    "link": "https://doi.org/10.1038/s41598-020-73036-w"
+  },
+  {
+    "id": "pub-069",
+    "date": "2020",
+    "kind": "journal",
+    "topics": [
+      "imaging",
+      "data"
+    ],
+    "title": {
+      "en": "Optimal Image Denoising for In Situ X-ray Tomographic Microscopy of Liquid Water in Gas Diffusion Layers of Polymer Electrolyte Fuel Cells",
+      "zh": "聚合物电解质燃料电池气体扩散层中液态水的原位 X 射线断层显微图像去噪"
+    },
+    "authors": {
+      "en": "Hong Xu, Minna Bührer, Federica Marone, Thomas J. Schmidt, Felix N. Büchi, Jens Eller"
+    },
+    "venue": {
+      "en": "Journal of The Electrochemical Society"
+    },
+    "volume": "167",
+    "pages": "104505",
+    "doi": "10.1149/1945-7111/ab9820",
+    "link": "https://doi.org/10.1149/1945-7111/ab9820"
+  },
+  {
+    "id": "pub-070",
+    "date": "2019",
+    "kind": "proceedings",
+    "topics": [
+      "imaging",
+      "water"
+    ],
+    "title": {
+      "en": "(Invited) Exploring Sub-Second and Sub-Micron X-Ray Tomographic Imaging of Liquid Water in PEFC Gas Diffusion Layers",
+      "zh": "探索燃料电池气体扩散层中液态水的亚秒级与亚微米级 X 射线断层成像"
+    },
+    "authors": {
+      "en": "Hong Xu, Federica Marone, Shinya Nagashima, Hai Nguyen, Keisuke Kishita, Felix N. Büchi, Jens Eller"
+    },
+    "venue": {
+      "en": "ECS Transactions"
+    },
+    "volume": "92",
+    "pages": "11-21",
+    "doi": "10.1149/09208.0011ecst",
+    "link": "https://doi.org/10.1149/09208.0011ecst"
+  },
+  {
+    "id": "pub-071",
+    "date": "2024",
+    "kind": "journal",
+    "topics": [
+      "diagnostics",
+      "water"
+    ],
+    "title": {
+      "en": "Use of distribution of relaxation times analysis as an in-situ diagnostic tool for water management in PEM fuel cells applications",
+      "zh": "用弛豫时间分布分析原位诊断质子交换膜燃料电池的水管理"
+    },
+    "authors": {
+      "en": "Silvia Nasarre Artigas, Hong Xu, Florian Mack"
+    },
+    "venue": {
+      "en": "Journal of Power Sources"
+    },
+    "volume": "600",
+    "pages": "234179",
+    "doi": "10.1016/j.jpowsour.2024.234179",
+    "link": "https://doi.org/10.1016/j.jpowsour.2024.234179"
+  },
+  {
+    "id": "pub-072",
+    "date": "2019",
+    "kind": "journal",
+    "topics": [
+      "imaging",
+      "water"
+    ],
+    "title": {
+      "en": "Improving water management in fuel cells through microporous layer modifications: Fast operando tomographic imaging of liquid water",
+      "zh": "改进微孔层以改善燃料电池水管理：液态水快速原位断层成像"
+    },
+    "authors": {
+      "en": "Yasutaka Nagai, Jens Eller, Tatsuya Hatanaka, Satoshi Yamaguchi, Satoru Kato, Akihiko Kato, Federica Marone, Hong Xu, Felix N. Büchi"
+    },
+    "venue": {
+      "en": "Journal of Power Sources"
+    },
+    "volume": "435",
+    "pages": "226809",
+    "doi": "10.1016/j.jpowsour.2019.226809",
+    "link": "https://doi.org/10.1016/j.jpowsour.2019.226809"
+  },
+  {
+    "id": "pub-073",
+    "date": "2017",
+    "kind": "proceedings",
+    "topics": [
+      "imaging",
+      "data"
+    ],
+    "title": {
+      "en": "Fighting the Noise: Towards the Limits of Subsecond X-ray Tomographic Microscopy of PEFC",
+      "zh": "对抗噪声：探索燃料电池亚秒级 X 射线断层显微成像的极限"
+    },
+    "authors": {
+      "en": "Hong Xu, Minna Bührer, Federica Marone, Thomas J. Schmidt, Felix N Büchi, Jens Eller"
+    },
+    "venue": {
+      "en": "ECS Transactions"
+    },
+    "volume": "80",
+    "pages": "395-402",
+    "doi": "10.1149/08008.0395ecst",
+    "link": "https://doi.org/10.1149/08008.0395ecst"
+  },
+  {
+    "id": "pub-074",
+    "date": "2017",
+    "kind": "journal",
+    "topics": [
+      "solar"
+    ],
+    "title": {
+      "en": "A simple spray reaction synthesis and characterization of hierarchically porous SnO₂ microspheres for an enhanced dye sensitized solar cell",
+      "zh": "用于染料敏化太阳能电池的多级多孔二氧化锡微球：喷雾反应合成与表征"
+    },
+    "authors": {
+      "en": "Hui Zhang, Rong Wu, Hong Xu, Fan Li, Shuo Wang, Jinshu Wang, Tingting Zhang"
+    },
+    "venue": {
+      "en": "RSC Advances"
+    },
+    "volume": "7",
+    "pages": "12446-12454",
+    "doi": "10.1039/C6RA27235E",
+    "link": "https://doi.org/10.1039/C6RA27235E"
+  }
+]

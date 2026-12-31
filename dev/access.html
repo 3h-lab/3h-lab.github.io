@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta name="robots" content="noindex,nofollow">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Public preview | 3H Lab</title>
+    <meta name="description" content="Browse 3H Lab’s public resources, notes, talks and events. Save selected entries for this session." />
+    
+    <link rel="stylesheet" href="/dev/assets/css/tokens.css?v=research-15" />
+    <link rel="stylesheet" href="/dev/assets/css/base.css?v=focus-21" />
+    <link rel="stylesheet" href="/dev/assets/css/layout.css?v=perf-20260611-01" />
+    <link rel="stylesheet" href="/dev/assets/css/components.css?v=focus-21" />
+    <link rel="stylesheet" href="/dev/assets/css/pages.css?v=examples-26" />
+    <link rel="stylesheet" href="/dev/assets/css/catalog.css?v=routes-24" />
+  </head>
+  <body data-page="access">
+    <div class="site-shell">
+      <header data-site-header></header>
+      <main class="preview-entry container">
+        <section>
+          <p class="eyebrow" data-i18n="access.hero.eyebrow">Public preview</p>
+          <h1 data-i18n="access.hero.title">Research dashboard</h1>
+          <p class="page-hero__lede" data-i18n="access.hero.summary">Browse public resources, research notes, talks and events from 3H Lab in one place.</p>
+          <form data-access-form>
+            <button type="submit" class="button button--primary" data-i18n="access.submit">Open dashboard</button>
+            <a class="research-link" href="/dev/library.html" data-i18n="access.library">Browse the public library</a>
+          </form>
+          <p role="status" data-access-status></p>
+          <div class="preview-privacy">
+            <strong data-i18n="access.hint">No account or password is required. All materials are publicly available.</strong>
+            <p data-i18n="access.privacy">This tab’s session storage holds a preview flag and the IDs of saved entries. Leaving the preview clears both, but keeps your language preference.</p>
+          </div>
+        </section>
+        <figure>
+          <a data-figure="setup" href="/dev/assets/img/tomcat-2019.webp">
+            <img src="/dev/assets/img/tomcat-2019.webp"
+                 srcset="/dev/assets/img/tomcat-2019-400.webp 400w, /dev/assets/img/tomcat-2019.webp 638w"
+                 sizes="(max-width: 720px) calc(100vw - 32px), (max-width: 960px) 100vw, 50vw"
+                 width="638" height="426" alt="Fuel cell imaging apparatus at the Swiss Light Source" fetchpriority="high">
+          </a>
+          <figcaption data-i18n="history.tech.caption">Fuel cell X-ray imaging setup at the Swiss Light Source, 2019.</figcaption>
+        </figure>
+        <script data-first-screen>
+          // 由 scripts/first-screen.mjs 生成。
+          (() => {
+            let lang = new URLSearchParams(location.search).get("lang");
+            if (!lang) {
+              try { lang = localStorage.getItem("hx-lab-lang"); } catch { /* 使用英文正文 */ }
+            }
+            const copy = {"zh":["公开预览","研究工作台","集中查阅 3H Lab 的公开资料、研究笔记、演讲和活动记录。","进入工作台","浏览公开资源库","无需账号或密码。所有资料均可从公开页面访问。","预览标记和收藏的条目编号保存在当前标签页的会话存储中。退出预览会清除两者，不影响语言偏好。","瑞士光源的燃料电池 X 射线成像装置，2019 年。"],"fr":["Aperçu public","Tableau de recherche","Retrouvez les ressources publiques, les notes de recherche, les interventions et les événements de 3H Lab.","Ouvrir le tableau","Consulter la bibliothèque publique","Aucun compte ni mot de passe requis. Toutes les ressources sont publiques.","Cet onglet conserve un indicateur de session et les identifiants des éléments sélectionnés. Quitter l’aperçu les efface sans modifier votre langue.","Dispositif d’imagerie aux rayons X des piles à combustible à la Source de Lumière Suisse, 2019."],"de":["Öffentliche Vorschau","Forschungsübersicht","Öffentliche Materialien, Forschungsnotizen, Vorträge und Veranstaltungen von 3H Lab an einem Ort.","Übersicht öffnen","Öffentliche Bibliothek öffnen","Kein Konto oder Passwort erforderlich. Alle Materialien sind öffentlich zugänglich.","Dieser Tab speichert die Vorschau und die Kennungen der gemerkten Einträge im Sitzungsspeicher. Beim Beenden werden beide gelöscht. Ihre Spracheinstellung bleibt erhalten.","Versuchsaufbau zur Röntgenbildgebung an Brennstoffzellen an der Synchrotron Lichtquelle Schweiz, 2019."]};
+            if (!Object.hasOwn(copy, lang)) return;
+            document.documentElement.lang = lang;
+            document.querySelectorAll("main [data-i18n]").forEach((el, i) => el.textContent = copy[lang][i]);
+          })();
+        </script>
+      </main>
+      <footer data-site-footer></footer>
+    </div>
+    <script type="module" src="/dev/assets/js/app.js?v=examples-26"></script>
+  </body>
+</html>

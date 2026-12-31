@@ -1,0 +1,76 @@
+{
+  "scope": "Study scope",
+  "comparison": "UN indicator for comparison",
+  "definition": "Indicator definition",
+  "next": "Further reading",
+  "entries": {
+    "1": {
+      "scope": "Households in one tariff area, grouped by income over a full year.",
+      "indicator": "Share below the national poverty line"
+    },
+    "2": {
+      "scope": "One crop over a full season in one irrigation district.",
+      "indicator": "Share of farmland under productive and sustainable agriculture"
+    },
+    "3": {
+      "scope": "One urban bus corridor and nearby background stations, one year before and after conversion.",
+      "indicator": "Mortality attributable to household and ambient air pollution"
+    },
+    "4": {
+      "scope": "One training cohort using the same instrument model in one laboratory.",
+      "indicator": "Participation in education or training over the past year"
+    },
+    "5": {
+      "scope": "Comparable research posts in one recruitment round at one institution.",
+      "indicator": "Women’s share of management positions"
+    },
+    "6": {
+      "scope": "Electrolysers in one catchment, separating dry and wet months.",
+      "indicator": "Freshwater withdrawals relative to available freshwater"
+    },
+    "7": {
+      "scope": "One grid area across several weather years, with fixed interconnection capacity.",
+      "indicator": "Share of people with access to electricity"
+    },
+    "8": {
+      "scope": "Graduates of comparable retraining courses in one labour market.",
+      "indicator": "Unemployment rate"
+    },
+    "9": {
+      "scope": "One call for instrument time at a single imaging facility.",
+      "indicator": "Research and development spending relative to GDP"
+    },
+    "10": {
+      "scope": "One subsidy district and heating season under common eligibility rules.",
+      "indicator": "Share of people below half the median income"
+    },
+    "11": {
+      "scope": "One urban route, separating weekdays from weekends.",
+      "indicator": "Share of people with convenient access to public transport"
+    },
+    "12": {
+      "scope": "One recycling plant, one waste stream and one product specification.",
+      "indicator": "National recycling rate and tonnage"
+    },
+    "13": {
+      "scope": "Hydrogen routes serving one plant in the same year.",
+      "indicator": "Total annual greenhouse gas emissions"
+    },
+    "14": {
+      "scope": "One fixed estuary transect, recording flood and ebb tides separately.",
+      "indicator": "Coastal eutrophication index and plastic debris density"
+    },
+    "15": {
+      "scope": "Plots restored in the same year at one mine, compared with nearby unmined land.",
+      "indicator": "Degraded land as a share of total land area"
+    },
+    "16": {
+      "scope": "One edition of an institution’s public report, checked by independent teams.",
+      "indicator": "Countries adopting and implementing guarantees of public access to information"
+    },
+    "17": {
+      "scope": "First handover of one experimental method at each receiving institution.",
+      "indicator": "Funding for development and transfer of environmentally sound technologies"
+    }
+  }
+}

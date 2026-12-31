@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta name="robots" content="noindex,nofollow">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3H Lab | Energy materials, imaging and policy</title>
+    <meta name="description" content="3H Lab studies how material structure affects performance, from X-ray imaging of fuel cells to the implications for engineering and energy policy." />
+    <link rel="canonical" href="https://3hlab.h-xu.com/dev/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="3H Lab" />
+    <meta property="og:title" content="3H Lab | Energy materials, imaging and policy" />
+    <meta property="og:description" content="3H Lab studies how material structure affects performance, from X-ray imaging of fuel cells to the implications for engineering and energy policy." />
+    <meta property="og:url" content="https://3hlab.h-xu.com/dev/" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","url":"https://3hlab.h-xu.com/dev/","name":"3H Lab","description":"3H Lab studies how material structure affects performance, from X-ray imaging of fuel cells to the implications for engineering and energy policy.","inLanguage":["zh","en","fr","de"]}</script>
+    <link rel="stylesheet" href="/dev/assets/css/tokens.css?v=research-15" />
+    <link rel="stylesheet" href="/dev/assets/css/base.css?v=focus-21" />
+    <link rel="stylesheet" href="/dev/assets/css/layout.css?v=perf-20260611-01" />
+    <link rel="stylesheet" href="/dev/assets/css/components.css?v=focus-21" />
+    <link rel="stylesheet" href="/dev/assets/css/pages.css?v=examples-26" />
+    <link rel="stylesheet" href="/dev/assets/css/home.css?v=routes-24" />
+    <noscript>
+      <style>
+        .research-feature__controls, .globe-stage { display: none; }
+        .collaboration-matrix { aspect-ratio: auto; }
+        .spotlight-stage summary { cursor: pointer; color: var(--color-accent); padding-block: 0.6rem; }
+      </style>
+    </noscript>
+  </head>
+  <body data-page="home">
+    <div class="site-shell">
+      <header data-site-header></header>
+      <main>
+        <section class="hero hero-home">
+          <div class="research-lead container">
+            <h1 data-i18n="home.focus.question">How do materials shape energy choices?</h1>
+            <p data-i18n="home.focus.method">3H Lab studies how material structure affects performance, from X-ray imaging of fuel cells to the implications for engineering and energy policy.</p>
+          </div>
+        </section>
+
+        <section class="research-feature container" data-render="hero-carousel" aria-labelledby="case-label">
+          <div class="research-feature__bar">
+            <span id="case-label" data-i18n="home.hero.label">Research in focus</span>
+            <div class="research-feature__controls">
+              <button type="button" data-hero-prev aria-label="Previous case">←</button>
+              <span data-case-number>01 / 03</span>
+              <button type="button" data-hero-next aria-label="Next case">→</button>
+            </div>
+          </div>
+          <figure>
+            <a data-figure="setup" href="/dev/assets/img/tomcat-2019.webp">
+              <img src="/dev/assets/img/tomcat-2019.webp"
+                   srcset="/dev/assets/img/tomcat-2019-400.webp 400w, /dev/assets/img/tomcat-2019.webp 638w"
+                   sizes="(max-width: 720px) calc(100vw - 32px), (max-width: 820px) 100vw, (max-width: 1376px) 50vw, 651px"
+                   alt="Fuel cell imaging apparatus at the Swiss Light Source" width="638" height="426" fetchpriority="high">
+            </a>
+            <figcaption aria-live="polite" aria-atomic="true">
+              <span>Swiss Light Source · 2019</span>
+              <h2>Water inside a working fuel cell</h2>
+              <p>How can we follow liquid water through the porous layers of a fuel cell while it generates electricity?</p>
+              <a class="research-link" href="/dev/history.html#history-tech">Explore the imaging method</a>
+            </figcaption>
+          </figure>
+        </section>
+        <script>
+          // 首屏在完整语言包到达前按当前语言排版，英文直接使用静态正文。
+          (() => {
+            let lang = new URLSearchParams(location.search).get("lang");
+            if (!lang) {
+              try { lang = localStorage.getItem("hx-lab-lang"); } catch { /* 使用英文正文 */ }
+            }
+            const translations = {
+              zh: {"question":"能源材料如何影响技术选择？","method":"3H Lab 从燃料电池的 X 射线成像出发，研究材料结构与性能的关系，探讨实验结果如何用于工程设计和能源政策。","label":"研究案例","previous":"上一个案例","next":"下一个案例","slide":{"source":"瑞士光源 · 2019","title":"运行中的燃料电池，水在哪里？","question":"燃料电池发电时，液态水如何穿过多孔材料？用连续的 X 射线断层图像追踪水的位置变化。","action":"查看成像方法","alt":"瑞士光源的燃料电池 X 射线成像装置"}},
+              fr: {"question":"Comment les matériaux orientent-ils nos choix énergétiques ?","method":"3H Lab étudie les liens entre structure et performance des matériaux, de l’imagerie des piles à combustible par rayons X aux choix techniques et politiques.","label":"Études de cas","previous":"Cas précédent","next":"Cas suivant","slide":{"source":"Source de Lumière Suisse · 2019","title":"L’eau dans une pile en fonctionnement","question":"Comment suivre l’eau liquide dans les couches poreuses d’une pile à combustible pendant la production d’électricité ?","action":"Découvrir la méthode d’imagerie","alt":"Dispositif d’imagerie d’une pile à combustible à la Source de Lumière Suisse"}},
+              de: {"question":"Wie prägen Materialien die Energiewende?","method":"3H Lab untersucht mit Röntgenbildern von Brennstoffzellen, wie die Materialstruktur die Leistung beeinflusst und was das für Technik und Energiepolitik bedeutet.","label":"Fallstudien","previous":"Vorheriges Beispiel","next":"Nächstes Beispiel","slide":{"source":"Schweizer Lichtquelle · 2019","title":"Wasser in der Brennstoffzelle","question":"Wie lässt sich flüssiges Wasser in den porösen Schichten verfolgen, während die Brennstoffzelle Strom liefert?","action":"Zur Bildgebung","alt":"Versuchsaufbau zur Bildgebung an der Schweizer Lichtquelle"}}
+            };
+            if (!Object.hasOwn(translations, lang)) return;
+            const copy = translations[lang];
+            document.documentElement.lang = lang;
+            document.querySelector(".research-lead h1").textContent = copy.question;
+            document.querySelector(".research-lead p").textContent = copy.method;
+            document.getElementById("case-label").textContent = copy.label;
+            const root = document.querySelector(".research-feature");
+            root.querySelector("[data-hero-prev]").setAttribute("aria-label", copy.previous);
+            root.querySelector("[data-hero-next]").setAttribute("aria-label", copy.next);
+            root.querySelector("img").alt = copy.slide.alt;
+            const caption = root.querySelector("figcaption");
+            caption.querySelector("span").textContent = copy.slide.source;
+            caption.querySelector("h2").textContent = copy.slide.title;
+            caption.querySelector("p").textContent = copy.slide.question;
+            caption.querySelector("a").textContent = copy.slide.action;
+          })();
+        </script>
+
+        <section class="section section--compact container">
+          <div class="section-heading">
+            <span class="section-heading__marker"></span>
+            <h2 data-i18n="home.focus.title">Three research paths</h2>
+          </div>
+          <div class="focus-grid">
+            <article class="focus-copy">
+              <p data-i18n="home.focus.summary">What can we see inside a fuel cell? Can those observations explain differences in performance? Which claims need another experiment?</p>
+              <a class="research-link" href="/dev/publications.html?collection=fuel-cell-water" data-i18n="home.focus.evidence">Explore fuel cell water transport studies</a>
+            </article>
+            <div class="focus-pillars" data-render="focus-pillars"><a class="research-link" href="/dev/history.html">History: Trace imaging methods, papers and technology transfer.</a><a class="research-link" href="/dev/hedge.html">Hedge: Compare technologies and industrial constraints.</a><a class="research-link" href="/dev/horizon.html">Horizon: Explore energy scenarios and open questions.</a><!-- /focus-pillars --></div>
+          </div>
+        </section>
+
+        <section class="section container">
+          <div class="section-heading">
+            <span class="section-heading__marker"></span>
+            <h2 data-i18n="home.spotlight.title">Six questions about technology choices</h2>
+          </div>
+          <div class="spotlight-stage" data-render="spotlight"><details><summary>Renewable Energy</summary><p>For a given level of supply reliability, how does variable wind and solar output affect the mix of battery and hydrogen storage?</p></details><details><summary>Critical Minerals</summary><p>When a critical mineral is replaced, how much supply risk is avoided, and does the device last as long?</p></details><details><summary>Circular Economy</summary><p>How much material recovered from a tonne of waste passes the original process specification?</p></details><details><summary>Embodied Intelligence</summary><p>When a robot handles samples of different shapes, how often does a person need to intervene per 100 operations?</p></details><details><summary>GenAI</summary><p>When a generative model reviews a set of papers, does the time saved outweigh the effort of verifying citations and data?</p></details><details><summary>Low-altitude Economy</summary><p>For a fixed flight range and takeoff mass, how does a larger battery reserve affect maximum payload?</p></details><!-- /spotlight --></div>
+        </section>
+
+        <section class="section container home-goals" id="home-sdg">
+          <div class="section-heading">
+            <span class="section-heading__marker section-heading__marker--alt"></span>
+            <h2 data-i18n="home.hero.goals">Sustainable Development Goals: 17 research questions</h2>
+          </div>
+          <p data-i18n="sdg.note">This is a research design, not a reported result or an official UN indicator.</p>
+          <div data-render="goal-index"><a class="research-link" href="/dev/sdg/1.html">SDG 01 · No Poverty</a><a class="research-link" href="/dev/sdg/2.html">SDG 02 · Zero Hunger</a><a class="research-link" href="/dev/sdg/3.html">SDG 03 · Good Health and Well-being</a><a class="research-link" href="/dev/sdg/4.html">SDG 04 · Quality Education</a><a class="research-link" href="/dev/sdg/5.html">SDG 05 · Gender Equality</a><a class="research-link" href="/dev/sdg/6.html">SDG 06 · Clean Water and Sanitation</a><a class="research-link" href="/dev/sdg/7.html">SDG 07 · Affordable and Clean Energy</a><a class="research-link" href="/dev/sdg/8.html">SDG 08 · Decent Work and Economic Growth</a><a class="research-link" href="/dev/sdg/9.html">SDG 09 · Industry, Innovation and Infrastructure</a><a class="research-link" href="/dev/sdg/10.html">SDG 10 · Reduced Inequalities</a><a class="research-link" href="/dev/sdg/11.html">SDG 11 · Sustainable Cities and Communities</a><a class="research-link" href="/dev/sdg/12.html">SDG 12 · Responsible Consumption and Production</a><a class="research-link" href="/dev/sdg/13.html">SDG 13 · Climate Action</a><a class="research-link" href="/dev/sdg/14.html">SDG 14 · Life Below Water</a><a class="research-link" href="/dev/sdg/15.html">SDG 15 · Life on Land</a><a class="research-link" href="/dev/sdg/16.html">SDG 16 · Peace, Justice and Strong Institutions</a><a class="research-link" href="/dev/sdg/17.html">SDG 17 · Partnerships for the Goals</a><!-- /goal-index --></div>
+        </section>
+
+        <section class="section container">
+          <div class="section-heading">
+            <span class="section-heading__marker section-heading__marker--alt"></span>
+            <h2 data-i18n="home.news.title">Latest news</h2>
+          </div>
+          <div class="home-news" data-render="latest-home-news"><a class="research-link" href="/dev/news.html#news-2026-03-23-fr-1">31st IEA Energy Statistics Course</a><a class="research-link" href="/dev/news.html#news-2025-10-01-un-3">UNECE Sustainable Energy Week</a><a class="research-link" href="/dev/news.html#news-2025-09-24-un-4">38th session on transport trends and economics</a><!-- /latest-home-news --></div>
+        </section>
+
+        <section class="section container" id="home-collaboration">
+          <div class="section-heading">
+            <span class="section-heading__marker"></span>
+            <h2 data-i18n="home.collaboration.title">Research collaboration</h2>
+          </div>
+          <div class="collaboration-layout">
+            <div class="collaboration-matrix" data-render="collaboration"><a class="collaboration-cell" href="/dev/publications.html"><strong>15+ Publications</strong>6 as first author</a><a class="collaboration-cell" href="/dev/publications.html"><strong>500+ Citations</strong>H-index 12</a><a class="collaboration-cell" href="/dev/history.html#history-library"><strong>5 Patents</strong>China ×3 / EU ×2</a><!-- /collaboration --></div>
+            <div class="collaboration-globe">
+              <article class="collaboration-copy">
+                <p class="eyebrow" data-i18n="home.collaboration.eyebrow">Scientific and institutional network</p>
+                <h3 data-i18n="home.collaboration.subtitle">From research facilities to industry and policy</h3>
+                <p data-i18n="home.collaboration.summary">Figures are a historical snapshot. Locations and logos reflect personal experience, not institutional endorsement.</p>
+              </article>
+              <div class="collaboration-city-list" data-cobe-city-list></div>
+              <p data-city-names hidden aria-live="polite"></p>
+              <div class="globe-stage" aria-hidden="true">
+                <div class="globe-stage__halo"></div>
+                <canvas class="globe-stage__canvas" data-cobe-globe width="1000" height="1000"></canvas>
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+        <section class="section section--deep container">
+          <div class="section-heading">
+            <span class="section-heading__marker section-heading__marker--alt"></span>
+            <h2 data-i18n="home.pathway.title">Research journey</h2>
+          </div>
+          <div class="pathway-layout">
+            <article class="pathway-copy">
+              <p data-i18n="home.pathway.summary">Trace how the research questions evolved from materials science to energy systems.</p>
+            </article>
+            <ol class="pathway-route" data-render="pathway"><li><a href="/dev/history.html#path-chemistry"><span>2009–2013</span><strong>Materials chemistry</strong></a></li><li><a href="/dev/history.html#path-physics"><span>2014–2016</span><strong>Materials and physics</strong></a></li><li><a href="/dev/history.html#path-water"><span>2015</span><strong>Reservoir modelling</strong></a></li><li><a href="/dev/history.html#path-doctorate"><span>2017–2021</span><strong>Doctoral research in renewable energy</strong></a></li><li><a href="/dev/history.html#path-industry"><span>2017–2019</span><strong>Industrial testing</strong></a></li><li><a href="/dev/history.html#path-climate"><span>2023</span><strong>Climate and energy</strong></a></li><li><a href="/dev/history.html#path-hydrogen"><span>2024</span><strong>Hydrogen policy</strong></a></li><li><a href="/dev/history.html#path-energy"><span>2025</span><strong>Sustainable energy</strong></a></li><!-- /pathway --></ol>
+          </div>
+        </section>
+
+      </main>
+      <noscript><nav class="container reading-index" aria-label="Research navigation">
+        <a href="/">3H Lab</a><a href="/dev/tracks.html">Research tracks</a><a href="/dev/library.html">Research library</a><a href="/dev/sdg/1.html#goal-index">SDG index</a>
+      </nav></noscript>
+      <footer data-site-footer></footer>
+    </div>
+    <script type="module" src="/dev/assets/js/app.js?v=examples-26"></script>
+  </body>
+</html>

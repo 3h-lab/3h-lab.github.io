@@ -1,0 +1,841 @@
+{
+  "sdg": {
+    "topic": "Research question",
+    "measure": "Proposed measure",
+    "limits": "Comparison and limits",
+    "note": "This is a research design, not a reported result or an official UN indicator.",
+    "source": "UN targets and progress",
+    "related": "Related research",
+    "all": "All goals",
+    "questions": {
+      "1": {
+        "question": "Which households are most exposed to price changes?",
+        "metric": "Annual household energy spending as a share of disposable income",
+        "method": "Match bills to household surveys within one region by income group. Low spending can also mean inadequate heating."
+      },
+      "2": {
+        "question": "Does efficient irrigation affect harvests?",
+        "metric": "Electricity for pumping per tonne harvested (kWh)",
+        "method": "Pair farm meters with yields from the same season. Group by rainfall and crop so wet years do not look like equipment gains."
+      },
+      "3": {
+        "question": "How does fleet electrification change roadside air?",
+        "metric": "Annual mean roadside nitrogen dioxide concentration (µg/m³)",
+        "method": "Compare roadside and background monitors before and after the switch, accounting for traffic and wind. A station cannot measure personal exposure."
+      },
+      "4": {
+        "question": "Can trainees reproduce an experiment independently?",
+        "metric": "Share of trainees whose measurements fall within a preset tolerance",
+        "method": "Use the same blinded sample before and after training and retain instrument logs. A small cohort cannot represent other laboratories."
+      },
+      "5": {
+        "question": "Who advances from application to research placement?",
+        "metric": "Selection rate among applicants by gender",
+        "method": "Aggregate anonymous applications by role and intake. Suppress small groups. Differences alone cannot establish causes."
+      },
+      "6": {
+        "question": "How does electrolysis affect water demand in dry months?",
+        "metric": "Local water consumption in litres per kilogram of hydrogen",
+        "method": "Compare monthly intake and return flows. Report upstream power generation separately. Annual averages mask seasonal shortages."
+      },
+      "7": {
+        "question": "Which storage mix reduces power shortages?",
+        "metric": "Annual unserved energy in one supply area (MWh)",
+        "method": "Run battery and hybrid scenarios on identical demand and weather records. One year may miss rare periods of low wind."
+      },
+      "8": {
+        "question": "Does employment last after retraining?",
+        "metric": "Share of trainees in relevant work after six months",
+        "method": "Match training records to voluntary follow-ups and report nonresponses. Without a comparison group, employment changes cannot be attributed to training."
+      },
+      "9": {
+        "question": "Does shared imaging reduce waiting time?",
+        "metric": "Median days from sample approval to first scan",
+        "method": "Compare booking and beamtime logs by experiment type. Report unscheduled samples separately to avoid counting only successful users."
+      },
+      "10": {
+        "question": "Who receives clean heating subsidies?",
+        "metric": "Share of eligible households receiving support by income group",
+        "method": "Compare payments with estimates of eligible households. Applicant records miss people unable to submit paperwork."
+      },
+      "11": {
+        "question": "How much power do electric buses use in service?",
+        "metric": "Electricity per 100 passenger-kilometres (kWh)",
+        "method": "Match charging, passenger counts and distance on the same route by season. Include empty runs and heating."
+      },
+      "12": {
+        "question": "Can recycled inputs replace virgin material?",
+        "metric": "Kilograms of recovered material meeting specifications per tonne of waste",
+        "method": "Compare mass balances with quality tests. Material collected is not necessarily fit for its original process."
+      },
+      "13": {
+        "question": "What drives differences in hydrogen emissions?",
+        "metric": "Kilograms of CO₂ equivalent per kilogram of delivered hydrogen",
+        "method": "Compare electricity, transport and compression at equal delivery pressure. Distinguish annual grid factors from hourly power matching."
+      },
+      "14": {
+        "question": "Does less plastic reach the sea after coastal action?",
+        "metric": "Visible plastic items passing an estuary per hour",
+        "method": "Repeat counts at comparable tides and record flow. Item counts measure neither microplastic concentration nor total mass."
+      },
+      "15": {
+        "question": "Does vegetation persist on restored mining land?",
+        "metric": "Share of restored land with vegetation after three years",
+        "method": "Compare satellite images from the same season with field plots. Cover alone does not demonstrate recovery of native species."
+      },
+      "16": {
+        "question": "Can outside teams reproduce a published calculation?",
+        "metric": "Share of indicators reproducible from open inputs and methods",
+        "method": "Match report versions, source tables and scripts with a preset rounding tolerance. Reproducibility does not rule out bias."
+      },
+      "17": {
+        "question": "When is technology transfer complete?",
+        "metric": "Share of receiving teams repeating a test independently within six months",
+        "method": "Compare handover lists with test records signed by both teams. Agreements and training counts do not prove independent operation."
+      }
+    }
+  },
+  "nav": {
+    "history": "HISTORY",
+    "hedge": "HEDGE",
+    "horizon": "HORIZON",
+    "about": "About",
+    "team": "Team",
+    "library": "Library",
+    "talks": "Talks",
+    "news": "News",
+    "publications": "Publications",
+    "search": "Search",
+    "access": "Dashboard preview",
+    "home": "Home",
+    "menu": "Menu",
+    "skip": "Skip to content",
+    "language": "Language",
+    "tracks": "Research tracks",
+    "notes": "Research notes",
+    "experiments": "Experiments",
+    "missing": "Page not found",
+    "explanation": "This address may have changed. Search for a research topic or return home."
+  },
+  "team": {
+    "hero": {
+      "eyebrow": "Our team",
+      "title": "Who makes the decision?",
+      "summary": "Researchers frame questions, check evidence and take responsibility for conclusions. AI can help retrieve sources, propose alternatives and check reasoning."
+    },
+    "modelsTitle": "Four collaboration models",
+    "modelsSummary": "These historical analogies compare how teams assign tasks, review dissent and exercise veto power.",
+    "simulation": "Simulation: roles, decision weights and metrics are illustrative. Selecting a model does not call an AI service."
+  },
+  "figures": {
+    "open": "Enlarge image",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "fit": "Fit to window",
+    "close": "Close",
+    "original": "Open original",
+    "setupTitle": "Fuel cell imaging at the Swiss Light Source",
+    "setup": "Tubing connects to the sample stage in the centre. The imaging equipment is on the left. The photograph shows the layout, not the scan rate.",
+    "imaging": "On the left, blue liquid water forms connected paths through pores. On the right, dashed lines show transport by evaporation and condensation. Black marks fibres and grey marks binder.",
+    "water": "The lower left shows the Yuqiao catchment. Parameters and time series for water flows and weather feed the GLM, FABM and AED modules. Outputs at the lower right include time series by depth and lake properties.",
+    "energy": "The green curve shows fluctuations in wind and solar power. Electricity can go straight to the grid or produce hydrogen by electrolysis for storage and later use in a fuel cell. The bottom row links water and heat imaging to material models, system models and experimental validation."
+  },
+  "common": {
+    "actions": {
+      "exploreTracks": "Explore tracks",
+      "viewExperiments": "View experiments",
+      "requestAccess": "Dashboard preview",
+      "learnMore": "Learn more",
+      "openLibrary": "Open library"
+    }
+  },
+  "home": {
+    "hero": {
+      "label": "Research in focus",
+      "previous": "Previous case",
+      "next": "Next case",
+      "goals": "Sustainable Development Goals: 17 research questions",
+      "slides": [
+        {
+          "source": "Swiss Light Source · 2019",
+          "title": "Water inside a working fuel cell",
+          "question": "How can we follow liquid water through the porous layers of a fuel cell while it generates electricity?",
+          "action": "Explore the imaging method",
+          "alt": "Fuel cell imaging apparatus at the Swiss Light Source"
+        },
+        {
+          "source": "H. Xu et al. · Journal of Power Sources · 2021",
+          "title": "How does water cross a gas diffusion layer?",
+          "question": "Water can flow through pores or evaporate and condense. How can images distinguish these routes?",
+          "action": "Read the papers",
+          "alt": "Capillary transport and phase change in a gas diffusion layer"
+        },
+        {
+          "source": "H. Xu · École des Ponts · 2015",
+          "title": "Modelling cyanobacteria in the Yuqiao Reservoir",
+          "question": "When a local team uses catchment observations in a reservoir model, which inputs and parameters need joint validation?",
+          "action": "See technology transfer cases",
+          "alt": "Yuqiao catchment map and data flow between hydrodynamic and ecological models"
+        }
+      ]
+    },
+    "focus": {
+      "evidence": "Explore fuel cell water transport studies",
+      "title": "Three research paths",
+      "summary": "What can we see inside a fuel cell? Can those observations explain differences in performance? Which claims need another experiment?",
+      "items": [
+        {
+          "number": "01",
+          "symbol": "Hs",
+          "title": "History",
+          "text": "Trace imaging methods, papers and technology transfer.",
+          "route": "history"
+        },
+        {
+          "number": "02",
+          "symbol": "Hg",
+          "title": "Hedge",
+          "text": "Compare technologies and industrial constraints.",
+          "route": "hedge"
+        },
+        {
+          "number": "03",
+          "symbol": "Hr",
+          "title": "Horizon",
+          "text": "Explore energy scenarios and open questions.",
+          "route": "horizon"
+        }
+      ],
+      "question": "How do materials shape energy choices?",
+      "method": "3H Lab studies how material structure affects performance, from X-ray imaging of fuel cells to the implications for engineering and energy policy."
+    },
+    "framework": {
+      "items": [
+        {
+          "title": "HISTORY",
+          "text": "Scientific foundation, deep-tech proof, publications, patents, and honors.",
+          "href": "/dev/history.html"
+        },
+        {
+          "title": "HEDGE",
+          "text": "Hydrogen strategy, value creation, market intelligence, venture logic, AI efficiency, and tech transfer.",
+          "href": "/dev/hedge.html"
+        },
+        {
+          "title": "HORIZON",
+          "text": "Global influence, climate diplomacy, think tank engagement, sustainability, and future ecosystem thinking.",
+          "href": "/dev/horizon.html"
+        }
+      ]
+    },
+    "tracks": {
+      "title": "3H Architecture"
+    },
+    "spotlight": {
+      "title": "Six questions about technology choices",
+      "eyebrow": "Research topics",
+      "summary": "From raw materials to automation, what must stay constant for a fair comparison?",
+      "detailLabel": "Open question",
+      "items": [
+        {
+          "key": "renewable",
+          "title": "Renewable Energy",
+          "detail": "For a given level of supply reliability, how does variable wind and solar output affect the mix of battery and hydrogen storage?"
+        },
+        {
+          "key": "critical",
+          "title": "Critical Minerals",
+          "detail": "When a critical mineral is replaced, how much supply risk is avoided, and does the device last as long?"
+        },
+        {
+          "key": "circular",
+          "title": "Circular Economy",
+          "detail": "How much material recovered from a tonne of waste passes the original process specification?"
+        },
+        {
+          "key": "embodied",
+          "title": "Embodied Intelligence",
+          "detail": "When a robot handles samples of different shapes, how often does a person need to intervene per 100 operations?"
+        },
+        {
+          "key": "genai",
+          "title": "GenAI",
+          "detail": "When a generative model reviews a set of papers, does the time saved outweigh the effort of verifying citations and data?"
+        },
+        {
+          "key": "lowalt",
+          "title": "Low-altitude Economy",
+          "detail": "For a fixed flight range and takeoff mass, how does a larger battery reserve affect maximum payload?"
+        }
+      ]
+    },
+    "pathway": {
+      "title": "Research journey",
+      "summary": "Trace how the research questions evolved from materials science to energy systems."
+    },
+    "collaboration": {
+      "study": "Study",
+      "work": "Work",
+      "travel": "Travel",
+      "collab": "Collaboration",
+      "title": "Research collaboration",
+      "eyebrow": "Scientific and institutional network",
+      "subtitle": "From research facilities to industry and policy",
+      "summary": "Figures are a historical snapshot. Locations and logos reflect personal experience, not institutional endorsement.",
+      "stats": [
+        {
+          "href": "/dev/publications.html",
+          "value": "15+",
+          "label": "Publications",
+          "text": "6 as first author"
+        },
+        {
+          "href": "/dev/publications.html",
+          "value": "500+",
+          "label": "Citations",
+          "text": "H-index 12"
+        },
+        {
+          "href": "/dev/history.html#history-library",
+          "value": "5",
+          "label": "Patents",
+          "text": "China ×3 / EU ×2"
+        }
+      ]
+    },
+    "news": {
+      "title": "Latest news"
+    },
+    "cta": {
+      "eyebrow": "3H Lab",
+      "title": "A structured interface for scientific proof, strategic value, and global influence",
+      "summary": "The site is now designed around a single logic: past foundation, present strategy, and future horizon."
+    }
+  },
+  "history": {
+    "profile": {
+      "title": "Meet the founder",
+      "name": "Hong Xu",
+      "role": "Founder",
+      "fields": [
+        "Energy materials",
+        "X-ray imaging",
+        "Technology transfer"
+      ],
+      "summary": "At the Paul Scherrer Institute in Switzerland, Hong Xu used X-rays to follow water moving through operating fuel cells. At 3H Lab, he studies how these observations can improve engineering tests and reviews conclusions drawn with AI assistance.",
+      "roles": [
+        {
+          "title": "Research",
+          "text": "Frame questions"
+        },
+        {
+          "title": "Experiments",
+          "text": "Select methods"
+        },
+        {
+          "title": "AI support",
+          "text": "Check sources"
+        },
+        {
+          "title": "Review",
+          "text": "Assess findings"
+        }
+      ]
+    },
+    "cases": {
+      "title": "Technology transfer",
+      "intro": "What does a second team need to run a model or repeat an experiment?",
+      "source": "Project background",
+      "paper": "Related paper",
+      "water": {
+        "title": "China and France: modelling cyanobacteria in Yuqiao Reservoir",
+        "text": "Hong Xu studied cyanobacterial dynamics at École des Ponts ParisTech (ENPC) and led technical training for the Haihe River Water Conservancy Commission in Tianjin. The Yuqiao model illustrates what a new team needs to know: which inputs vary over time, which parameters require local calibration and how to read results at different depths.",
+        "caption": "Hong Xu, ENPC training report (2015). Inputs, modules and outputs of the Yuqiao model.",
+        "steps": [
+          "Prepare flow and weather data",
+          "Configure the reservoir and ecosystem models",
+          "Read time series by depth",
+          "Demonstrate the workflow to the commission"
+        ]
+      },
+      "imaging": {
+        "title": "Switzerland and Japan: X-ray imaging of operating fuel cells",
+        "text": "At the Paul Scherrer Institute (PSI), Hong Xu designed and ran fuel cell imaging experiments. He trained Toyota engineers in Japan on the method and helped set up beamline equipment. To repeat a test, the team needs to match each image to the operating conditions of the cell at that moment.",
+        "caption": "H. Xu et al., Journal of Power Sources (2021). Two mechanisms of water transport in the gas diffusion layer.",
+        "steps": [
+          "Define operating conditions",
+          "Acquire X-ray images",
+          "Compare water transport paths",
+          "Train engineers and support setup"
+        ]
+      }
+    },
+    "nav": {
+      "founder": "Bio / Founder",
+      "tech": "Key Tech",
+      "library": "Library",
+      "transfer": "Technology transfer",
+      "honors": "Honors"
+    },
+    "hero": {
+      "eyebrow": "HISTORY",
+      "title": "Research and evidence",
+      "summary": "Trace Hong Xu’s research through fuel cell imaging, publications, patent documents and the transfer of experimental methods between teams."
+    },
+    "founder": {
+      "title": "Research path",
+      "summary": "Selected projects and studies trace a path from materials chemistry to fuel cell imaging and energy policy.",
+      "source": "Founder biography",
+      "entries": {
+        "chemistry": {
+          "title": "Materials chemistry",
+          "text": "Completed a bachelor’s degree in materials chemistry at Beijing Jiaotong University."
+        },
+        "physics": {
+          "title": "Materials and physics",
+          "text": "Studied at the Technical University of Munich and the University of Rennes for his master’s degrees."
+        },
+        "water": {
+          "title": "Reservoir modelling",
+          "text": "Modelled cyanobacteria in Yuqiao Reservoir at École des Ponts ParisTech."
+        },
+        "doctorate": {
+          "title": "Doctoral research in renewable energy",
+          "text": "Pursued a PhD at ETH Zurich and used X-rays at PSI to observe liquid water in fuel cells."
+        },
+        "industry": {
+          "title": "Industrial testing",
+          "text": "Shared imaging methods with Toyota’s team in Japan and helped set up test equipment."
+        },
+        "climate": {
+          "title": "Climate and energy",
+          "text": "Moderated a discussion and spoke at the UN Climate Change Conference in Bonn."
+        },
+        "hydrogen": {
+          "title": "Hydrogen policy",
+          "text": "Discussed policies and regulations for a hydrogen economy at an Oxford Institute for Energy Studies event."
+        },
+        "energy": {
+          "title": "Sustainable energy",
+          "text": "Attended UNECE Sustainable Energy Week."
+        }
+      }
+    },
+    "tech": {
+      "title": "Imaging methods",
+      "headline": "How does scan time affect our ability to see water?",
+      "summary": "Liquid water moves through the pores of a fuel cell’s gas diffusion layer during operation. Following that motion requires balancing scan speed against image noise.",
+      "method": "At the TOMCAT beamline of the Swiss Light Source, Hong Xu and colleagues compared how scan time and noise reduction affected the detection of liquid water.",
+      "duration": "50 ms to 12.8 s",
+      "limit": "Range of individual scan times compared in the study, not a spatial resolution or a continuous frame rate.",
+      "caption": "Fuel cell X-ray imaging setup at the Swiss Light Source, 2019.",
+      "paper": "Read the imaging study",
+      "collection": "Water transport papers"
+    },
+    "library": {
+      "title": "Papers and patent documents",
+      "filters": {
+        "all": "All",
+        "publication": "Papers",
+        "patent": "Patent documents"
+      }
+    },
+    "honors": {
+      "title": "Honours and research highlights",
+      "filters": {
+        "all": "All",
+        "study": "Scholarships",
+        "research": "Research highlights",
+        "award": "Awards"
+      },
+      "entries": [
+        "Santander Scholarship · Green transition",
+        "PSI research highlight · Water transport in fuel cells",
+        "Intel Edge AI Scholarship",
+        "JES Editors’ Highlight",
+        "ECS Travel Award",
+        "ModVal Best Poster Award",
+        "Erasmus Scholarship",
+        "National bronze medal · 8th Challenge Cup business plan competition",
+        "Innovation Scholarship"
+      ]
+    }
+  },
+  "hedge": {
+    "diagram": "Electrolysis, hydrogen storage and fuel cell power generation, with imaging and modelling methods.",
+    "diagramLabel": "System diagram (Chinese)",
+    "nav": {
+      "hydrogen": "Hydrogen costs",
+      "market": "Market research",
+      "vc": "Early-stage investment",
+      "ai": "AI dispatch",
+      "transfer": "Technology transfer"
+    },
+    "hero": {
+      "eyebrow": "HEDGE",
+      "title": "When is a technology ready to scale?",
+      "summary": "From hydrogen supply to laboratory handovers, a fair comparison starts with a baseline, operating conditions and a test for failure."
+    },
+    "exampleLabel": "Hypothetical example",
+    "meta": "Decision limit",
+    "sections": [
+      {
+        "anchor": "hedge-hydrogen",
+        "title": "Make hydrogen on site or buy it?",
+        "text": "Compare electrolysis with purchased hydrogen per kilogram delivered to the plant.",
+        "points": [
+          "Match purity, pressure and delivery point.",
+          "Vary electricity prices and annual operating hours to find the break-even point."
+        ],
+        "detail": "Plant-gate production costs exclude storage and transport. A delivered quote includes both.",
+        "example": {
+          "title": "At what power price do costs match?",
+          "body": "Assume delivered hydrogen costs CNY 30/kg. On-site production uses 50 kWh/kg and costs another CNY 10/kg delivered. The break-even tariff is (30 − 10) ÷ 50 = CNY 0.40/kWh. Below that price, making hydrogen costs less if all other inputs stay fixed.",
+          "link": "Test hydrogen cost assumptions"
+        },
+        "next": "Hybrid energy systems"
+      },
+      {
+        "anchor": "hedge-market",
+        "title": "Will orders translate into deliveries?",
+        "text": "Put reported orders, capacity and shipments on one timeline.",
+        "points": [
+          "Separate letters of intent, firm orders and recognised revenue.",
+          "Check commissioning dates against material lead times."
+        ],
+        "detail": "Planned capacity is not output. Recognised revenue does not establish cash collection.",
+        "example": {
+          "title": "What arrived on time?",
+          "body": "Of 100 units ordered this quarter, only 80 were due this quarter. If the customer accepted 60 on time, the rate is 60 ÷ 80 = 75%. The other 20 not yet due do not count as late.",
+          "link": "Cost of a delayed start"
+        },
+        "next": "Resource constraints"
+      },
+      {
+        "anchor": "hedge-vc",
+        "title": "What evidence is missing at pilot scale?",
+        "text": "Compare lab samples and pilot batches using the same performance measure.",
+        "points": [
+          "Record batch variation, yield and test duration.",
+          "Check whether a customer reproduced the result independently."
+        ],
+        "detail": "A record result says little about consistency across production runs.",
+        "example": {
+          "title": "Do the batches agree?",
+          "body": "Under one acceptance test, 96 of the first 100 units pass and 84 of the next 100 pass. The combined yield is 90%, but the batches differ by 12 percentage points. Investigate that gap before projecting factory yield.",
+          "link": "Imaging test conditions"
+        },
+        "next": "Fuel cell studies"
+      },
+      {
+        "anchor": "hedge-ai",
+        "title": "Does forecasting reduce operating costs?",
+        "text": "Dispatch an electrolyser with a model and a fixed rule on the same historical load profile.",
+        "points": [
+          "Split training and testing by date to exclude future information.",
+          "Track power costs, restarts and unmet demand together."
+        ],
+        "detail": "Savings from supplying less hydrogen do not represent equivalent service.",
+        "example": {
+          "title": "Where did the savings come from?",
+          "body": "The rule-based schedule costs CNY 1,000 for 100 kg. The model costs CNY 950 for 95 kg. Both cost CNY 10/kg, but the model delivers 5 kg less. Lower spending alone does not show better scheduling.",
+          "link": "Compare equal supply requirements"
+        },
+        "next": "Collaboration models"
+      },
+      {
+        "anchor": "hedge-transfer",
+        "title": "Can another team repeat the experiment?",
+        "text": "In fuel cell imaging, the receiving team needs to reproduce the measurement independently.",
+        "points": [
+          "Document sample preparation, acquisition settings and image processing.",
+          "Compare independent measurements of the same sample."
+        ],
+        "detail": "A training session documents a handover. Repeat measurements test whether it worked.",
+        "example": {
+          "title": "How close is close enough?",
+          "body": "Two teams agree on a tolerance of 2 percentage points for the liquid water fraction in one sample. Results of 18% and 21% differ by 3 points. Check the region of interest and segmentation threshold first.",
+          "link": "Industrial repeat tests"
+        },
+        "next": "Transfer cases"
+      }
+    ]
+  },
+  "horizon": {
+    "nav": {
+      "diplomacy": "Climate diplomacy",
+      "thinktank": "Policy research",
+      "sustainability": "Resource constraints",
+      "future": "Hybrid systems"
+    },
+    "hero": {
+      "eyebrow": "HORIZON",
+      "title": "What could change energy choices?",
+      "summary": "Four research scenarios pair a hypothesis with a test and an observation that could overturn it. They are not forecasts."
+    },
+    "exampleLabel": "Hypothetical example",
+    "meta": "Counterexample",
+    "sections": [
+      {
+        "anchor": "horizon-diplomacy",
+        "title": "Would shared standards reduce duplicate certification?",
+        "text": "Mutual recognition of low-emission hydrogen accounting could reduce audits for exporters.",
+        "points": [
+          "Compare audit time and costs on the same route before and after recognition.",
+          "Check whether both methods include upstream power emissions."
+        ],
+        "detail": "If buyers still demand a full audit, recognition may not shorten delivery times.",
+        "example": {
+          "title": "How many days did recognition save?",
+          "body": "Review times fall from 12 to 8 days on the pilot route and from 10 to 7 on the comparison route. The extra reduction is (12 − 8) − (10 − 7) = 1 day. Changes in staffing could also explain the difference.",
+          "link": "Compare hydrogen emissions boundaries"
+        },
+        "next": "International cooperation"
+      },
+      {
+        "anchor": "horizon-thinktank",
+        "title": "Would open inputs narrow policy disagreements?",
+        "text": "Sharing model inputs could bring independent cost estimates closer together.",
+        "points": [
+          "Estimate costs independently, then align electricity prices and equipment lifetimes.",
+          "Compare the spread of both rounds and trace remaining differences."
+        ],
+        "detail": "Persistent gaps may reflect model structure rather than input data.",
+        "example": {
+          "title": "How much disagreement remains?",
+          "body": "Two estimates of CNY 24 and 32 per kg become 26 and 29 with shared inputs. The gap falls from CNY 8 to 3 per kg. Exchange formulas next to check whether depreciation methods explain the rest.",
+          "link": "Can another team reproduce the estimate?"
+        },
+        "next": "Hydrogen costs"
+      },
+      {
+        "anchor": "horizon-sustainability",
+        "title": "Does a lower-carbon route save water?",
+        "text": "Replacing an existing process with electrolysis could move emissions and local water stress in opposite directions.",
+        "points": [
+          "Compare emissions and water consumption per kilogram delivered.",
+          "Distinguish withdrawals from consumption and isolate the dry season."
+        ],
+        "detail": "If dry-season consumption rises, annual carbon savings do not imply less water stress.",
+        "example": {
+          "title": "What does the annual total hide?",
+          "body": "At constant annual hydrogen output, water consumption falls from 1,000 to 900 m³ a year but rises from 200 to 240 m³ in the dry season. That is a 10% annual drop and a 20% seasonal increase. Check local water availability as well.",
+          "link": "Account for emissions per kilogram"
+        },
+        "next": "Water and sanitation"
+      },
+      {
+        "anchor": "horizon-future",
+        "title": "When do batteries and hydrogen complement each other?",
+        "text": "Batteries could balance daily swings while hydrogen covers longer shortfalls.",
+        "points": [
+          "Compare single and hybrid storage at equal reliability.",
+          "Extend low-wind and low-sun periods and track unmet load and total cost."
+        ],
+        "detail": "If batteries alone meet demand at lower cost, the hybrid system loses its cost advantage.",
+        "example": {
+          "title": "Can storage cover the shortfall?",
+          "body": "A 2 MW shortfall for 6 hours requires 12 MWh. If a battery delivers 8 MWh first, 4 MWh remain. Generation from stored hydrogen must also sustain 2 MW for the final 2 hours.",
+          "link": "Clean energy systems research"
+        },
+        "next": "Clean energy"
+      }
+    ]
+  },
+  "about": {
+    "hero": {
+      "eyebrow": "About 3H Lab",
+      "title": "Energy materials, engineering and policy",
+      "summary": "Founded by Hong Xu, 3H Lab explores how experiments inform engineering and policy. We start with specific problems, such as water transport in fuel cells, and ask which resource and policy constraints change the choice of technology."
+    },
+    "sections": [
+      {
+        "label": "Evidence",
+        "title": "What can an experiment establish?",
+        "text": "X-ray imaging tracks liquid water inside fuel cells. Before applying an observation to another material, compare sample structure, temperature and measurement methods.",
+        "link": "Read the imaging studies",
+        "href": "/dev/publications.html?collection=fuel-cell-water"
+      },
+      {
+        "label": "Application",
+        "title": "Will a process work at industrial scale?",
+        "text": "A promising laboratory result leaves open questions about power supply, transport, reliability and cost. We state assumptions and identify conditions that would change the conclusion.",
+        "link": "Compare hydrogen supply routes",
+        "href": "/dev/hedge.html#hedge-hydrogen"
+      },
+      {
+        "label": "Collaboration",
+        "title": "Who is responsible for a conclusion?",
+        "text": "AI can help retrieve sources and surface disagreements. Researchers verify the evidence and make the final call. Our four team models compare workflows using simulated metrics.",
+        "link": "Explore collaboration models",
+        "href": "/dev/team.html"
+      },
+      {
+        "label": "Contact",
+        "title": "Research enquiries and speaking invitations",
+        "text": "Contact Hong Xu about energy materials, imaging or technology transfer. Include the question, available materials and timing.",
+        "link": "Contact Hong Xu on LinkedIn",
+        "href": "https://www.linkedin.com/in/xuhong/"
+      }
+    ]
+  },
+  "tracks": {
+    "hero": {
+      "eyebrow": "3H Lab / TRACKS",
+      "title": "Six research tracks",
+      "summary": "Six research questions, each paired with methods, case studies or public records."
+    }
+  },
+  "experiments": {
+    "hero": {
+      "eyebrow": "3H Lab / EXPERIMENTS",
+      "title": "Experiments and methods",
+      "summary": "From imaging to cost analysis: published studies, method transfer and proposed tests."
+    }
+  },
+  "notes": {
+    "hero": {
+      "eyebrow": "3H Lab / NOTES",
+      "title": "Research notes",
+      "summary": "Three worked examples on bus charging, hydrogen costs and imaging. References explain the methods. The numbers are illustrative, not measurements."
+    },
+    "example": "Worked example",
+    "limit": "Limits of the comparison",
+    "revised": "Revised"
+  },
+  "library": {
+    "hero": {
+      "eyebrow": "3H Lab / LIBRARY",
+      "title": "Research library",
+      "summary": "Find papers, patents, research profiles, talks and experimental methods."
+    }
+  },
+  "talks": {
+    "hero": {
+      "eyebrow": "3H Lab / TALKS",
+      "title": "Talks and panels",
+      "summary": "Selected talks and sessions chaired by Hong Xu at electrochemistry and climate conferences."
+    }
+  },
+  "access": {
+    "hero": {
+      "eyebrow": "Public preview",
+      "title": "Research dashboard",
+      "summary": "Browse public resources, research notes, talks and events from 3H Lab in one place."
+    },
+    "submit": "Open dashboard",
+    "hint": "No account or password is required. All materials are publicly available.",
+    "privacy": "This tab’s session storage holds a preview flag and the IDs of saved entries. Leaving the preview clears both, but keeps your language preference.",
+    "error": "Your browser cannot save the preview session. The public library is still available.",
+    "library": "Browse the public library"
+  },
+  "dashboard": {
+    "saved": "Saved this session",
+    "exit": "Exit preview",
+    "method": "Counts reflect public entries per category. One study may appear in several categories. Dates cover dated entries only, not live research progress.",
+    "all": "All",
+    "resources": "Resources",
+    "notes": "Notes",
+    "talks": "Talks",
+    "news": "Events",
+    "search": "Search titles, topics or years",
+    "clear": "Clear search",
+    "save": "Save",
+    "remove": "Remove from saved",
+    "empty": "No matching entries in this category.",
+    "noSaved": "Nothing saved this session.",
+    "reset": "Show all",
+    "period": "Dates covered",
+    "count": "entries"
+  },
+  "publications": {
+    "hero": {
+      "eyebrow": "Publications",
+      "title": "Selected papers",
+      "summary": "Journal and conference papers by Hong Xu and co-authors on fuel cells, X-ray imaging and energy materials. Each entry links to the publisher via its DOI."
+    },
+    "water": "Fuel cell water transport · selection",
+    "search": "Title, author, journal or DOI",
+    "kind": "Type",
+    "topic": "Topic",
+    "year": "Year",
+    "sort": "Sort by",
+    "all": "All",
+    "results": "Results",
+    "reset": "Reset filters",
+    "empty": "No papers match. Try fewer filters or another search term.",
+    "copy": "Copy citation",
+    "copied": "Copied",
+    "kinds": {
+      "journal": "Journal article",
+      "proceedings": "Conference paper"
+    },
+    "orders": {
+      "date-desc": "Newest first",
+      "date-asc": "Oldest first",
+      "title-asc": "Title A–Z"
+    },
+    "topics": {
+      "diffusion": "Gas diffusion layers",
+      "water": "Water transport",
+      "heat": "Heat transfer",
+      "imaging": "X-ray imaging",
+      "data": "Image analysis",
+      "diagnostics": "Electrochemical diagnostics",
+      "solar": "Solar cells"
+    }
+  },
+  "news": {
+    "hero": {
+      "eyebrow": "3H Lab / NEWS",
+      "title": "Events and exchanges",
+      "summary": "Events from Hong Xu’s archive, dated by entry. Each pairs a research question with material from the organizer."
+    },
+    "allTab": "All",
+    "resultsLabel": "Events",
+    "readMore": "Read more",
+    "empty": "No news available in this category yet."
+  },
+  "search": {
+    "hero": {
+      "eyebrow": "3H Lab",
+      "title": "Search 3H Lab",
+      "summary": "Find a research question, author, publication title or SDG number."
+    },
+    "searchLabel": "Site search",
+    "searchPlaceholder": "Author, keyword or identifier",
+    "allTab": "All",
+    "resultsLabel": "Results",
+    "empty": "No matches. Try another keyword or category.",
+    "types": {
+      "about": "About",
+      "team": "Team",
+      "history": "History",
+      "hedge": "Hedge",
+      "horizon": "Horizon",
+      "track": "Track",
+      "experiment": "Experiment",
+      "note": "Note",
+      "library": "Library",
+      "talk": "Talk",
+      "news": "News",
+      "publication": "Publication"
+    },
+    "clear": "Clear filters",
+    "category": "Category",
+    "showAll": "Show all categories"
+  },
+  "footer": {
+    "label": "Footer navigation",
+    "contact": "Contact",
+    "cta": {
+      "title": "Find research materials",
+      "summary": "Explore experimental methods, publications and technology transfer cases by research topic.",
+      "axes": [
+        "Evidence",
+        "Practice",
+        "Scenarios"
+      ]
+    }
+  }
+}
