@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071939">
+  <title>3H Lab · Website under construction</title>
+  <meta name="description" content="3H Lab · Energy materials, imaging and policy. Our new website is under construction.">
+  <link rel="canonical" href="https://3hlab.h-xu.com/">
+  <link rel="icon" href="/favicon.ico">
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; background: #051532; color: white; font-family: "Helvetica Neue",Arial,"PingFang SC",sans-serif }
+    main {
+      min-height: 100vh; min-height: 100svh; position: relative; isolation: isolate;
+      display: grid; grid-template-rows: auto 1fr auto;
+      padding: clamp(24px,5vh,64px) 7% clamp(24px,4vh,52px);
+    }
+    img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% top; z-index: -2 }
+    main::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #04153080,transparent 65%),linear-gradient(transparent 65%,#020f28c9) }
+    header, footer, .status { display: flex; align-items: center }
+    header, footer { justify-content: space-between; gap: 1rem }
+    header, footer { font: 500 13px/1.5 "SFMono-Regular",Consolas,monospace }
+    .mark { font: bold 48px/1 "Kohinoor Devanagari",sans-serif }
+    .axes { display: flex; gap: 1.4rem; align-items: center }
+    .axes i { height: 1px; width: 1.8rem; background: #ffffff70 }
+    section { align-self: center; padding: 3rem 0 11vh }
+    h1 { margin: 0 0 1.7rem; font-size: 8.5rem; line-height: 1; font-weight: 600 }
+    .status { gap: .8rem; font-size: 1.25rem; line-height: 1.5 }
+    .status::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #72f6df; box-shadow: 0 0 0 5px #72f6df22; margin-left: 5px }
+    p { margin: .55rem 0 0 1.7rem; font-size: 1rem; color: #e6efff }
+    footer { border-top: 1px solid #ffffff50; padding-top: 1.25rem; color: #e1e9fa }
+    @media (max-width: 1000px) { h1 {font-size: 6rem} .status {font-size: 1.1rem} }
+    @media (max-aspect-ratio: 1/1) {
+      img {object-position: 84% top; height: 67%; top: auto}
+      main::before {background: linear-gradient(#051532 33%,transparent 42%,transparent 73%,#020e26dd)}
+      section {align-self: start; padding: 6vh 0 2rem}
+      h1 {font-size: 5rem; margin-bottom: 1.1rem}
+    }
+    @media (max-width: 640px), (max-height: 500px) {
+      header, footer {font-size: 11px} .mark {font-size: 36px}
+      .axes {gap: .6rem} .axes i {width: .8rem}
+      h1 {font-size: 4rem} .status {font-size: 1rem}
+      p {font-size: .9rem} footer {padding-top: 1rem}
+    }
+    @media (max-height: 580px) { section {padding: 1.25rem 0} h1 {margin-bottom: 1rem} }
+    @media (max-width: 370px) { .status {font-size: .9rem} footer {font-size: 10px} }
+  </style>
+</head>
+<body>
+  <main>
+    <img src="/summit.webp" alt="" fetchpriority="high">
+    <header>
+      <span class="mark" aria-hidden="true">अ</span>
+      <div class="axes">HISTORY<i></i>HEDGE<i></i>HORIZON</div>
+    </header>
+    <section>
+      <h1>3H Lab</h1>
+      <div class="status">Website under construction</div>
+      <p lang="zh">网站建设中</p>
+    </section>
+    <footer><span>© 3H Lab</span><span>Matterhorn &nbsp; / &nbsp; 4,478 m</span></footer>
+  </main>
+</body>
+</html>
